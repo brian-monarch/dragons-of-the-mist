@@ -148,6 +148,9 @@ button { font-family: inherit; }
 .act.armed { box-shadow: 0 0 0 3px var(--gold); }
 .act:disabled { opacity: .38; }
 .act.wiggle { animation: wiggle .35s ease; }
+.act span { text-align: center; line-height: 1.05; }
+.actions.many { gap: 4px; }
+.actions.many .act { font-size: 10px; padding: 8px 0 6px; letter-spacing: -0.2px; }
 
 /* ---------- banner ---------- */
 .banner { position: fixed; inset: 0; display: grid; place-items: center; z-index: 50; pointer-events: auto; background: rgba(233,239,231,.35); }
@@ -188,3 +191,42 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
   .bubble, .quest { left: 50%; right: auto; width: 440px; transform: translateX(-50%); }
   .hud-bottom { left: 50%; right: auto; width: 480px; transform: translateX(-50%); background: none; }
 }
+
+/* ---------- Living Map ---------- */
+.map-screen { background: #cfe1ea; flex-direction: column; justify-content: flex-start; padding: calc(8px + var(--safe-top)) 8px calc(10px + var(--safe-bottom)); z-index: 30; }
+.map-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.living-map { width: 100%; height: 100%; max-width: 520px; }
+.lm-place { cursor: pointer; }
+.lm-place.locked { opacity: .7; }
+.lm-num { font: 900 11px var(--font); fill: var(--sage-800); pointer-events: none; }
+.lm-label { font: 800 11px var(--font); fill: var(--sage-800); paint-order: stroke; stroke: #fffaf0; stroke-width: 3px; }
+.lm-n { font: 900 11px var(--font); fill: var(--heather); }
+.lm-pulse { fill: none; stroke: var(--gold); stroke-width: 3; transform-origin: center; transform-box: fill-box; animation: lmPulse 1.4s ease-in-out infinite; }
+@keyframes lmPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .4; } }
+.lm-route { fill: none; stroke: #e2506b; stroke-width: 2.5; stroke-dasharray: 5 5; stroke-linecap: round; }
+.lm-route.live { stroke: var(--gold); stroke-width: 3; }
+.lm-place.wiggle { animation: wiggle .35s ease; }
+.map-card { flex: 0 0 auto; width: min(440px, 100%); background: var(--ghost); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px 10px; }
+.map-card h2 { margin: 2px 0 4px; font-size: 22px; color: var(--sage-800); }
+.map-card p { margin: 4px 0; font-size: 16px; }
+.map-card .sheet-actions { margin-top: 8px; }
+.map-choices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.map-choices:empty { display: none; }
+.dir-btn { min-width: 64px; min-height: 52px; border-radius: 16px; border: 2px solid var(--line); background: #fff; font: 900 18px var(--font); color: var(--sage-800); cursor: pointer; }
+.dir-btn.wiggle { animation: wiggle .35s ease; }
+.dir-btn.right { background: var(--sage-600); color: #fff; }
+.compass-grid { display: grid; grid-template-columns: repeat(3, 72px); grid-template-rows: repeat(3, 52px); gap: 6px; justify-content: center; }
+.compass-grid .mid { display: flex; align-items: center; justify-content: center; }
+.compass-grid .mid svg { width: 40px; height: 40px; }
+.token-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--heather-soft); color: var(--heather); font-weight: 800; font-size: 14px; margin: 4px 0; }
+.token-chip svg { width: 20px; height: 20px; }
+
+/* ---------- game additions ---------- */
+.goal .meter { width: 52px; height: 8px; border-radius: 4px; background: var(--sage-100); overflow: hidden; }
+.goal .meter i { display: block; height: 100%; background: var(--heather); transition: width .3s; }
+.goal.alert { background: var(--ember-soft); border-color: var(--ember); }
+.sheet.kid .opt { text-align: center; }
+.sheet.kid .opt b { font-size: 26px; }
+.opt.card-opt { border-color: var(--heather); background: var(--heather-soft); }
+.opt.ghost-opt { background: transparent; }
+.sticker-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: var(--sage-800); width: 90px; text-align: center; }

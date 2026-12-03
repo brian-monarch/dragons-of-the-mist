@@ -64,6 +64,18 @@
     </div>
   </section>
 
+  <!-- Living Map + travel -->
+  <section id="scr-map" class="screen map-screen">
+    <div class="map-wrap" id="map-wrap"></div>
+    <div class="map-card">
+      <p class="step-label" id="map-kicker">The Living Map</p>
+      <h2 id="map-title"></h2>
+      <p id="map-text"></p>
+      <div id="map-choices" class="map-choices"></div>
+      <div class="sheet-actions"><button class="btn small ghost" id="btn-map-title">Back to title</button></div>
+    </div>
+  </section>
+
   <!-- In-game HUD -->
   <section id="hud" class="hud" hidden>
     <header class="hud-top">
@@ -86,7 +98,7 @@
   <!-- Choice -->
   <section id="scr-choice" class="screen dim">
     <div class="sheet choice">
-      <p class="step-label">Team choice · decide together</p>
+      <p class="step-label" id="choice-kicker">Team choice · decide together</p>
       <h2 id="choice-prompt"></h2>
       <div id="choice-options" class="choice-options"></div>
     </div>

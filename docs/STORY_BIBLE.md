@@ -52,7 +52,7 @@ Each hero offers **5 names** (the first is the default) plus a **type-your-own**
 |---|---|---|---|---|---|---|
 | **Rory Flameheart** (Dragon Rider) | Rory, Callum, Finn, Ailie, Bonnie | 3 | 2 | **Fire Puff:** Ember breathes 1 fire down a straight line of 3 squares, hitting every foe and burning away fog. Then Ember needs a turn to catch her breath. Grows with Ember. | **Sleepy Ember:** at Mist step 5+, Fire Puff only works if a friend is within 2 squares. | Ember is the last egg; Rory promised to bring him home to the Dragon Mother. (Scenario 9) |
 | **Isla Compass** (Pathfinder) | Isla, Skye, Elspeth, Jamie, Mairi | 3 | 1 | **Compass Call:** shout a direction ("North!") and both heroes slide up to 2 squares that way for free. **Map Read:** flip every fog tile within 2 squares and spot secret paths. | **Brave but small:** if no friend is within 2 squares when foes act, foes hit her for 1 extra. | Her grandfather Old Fergus drew the first map and vanished in the Mist. (Scenario 10) |
-| **Big Hamish** (Shield of the Glen) | Hamish, Angus, Duncan, Fraser, Kirsty | 2 | 3 | **Caber Toss:** a mighty hit that also knocks the foe back 2 squares. **Shield Wall (always on):** foes hitting Hamish or a friend next to him do 1 less. | **Slow and can't swim:** only 2 steps, never into water. | His clan's castle, Eilean Donan, is under attack. (Scenario 8) |
+| **Big Hamish** (Shield of the Glen) | Hamish, Angus, Duncan, Fraser, Kirsty | 2 | 3 | **Caber Toss:** a mighty hit that also knocks the foe back 2 squares. **Shield Wall (always on):** blocks the first bump each round on Hamish or a friend next to him. | **Slow and can't swim:** only 2 steps, never into water. | His clan's castle, Eilean Donan, is under attack. (Scenario 8) |
 | **Morag Moonbright** (Rune-Weaver) | Morag, Fiona, Iona, Lachlan, Rowan | 3 | 1 | **Healing Rune:** +3 Courage. **Unicorn Call** (from Scenario 3): Sorcha gallops in, carries a hero up to 5 squares across land or water and heals 1. | **Runes need rest:** after a Rune, she must Rest a turn or stand on a standing stone before the next one. | She hears Nessie singing and thinks Nessie is sad, not bad. (Scenario 12) |
 
 ### Ember's growth (shown on Rory's model, the Roost and the map)
@@ -170,7 +170,7 @@ The Living Map is the spine of the game: a real map of Scotland that starts grey
 
 | Pair | Played first gives |
 |---|---|
-| Stirling ⇄ Loch Lomond | **Shiny Coin** (pay the troll's toll for free) / **Unicorn Hair** (+1 Courage each round in Stirling) |
+| Stirling ⇄ Loch Lomond | Stirling first gives **Bramble's River Pebble** (the loch at Loch Lomond floods more slowly) / Loch Lomond first gives a **Shiny Coin** (pay Grumbleguts' toll for free) |
 | Glenfinnan ⇄ Skye | **Train Whistle** (the train blows away 1 Mistwalker each round on Skye's shore) / **Star Pebble** (Mist starts at −1 on the train) |
 | Cairngorms ⇄ Clava | **Dragon Egg Warmth** (+1 Spark card at Clava) / **Lit Stone Shard** (Morag's rune is always charged in the Cairngorms) |
 

@@ -7,8 +7,11 @@ import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
 import { speak, setVoice, stop as stopVoice } from './narrator.js';
 import { loadSave, writeSave } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
+import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, travelDirection, lastPlace,
+  ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS } from '../engine/index.js';
+import { mapSVG, driveVehicle, vehicleFor, DIR_LONG } from './livingmap.js';
 
-export const VERSION = '0.1.0 · Scenario 1 preview';
+export const VERSION = '0.2.0 · Act 1 preview';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -32,6 +35,7 @@ function overlay(id, on) { $(id).classList.toggle('show', on); }
 
 async function boot() {
   app.save = loadSave();
+  migrateSave(app.save);
   applySettings();
   try {
     app.scene = new BoardScene($('board'));
@@ -47,6 +51,17 @@ async function boot() {
   initSync(app).then(updateSignin).catch(() => {});
   show('scr-title');
   updateTitle();
+}
+
+// Saves from the Scenario 1 preview had a smaller progress object. Fill in the new fields.
+function migrateSave(save) {
+  if (!save.progress) return;
+  const p = save.progress;
+  if (!p.order) {
+    const np = newProgress();
+    save.progress = Object.assign(np, p, { order: Object.keys(p.done || {}).map(Number), stickers: (p.stickers || []).map(x => x === 's1-egg' ? 's1' : x), cards: p.cards || (p.done?.[1] ? ['ember'] : []) });
+    for (const [id, m] of Object.entries(save.progress.medals || {})) save.progress.medals[id] = m === 'medalGold' ? 'gold' : m === 'medalSilver' ? 'silver' : m;
+  }
 }
 
 function titleBoard() {
@@ -135,7 +150,7 @@ function wireCreate() {
     sfx.good();
     if (createState.step === 0) { createState.step = 1; renderCreate(); return; }
     app.save.heroes = createState.picks.map(p => ({ ...p }));
-    app.save.progress = { done: {}, ember: 'egg', worldMist: 0, stickers: [], medals: {}, flags: {} };
+    app.save.progress = newProgress();
     app.save.run = null;
     persist();
     storySequence('Prologue', 'The Mist Rises', PROLOGUE, () => startScenario(1));
@@ -169,15 +184,16 @@ function startScenario(id, { helper = false } = {}) {
   const p = app.save.progress;
   app.scenarioId = id;
   app.seed = (Date.now() & 0xffffff) ^ 0x5eed;
-  const campaign = {
-    ember: p.ember, cards: p.cards || [], helper, sparks: 0,
-    mistStart: p.mistyNext ? 1 : 0, flags: p.flags || {}, upgrades: p.upgrades || {}, unicorn: !!p.unicorn,
-  };
+  const campaign = campaignFor(p, id, { helper });
   app.state = createGame({ scenario: sc, heroes: app.save.heroes, seed: app.seed, campaign });
   app.helper = helper;
   app.scene.setMargins(158, 176);
   app.scene.build(app.state);
-  storySequence(`Scenario ${sc.id} · ${sc.place}`, sc.name, [sc.arrive], () => beginPlay());
+  const paras = [sc.arrive];
+  const toks = campaign.tokens.map(t => Object.values(PAIR_TOKENS).find(x => x.id === t)).filter(Boolean);
+  for (const t of toks) paras.push(`You brought the ${t.name}! ${t.help}`);
+  if (helper) paras.push('The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!');
+  storySequence(`Scenario ${sc.id} · ${sc.place}`, sc.name, paras, () => beginPlay());
 }
 
 async function beginPlay() {
@@ -209,7 +225,7 @@ function renderHUD() {
   }
   $('mist').innerHTML = pips;
   // goals
-  $('goals').innerHTML = goalOf(st).map(g => `<div class="goal ${g.done ? 'done' : ''}">${ICON[g.icon] || ''}<span>${g.text}</span></div>`).join('');
+  $('goals').innerHTML = goalOf(st).map(g => `<div class="goal ${g.done ? 'done' : ''} ${g.meter >= 0.6 || /scared/.test(g.text) ? 'alert' : ''}">${ICON[g.icon] || ''}<span>${g.text}</span>${g.meter != null ? `<span class="meter"><i style="width:${Math.round(g.meter * 100)}%"></i></span>` : ''}</div>`).join('');
   // quest
   if (st.phase === 'quest') {
     $('quest').hidden = false;
@@ -232,16 +248,22 @@ function renderActions() {
     `<button class="icon-btn" id="btn-hint" aria-label="Hint" style="margin-left:6px">${ICON.owl}</button>` +
     (app.undo && !h.acted && h.moved ? `<button class="icon-btn" id="btn-undo" aria-label="Undo">${ICON.undo}</button>` : '');
   const btns = [];
+  for (const id of o.uses) {
+    const ob = st.objects.find(x => x.id === id);
+    btns.push(`<button class="act hot" data-use="${id}">${ICON[ob.type] || ICON.hand}<span>${ob.useLabel || 'Use'}</span></button>`);
+  }
+  if (o.cards.length) btns.push(`<button class="act team" data-act="cards">${ICON.card}<span>Dragon Card</span></button>`);
   for (const p of o.powers) {
     const def = POWERS[p.power];
     btns.push(`<button class="act hot ${app.armed === p.power ? 'armed' : ''}" data-power="${p.power}" ${p.ok ? '' : 'data-why="' + esc(p.why) + '"'} ${p.ok ? '' : 'style="opacity:.45"'}>${ICON[def.icon] || ICON.star}<span>${def.name}</span></button>`);
   }
   const tu = o.teamup;
   if (tu.t) btns.push(`<button class="act team ${app.armed === 'teamup' ? 'armed' : ''}" data-act="teamup" ${tu.ok ? '' : 'data-why="' + esc(tu.why) + '" style="opacity:.45"'}>${ICON.star}<span>${tu.t.name}</span></button>`);
-  btns.push(`<button class="act" data-act="highfive" ${o.highfive ? '' : 'data-why="Stand next to your friend for a High Five!" style="opacity:.45"'}>${ICON.hand}<span>High Five</span></button>`);
+  if (o.highfive || btns.length < 3) btns.push(`<button class="act" data-act="highfive" ${o.highfive ? '' : 'data-why="Stand next to your friend for a High Five!" style="opacity:.45"'}>${ICON.hand}<span>High Five</span></button>`);
   btns.push(`<button class="act" data-act="huddle" ${h.acted ? 'disabled' : ''}>${ICON.hug}<span>Huddle +2</span></button>`);
   btns.push(`<button class="act go" data-act="end">${ICON.check}<span>Done</span></button>`);
   bar.innerHTML = btns.join('');
+  bar.classList.toggle('many', btns.length > 5);
   // board marks
   app.scene.clearMarks();
   if (!h.acted) {
@@ -310,6 +332,10 @@ function onBoardTap(e) {
   const o = options(st);
   const f = st.foes.find(x => x.hp > 0 && x.x === p.x && x.y === p.y);
   if (f && o.attacks.includes(f.uid)) return act({ t: 'attack', uid: f.uid });
+  const ob = st.objects.find(x => !x.gone && x.x === p.x && x.y === p.y && o.uses.includes(x.id));
+  if (ob) return act({ t: 'use', id: ob.id });
+  const near = st.objects.find(x => !x.gone && x.use && x.x === p.x && x.y === p.y);
+  if (near && !o.moves.some(m => m.x === p.x && m.y === p.y)) { toastHint(h.acted ? 'You already did your action. Tap Done!' : `Walk next to it first, then tap ${near.useLabel || 'Use'}!`); return; }
   if (o.moves.some(m => m.x === p.x && m.y === p.y)) return act({ t: 'move', x: p.x, y: p.y });
   // gentle feedback
   if (f) toastHint(h.acted ? 'You already did your action. Tap Done!' : 'Walk next to the Mistwalker first, then tap it!');
@@ -358,6 +384,8 @@ function onAction(e) {
     }
     return act({ t: 'teamup' });
   }
+  if (b.dataset.use) return act({ t: 'use', id: b.dataset.use });
+  if (a === 'cards') return openCards();
   if (a === 'highfive') return act({ t: 'highfive' });
   if (a === 'huddle') return act({ t: 'huddle' });
   if (a === 'end') return act({ t: 'end' });
@@ -385,9 +413,9 @@ function doHint() {
     teamup: () => `Hoo hoo! Team-Up time! ${teamUpStatus(st).t.name}!`,
     huddle: () => 'Hoo... maybe Huddle to get Courage back.',
     highfive: () => 'Hoo! High Five your friend!',
-    use: () => 'Hoo! Use the thing next to you!',
+    use: () => { const ob = st.objects.find(x => x.id === a.id); return `Hoo! Tap ${ob?.useLabel || 'Use'}!`; },
     end: () => `Hoo. Nothing more to do, ${h.name}. Tap Done!`,
-    card: () => 'Hoo! Play a Dragon Card!',
+    card: () => `Hoo! Play a Dragon Card: ${DRAGON_CARDS[a.id]?.name || ''}!`,
   };
   toastHint((msgs[a.t] || (() => 'Hoo?'))());
 }
@@ -425,8 +453,10 @@ function afterEvents() {
 
 function showChoice() {
   const c = app.state.choice;
+  $('choice-kicker').textContent = c.kid ? 'Young hero, you answer!' : 'Team choice · decide together';
   $('choice-prompt').textContent = c.prompt;
-  $('choice-options').innerHTML = c.options.map(o => `<button class="opt" data-opt="${o.id}"><b>${o.label}</b><span>${o.help}</span></button>`).join('');
+  $('scr-choice').querySelector('.sheet').classList.toggle('kid', !!c.kid);
+  $('choice-options').innerHTML = c.options.map(o => `<button class="opt" data-opt="${o.id}"><b>${o.label}</b>${o.help ? `<span>${o.help}</span>` : ''}</button>`).join('');
   overlay('scr-choice', true);
   speak(c.prompt);
   $('choice-options').onclick = e => {
@@ -607,9 +637,103 @@ async function playEvents(evs) {
         if (e.result === 'retreat') sfx.retreat(); else sfx.victory();
         break;
       }
+      case 'terrain': {
+        for (const [x, y] of e.tiles) sc.setTile(x, y, e.to);
+        if (e.to === 'water') sfx.splash(); else sfx.good();
+        await sc.wait(0.35);
+        break;
+      }
+      case 'smash': { sc.setTile(e.x, e.y, 'cobble'); sc.puff(e.x, e.y, ['#9a958a', '#c9c2b2', '#ffffff']); break; }
+      case 'rumble': { sfx.boom(); sc.shakeCam(0.5); await sc.wait(0.4); break; }
+      case 'floataway': {
+        const fo = sc.foeObjs.get(e.uid);
+        if (fo) { fo.userData.dying = true; const from = fo.position.clone(); await sc.tween(1.2, k => { fo.position.set(from.x + k * 5, Math.sin(k * 12) * 0.1 - 0.2, from.z + k * 1.5); fo.rotation.z = Math.sin(k * 10) * 0.3; }); sc.ents.remove(fo); sc.foeObjs.delete(e.uid); }
+        break;
+      }
+      case 'befriend': {
+        sfx.highfive(); confetti(30);
+        const fo = sc.foeObjs.get(e.uid);
+        if (fo) { sc.floatText(Math.round(fo.position.x + (COLS - 1) / 2), Math.round(-fo.position.z + (ROWS - 1) / 2), '♥', '#e2506b', 1.6); await sc.hop(fo, 2, 0.4); sc.ents.remove(fo); sc.foeObjs.delete(e.uid); }
+        break;
+      }
+      case 'untie': {
+        sfx.good();
+        const o = sc.objObjs.get(e.id);
+        if (o) { o.userData.dying = true; await sc.tween(0.4, k => { o.scale.setScalar(1 - k); o.rotation.y = k * 8; }); sc.ents.remove(o); sc.objObjs.delete(e.id); }
+        renderHUD();
+        break;
+      }
+      case 'sorchafree': {
+        sfx.hatch(); confetti(60);
+        const ob = st.objects.find(o => o.type === 'sorcha');
+        const o = ob && sc.objObjs.get(ob.id);
+        if (o) { o.userData.free = true; sc.puff(ob.x, ob.y, ['#e8a0c8', '#c8b4ff', '#9fd0ea', '#ffffff']); await sc.hop(o, 2, 0.5); }
+        break;
+      }
+      case 'noise': {
+        renderHUD();
+        if (e.n >= e.of - 1 && e.n < e.of) bubbleQuick('Shhh! The ogres are stirring...');
+        await sc.wait(0.15);
+        break;
+      }
+      case 'wake': {
+        const fo = sc.foeObjs.get(e.uid), f = st.foes.find(x => x.uid === e.uid);
+        if (fo) { fo.userData.sleeping = false; sfx.groan(); if (f) sc.floatText(f.x, f.y, '!', '#e0703a', 1.8); await sc.hop(fo, 1, 0.4); }
+        break;
+      }
+      case 'reveal': {
+        const fo = sc.foeObjs.get(e.uid);
+        if (fo) { fo.visible = true; fo.scale.setScalar(0.01); sfx.groan(); await sc.tween(0.35, k => fo.scale.setScalar(Math.max(0.01, k) * (fo.userData.baseScale || 1))); }
+        break;
+      }
+      case 'unfog': { sc.clearFog(e.x, e.y); revealAt(e.x, e.y); break; }
+      case 'unfogmany': {
+        sfx.heal();
+        for (const [x, y] of e.tiles) { sc.clearFog(x, y); revealAt(x, y); if (e.path) sc.markTiles([[x, y]], 'path'); await sc.wait(0.06); }
+        await sc.wait(0.4);
+        break;
+      }
+      case 'mapread': sfx.good(); for (const [x, y] of e.tiles || []) { sc.clearFog(x, y); revealAt(x, y); } break;
+      case 'found': {
+        sfx.good();
+        const o = sc.objObjs.get(e.id), ob = st.objects.find(x => x.id === e.id);
+        if (o) { o.visible = true; o.userData.found = true; if (ob) sc.floatText(Math.round(o.position.x + (COLS - 1) / 2), Math.round(-o.position.z + (ROWS - 1) / 2), '♥', '#e2506b', 1.2); await sc.hop(o, 1, 0.4); }
+        break;
+      }
+      case 'objmove': {
+        const o = sc.objObjs.get(e.id);
+        if (o) await sc.walk(o, e.path, 0.16);
+        break;
+      }
+      case 'saved': {
+        sfx.good(); confetti(35);
+        const o = sc.objObjs.get(e.id);
+        if (o) { o.userData.dying = true; await sc.hop(o, 2, 0.5); await sc.tween(0.3, k => o.scale.setScalar(1 - k)); sc.ents.remove(o); sc.objObjs.delete(e.id); }
+        renderHUD();
+        break;
+      }
+      case 'recharge': {
+        const h = st.heroes[e.hero];
+        sfx.heal(); sc.floatText(h.x, h.y, 'Rune ✦', '#8a6bb8', 1.5);
+        break;
+      }
+      case 'card': {
+        const c = DRAGON_CARDS[e.id] || { name: 'Dragon Card', help: '' };
+        sfx.spark(); confetti(30);
+        await banner(c.name, c.help, (Object.values(DRAGONS).find(d => d.id === e.id) || { color: '#8a6bb8' }).color, 1500);
+        break;
+      }
+      case 'use': break;
       default: break;
     }
   }
+}
+
+// make anything sitting on a newly cleared fog tile visible (without snapping positions mid-animation)
+function revealAt(x, y) {
+  const sc = app.scene, st = app.state;
+  for (const f of st.foes) if (f.hp > 0 && f.x === x && f.y === y) { const o = sc.foeObjs.get(f.uid); if (o) o.visible = true; }
+  for (const ob of st.objects) if (!ob.gone && !ob.hidden && !ob.hiddenUntil && ob.x === x && ob.y === y) { const o = sc.objObjs.get(ob.id); if (o) o.visible = true; }
 }
 
 function renderCourage(n) {
@@ -685,9 +809,13 @@ function confetti(n = 40) {
 }
 
 // ---------------------------------------------------------------- outcome
-const STICKERS = {
-  1: { id: 's1-egg', name: 'Egg-cellent!', icon: 'egg' },
+const VICTORY_LINES = {
+  1: 'Ember is safe, the Living Map is found, and colour is coming back to Edinburgh.',
+  2: 'You crossed Stirling Bridge, and Bramble the river dragon wakes up with a big mossy yawn!',
+  3: 'Sorcha is free! She sails away with you, and Thistle the prickly dragon pops out of the heather.',
+  4: 'Every villager is home, and Corrie the cloud dragon floats out from behind the waterfall!',
 };
+const STICKER_ICON = { egg: 'egg', bridge: 'bridge', star: 'star', coin: 'coin', unicorn: 'unicorn', heart: 'heart', mist: 'mist', hug: 'hug' };
 
 async function showOutcome() {
   const st = app.state, sc = scenarioDef(st), r = st.outcome.result;
@@ -695,66 +823,178 @@ async function showOutcome() {
   $('hud').hidden = true;
   stopDrone();
   app.scene.clearMarks();
+  const res = applyOutcome(p, sc, st);
+  app.save.run = null;
+  persist();
   if (r === 'retreat') {
     $('outcome-badge').innerHTML = ICON.campfire;
     $('outcome-title').textContent = 'Great try!';
-    $('outcome-text').textContent = 'The Mist was too thick this time, so the heroes went back to camp. Every sleeping dragon gives you a spark. Try again with a helper token!';
-    $('outcome-stickers').innerHTML = `<div class="sticker">${ICON.dragon}</div>`;
-    $('btn-outcome-replay').hidden = true;
+    $('outcome-text').textContent = 'The Mist was too thick this time, so the heroes went back to camp for cocoa. The dragons are sending a helper. Try again!';
+    $('outcome-stickers').innerHTML = `<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>Helper Spark card</div>`;
+    $('btn-outcome-replay').hidden = false;
+    $('btn-outcome-replay').textContent = 'Living Map';
+    $('btn-outcome-replay').onclick = () => { sfx.tap(); overlay('scr-outcome', false); showMap(); };
     $('btn-outcome-next').textContent = 'Try again!';
     $('btn-outcome-next').onclick = () => { sfx.good(); overlay('scr-outcome', false); startScenario(sc.id, { helper: true }); };
-    p.worldMist = Math.min(5, (p.worldMist || 0) + 1);
-    persist();
     overlay('scr-outcome', true);
     speak($('outcome-text').textContent);
     return;
   }
-  // victory: dance!
-  const medal = st.courage >= 6 ? 'medalGold' : 'medalSilver';
-  const full = r === 'full';
+  // victory: the dragon wakes, everyone dances
   confetti(90);
+  sfx.victory();
+  await app.scene.wakeDragon();
   app.scene.heroObjs.forEach((o, i) => app.scene.dance(o, i ? 'wiggle' : 'spin'));
   await app.scene.wait(1.1);
-  $('outcome-badge').innerHTML = ICON[medal];
+  const full = r === 'full';
+  $('outcome-badge').innerHTML = ICON[res.medal === 'gold' ? 'medalGold' : res.medal === 'silver' ? 'medalSilver' : 'medalBronze'];
   $('outcome-title').textContent = full ? 'Full Victory!' : 'Misty Victory!';
   const names = app.save.heroes.map(h => h.name).join(' and ');
-  $('outcome-text').textContent = full
-    ? `${names} did it together! Ember is safe, the Living Map is found, and colour is coming back to Edinburgh.`
-    : `${names} did it, just in time! Ember is safe and the map is found, but the Mist crept a little closer.`;
-  const stk = STICKERS[sc.id];
-  $('outcome-stickers').innerHTML = stk ? `<div class="sticker" title="${stk.name}">${ICON[stk.icon]}</div>` : '';
-  // campaign progress
-  p.done[sc.id] = r;
-  if (sc.id === 1) { p.ember = p.ember === 'egg' ? 'hatchling' : p.ember; p.cards = Array.from(new Set([...(p.cards || []), 'ember'])); }
-  p.worldMist = Math.max(0, (p.worldMist || 0) + (full ? -1 : 1));
-  p.mistyNext = !full;
-  if (stk && !p.stickers.includes(stk.id)) p.stickers.push(stk.id);
-  p.medals[sc.id] = medal;
-  p.flags = Object.assign(p.flags || {}, prefixFlags(sc.id, st.flags));
-  app.save.run = null;
-  persist();
+  const line = VICTORY_LINES[sc.id] || 'Another dragon is awake!';
+  $('outcome-text').textContent = full ? `${names} did it together! ${line}` : `${names} did it, just in time! ${line} But the Mist crept a little closer.`;
+  const bits = [];
+  for (const sid of res.stickers) { const d = stickerDef(sid); bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON[STICKER_ICON[d.icon] || d.icon] || ICON.star}</div>${d.name}</div>`); }
+  if (res.dragon && DRAGON_CARDS[res.dragon.id]) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>${DRAGON_CARDS[res.dragon.id].name}</div>`);
+  if (res.token) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON[res.token.id === 'shinycoin' ? 'coin' : res.token.id === 'whistle' ? 'whistle' : 'pebble']}</div>${res.token.name}</div>`);
+  $('outcome-stickers').innerHTML = bits.join('');
   $('btn-outcome-replay').hidden = false;
+  $('btn-outcome-replay').textContent = 'Play again';
   $('btn-outcome-replay').onclick = () => { sfx.tap(); overlay('scr-outcome', false); startScenario(sc.id); };
   $('btn-outcome-next').textContent = 'Onward!';
-  $('btn-outcome-next').onclick = () => { sfx.good(); overlay('scr-outcome', false); nextAfter(sc.id); };
+  $('btn-outcome-next').onclick = () => { sfx.good(); overlay('scr-outcome', false); nextAfter(sc.id, res); };
   overlay('scr-outcome', true);
-  speak(`${$('outcome-title').textContent} ${$('outcome-text').textContent}`);
+  let say = `${$('outcome-title').textContent} ${$('outcome-text').textContent}`;
+  if (res.token) say += ` You found the ${res.token.name}. ${res.token.help}`;
+  speak(say);
 }
 
-function prefixFlags(id, flags) { const o = {}; for (const [k, v] of Object.entries(flags || {})) if (typeof v !== 'object') o[`s${id}.${k}`] = v; return o; }
+// ---------------------------------------------------------------- between scenarios
+const ACT_REVEAL = {
+  1: ['That night, the villagers of Glencoe light a big campfire. "We know where the Mist comes from," whispers an old shepherd.',
+    '"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey Mist has crept out of the loch."',
+    'Ember puffs a brave little smoke ring. Four dragons are awake! The Living Map glows, and a new road climbs north into the Highlands...'],
+};
 
-function nextAfter(id) {
-  if (SCENARIOS[id + 1]) return startScenario(id + 1);
-  storySequence('Coming soon', 'The Troll\'s Toll', [
-    'Ember flaps his tiny wings and sneezes a smoke ring. The Living Map glows, and a new path appears, going West towards Stirling Bridge...',
-    'Grumbleguts the Troll is waiting. That adventure is being built right now. Come back soon!',
-  ], () => { titleBoard(); show('scr-title'); updateTitle(); });
+async function nextAfter(id, res) {
+  const act = res && res.actEnd;
+  if (act) {
+    for (let slot = 0; slot < 2; slot++) {
+      const h = app.save.heroes[slot];
+      const pick = await pickSheet(`Clan Badge! ${h.name}, pick your upgrade.`, UPGRADES.map(u => ({ id: u.id, label: u.name, help: u.help })), { kicker: `End of Act ${act}`, speakIt: true });
+      applyBadge(app.save.progress, h.id, pick, act);
+      sfx.teamup(); confetti(40);
+    }
+    persist();
+    if (ACT_REVEAL[act]) return storySequence(`End of Act ${act}`, 'The Gloom Pearl', ACT_REVEAL[act], () => showMap());
+  }
+  showMap();
 }
 
-function continueCampaign() {
+function continueCampaign() { showMap(); }
+
+// pick one option on the choice sheet (used for badges and Dragon Cards)
+function pickSheet(prompt, options, { kicker = '', speakIt = false, cancel = null } = {}) {
+  return new Promise(res => {
+    $('choice-kicker').textContent = kicker;
+    $('choice-prompt').textContent = prompt;
+    $('scr-choice').querySelector('.sheet').classList.remove('kid');
+    $('choice-options').innerHTML = options.map(o => `<button class="opt ${o.cls || ''}" data-opt="${o.id}"><b>${o.label}</b>${o.help ? `<span>${o.help}</span>` : ''}</button>`).join('')
+      + (cancel ? `<button class="opt ghost-opt" data-opt="__cancel"><b>${cancel}</b></button>` : '');
+    overlay('scr-choice', true);
+    if (speakIt) speak(prompt);
+    $('choice-options').onclick = e => {
+      const b = e.target.closest('[data-opt]'); if (!b) return;
+      sfx.good(); overlay('scr-choice', false);
+      res(b.dataset.opt === '__cancel' ? null : b.dataset.opt);
+    };
+  });
+}
+
+async function openCards() {
+  const o = options(app.state);
+  const opts = o.cards.map(id => ({ id, label: DRAGON_CARDS[id].name, help: DRAGON_CARDS[id].help, cls: 'card-opt' }));
+  const id = await pickSheet('Play a Dragon Card? Each one works once per adventure.', opts, { kicker: 'Dragon Cards', cancel: 'Not now' });
+  if (id) act({ t: 'card', id });
+}
+
+// ---------------------------------------------------------------- Living Map + travel
+function showMap() {
   const p = app.save.progress;
-  const next = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].find(i => !p.done[i] && SCENARIOS[i]);
-  if (next) startScenario(next); else nextAfter(Math.max(...Object.keys(p.done).map(Number)));
+  stopVoice();
+  $('hud').hidden = true;
+  const open = available(p).filter(id => SCENARIOS[id]);
+  $('map-wrap').innerHTML = mapSVG(p, { highlight: open });
+  $('map-choices').innerHTML = '';
+  $('map-kicker').textContent = `The Living Map · World Mist ${p.worldMist}/5`;
+  if (!Object.keys(p.done).length) {
+    $('map-title').textContent = 'Edinburgh Castle';
+    $('map-text').textContent = 'Your adventure starts at the castle. Tap it on the map!';
+  } else if (open.length > 1) {
+    $('map-title').textContent = 'Where next?';
+    $('map-text').textContent = `Two places need you. You can go to either one first! Tap ${PLACES[open[0]].name} or ${PLACES[open[1]].name}.`;
+  } else if (open.length === 1) {
+    $('map-title').textContent = PLACES[open[0]].name;
+    $('map-text').textContent = `A new path glows on the map. Tap ${PLACES[open[0]].name}!`;
+  } else {
+    const nextId = available(p)[0];
+    $('map-title').textContent = nextId ? 'Coming soon!' : 'Scotland is saved!';
+    $('map-text').textContent = nextId ? `The road to ${PLACES[nextId].name} is still being built. Come back soon, heroes!` : 'Every dragon is awake. What an adventure!';
+    if (nextId) open.length = 0;
+  }
+  show('scr-map');
+  speak(`${$('map-title').textContent}. ${$('map-text').textContent}`);
+  $('map-wrap').onclick = e => {
+    const g = e.target.closest('[data-place]'); if (!g) return;
+    const id = +g.dataset.place;
+    if (open.includes(id)) { sfx.good(); return travelTo(id); }
+    sfx.nope();
+    g.classList.remove('wiggle'); void g.getBBox; g.classList.add('wiggle');
+    const msg = p.done[id] ? `You already woke the dragon at ${PLACES[id].name}!` : open.length ? `Not yet! The glowing circle shows where to go.` : 'That road is still being built!';
+    $('map-text').textContent = msg; speak(msg);
+  };
+}
+
+function travelTo(id) {
+  const p = app.save.progress;
+  const from = lastPlace(p);
+  if (!from) return startScenario(id);
+  const dir = travelDirection(from, id);
+  const diag = dir.length === 2;
+  // In 4-way acts, a trip that is really north-west accepts North or West (the kid is right either way).
+  const okDirs = [dir];
+  if (!diag) {
+    const a = PLACES[from], c = PLACES[id];
+    const dx = (c.lon - a.lon) * Math.cos(((a.lat + c.lat) / 2) * Math.PI / 180), dy = c.lat - a.lat;
+    if (Math.min(Math.abs(dx), Math.abs(dy)) / Math.max(Math.abs(dx), Math.abs(dy)) > 0.6) okDirs.push(dir === 'N' || dir === 'S' ? (dx > 0 ? 'E' : 'W') : (dy > 0 ? 'N' : 'S'));
+  }
+  const v = vehicleFor(id);
+  $('map-title').textContent = `To ${PLACES[id].name}!`;
+  const q = `Which way is ${PLACES[id].name} from ${PLACES[from].name}? Look at the map, then tap the compass!`;
+  $('map-text').textContent = q;
+  const cell = d => d ? `<button class="dir-btn" data-dir="${d}">${d}</button>` : '<span></span>';
+  const grid = diag ? ['NW', 'N', 'NE', 'W', null, 'E', 'SW', 'S', 'SE'] : [null, 'N', null, 'W', null, 'E', null, 'S', null];
+  $('map-choices').innerHTML = `<div class="compass-grid">${grid.map((d, i) => i === 4 ? `<span class="mid">${ICON.compass}</span>` : cell(d)).join('')}</div>`;
+  speak(q);
+  let tries = 0;
+  $('map-choices').onclick = async e => {
+    const b = e.target.closest('[data-dir]'); if (!b) return;
+    if (!okDirs.includes(b.dataset.dir)) {
+      tries++;
+      sfx.nope(); b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
+      const hint = tries >= 2 ? `Hint: try ${DIR_LONG[dir]}! North is up, like the N on the compass.` : `Hmm, not that way. Find ${PLACES[from].name} on the map, then look where ${PLACES[id].name} is. North is up!`;
+      $('map-text').textContent = hint; speak(hint);
+      return;
+    }
+    b.classList.add('right'); sfx.good();
+    $('map-choices').onclick = null; $('map-wrap').onclick = null;
+    const both = okDirs.length > 1 ? (okDirs.includes('N') ? 'North' : 'South') + '-' + (okDirs.includes('E') ? 'East' : 'West') : null;
+    const msg = both ? `Yes! ${PLACES[id].name} is ${both} of ${PLACES[from].name}, so ${DIR_LONG[okDirs[0]]} and ${DIR_LONG[okDirs[1]]} both work! All aboard the ${v.name}!`
+      : `Yes! ${PLACES[id].name} is ${DIR_LONG[dir]} of ${PLACES[from].name}. All aboard the ${v.name}!`;
+    $('map-text').textContent = msg; speak(msg);
+    if (v.name.includes('train')) sfx.choo(); else sfx.travel();
+    await driveVehicle($('map-wrap'), from, id, 2600);
+    startScenario(id);
+  };
 }
 
 boot();

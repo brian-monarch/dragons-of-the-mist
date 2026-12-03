@@ -305,6 +305,169 @@ export function makeLivingMap() {
   return root;
 }
 
+
+// ---------------------------------------------------------------- big friendly foes (troll, ogres)
+
+export function makeBrute(kind = 'ogre') {
+  const C = {
+    grumbleguts: { skin: '#7d9a5a', cloth: '#7a5230', s: 1.55, hat: 'tuft' },
+    ogre: { skin: '#a3a65e', cloth: '#8a6b4a', s: 1.15 },
+    mudge: { skin: '#b7a05e', cloth: '#4f86a8', s: 1.3, hat: 'cap' },
+    fudge: { skin: '#a89a62', cloth: '#9c3b3b', s: 1.3, hat: 'cap' },
+    bogroot: { skin: '#8d9a52', cloth: '#5d3f6a', s: 1.7, hat: 'crown' },
+  }[kind] || { skin: '#a3a65e', cloth: '#8a6b4a', s: 1.15 };
+  const root = new THREE.Group();
+  const body = new THREE.Group(); root.add(blobShadow(), body);
+  const skin = mat(C.skin, { roughness: 0.85 });
+  body.add(mesh(SPHERE(), skin, [0, 0.34, 0], [0.36, 0.34, 0.32]));          // round belly
+  body.add(mesh(CYL(), mat(C.cloth), [0, 0.2, 0], [0.37, 0.18, 0.33]));       // shorts
+  for (const sx of [-1, 1]) body.add(mesh(SPHERE(), skin, [sx * 0.15, 0.05, 0.05], [0.12, 0.07, 0.15]));
+  const head = new THREE.Group(); head.position.set(0, 0.72, 0.04); body.add(head);
+  head.add(mesh(SPHERE(), skin, [0, 0, 0], [0.22, 0.2, 0.2]));
+  head.add(mesh(SPHERE(), skin, [0, -0.03, 0.19], [0.08, 0.07, 0.07]));       // big nose
+  head.add(eyes(0.085, 0.055, 0.06, 0.15));
+  for (const sx of [-1, 1]) head.add(mesh(SPHERE_LO(), skin, [sx * 0.22, 0.02, 0], [0.05, 0.09, 0.04])); // ears
+  head.add(mesh(BOX(), mat('#fffaf0'), [0.05, -0.12, 0.16], [0.04, 0.05, 0.02]));   // tooth
+  if (C.hat === 'tuft') for (let i = 0; i < 3; i++) head.add(mesh(CONE(), mat('#5a6b3a'), [-0.06 + i * 0.06, 0.22, 0], [0.04, 0.12, 0.04], [0, 0, -0.3 + i * 0.3]));
+  if (C.hat === 'cap') head.add(mesh(SPHERE(), mat(C.cloth), [0, 0.12, -0.02], [0.2, 0.12, 0.2]));
+  if (C.hat === 'crown') {
+    head.add(mesh(CYL(), mat('#e8b64a', { metalness: 0.5, roughness: 0.3 }), [0, 0.2, 0], [0.16, 0.08, 0.16]));
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; head.add(mesh(CONE(), mat('#e8b64a', { metalness: 0.5, roughness: 0.3 }), [Math.cos(a) * 0.13, 0.29, Math.sin(a) * 0.13], [0.035, 0.09, 0.035])); }
+  }
+  const arms = [];
+  for (const sx of [-1, 1]) { const a = mesh(CAPSULE(), skin, [sx * 0.36, 0.38, 0.05], [0.16, 0.3, 0.16], [0, 0, sx * 0.5]); body.add(a); arms.push(a); }
+  if (kind === 'ogre' || kind === 'bogroot') body.add(mesh(CYL(), mat('#7a5230'), [0.44, 0.4, 0.12], [0.05, 0.5, 0.05], [0.4, 0, -0.3])); // club
+  const zz = textBadge('z');
+  zz.position.set(0.25, 1.15, 0); zz.visible = false; root.add(zz);
+  root.scale.setScalar(C.s);
+  root.userData.body = body; root.userData.head = head; root.userData.kind = 'foe'; root.userData.zz = zz;
+  root.userData.phase = Math.random() * 6;
+  root.userData.update = (t) => {
+    const p = t * 1.2 + root.userData.phase;
+    if (root.userData.sleeping) { body.rotation.z = 0.1; head.rotation.x = 0.35; body.scale.y = 1 + Math.sin(p * 1.5) * 0.04; zz.position.y = 1.1 + (t % 2) * 0.15; zz.material.opacity = 1 - (t % 2) / 2; }
+    else { body.rotation.z = Math.sin(p) * 0.06; head.rotation.x = Math.sin(p * 0.7) * 0.05; body.scale.y = 1; }
+    zz.visible = !!root.userData.sleeping;
+    arms.forEach((a, i) => { a.rotation.x = Math.sin(p * 2 + i) * 0.15; });
+  };
+  return root;
+}
+
+// little floating text badge (Zzz etc.)
+function textBadge(txt) {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+  const g = c.getContext('2d'); g.font = '900 48px ui-rounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineWidth = 6; g.strokeStyle = '#fff'; g.strokeText(txt, 32, 34); g.fillStyle = '#4f86a8'; g.fillText(txt, 32, 34);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  sp.scale.setScalar(0.3);
+  return sp;
+}
+
+// ---------------------------------------------------------------- Act 1 objects
+
+// A sleeping dragon curled up like a cat. root.userData.wake() plays the wake-up.
+export function makeSleepDragon(color = '#5d8f57') {
+  const root = new THREE.Group();
+  const body = new THREE.Group(); root.add(blobShadow(), body);
+  const skin = mat(color, { roughness: 0.6 });
+  const dark = mat(new THREE.Color(color).multiplyScalar(0.75).getStyle());
+  body.add(mesh(SPHERE(), skin, [0, 0.22, 0], [0.36, 0.22, 0.3]));
+  body.add(mesh(TORUS(), skin, [0, 0.1, 0], [0.34, 0.3, 0.5], [Math.PI / 2, 0, 0.6])); // curled tail
+  const head = new THREE.Group(); head.position.set(0.22, 0.22, 0.2); body.add(head);
+  head.add(mesh(SPHERE(), skin, [0, 0, 0], [0.16, 0.13, 0.17]));
+  head.add(mesh(SPHERE(), skin, [0.02, -0.03, 0.12], [0.1, 0.07, 0.09]));
+  for (const sx of [-1, 1]) head.add(mesh(BOX(), mat('#2c3a30'), [sx * 0.06, 0.03, 0.15], [0.06, 0.012, 0.01])); // closed eyes
+  for (const sx of [-1, 1]) head.add(mesh(CONE(), mat('#ffe3b0'), [sx * 0.07, 0.13, -0.04], [0.03, 0.08, 0.03], [-0.4, 0, 0]));
+  for (let i = 0; i < 4; i++) body.add(mesh(CONE(), dark, [-0.2 + i * 0.12, 0.42, -0.05], [0.04, 0.1, 0.04]));
+  const wing = mesh(SPHERE(), dark, [-0.05, 0.36, -0.12], [0.24, 0.06, 0.16], [0.3, 0, 0.2]);
+  body.add(wing);
+  const zz = textBadge('z'); zz.position.set(0.3, 0.7, 0.2); root.add(zz);
+  root.userData.body = body;
+  root.userData.update = (t) => {
+    if (root.userData.awake) { body.position.y = Math.abs(Math.sin(t * 5)) * 0.2; wing.rotation.z = Math.sin(t * 14) * 0.6; zz.visible = false; return; }
+    body.scale.y = 1 + Math.sin(t * 1.6) * 0.05;
+    zz.position.y = 0.6 + (t % 2) * 0.2; zz.material.opacity = 1 - (t % 2) / 2;
+  };
+  return root;
+}
+
+export function makeUnicorn() {
+  const root = new THREE.Group();
+  const body = new THREE.Group(); root.add(blobShadow(), body);
+  const w = mat('#ffffff', { roughness: 0.4 });
+  body.add(mesh(CAPSULE(), w, [0, 0.42, 0], [0.42, 0.42, 0.42], [Math.PI / 2, 0, 0]));
+  for (const [x, z] of [[-0.12, 0.2], [0.12, 0.2], [-0.12, -0.2], [0.12, -0.2]]) body.add(mesh(CYL(), w, [x, 0.16, z], [0.05, 0.32, 0.05]));
+  const head = new THREE.Group(); head.position.set(0, 0.72, 0.3); body.add(head);
+  head.add(mesh(SPHERE(), w, [0, 0, 0], [0.15, 0.17, 0.2], [0.4, 0, 0]));
+  head.add(eyes(0.08, 0.05, 0.04, 0.1));
+  head.add(mesh(CONE(), mat('#e8b64a', { metalness: 0.4, roughness: 0.3 }), [0, 0.2, 0.06], [0.035, 0.22, 0.035], [0.3, 0, 0]));
+  const mane = ['#e8a0c8', '#c8b4ff', '#9fd0ea'];
+  for (let i = 0; i < 3; i++) body.add(mesh(SPHERE(), mat(mane[i]), [0, 0.74 - i * 0.1, 0.1 - i * 0.12], [0.06, 0.1, 0.08]));
+  body.add(mesh(SPHERE(), mat(mane[0]), [0, 0.45, -0.38], [0.07, 0.16, 0.07], [0.6, 0, 0]));
+  const net = mesh(SPHERE(), new THREE.MeshBasicMaterial({ color: '#7a5230', wireframe: true, transparent: true, opacity: 0.8 }), [0, 0.45, 0], [0.48, 0.48, 0.55]);
+  root.add(net); root.userData.net = net;
+  root.userData.body = body;
+  root.userData.update = (t) => { head.rotation.x = Math.sin(t * 1.5) * 0.08; if (root.userData.free) { net.visible = false; body.position.y = Math.abs(Math.sin(t * 4)) * 0.15; } };
+  return root;
+}
+
+export function makeKnot() {
+  const root = new THREE.Group();
+  root.add(mesh(CYL(), mat('#7a5230'), [0, 0.3, 0], [0.05, 0.6, 0.05]));                 // stake
+  root.add(mesh(TORUS(), mat('#c9a26a', { roughness: 1 }), [0, 0.35, 0], [0.13, 0.13, 0.13], [Math.PI / 2, 0, 0]));
+  root.add(mesh(TORUS(), mat('#b08a5a', { roughness: 1 }), [0, 0.43, 0], [0.11, 0.11, 0.11], [Math.PI / 2.4, 0.4, 0]));
+  const glow = mesh(geo('ring', () => new THREE.RingGeometry(0.3, 0.4, 24)), new THREE.MeshBasicMaterial({ color: '#e8b64a', transparent: true, opacity: 0.7, depthWrite: false }), [0, 0.03, 0], 1, [-Math.PI / 2, 0, 0]);
+  root.add(glow);
+  root.userData.update = (t) => { glow.material.opacity = 0.4 + Math.sin(t * 4) * 0.3; };
+  return root;
+}
+
+export function makeBoat() {
+  const root = new THREE.Group();
+  const hull = mat('#a86b3c');
+  root.add(mesh(SPHERE(), hull, [0, 0.08, 0], [0.32, 0.16, 0.46]));
+  root.add(mesh(BOX(), mat('#c9a26a'), [0, 0.16, 0], [0.5, 0.03, 0.7]));
+  root.add(mesh(CYL(), mat('#7a5230'), [0, 0.6, 0], [0.025, 0.9, 0.025]));
+  const sail = new THREE.Shape(); sail.moveTo(0, 0); sail.lineTo(0, 0.7); sail.lineTo(0.4, 0.05);
+  root.add(mesh(new THREE.ShapeGeometry(sail), mat('#fffaf0', { side: THREE.DoubleSide }), [0.02, 0.3, 0], 1, [0, Math.PI / 2, 0]));
+  root.userData.update = (t) => { root.rotation.z = Math.sin(t * 1.5) * 0.06; root.position.y = Math.sin(t * 1.2) * 0.03; };
+  return root;
+}
+
+export function makeHoof() {
+  const root = new THREE.Group();
+  root.add(mesh(TORUS(), mat('#8a6bb8', { emissive: '#8a6bb8', emissiveIntensity: 0.4 }), [0, 0.03, 0], [0.16, 0.16, 0.12], [-Math.PI / 2, 0, 0]));
+  return root;
+}
+
+export function makeDecoy() {
+  // a wobbly stone that looks safe but isn't
+  const root = new THREE.Group();
+  root.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), mat('#8f9888', { flatShading: true }), [0, 0.02, 0], [0.55, 0.22, 0.5]));
+  root.userData.update = (t) => { root.rotation.z = Math.sin(t * 2 + root.id) * 0.06; };
+  return root;
+}
+
+export function makeExit() {
+  const root = new THREE.Group();
+  root.add(mesh(CYL(), mat('#7a5230'), [0, 0.45, 0], [0.04, 0.9, 0.04]));
+  root.add(mesh(BOX(), mat('#e8b64a'), [0.12, 0.78, 0], [0.4, 0.16, 0.04], [0, 0, -0.1]));
+  root.add(mesh(CONE(), mat('#e8b64a'), [0.36, 0.76, 0], [0.09, 0.12, 0.04], [0, 0, -Math.PI / 2]));
+  return root;
+}
+
+export function makeFogPuff() {
+  const g = new THREE.Group();
+  const m = new THREE.SpriteMaterial({ map: fogTexture(), transparent: true, opacity: 0.95, depthWrite: false, color: '#f4f7f5' });
+  for (let i = 0; i < 2; i++) {
+    const s = new THREE.Sprite(m);
+    s.position.set((i - 0.5) * 0.3, 0.35 + i * 0.2, (i - 0.5) * 0.2);
+    s.scale.setScalar(1.6);
+    g.add(s);
+  }
+  g.userData.mat = m;
+  return g;
+}
+
 // ---------------------------------------------------------------- terrain
 
 export const TERRAIN_COLORS = {
@@ -319,14 +482,17 @@ export const TERRAIN_COLORS = {
   stone: ['#a9c79a'],
   crag: ['#9a958a'],
   tree: ['#a9c79a'],
+  ford: ['#7fb0cf'],
+  falls: ['#7fb0cf'],
 };
 
 export function makeTile(terrain, x, y) {
   const g = new THREE.Group();
   const cols = TERRAIN_COLORS[terrain] || TERRAIN_COLORS.grass;
   const c = cols[(x * 7 + y * 13) % cols.length];
-  const h = terrain === 'water' ? 0.12 : 0.22;
-  const base = mesh(geo('tile', () => roundedTileGeo()), mat(c, { roughness: terrain === 'water' ? 0.2 : 0.85, transparent: terrain === 'water', opacity: terrain === 'water' ? 0.9 : 1 }), [0, -h / 2 + (terrain === 'water' ? -0.06 : 0), 0], [1, h / 0.22, 1]);
+  const wet = terrain === 'water' || terrain === 'ford' || terrain === 'falls';
+  const h = wet ? 0.12 : 0.22;
+  const base = mesh(geo('tile', () => roundedTileGeo()), mat(c, { roughness: wet ? 0.2 : 0.85, transparent: wet, opacity: wet ? 0.9 : 1 }), [0, -h / 2 + (wet ? -0.06 : 0), 0], [1, h / 0.22, 1]);
   g.add(base);
   if (terrain === 'wall') {
     g.add(mesh(BOX(), mat('#b3ab9a', { roughness: 0.95 }), [0, 0.32, 0], [0.92, 0.64, 0.92]));
@@ -346,6 +512,15 @@ export function makeTile(terrain, x, y) {
   if (terrain === 'stone') {
     g.add(mesh(BOX(), mat('#8e9a94', { roughness: 0.9 }), [0, 0.5, 0], [0.34, 1.0, 0.22], [0, 0.3, 0.05]));
   }
+  if (terrain === 'ford') {
+    for (const [dx, dz] of [[-0.18, -0.16], [0.18, 0.14], [0.05, -0.05]]) g.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), mat('#c9c2b2', { flatShading: true }), [dx, 0.0, dz], [0.42, 0.2, 0.4]));
+  }
+  if (terrain === 'falls') {
+    g.add(mesh(BOX(), mat('#9fd0ea', { transparent: true, opacity: 0.75, emissive: '#cfe8f5', emissiveIntensity: 0.3 }), [0, 0.6, 0], [0.9, 1.2, 0.5]));
+    g.add(mesh(SPHERE_LO(), mat('#ffffff', { transparent: true, opacity: 0.7 }), [0, 0.05, 0.3], [0.45, 0.12, 0.2]));
+  }
+  if (terrain === 'bridge') for (let i = -1; i <= 1; i++) g.add(mesh(BOX(), mat('#9c7648'), [0, 0.02, i * 0.3], [0.94, 0.04, 0.22]));
+  if (terrain === 'bog') g.add(mesh(SPHERE_LO(), mat('#6d5a3e', { roughness: 0.3 }), [0.1, 0.01, 0.1], [0.25, 0.02, 0.2]));
   if (terrain === 'crag') g.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), mat('#8d887d', { flatShading: true }), [0, 0.25, 0], [1, 0.8, 1]));
   if (terrain === 'cobble' && (x + y) % 3 === 0) g.add(mesh(SPHERE_LO(), mat('#c9c2b2'), [0.25, 0.01, -0.2], [0.12, 0.03, 0.1]));
   if (terrain === 'grass' && (x * 3 + y) % 4 === 0) {

@@ -1,6 +1,7 @@
 // Three.js diorama: board, characters, highlights, effects. Knows nothing about rules beyond reading state.
 import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones, makeVillager, makeGuard, makeEgg,
-  makeLivingMap, makeTile, fogTexture } from './models.js';
+  makeLivingMap, makeTile, fogTexture, makeBrute, makeSleepDragon, makeUnicorn, makeKnot, makeBoat, makeHoof, makeDecoy, makeExit,
+  makeFogPuff } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 
 export class BoardScene {
@@ -174,6 +175,14 @@ export class BoardScene {
   }
 
   sync(state) {
+    const fog = state.fog || {};
+    const fogged = (x, y) => !!fog[key(x, y)];
+    // fog puffs
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      const k = key(x, y), has = this.fogObjs.get(k);
+      if (fogged(x, y) && !has) { const f = makeFogPuff(); f.position.copy(this.w(x, y)); this.fx.add(f); this.fogObjs.set(k, f); }
+      else if (!fogged(x, y) && has && !has.userData.fading) this.clearFog(x, y);
+    }
     // foes
     const alive = new Set();
     for (const f of state.foes) {
@@ -181,12 +190,14 @@ export class BoardScene {
       alive.add(f.uid);
       let o = this.foeObjs.get(f.uid);
       if (!o) {
-        o = f.type === 'rattlebones' ? makeRattlebones() : makeMistwalker(f.type);
+        o = makeFoe(f.type);
         o.position.copy(this.w(f.x, f.y));
         this.ents.add(o); this.foeObjs.set(f.uid, o);
       }
       if (!o.userData.moving) o.position.copy(this.w(f.x, f.y));
       o.userData.uid = f.uid;
+      o.userData.sleeping = !!f.asleep;
+      o.visible = !(f.lurk && fogged(f.x, f.y));
     }
     for (const [uid, o] of this.foeObjs) if (!alive.has(uid) && !o.userData.dying) { this.ents.remove(o); this.foeObjs.delete(uid); }
     // objects
@@ -196,13 +207,20 @@ export class BoardScene {
       live.add(ob.id);
       let o = this.objObjs.get(ob.id);
       if (!o) {
-        o = ob.type === 'egg' ? makeEgg() : ob.type === 'livingmap' ? makeLivingMap() : ob.type === 'guard' ? makeGuard() : null;
+        o = makeObject(ob);
         if (!o) continue;
         o.position.copy(this.w(ob.x, ob.y));
         if (ob.type === 'guard') o.position.y = 0.95;
         this.ents.add(o); this.objObjs.set(ob.id, o);
       }
+      if (!o.userData.moving && !o.userData.dying) { const p = this.w(ob.x, ob.y); o.position.x = p.x; o.position.z = p.z; }
       if (ob.type === 'egg') o.userData.wobble = 0.3 + (state.flags.hatch || 0) * 0.5;
+      if (ob.type === 'sorcha') o.userData.free = !!ob.free;
+      if (ob.type === 'lost') { o.userData.found = !!ob.found; o.userData.scared = !!ob.scared; }
+      let vis = !fogged(ob.x, ob.y);
+      if (ob.hidden) vis = state.phase === 'quest' && state.quest && state.quest.showObjects === ob.type;
+      if (ob.hiddenUntil) vis = vis && !!state.twisted;
+      o.visible = vis;
     }
     for (const [id, o] of this.objObjs) if (!live.has(id) && !o.userData.dying) { this.ents.remove(o); this.objObjs.delete(id); }
     // heroes
@@ -210,6 +228,34 @@ export class BoardScene {
     // Ember rides with the young hero once hatched
     if (state.ember !== 'egg' && !this.ember) this.attachEmber(state);
     this.setMistLevel(state.mist);
+  }
+
+  clearFog(x, y) {
+    const k = key(x, y), f = this.fogObjs.get(k);
+    if (!f || f.userData.fading) return;
+    f.userData.fading = true;
+    const m = f.children.map(c => c.material)[0];
+    const mm = m.clone(); f.children.forEach(c => { c.material = mm; });
+    this.tween(0.6, k2 => { mm.opacity = 0.95 * (1 - k2); f.position.y = k2 * 0.6; }).then(() => { this.fx.remove(f); if (this.fogObjs.get(k) === f) this.fogObjs.delete(k); });
+  }
+
+  setTile(x, y, terrain) {
+    const old = this.tiles.children.find(t => t.userData.gx === x && t.userData.gy === y);
+    if (old) this.tiles.remove(old);
+    const t = makeTile(terrain, x, y);
+    t.position.copy(this.w(x, y)); t.userData.gx = x; t.userData.gy = y;
+    t.scale.setScalar(0.01);
+    this.tiles.add(t);
+    this.tween(0.35, k => t.scale.setScalar(Math.max(0.01, k)), easeOutBack);
+  }
+
+  // wake a sleeping dragon on victory
+  async wakeDragon() {
+    for (const o of this.objObjs.values()) if (o.userData.isDragon) {
+      o.visible = true; o.userData.awake = true;
+      this.puff(Math.round(o.position.x + (COLS - 1) / 2), Math.round(-o.position.z + (ROWS - 1) / 2), ['#ffffff', '#e8b64a', '#c8b4ff']);
+    }
+    await this.wait(0.6);
   }
 
   attachEmber(state) {
@@ -424,6 +470,35 @@ export class BoardScene {
       this.shake *= 0.88;
     } else if (this.basePos) this.camera.position.copy(this.basePos);
     this.renderer.render(this.scene, this.camera);
+  }
+}
+
+function makeFoe(type) {
+  if (type === 'rattlebones') return makeRattlebones();
+  if (['grumbleguts', 'ogre', 'mudge', 'fudge', 'bogroot'].includes(type)) return makeBrute(type);
+  return makeMistwalker(type);
+}
+
+function makeObject(ob) {
+  switch (ob.type) {
+    case 'egg': return makeEgg();
+    case 'livingmap': return makeLivingMap();
+    case 'guard': return makeGuard();
+    case 'sleepdragon': { const d = makeSleepDragon(ob.color); d.userData.isDragon = true; return d; }
+    case 'sorcha': return makeUnicorn();
+    case 'knot': return makeKnot();
+    case 'boat': return makeBoat();
+    case 'hoof': return makeHoof();
+    case 'decoy': return makeDecoy();
+    case 'exit': return makeExit();
+    case 'trollfriend': { const t = makeBrute('grumbleguts'); t.scale.setScalar(1.3); return t; }
+    case 'lost': {
+      const v = makeVillager(ob.seed || 0);
+      const base = v.userData.update;
+      v.userData.update = (t) => { if (v.userData.found && !v.userData.scared) base(t); else if (v.userData.scared) v.rotation.z = Math.sin(t * 30) * 0.05; };
+      return v;
+    }
+    default: return null;
   }
 }
 
