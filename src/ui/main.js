@@ -113,13 +113,14 @@ function renderCreate() {
   const roles = step === 0 ? ['rory', 'isla'] : ['hamish', 'morag'];
   $('role-row').innerHTML = roles.map(id => {
     const d = HEROES[id];
-    return `<button class="role ${pick.id === id ? 'sel' : ''}" data-role="${id}"><span class="face">${heroFace(d.cloaks[0], id)}</span><div><b>${d.names[0]}</b><small>${d.role}</small></div></button>`;
+    const shown = pick.id === id ? pick.name : d.names[0]; // the picked hero shows the name the player chose
+    return `<button class="role ${pick.id === id ? 'sel' : ''}" data-role="${id}"><span class="face">${heroFace(d.cloaks[0], id)}</span><div><b class="role-name">${esc(shown)}</b><small>${d.role}</small></div></button>`;
   }).join('');
   const d = HEROES[pick.id];
-  $('role-card').innerHTML = heroCardHTML(pick.id, { name: pick.name, cloak: pick.cloak });
+  $('role-card').innerHTML = heroCardHTML(pick.id, { name: esc(pick.name), cloak: pick.cloak });
   $('role-blurb').textContent = d.blurb;
-  $('name-row').innerHTML = d.names.map(n => `<button class="chip ${pick.name === n ? 'sel' : ''}" data-name="${n}">${n}</button>`).join('');
-  $('name-custom').value = d.names.includes(pick.name) ? '' : pick.name;
+  $('name-custom').value = pick.name === d.names[0] ? '' : pick.name;
+  $('name-custom').placeholder = `${d.names[0]}, or type a new name`;
   $('cloak-row').innerHTML = d.cloaks.map(c => `<button class="swatch ${pick.cloak === c ? 'sel' : ''}" data-cloak="${c}" style="background:${c}" aria-label="cloak colour"></button>`).join('');
   $('btn-create-next').textContent = step === 0 ? 'Next' : 'Begin!';
   previewHeroes();
@@ -139,13 +140,13 @@ function wireCreate() {
     createState.picks[createState.step] = { id, name: d.names[0], cloak: d.cloaks[0] };
     renderCreate();
   });
-  $('name-row').addEventListener('click', e => {
-    const b = e.target.closest('[data-name]'); if (!b) return;
-    sfx.tap(); createState.picks[createState.step].name = b.dataset.name; renderCreate();
-  });
   $('name-custom').addEventListener('input', e => {
+    // one name everywhere: the tile, the card and the game all read pick.name; empty means the default name
+    const pick = createState.picks[createState.step];
     const v = e.target.value.replace(/[^\p{L}\p{N} '\-]/gu, '').slice(0, 12).trim();
-    if (v) { createState.picks[createState.step].name = v; for (const c of document.querySelectorAll('#name-row .chip')) c.classList.remove('sel'); }
+    pick.name = v || HEROES[pick.id].names[0];
+    const tile = document.querySelector('#role-row .role.sel .role-name'); if (tile) tile.textContent = pick.name;
+    const title = document.querySelector('#role-card .hcard-title b'); if (title) title.textContent = pick.name;
   });
   $('cloak-row').addEventListener('click', e => {
     const b = e.target.closest('[data-cloak]'); if (!b) return;
@@ -330,7 +331,7 @@ function renderActions() {
 }
 function foeXY(uid) { const f = app.state.foes.find(x => x.uid === uid); return [f.x, f.y]; }
 function inBoard(x, y, d) { const D = { N: [0, 1], S: [0, -1], E: [1, 0], W: [-1, 0] }[d]; const nx = x + D[0], ny = y + D[1]; return nx >= 0 && ny >= 0 && nx < COLS && ny < ROWS; }
-function esc(s) { return String(s || '').replace(/"/g, '&quot;'); }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 
 function showCard(html) {
   $('card-body').innerHTML = html;
