@@ -228,13 +228,53 @@ function renderHUD() {
     pips += `<span class="${cls}"></span>`;
   }
   $('mist').innerHTML = pips;
-  $('goals').innerHTML = goalOf(st).map(g => `<div class="goal ${g.done ? 'done' : ''} ${g.meter >= 0.6 || /scared/.test(g.text) ? 'alert' : ''}">${ICON[g.icon] || ''}<span>${g.text}</span>${g.meter != null ? `<span class="meter"><i style="width:${Math.round(g.meter * 100)}%"></i></span>` : ''}</div>`).join('');
+  renderChips();
   if (st.phase === 'quest') {
-    $('quest').hidden = false;
+    // the puzzle prompt pops up when it changes, then folds into the Map puzzle chip (tap it to read again)
+    const key = `${st.quest.prompts.join('|')}#${st.quest.progress || 0}`;
     $('quest-text').innerHTML = `<span class="quest-tag">MAP PUZZLE</span>${st.quest.prompts[st.quest.progress || 0]}`;
     $('quest').querySelector('.compass-rose').innerHTML = ICON.compass;
-  } else $('quest').hidden = true;
+    if (app.questKey !== key) { app.questKey = key; showQuest(true); }
+  } else { $('quest').hidden = true; app.questKey = null; }
   renderActions();
+  fitBoard();
+}
+
+// Goals and the map puzzle live in small chips; a tap opens the full text. Space on the board matters most.
+function renderChips() {
+  const st = app.state, goals = goalOf(st);
+  const left = goals.filter(g => !g.done), first = left[0] || goals[goals.length - 1];
+  const alert = goals.some(g => g.meter >= 0.6 || /scared/.test(g.text));
+  let h = `<button class="chip goal-chip ${alert ? 'alert' : ''}" id="chip-goal" aria-label="Goals">${ICON[first.icon] || ICON.star}<span class="t">${first.text}</span>` +
+    (first.meter != null ? `<span class="meter"><i style="width:${Math.round(first.meter * 100)}%"></i></span>` : '') +
+    `<span class="n">${goals.length - left.length}/${goals.length}</span></button>`;
+  if (st.phase === 'quest') h += `<button class="chip quest-chip" id="chip-quest" aria-label="Read the map puzzle">${ICON.compass}<span>Puzzle</span></button>`;
+  $('chips').innerHTML = h;
+}
+
+function goalsHTML() {
+  const st = app.state, sc = scenarioDef(st);
+  return `<h2>${sc.name}</h2><div class="goal-list">${goalOf(st).map(g => `<div class="goal ${g.done ? 'done' : ''} ${g.meter >= 0.6 || /scared/.test(g.text) ? 'alert' : ''}">${ICON[g.done ? 'check' : g.icon] || ''}<span>${g.text}</span>${g.meter != null ? `<span class="meter"><i style="width:${Math.round(g.meter * 100)}%"></i></span>` : ''}</div>`).join('')}</div>` +
+    `<p class="muted">Finish every goal before the Mist Clock fills up. Tap a hero or a foe on the board to see their card.</p>`;
+}
+
+let questTimer = 0;
+function showQuest(auto) {
+  const q = $('quest');
+  if (!auto) speak(app.state.quest.prompts[app.state.quest.progress || 0]);
+  q.hidden = false; q.classList.remove('wiggle'); void q.offsetWidth; q.classList.add('wiggle');
+  clearTimeout(questTimer);
+  questTimer = setTimeout(() => { q.hidden = true; fitBoard(); }, (auto ? 7000 : 6000) * (app.fast ?? 1));
+  fitBoard();
+}
+
+// Frame the board between the top and bottom bars, whatever their size right now.
+function fitBoard() {
+  if ($('hud').hidden) return;
+  const top = Math.round($('chips').getBoundingClientRect().bottom + 6);
+  const bottom = Math.round(window.innerHeight - $('hud-bottom').getBoundingClientRect().top + 4);
+  const m = app.scene.margins;
+  if (Math.abs(m.top - top) > 6 || Math.abs(m.bottom - bottom) > 6) app.scene.setMargins(top, bottom);
 }
 
 function heartsMini(h) { return `<span class="hh">${ICON.heart}${h.hearts}</span>`; }
@@ -254,6 +294,7 @@ function renderOrder() {
 
 const STEP_NAMES = ['Tap hero', 'Move', 'Action', 'Roll'];
 function renderSteps(n) {
+  if (!$('steps')) return;
   $('steps').innerHTML = n < 0 ? '' : STEP_NAMES.map((t, i) => `<span class="${i < n ? 'done' : i === n ? 'now' : ''}">${i + 1}. ${t}</span>`).join('');
 }
 
@@ -269,9 +310,10 @@ function renderActions() {
   const bar = $('actions'), chip = $('turn-chip');
   app.scene.clearMarks();
   if (st.phase !== 'hero' || app.busy) {
+    app.scene.setFocus(st.phase === 'hero' ? st.active : -1, false);
     bar.innerHTML = '';
     renderSteps(-1);
-    chip.innerHTML = st.phase === 'quest' ? '<span class="say">Map Puzzle! Nobody moves yet. The young hero taps the right square on the board.</span>' : '';
+    chip.innerHTML = st.phase === 'quest' ? '<span class="say">Map puzzle! The young hero taps the right square. Tap Puzzle to read it again.</span>' : '';
     if (st.phase === 'quest' && !app.busy) {
       const q = st.quest;
       if ((q.progress || 0) === 0 && q.from) app.scene.markTiles([q.from], 'quest');
@@ -282,6 +324,7 @@ function renderActions() {
   const h = activeHero(st), o = options(st);
   const n = stepIndex(h);
   renderSteps(n);
+  app.scene.setFocus(st.active, n === 1);
   const mini = `<button class="mini" data-card="hero${h.slot}">${heroFace(h.cloak, h.id)}<span>${h.name}</span>${heartsMini(h)}<span class="elm">${ICON['el_' + h.main]}</span></button>`;
   const tools = `<button class="icon-btn" id="btn-hint" aria-label="Hint">${ICON.owl}</button>` +
     (app.undo && h.moved && h.stage === 'action' ? `<button class="icon-btn" id="btn-undo" aria-label="Undo move">${ICON.undo}</button>` : '');
@@ -348,6 +391,12 @@ function howToPlayHTML() {
 
 // ---------------------------------------------------------------- input
 function wireUI() {
+  $('chips').addEventListener('click', e => {
+    if (e.target.closest('#chip-goal')) { sfx.tap(); showCard(goalsHTML()); speak('Your goal: ' + goalOf(app.state).filter(g => !g.done).map(g => g.text).join('. ')); }
+    else if (e.target.closest('#chip-quest')) { sfx.tap(); showQuest(false); }
+  });
+  $('quest').addEventListener('click', () => { clearTimeout(questTimer); $('quest').hidden = true; fitBoard(); });
+  window.addEventListener('resize', () => setTimeout(fitBoard, 50));
   $('btn-new').onclick = () => { unlockAudio(); sfx.good(); startCreate(); };
   $('btn-continue').onclick = () => { unlockAudio(); sfx.good(); continueCampaign(); };
   $('btn-settings-title').onclick = () => { sfx.tap(); overlay('scr-menu', true); };
@@ -579,7 +628,10 @@ async function act(a) {
 function afterEvents() {
   const st = app.state;
   app.scene.sync(st);
+  // a new turn starts with that hero already picked up: no extra "tap your hero" step
+  if (st.phase === 'hero' && !app.selected) { app.autoSelect = false; app.selected = true; const o = app.scene.heroObjs[activeHero(st).slot]; if (o) app.scene.hop(o, 1, 0.4); }
   renderHUD();
+  if (st.phase === 'hero' && app.selected) { const h = activeHero(st); if (h.stage === 'move' && !options(st).moves.length) { act({ t: 'stay' }); return; } }
   if (st.phase === 'choice') return showChoice();
   if (st.phase === 'over') return showOutcome();
   if (st.phase === 'quest') speak(st.quest.prompts[st.quest.progress || 0]);
@@ -616,7 +668,8 @@ async function playEvents(evs) {
         app.undo = null; app.selected = false;
         renderOrder();
         if (e.first) await banner(`Round ${e.round}`, `${h.name} is fastest, so ${h.name} goes first!`, h.cloak, 1100);
-        else await banner(`${h.name}'s turn!`, e.hero === 1 ? 'Grown-up, it\'s you! Tap your hero.' : 'Young hero, it\'s you! Tap your hero.', h.cloak, 1000);
+        else await banner(`${h.name}'s turn!`, e.hero === 1 ? 'Grown-up, it\'s you!' : 'Young hero, it\'s you!', h.cloak, 1000);
+        app.autoSelect = true;
         sfx.turn();
         break;
       }

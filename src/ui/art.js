@@ -121,6 +121,17 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1 } = 
   pic.raycast = maskedRaycast(entry);
   flip.add(pic);
 
+  // turn marker: a gold ring on the ground and an arrow bobbing over the head (shown only for the active hero)
+  const ring = new THREE.Mesh(new THREE.RingGeometry(baseR * 1.12, baseR * 1.5, 40), new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.08; ring.renderOrder = 19; ring.visible = false; root.add(ring);
+  const arrowShape = new THREE.Shape();
+  arrowShape.moveTo(0, -0.2); arrowShape.lineTo(0.22, 0.04); arrowShape.lineTo(0.09, 0.04); arrowShape.lineTo(0.09, 0.22);
+  arrowShape.lineTo(-0.09, 0.22); arrowShape.lineTo(-0.09, 0.04); arrowShape.lineTo(-0.22, 0.04);
+  const arrow = new THREE.Mesh(new THREE.ShapeGeometry(arrowShape), new THREE.MeshBasicMaterial({ color: '#ffc23d', transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
+  arrow.renderOrder = 21; arrow.visible = false; arrow.scale.setScalar(1.35); face.add(arrow);
+  const arrowY = 0.07 + H * Math.cos(TILT) + 0.38, arrowZ = -H * Math.sin(TILT);
+  arrow.position.set(0, arrowY, arrowZ); arrow.rotation.x = -TILT * 0.5;
+
   const zz = textBadge('z'); zz.position.set(W * 0.35, H * 0.95, 0.1); zz.visible = false; tilt.add(zz);
 
   Object.assign(root.userData, { body, kind, standee: true, art: id, phase: (id.length * 1.7) % 6, height: H, width: W });
@@ -154,6 +165,15 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1 } = 
     }
     if (root.userData.wobble) breath.rotation.z = Math.sin(t * 6) * 0.12 * root.userData.wobble;
     if (net) net.visible = !root.userData.free;
+    const on = !!root.userData.active;
+    ring.visible = arrow.visible = on;
+    if (on) {
+      const k = Math.sin(t * 4);
+      ring.scale.setScalar(1 + k * 0.08); ring.material.opacity = 0.7 + k * 0.25;
+      arrow.position.y = arrowY + Math.abs(k) * 0.12;
+    }
+    const op = root.userData.dim ? 0.45 : 1;
+    if (matl.opacity !== op) { matl.opacity = op; matl.alphaTest = op < 1 ? 0.2 : 0.35; matl.depthWrite = op === 1; matl.needsUpdate = true; }
   };
   // Sorcha starts tangled in a net until the heroes free her
   let net = null;

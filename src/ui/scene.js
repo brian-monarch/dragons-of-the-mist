@@ -285,7 +285,8 @@ export class BoardScene {
     for (const [x, y] of list) {
       const c = colors[kind];
       const m = new THREE.Mesh(kind === 'move' ? new THREE.CircleGeometry(0.33, 28) : g,
-        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: kind === 'move' ? 0.55 : 0.9, depthWrite: false }));
+        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: kind === 'move' ? 0.5 : 0.9, depthWrite: false, depthTest: false }));
+      m.renderOrder = 20; // drawn over the standees, so a square behind a tall character still shows its circle
       m.rotation.x = -Math.PI / 2;
       m.position.copy(this.w(x, y)); m.position.y = 0.04;
       m.userData.pulse = kind !== 'move';
@@ -300,11 +301,22 @@ export class BoardScene {
       const [dx, dy, rot] = D[d];
       const shape = new THREE.Shape();
       shape.moveTo(0, 0.32); shape.lineTo(0.28, -0.05); shape.lineTo(0.1, -0.05); shape.lineTo(0.1, -0.3); shape.lineTo(-0.1, -0.3); shape.lineTo(-0.1, -0.05); shape.lineTo(-0.28, -0.05);
-      const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color: '#e8b64a', transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
+      const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color: '#e8b64a', transparent: true, opacity: 0.95, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
+      m.renderOrder = 20;
       m.rotation.x = -Math.PI / 2; m.rotation.z = rot;
       m.position.copy(this.w(hx + dx, hy + dy)); m.position.y = 0.08;
       m.userData.pulse = true; m.userData.dir = d;
       this.marks.add(m);
+    }
+  }
+
+  // Whose turn it is: the active hero gets a gold ring and a bobbing arrow. While choosing where to walk,
+  // everyone else turns see-through so nobody hides a square.
+  setFocus(slot = -1, dimOthers = false) {
+    const active = slot >= 0 ? this.heroObjs[slot] : null;
+    for (const o of this.ents.children) {
+      o.userData.active = o === active;
+      o.userData.dim = dimOthers && o !== active;
     }
   }
 

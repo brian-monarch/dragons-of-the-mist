@@ -127,11 +127,25 @@ button { font-family: inherit; }
 .goal svg { width: 22px; height: 22px; }
 .goal.done { background: var(--sage-600); color: #fff; border-color: var(--sage-600); }
 
-.bubble { position: absolute; top: calc(106px + var(--safe-top)); left: 12px; right: 12px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 12px 14px; font-size: 17px; line-height: 1.35; box-shadow: var(--shadow); animation: pop .25s ease; font-weight: 600; }
+.chips { position: absolute; top: calc(64px + var(--safe-top)); left: 10px; right: 10px; display: flex; gap: 6px; }
+.chip.goal-chip, .chip.quest-chip { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 10px 4px 6px; background: rgba(247,248,244,.94); border: 1.5px solid var(--line); border-radius: 999px; font: 800 14px var(--font); color: var(--sage-800); cursor: pointer; }
+.chip.goal-chip { flex: 1; min-width: 0; }
+.chip.goal-chip .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.chip.goal-chip .n { flex: none; font-size: 12px; font-weight: 900; color: var(--muted); background: var(--sage-100); border-radius: 999px; padding: 2px 7px; }
+.chip.goal-chip .meter { flex: none; width: 40px; height: 8px; border-radius: 4px; background: var(--sage-100); overflow: hidden; }
+.chip.goal-chip .meter i { display: block; height: 100%; background: var(--heather); }
+.chip.goal-chip.alert { background: var(--ember-soft); border-color: var(--ember); }
+.chip svg { width: 24px; height: 24px; flex: none; }
+.chip.quest-chip { flex: none; background: var(--heather-soft); border-color: var(--heather); color: #4b3675; animation: questGlow 1.6s ease-in-out infinite; }
+@keyframes questGlow { 50% { box-shadow: 0 0 0 4px rgba(138,107,184,.25); } }
+.goal-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.goal-list .goal { border-radius: 16px; font-size: 16px; padding: 10px 12px; }
+.goal-list .goal span:not(.meter) { flex: 1; }
+.bubble { position: absolute; top: calc(112px + var(--safe-top)); left: 12px; right: 12px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 12px 14px; font-size: 17px; line-height: 1.35; box-shadow: var(--shadow); animation: pop .25s ease; font-weight: 600; }
 .bubble.foe { background: #eef0f3; }
-.quest:not([hidden]) + .bubble { top: calc(196px + var(--safe-top)); }
+.quest:not([hidden]) + .bubble { top: calc(200px + var(--safe-top)); }
 
-.quest { position: absolute; top: calc(106px + var(--safe-top)); left: 12px; right: 12px; display: flex; gap: 10px; align-items: center; background: var(--heather-soft); border: 2px solid var(--heather); border-radius: 18px; padding: 12px 14px; font-size: 18px; font-weight: 800; color: #4b3675; box-shadow: var(--shadow); }
+.quest { position: absolute; top: calc(112px + var(--safe-top)); cursor: pointer; left: 12px; right: 12px; display: flex; gap: 10px; align-items: center; background: var(--heather-soft); border: 2px solid var(--heather); border-radius: 18px; padding: 12px 14px; font-size: 18px; font-weight: 800; color: #4b3675; box-shadow: var(--shadow); }
 .quest.wiggle { animation: wiggle .4s ease; }
 .compass-rose { flex: none; width: 40px; height: 40px; }
 
@@ -187,7 +201,7 @@ button { font-family: inherit; }
 body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 
 @media (min-width: 700px) {
-  .hud-top, .goals { left: 50%; right: auto; width: 460px; transform: translateX(-50%); }
+  .hud-top, .goals, .chips { left: 50%; right: auto; width: 460px; transform: translateX(-50%); }
   .bubble, .quest { left: 50%; right: auto; width: 440px; transform: translateX(-50%); }
   .hud-bottom { left: 50%; right: auto; width: 480px; transform: translateX(-50%); background: none; }
 }
