@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#e9efe7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Dragons of the Mist</title>
+  <meta name="description" content="A two-player co-op adventure across misty Scotland. Wake the dragons, free Nessie!">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e9efe7'/%3E%3Cpath d='M18 40c0-12 8-22 18-22 6 0 10 4 10 9 0 4-3 6-6 6 3 2 4 5 3 8-2 5-9 6-15 5-6-1-10-3-10-6z' fill='%23e0703a'/%3E%3Ccircle cx='38' cy='26' r='3' fill='%23233'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="board" aria-label="Game board"></canvas>
+
+  <!-- Loading -->
+  <section id="scr-loading" class="screen show">
+    <div class="loading-dragon" aria-hidden="true"></div>
+    <p class="muted">Waking the dragons...</p>
+  </section>
+
+  <!-- Title -->
+  <section id="scr-title" class="screen">
+    <div class="title-card">
+      <h1 class="logo"><span>Dragons</span><small>of the</small><span>Mist</span></h1>
+      <p class="tagline">Two heroes. One map. Twelve sleeping dragons.</p>
+      <button class="btn big primary" id="btn-new">New Adventure</button>
+      <button class="btn big" id="btn-continue" hidden>Continue</button>
+      <div class="title-row">
+        <button class="btn small ghost" id="btn-settings-title">Settings</button>
+        <button class="btn small ghost" id="btn-signin" hidden>Sign in with Google</button>
+      </div>
+      <p class="muted tiny" id="signin-status"></p>
+    </div>
+  </section>
+
+  <!-- Hero creation -->
+  <section id="scr-create" class="screen">
+    <div class="sheet">
+      <p class="step-label" id="create-step">Player 1 · the young hero</p>
+      <h2 id="create-title">Pick your hero!</h2>
+      <div class="role-row" id="role-row"></div>
+      <p class="blurb" id="role-blurb"></p>
+      <h3>Pick a name</h3>
+      <div class="name-row" id="name-row"></div>
+      <input id="name-custom" class="name-input" maxlength="12" placeholder="...or type your own" autocomplete="off">
+      <h3>Cloak colour</h3>
+      <div class="cloak-row" id="cloak-row"></div>
+      <div class="sheet-actions">
+        <button class="btn" id="btn-create-back">Back</button>
+        <button class="btn primary" id="btn-create-next">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story card (narration between beats) -->
+  <section id="scr-story" class="screen">
+    <div class="story-card">
+      <p class="story-kicker" id="story-kicker"></p>
+      <h2 id="story-title"></h2>
+      <div id="story-text" class="story-text"></div>
+      <button class="btn big primary" id="btn-story-next">Let's go!</button>
+    </div>
+  </section>
+
+  <!-- In-game HUD -->
+  <section id="hud" class="hud" hidden>
+    <header class="hud-top">
+      <div class="courage" id="courage" aria-label="Courage"></div>
+      <div class="mist" id="mist" aria-label="Mist Clock"></div>
+      <button class="icon-btn" id="btn-menu" aria-label="Menu"></button>
+    </header>
+    <div class="goals" id="goals"></div>
+    <div class="quest" id="quest" hidden><span class="compass-rose" aria-hidden="true"></span><span id="quest-text"></span></div>
+    <div class="bubble" id="bubble" hidden><span id="bubble-text"></span></div>
+    <footer class="hud-bottom" id="hud-bottom">
+      <div class="turn-chip" id="turn-chip"></div>
+      <div class="actions" id="actions"></div>
+    </footer>
+  </section>
+
+  <!-- Banner (turn change, twist) -->
+  <div id="banner" class="banner" hidden><div class="banner-inner" id="banner-inner"></div></div>
+
+  <!-- Choice -->
+  <section id="scr-choice" class="screen dim">
+    <div class="sheet choice">
+      <p class="step-label">Team choice · decide together</p>
+      <h2 id="choice-prompt"></h2>
+      <div id="choice-options" class="choice-options"></div>
+    </div>
+  </section>
+
+  <!-- Outcome -->
+  <section id="scr-outcome" class="screen dim">
+    <div class="sheet outcome">
+      <div class="outcome-badge" id="outcome-badge"></div>
+      <h2 id="outcome-title"></h2>
+      <p id="outcome-text"></p>
+      <div class="sticker-row" id="outcome-stickers"></div>
+      <div class="sheet-actions">
+        <button class="btn" id="btn-outcome-replay">Play again</button>
+        <button class="btn primary" id="btn-outcome-next">Onward!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu / settings -->
+  <section id="scr-menu" class="screen dim">
+    <div class="sheet">
+      <h2>Settings</h2>
+      <label class="toggle"><input type="checkbox" id="set-sound" checked> Sounds</label>
+      <label class="toggle"><input type="checkbox" id="set-voice" checked> Narrator voice</label>
+      <label class="toggle"><input type="checkbox" id="set-calm"> Calm mode (less shaking and flashing)</label>
+      <div class="sheet-actions col">
+        <button class="btn" id="btn-menu-restart">Restart this adventure</button>
+        <button class="btn" id="btn-menu-title">Back to title</button>
+        <button class="btn primary" id="btn-menu-close">Keep playing</button>
+      </div>
+      <p class="tiny muted" id="version-line"></p>
+    </div>
+  </section>
+
+  <div id="confetti" aria-hidden="true"></div>
+
+  <script type="module" src="src/ui/main.js"></script>
+</body>
+</html>

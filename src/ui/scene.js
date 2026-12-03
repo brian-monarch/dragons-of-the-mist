@@ -1,0 +1,457 @@
+// Three.js diorama: board, characters, highlights, effects. Knows nothing about rules beyond reading state.
+import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones, makeVillager, makeGuard, makeEgg,
+  makeLivingMap, makeTile, fogTexture } from './models.js';
+import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
+
+export class BoardScene {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.0;
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color('#e3ebe4');
+    this.scene.fog = new THREE.Fog('#e3ebe4', 30, 50);
+    this.camera = new THREE.PerspectiveCamera(34, 1, 0.1, 80);
+    const hemi = new THREE.HemisphereLight('#fffaf0', '#9bb59a', 1.5);
+    const sun = new THREE.DirectionalLight('#fff3dc', 1.6);
+    sun.position.set(-4, 10, 6);
+    this.scene.add(hemi, sun);
+    this.root = new THREE.Group();
+    this.scene.add(this.root);
+    this.tiles = new THREE.Group(); this.root.add(this.tiles);
+    this.ents = new THREE.Group(); this.root.add(this.ents);
+    this.fx = new THREE.Group(); this.root.add(this.fx);
+    this.marks = new THREE.Group(); this.root.add(this.marks);
+    this.heroObjs = []; this.foeObjs = new Map(); this.objObjs = new Map(); this.fogObjs = new Map();
+    this.tweens = []; this.updaters = new Set();
+    this.margins = { top: 150, bottom: 170 };
+    this.shake = 0; this.calm = false;
+    this.clock = new THREE.Clock();
+    this.raycaster = new THREE.Raycaster();
+    this.ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    this._decor();
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    const loop = () => { this._frame(); this._raf = requestAnimationFrame(loop); };
+    loop();
+  }
+
+  // grid <-> world
+  w(x, y) { return new THREE.Vector3(x - (COLS - 1) / 2, 0, -(y - (ROWS - 1) / 2)); }
+
+  resize() {
+    const W = window.innerWidth, H = window.innerHeight;
+    this.renderer.setSize(W, H, false);
+    this.camera.aspect = W / H;
+    this.W = W; this.H = H;
+    this._frameCamera();
+  }
+
+  setMargins(top, bottom) { this.margins = { top, bottom }; this._frameCamera(); }
+
+  _frameCamera() {
+    const { W, H } = this; if (!W) return;
+    const tilt = 56 * Math.PI / 180;
+    const dir = new THREE.Vector3(0, Math.sin(tilt), Math.cos(tilt));
+    const target = new THREE.Vector3(0, 0, 0.35);
+    const usableH = Math.max(200, H - this.margins.top - this.margins.bottom);
+    const corners = [];
+    const hx = COLS / 2 + 0.1, hz = ROWS / 2 + 0.1;
+    for (const [x, z] of [[-hx, -hz], [hx, -hz], [-hx, hz], [hx, hz]]) { corners.push(new THREE.Vector3(x, 0, z), new THREE.Vector3(x, 0.9, z)); }
+    let lo = 6, hi = 60, d = 20;
+    this.camera.clearViewOffset();
+    for (let i = 0; i < 26; i++) {
+      d = (lo + hi) / 2;
+      this.camera.position.copy(target).addScaledVector(dir, d);
+      this.camera.lookAt(target);
+      this.camera.updateMatrixWorld(); this.camera.updateProjectionMatrix();
+      let minX = 1, maxX = -1, minY = 1, maxY = -1;
+      for (const c of corners) { const p = c.clone().project(this.camera); minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
+      const wpx = (maxX - minX) / 2 * W, hpx = (maxY - minY) / 2 * H;
+      const fits = wpx <= W * 0.97 && hpx <= usableH;
+      if (fits) hi = d; else lo = d;
+      this._bbox = { minY, maxY };
+    }
+    d = hi;
+    this.camera.position.copy(target).addScaledVector(dir, d);
+    this.camera.lookAt(target);
+    this.camera.updateMatrixWorld(); this.camera.updateProjectionMatrix();
+    // center the board in the usable region
+    let minY = 1, maxY = -1;
+    for (const c of corners) { const p = c.clone().project(this.camera); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
+    const boardCenterPx = (1 - (minY + maxY) / 2) / 2 * H;
+    const wantPx = this.margins.top + usableH / 2;
+    this.camera.setViewOffset(W, H, 0, boardCenterPx - wantPx, W, H);
+    this.camera.updateProjectionMatrix();
+    this.basePos = this.camera.position.clone();
+    this.camDist = d;
+    this.setMistLevel(this.mistLevel || 0);
+  }
+
+  _decor() {
+    // big misty ground and a rocky plinth under the board
+    const ground = mesh(new THREE.CircleGeometry(40, 40), mat('#a9c49f', { roughness: 1 }), [0, -0.7, 0], 1, [-Math.PI / 2, 0, 0]);
+    this.scene.add(ground);
+    const plinth = mesh(new THREE.BoxGeometry(COLS + 0.6, 0.6, ROWS + 0.6), mat('#9aa391', { roughness: 1 }), [0, -0.42, 0]);
+    this.scene.add(plinth);
+    const rockM = mat('#8f9888', { flatShading: true, roughness: 1 });
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2, r = 7.5 + (i % 3);
+      if (Math.sin(a) > 0.35) continue; // keep the near side (bottom of the screen) clear
+      const rock = mesh(new THREE.DodecahedronGeometry(0.5 + (i % 4) * 0.2, 0), rockM, [Math.cos(a) * r, -0.6, Math.sin(a) * r * 1.2], 1, [i, i * 2, 0]);
+      this.scene.add(rock);
+    }
+    const treeM1 = mat('#5d8f57'), treeM2 = mat('#4f7d4a'), trunk = mat('#7a5230');
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2 + 0.2, r = 8 + (i % 4) * 1.2;
+      const t = new THREE.Group();
+      t.add(mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.6), trunk, [0, 0.3, 0]));
+      t.add(mesh(new THREE.ConeGeometry(0.6, 1.3, 10), i % 2 ? treeM1 : treeM2, [0, 1.1, 0]));
+      t.position.set(Math.cos(a) * r, -0.7, Math.sin(a) * r * 1.25);
+      this.scene.add(t);
+    }
+    // drifting mist puffs around the edges
+    this.mistPuffs = [];
+    const fm = new THREE.SpriteMaterial({ map: fogTexture(), transparent: true, opacity: 0.5, depthWrite: false });
+    for (let i = 0; i < 14; i++) {
+      const s = new THREE.Sprite(fm.clone());
+      const a = Math.random() * Math.PI * 2, r = 5 + Math.random() * 3;
+      s.position.set(Math.cos(a) * r, 0.4 + Math.random() * 0.6, Math.sin(a) * r);
+      s.scale.setScalar(3 + Math.random() * 2);
+      s.userData.speed = 0.05 + Math.random() * 0.08; s.userData.a = a; s.userData.r = r;
+      this.scene.add(s); this.mistPuffs.push(s);
+    }
+    this.mistLevel = 0;
+  }
+
+  setMistLevel(n) {
+    this.mistLevel = n;
+    const k = n / 8;
+    const d = this.camDist || 20;
+    this.scene.fog.near = d + 2 - k * 5; this.scene.fog.far = d + 22 - k * 8;
+    for (const s of this.mistPuffs) { s.material.opacity = 0.35 + k * 0.5; s.userData.r = Math.max(3.6, s.userData.r0 ?? (s.userData.r0 = s.userData.r)) - k * 1.6; }
+  }
+
+  // ---------------------------------------------------------------- build from state
+  build(state) {
+    this.clear();
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      const t = makeTile(state.tiles[key(x, y)], x, y);
+      t.position.copy(this.w(x, y));
+      t.userData.gx = x; t.userData.gy = y;
+      this.tiles.add(t);
+    }
+    this._labels();
+    state.heroes.forEach((h, i) => {
+      const o = makeHero(h.id, h.cloak);
+      o.position.copy(this.w(h.x, h.y));
+      this.ents.add(o); this.heroObjs[i] = o;
+    });
+    this.sync(state);
+  }
+
+  clear() {
+    for (const g of [this.tiles, this.ents, this.fx, this.marks]) while (g.children.length) g.remove(g.children[0]);
+    this.heroObjs = []; this.foeObjs.clear(); this.objObjs.clear(); this.fogObjs.clear(); this.ember = null;
+  }
+
+  _labels() {
+    const mk = (txt, x, z, size = 0.5, color = '#34503a') => {
+      const sp = textSprite(txt, color, 64);
+      sp.position.set(x, 0.05, z); sp.scale.setScalar(size);
+      this.tiles.add(sp);
+    };
+    for (let x = 0; x < COLS; x++) { const p = this.w(x, 0); mk(LETTERS[x], p.x, p.z + 0.72); }
+    for (let y = 0; y < ROWS; y++) { const p = this.w(0, y); mk(String(y + 1), p.x - 0.7, p.z); }
+    // compass "N" marker at the top edge
+    const n = this.w(3, ROWS - 1);
+    const sp = textSprite('N', '#8a6bb8', 80, true);
+    sp.position.set(n.x, 0.3, n.z - 0.95); sp.scale.setScalar(0.6);
+    this.tiles.add(sp);
+  }
+
+  sync(state) {
+    // foes
+    const alive = new Set();
+    for (const f of state.foes) {
+      if (f.hp <= 0) continue;
+      alive.add(f.uid);
+      let o = this.foeObjs.get(f.uid);
+      if (!o) {
+        o = f.type === 'rattlebones' ? makeRattlebones() : makeMistwalker(f.type);
+        o.position.copy(this.w(f.x, f.y));
+        this.ents.add(o); this.foeObjs.set(f.uid, o);
+      }
+      if (!o.userData.moving) o.position.copy(this.w(f.x, f.y));
+      o.userData.uid = f.uid;
+    }
+    for (const [uid, o] of this.foeObjs) if (!alive.has(uid) && !o.userData.dying) { this.ents.remove(o); this.foeObjs.delete(uid); }
+    // objects
+    const live = new Set();
+    for (const ob of state.objects) {
+      if (ob.gone) continue;
+      live.add(ob.id);
+      let o = this.objObjs.get(ob.id);
+      if (!o) {
+        o = ob.type === 'egg' ? makeEgg() : ob.type === 'livingmap' ? makeLivingMap() : ob.type === 'guard' ? makeGuard() : null;
+        if (!o) continue;
+        o.position.copy(this.w(ob.x, ob.y));
+        if (ob.type === 'guard') o.position.y = 0.95;
+        this.ents.add(o); this.objObjs.set(ob.id, o);
+      }
+      if (ob.type === 'egg') o.userData.wobble = 0.3 + (state.flags.hatch || 0) * 0.5;
+    }
+    for (const [id, o] of this.objObjs) if (!live.has(id) && !o.userData.dying) { this.ents.remove(o); this.objObjs.delete(id); }
+    // heroes
+    state.heroes.forEach((h, i) => { const o = this.heroObjs[i]; if (o && !o.userData.moving) o.position.copy(this.w(h.x, h.y)); });
+    // Ember rides with the young hero once hatched
+    if (state.ember !== 'egg' && !this.ember) this.attachEmber(state);
+    this.setMistLevel(state.mist);
+  }
+
+  attachEmber(state) {
+    const host = this.heroObjs[0];
+    this.ember = makeEmber(state.ember);
+    this.ember.position.set(0.32, 0.55, -0.05);
+    this.ember.scale.setScalar(0.85);
+    host.add(this.ember);
+  }
+
+  // ---------------------------------------------------------------- highlights
+  clearMarks() { while (this.marks.children.length) this.marks.remove(this.marks.children[0]); }
+
+  markTiles(list, kind = 'move') {
+    const colors = { move: '#ffffff', quest: '#c8b4ff', attack: '#e2506b', target: '#e8b64a', hint: '#e8b64a', path: '#e8b64a' };
+    const g = new THREE.RingGeometry(0.28, 0.4, 28);
+    for (const [x, y] of list) {
+      const c = colors[kind];
+      const m = new THREE.Mesh(kind === 'move' ? new THREE.CircleGeometry(0.33, 28) : g,
+        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: kind === 'move' ? 0.55 : 0.9, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2;
+      m.position.copy(this.w(x, y)); m.position.y = 0.04;
+      m.userData.pulse = kind !== 'move';
+      m.userData.gx = x; m.userData.gy = y;
+      this.marks.add(m);
+    }
+  }
+
+  markArrows(hx, hy, dirs) {
+    const D = { N: [0, 1, 0], S: [0, -1, Math.PI], E: [1, 0, -Math.PI / 2], W: [-1, 0, Math.PI / 2] };
+    for (const d of dirs) {
+      const [dx, dy, rot] = D[d];
+      const shape = new THREE.Shape();
+      shape.moveTo(0, 0.32); shape.lineTo(0.28, -0.05); shape.lineTo(0.1, -0.05); shape.lineTo(0.1, -0.3); shape.lineTo(-0.1, -0.3); shape.lineTo(-0.1, -0.05); shape.lineTo(-0.28, -0.05);
+      const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color: '#e8b64a', transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
+      m.rotation.x = -Math.PI / 2; m.rotation.z = rot;
+      m.position.copy(this.w(hx + dx, hy + dy)); m.position.y = 0.08;
+      m.userData.pulse = true; m.userData.dir = d;
+      this.marks.add(m);
+    }
+  }
+
+  // ---------------------------------------------------------------- picking
+  screenOf(x, y) {
+    const p = this.w(x, y).project(this.camera);
+    return { x: (p.x + 1) / 2 * this.W, y: (1 - p.y) / 2 * this.H };
+  }
+
+  pick(clientX, clientY) {
+    const r = this.canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+    this.raycaster.setFromCamera(ndc, this.camera);
+    // characters first (taller than the tile plane)
+    const hits = this.raycaster.intersectObjects(this.ents.children, true);
+    for (const h of hits) {
+      let o = h.object; while (o && o.parent !== this.ents) o = o.parent;
+      if (o) {
+        const gx = Math.round(o.position.x + (COLS - 1) / 2), gy = Math.round(-o.position.z + (ROWS - 1) / 2);
+        if (gx >= 0 && gy >= 0 && gx < COLS && gy < ROWS) return { x: gx, y: gy };
+      }
+    }
+    const p = new THREE.Vector3();
+    if (!this.raycaster.ray.intersectPlane(this.ground, p)) return null;
+    const gx = Math.round(p.x + (COLS - 1) / 2), gy = Math.round(-p.z + (ROWS - 1) / 2);
+    if (gx < 0 || gy < 0 || gx >= COLS || gy >= ROWS) return null;
+    return { x: gx, y: gy };
+  }
+
+  // ---------------------------------------------------------------- animation helpers
+  tween(dur, fn, ease = easeInOut) {
+    return new Promise(res => this.tweens.push({ t0: performance.now(), dur: dur * 1000, fn, ease, res }));
+  }
+  wait(s) { return this.tween(s, () => {}); }
+
+  async walk(obj, path, speed = 0.18) {
+    obj.userData.moving = true;
+    for (const [x, y] of path) {
+      const from = obj.position.clone(), to = this.w(x, y);
+      const ang = Math.atan2(to.x - from.x, to.z - from.z);
+      obj.rotation.y = ang;
+      await this.tween(speed, k => { obj.position.lerpVectors(from, to, k); obj.position.y = Math.sin(k * Math.PI) * 0.18; });
+    }
+    obj.position.y = 0;
+    obj.userData.moving = false;
+    this.faceCamera(obj);
+  }
+
+  faceCamera(obj) {
+    const from = obj.rotation.y;
+    let to = 0; // models face +z, which is toward the camera
+    let d = ((to - from + Math.PI) % (Math.PI * 2)) - Math.PI; if (d < -Math.PI) d += Math.PI * 2;
+    this.tween(0.25, k => { obj.rotation.y = from + d * k; });
+  }
+
+  async lunge(obj, tx, ty) {
+    const from = obj.position.clone(), to = this.w(tx, ty);
+    obj.rotation.y = Math.atan2(to.x - from.x, to.z - from.z);
+    await this.tween(0.12, k => obj.position.lerpVectors(from, from.clone().lerp(to, 0.4), k));
+    await this.tween(0.16, k => obj.position.lerpVectors(from.clone().lerp(to, 0.4), from, k));
+    this.faceCamera(obj);
+  }
+
+  async squash(obj) {
+    const body = obj.userData.body || obj;
+    await this.tween(0.08, k => body.scale.set(1 + k * 0.25, 1 - k * 0.3, 1 + k * 0.25));
+    await this.tween(0.2, k => body.scale.set(1.25 - k * 0.25, 0.7 + k * 0.3, 1.25 - k * 0.25), easeOutBack);
+  }
+
+  async hop(obj, n = 1, h = 0.5) {
+    for (let i = 0; i < n; i++) await this.tween(0.32, k => { obj.position.y = Math.sin(k * Math.PI) * h; obj.rotation.y += 0.2; });
+    obj.position.y = 0;
+  }
+
+  async dance(obj, style) {
+    const body = obj.userData.body || obj;
+    if (style === 'spin') await this.tween(0.9, k => { obj.rotation.y = k * Math.PI * 4; obj.position.y = Math.sin(k * Math.PI * 2) * 0.3; });
+    else await this.tween(1.0, k => { body.rotation.z = Math.sin(k * Math.PI * 6) * 0.35; obj.position.y = Math.abs(Math.sin(k * Math.PI * 4)) * 0.35; });
+    body.rotation.z = 0; obj.position.y = 0;
+  }
+
+  floatText(x, y, text, color = '#e2506b', h = 1.2) {
+    const sp = textSprite(text, color, 72, true);
+    sp.position.copy(this.w(x, y)); sp.position.y = h;
+    sp.scale.setScalar(0.7);
+    this.fx.add(sp);
+    this.tween(1.0, k => { sp.position.y = h + k * 0.8; sp.material.opacity = 1 - k * k; }).then(() => this.fx.remove(sp));
+  }
+
+  async puff(x, y, colors = ['#e2506b', '#e8b64a', '#4f86a8', '#8fb08a', '#8a6bb8']) {
+    const parts = [];
+    const c = this.w(x, y);
+    for (let i = 0; i < 14; i++) {
+      const m = mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshBasicMaterial({ color: colors[i % colors.length], transparent: true }), [c.x, 0.5, c.z]);
+      m.userData.v = new THREE.Vector3((Math.random() - 0.5) * 2.4, Math.random() * 2 + 0.6, (Math.random() - 0.5) * 2.4);
+      this.fx.add(m); parts.push(m);
+    }
+    await this.tween(0.6, k => { for (const m of parts) { m.position.addScaledVector(m.userData.v, 0.016); m.userData.v.y -= 0.08; m.material.opacity = 1 - k; } });
+    for (const m of parts) this.fx.remove(m);
+  }
+
+  async fireLine(fromX, fromY, tiles, color = '#ff8a3a') {
+    const start = this.w(fromX, fromY); start.y = 0.7;
+    const balls = [];
+    for (let i = 0; i < 10; i++) {
+      const b = mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? color : '#ffd35a', transparent: true }), [start.x, start.y, start.z]);
+      this.fx.add(b); balls.push(b);
+    }
+    const end = tiles.length ? this.w(...tiles[tiles.length - 1]) : start.clone(); end.y = 0.5;
+    await this.tween(0.45, k => balls.forEach((b, i) => {
+      const kk = Math.max(0, Math.min(1, k * 1.4 - i * 0.04));
+      b.position.lerpVectors(start, end, kk); b.position.y += Math.sin(i * 2 + k * 20) * 0.08;
+      b.scale.setScalar(1 + kk * 0.8); b.material.opacity = 1 - kk * 0.6;
+    }), t => t);
+    await this.tween(0.2, k => balls.forEach(b => { b.material.opacity *= 0.8; }));
+    for (const b of balls) this.fx.remove(b);
+  }
+
+  async arc(obj, toX, toY, h = 2.5, dur = 0.9) {
+    obj.userData.moving = true;
+    const from = obj.position.clone(), to = this.w(toX, toY);
+    await this.tween(dur, k => { obj.position.lerpVectors(from, to, k); obj.position.y = Math.sin(k * Math.PI) * h; });
+    obj.position.y = 0; obj.userData.moving = false;
+  }
+
+  shakeCam(s = 0.25) { if (!this.calm) this.shake = s; }
+
+  async popFoe(uid, seed = 0) {
+    const o = this.foeObjs.get(uid);
+    if (!o) return;
+    o.userData.dying = true;
+    const pos = o.position.clone();
+    await this.tween(0.15, k => o.scale.setScalar(1 + k * 0.3));
+    this.ents.remove(o); this.foeObjs.delete(uid);
+    const gx = Math.round(pos.x + (COLS - 1) / 2), gy = Math.round(-pos.z + (ROWS - 1) / 2);
+    this.puff(gx, gy);
+    const v = makeVillager(seed);
+    v.position.copy(pos); v.rotation.y = 0;
+    this.ents.add(v);
+    this.tween(1.6, k => { v.position.y = k < 0.2 ? Math.sin(k / 0.2 * Math.PI) * 0.4 : 0; v.scale.setScalar(k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1); }).then(() => this.ents.remove(v));
+    await this.wait(0.4);
+  }
+
+  async removeFoe(uid) {
+    const o = this.foeObjs.get(uid); if (!o) return;
+    o.userData.dying = true;
+    const gx = Math.round(o.position.x + (COLS - 1) / 2), gy = Math.round(-o.position.z + (ROWS - 1) / 2);
+    this.puff(gx, gy, ['#c3cbd2', '#ffffff', '#8a6bb8']);
+    await this.tween(0.4, k => { o.scale.setScalar(1 - k); o.rotation.y += 0.3; });
+    this.ents.remove(o); this.foeObjs.delete(uid);
+  }
+
+  // ---------------------------------------------------------------- frame
+  _frame() {
+    const now = performance.now();
+    const t = this.clock.getElapsedTime();
+    for (let i = this.tweens.length - 1; i >= 0; i--) {
+      const tw = this.tweens[i];
+      const k = Math.min(1, (now - tw.t0) / tw.dur);
+      tw.fn(tw.ease(k));
+      if (k >= 1) { this.tweens.splice(i, 1); tw.res(); }
+    }
+    this.ents.traverse(o => { if (o.userData.update) o.userData.update(t); });
+    if (this.ember && this.ember.userData.update) this.ember.userData.update(t);
+    for (const m of this.marks.children) if (m.userData.pulse) m.material.opacity = 0.6 + Math.sin(t * 5) * 0.3;
+    for (const s of this.mistPuffs) {
+      s.userData.a += s.userData.speed * 0.01;
+      s.position.x = Math.cos(s.userData.a) * s.userData.r;
+      s.position.z = Math.sin(s.userData.a) * s.userData.r * 1.15;
+    }
+    if (this.shake > 0.001 && this.basePos) {
+      this.camera.position.set(this.basePos.x + (Math.random() - 0.5) * this.shake, this.basePos.y + (Math.random() - 0.5) * this.shake, this.basePos.z);
+      this.shake *= 0.88;
+    } else if (this.basePos) this.camera.position.copy(this.basePos);
+    this.renderer.render(this.scene, this.camera);
+  }
+}
+
+export function easeInOut(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+export function easeOutBack(k) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); }
+
+const texCache = new Map();
+export function textSprite(text, color = '#2c3a30', px = 64, outline = false) {
+  const k = text + color + px + outline;
+  let tex = texCache.get(k);
+  if (!tex) {
+    const c = document.createElement('canvas');
+    const g = c.getContext('2d');
+    g.font = `900 ${px}px ui-rounded, "Nunito", "Trebuchet MS", sans-serif`;
+    const w = Math.ceil(g.measureText(text).width) + 24;
+    c.width = Math.max(w, px + 24); c.height = px + 24;
+    g.font = `900 ${px}px ui-rounded, "Nunito", "Trebuchet MS", sans-serif`;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (outline) { g.lineWidth = px / 7; g.strokeStyle = '#ffffff'; g.strokeText(text, c.width / 2, c.height / 2); }
+    g.fillStyle = color; g.fillText(text, c.width / 2, c.height / 2);
+    tex = new THREE.CanvasTexture(c); tex.userData = { aspect: c.width / c.height };
+    texCache.set(k, tex);
+  }
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sp.center.set(0.5, 0.5);
+  const s = sp.scale; const a = tex.userData.aspect;
+  sp.scale.set(a, 1, 1);
+  const origSet = sp.scale.setScalar.bind(sp.scale);
+  sp.scale.setScalar = (v) => { s.set(v * a, v, 1); return s; };
+  return sp;
+}
