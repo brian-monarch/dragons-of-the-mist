@@ -141,7 +141,7 @@ export function applyOutcome(progress, scenario, state) {
   add('s' + id);
   for (const sid of state.stickers || []) add(sid);
   // medal
-  const medal = r === 'full' ? (state.courage >= 6 ? 'gold' : 'silver') : 'bronze';
+  const medal = r === 'full' ? (state.outcome.hearts >= state.outcome.maxHearts * 0.5 ? 'gold' : 'silver') : 'bronze';
   const rank = { bronze: 1, silver: 2, gold: 3 };
   if (!progress.medals[id] || rank[medal] > rank[progress.medals[id]]) progress.medals[id] = medal;
   res.medal = medal;

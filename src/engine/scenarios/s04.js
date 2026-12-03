@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, ORTHO, DIRS, COLS, ROWS } from '../grid.js';
 
-export const TUNE = { bogrootHp: 10, lurkers: 2, grunts: 1, followSteps: 2 };
+export const TUNE = { bogrootHp: 10, lurkers: 4, grunts: 1, followSteps: 2 };
 
 const EXITS = [[5, 8], [6, 8]];
 const VILLAGERS = [[1, 4], [4, 3], [2, 6]];
@@ -81,9 +81,9 @@ export default {
       say(ev, 'You split up to search faster! Careful: when you are far apart, bumps hurt more.');
     } else {
       state.flags.together = true;
-      state.luck.deck.push('x2');
+      for (const h of state.heroes) h.bonusDice++;
       state.stickers.push('s4.together');
-      say(ev, 'Stronger together! A Dragon Spark card joins your luck deck.');
+      say(ev, 'Stronger together! Both heroes roll 1 extra die on every attack.');
     }
   },
 
@@ -109,7 +109,7 @@ export default {
   onUse() {},
 
   onMist(state, step, ev) {
-    const spawn = { 3: [2, 8], 5: [0, 7] }[step];
+    const spawn = { 3: [2, 8], 5: [6, 4], 6: [0, 7] }[step];
     if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker drifts down from the mountain!', 'mistwalker'); }
   },
 
@@ -125,7 +125,7 @@ export default {
       prompt: 'Split up to cover two paths, or stay together?',
       options: [
         { id: 'split', label: 'Split up', help: 'Both heroes move 1 extra square. But apart, every bump hurts 1 more.' },
-        { id: 'together', label: 'Stay together', help: 'Slower and safer. A Dragon Spark card joins your luck deck!' },
+        { id: 'together', label: 'Stay together', help: 'Slower and safer. Both heroes roll 1 extra die on every attack!' },
       ],
     });
   },
@@ -139,6 +139,12 @@ export default {
   },
 
   aiTargets(state, hero) {
+    // a scared villager needs a hero to chase the foe away
+    const scared = state.objects.find(o => o.type === 'lost' && o.scared && !o.saved);
+    if (scared) {
+      const f = state.foes.find(f => f.hp > 0 && !f.lurk && !f.heavy && dist(f.x, f.y, scared.x, scared.y) <= 1);
+      if (f) return around(f.x, f.y);
+    }
     const mine = state.objects.filter(o => o.type === 'lost' && o.found && !o.saved && o.leader === hero.slot);
     const lost = state.objects.filter(o => o.type === 'lost' && !o.found);
     const partnerLeads = state.objects.some(o => o.type === 'lost' && o.found && !o.saved && o.leader !== hero.slot);

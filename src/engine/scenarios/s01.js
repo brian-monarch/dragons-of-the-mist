@@ -3,7 +3,7 @@ import { addFoe, addObject, placeHero, say, setChoice, heal } from '../game.js';
 import { dist, cheb, coordName } from '../grid.js';
 
 export const TUNE = {
-  startWalkers: 3,
+  startWalkers: 2,
   rattleHp: 5,
   hatchRounds: 3,
 };
@@ -44,8 +44,8 @@ export default {
     state.flags.eggFound = false;
     state.quest = {
       prompts: [
-        'From the Castle Gate, go 3 squares North. Tap where you land!',
-        'Now go 2 squares East. Tap to find the egg!',
+        'Where is the egg hidden? Start at the gate (purple ring) and count 3 squares North. Tap that square!',
+        'Now count 2 squares East from there. Tap it to find the egg!',
       ],
       answer: [[2, 3], [4, 3]],
       from: GATE,

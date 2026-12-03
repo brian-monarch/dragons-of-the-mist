@@ -22,9 +22,9 @@ export function playOne(sc, pair, seed, campaign = null, mistake = MISTAKE) {
   while (state.phase !== 'over' && guard++ < 2000) {
     const a = chooseAction(state, { bot, mistake });
     if (!a) throw new Error('bot had no action in phase ' + state.phase);
-    const before = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved])]);
+    const before = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved, h.stage, h.hearts])]);
     apply(state, a);
-    const after = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved])]);
+    const after = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved, h.stage, h.hearts])]);
     if (before === after && a.t !== 'highfive' && a.t !== 'card' && a.t !== 'quest' && a.t !== 'choose') {
       // illegal or no-op move from the bot: end the turn so the sim can't stall
       apply(state, { t: 'end' });
@@ -44,9 +44,9 @@ export function runScenario(sc, n = N, campaign = null, mistake = MISTAKE) {
     const r = st.outcome.result;
     res[r]++;
     res.rounds += st.round;
-    res.courage += st.courage;
+    res.courage += st.outcome.hearts / st.outcome.maxHearts;
     res.tired += st.stats.tired;
-    res.teamups += st.stats.teamups;
+    res.teamups += st.stats.strong / Math.max(1, st.stats.attacks);
     const bp = res.byPair[pair.join('+')];
     bp.n++; if (r !== 'retreat') bp.win++;
   }
@@ -62,7 +62,7 @@ export function runScenario(sc, n = N, campaign = null, mistake = MISTAKE) {
 const pct = x => (x * 100).toFixed(1).padStart(5) + '%';
 if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`Simulating ${N} games per scenario, mistake rate ${MISTAKE}`);
-  console.log('#  Scenario                        target   win    full   rounds  tired  teamups  pairs (R+H R+M I+H I+M)');
+  console.log('#  Scenario                        target   win    full   rounds  tired  strong  pairs (R+H R+M I+H I+M)');
   let ok = true;
   for (const sc of only) {
     const t0 = Date.now();

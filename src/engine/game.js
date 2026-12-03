@@ -1,14 +1,21 @@
 // Dragons of the Mist rules engine. Pure: no DOM, no Math.random. Mutates state in place;
 // callers that need undo should clone() first. Every apply() returns a list of events for the UI to animate.
+//
+// A round, board-game style:
+//   1. Turn order: heroes go fastest first (Speed on the hero card), then the Mist creatures.
+//   2. On your turn: MOVE once (or stay), then pick ONE ACTION (attack, power, use, rest), then ROLL the dragon dice.
+//   3. Mist creatures move and roll to bump you. The Mist Clock goes up 1.
+// Attacks: pick one of your 5 elements. Dice = your rating in it, +2 if it beats the foe's element, -2 if it is weak.
+// Every die is a 50/50 star. Each star is 1 heart of damage.
 
 import { COLS, ROWS, DIRS, ORTHO, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt,
   objectsAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING } from './grid.js';
-import { HEROES, POWERS, FOES, EMBER, baseLuckDeck, teamUpFor, DRAGON_CARDS } from './data.js';
+import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, STRONG_BONUS, WEAK_PENALTY, dieFace } from './data.js';
 import { rand, shuffle } from './rng.js';
 
 export const MIST_MAX = 8;
 export const FULL_VICTORY_MAX_MIST = 5;
-export const TEAM_COOLDOWN = 2;
+export const HAMISH_SHIELD = 1;
 
 export function clone(state) { return JSON.parse(JSON.stringify(state)); }
 
@@ -19,7 +26,7 @@ export function createGame(cfg) {
   const sc = cfg.scenario;
   const camp = Object.assign({ ember: 'egg', cards: [], helper: false, sparks: 0, mistStart: 0, flags: {}, upgrades: {}, unicorn: false, tokens: [], friends: {}, worldMist: 0 }, cfg.campaign || {});
   const state = {
-    v: 1,
+    v: 2,
     scenarioId: sc.id,
     rng: (cfg.seed >>> 0) || 1,
     round: 1,
@@ -27,18 +34,16 @@ export function createGame(cfg) {
     phase: 'quest',
     resume: 'hero',
     active: 0,
-    courage: 10,
-    maxCourage: 10,
+    order: [0, 1],
+    turnIdx: 0,
     tiles: parseMap(sc.map),
     fog: new Array(COLS * ROWS).fill(false),
     weather: sc.weather || 'clear',
     heroes: cfg.heroes.map((h, i) => makeHero(h, i, camp)),
     foes: [],
     objects: [],
-    luck: { deck: [], discard: [] },
-    teamCd: 0,
     highFived: 0,
-    shield: { wallUsed: false, dragon: false, prickles: false, hidden: false, frozen: false },
+    shield: { dragon: false, prickles: false, hidden: false, frozen: false },
     cards: camp.cards.map(id => ({ id, used: false })),
     ember: camp.ember,
     campaign: camp,
@@ -50,14 +55,15 @@ export function createGame(cfg) {
     nextUid: 1,
     stickers: [],
     friendsMade: [],
-    stats: { attacks: 0, sparks: 0, whoops: 0, popped: 0, teamups: 0, highfives: 0, tired: 0, questMisses: 0, hurt: 0 },
+    stats: { attacks: 0, stars: 0, misses: 0, strong: 0, weak: 0, popped: 0, highfives: 0, tired: 0, questMisses: 0, hurt: 0, rests: 0, powers: 0 },
   };
-  state.luck.deck = shuffle(state, baseLuckDeck(camp.sparks + (camp.helper ? 1 : 0)));
+  state.order = turnOrder(state);
   const ev = [];
   sc.setup(state, ev);
   for (const h of state.heroes) revealAround(state, h, 1, null);
   if (!state.quest) state.phase = state.choice ? 'choice' : 'hero';
-  if (state.phase === 'hero') startTurn(state, 0, ev);
+  if (state.phase === 'hero') startRound(state, ev);
+  else if (state.phase === 'choice') state.pendingTurn = true;
   state.introEvents = ev;
   return state;
 }
@@ -65,13 +71,20 @@ export function createGame(cfg) {
 function makeHero(h, slot, camp) {
   const d = HEROES[h.id];
   const up = (camp.upgrades && camp.upgrades[h.id]) || {};
+  const hearts = d.hearts + (camp.helper ? 1 : 0);
   return {
     kind: 'hero', id: h.id, slot, name: h.name || d.names[0], cloak: h.cloak || d.cloaks[0],
-    x: 0, y: 0,
-    move: d.move + (up.move || 0), attack: d.attack + (up.attack || 0), powerUp: up.power || 0,
-    steps: 0, acted: false, moved: false, cd: {}, runeCharged: true, skip: false, swims: false,
+    x: 0, y: 0, main: d.main, elements: { ...d.elements }, speed: d.speed,
+    hearts, maxHearts: hearts,
+    move: d.move + (up.move || 0), bonusDice: up.attack || 0, powerUp: up.power || 0,
+    steps: 0, stage: 'wait', acted: false, moved: false, pending: null, cd: {}, skip: false, swims: false,
     carrying: null, unicornUsed: false,
   };
+}
+
+// fastest first; a tie goes to the young hero
+export function turnOrder(state) {
+  return [0, 1].sort((a, b) => (state.heroes[b].speed - state.heroes[a].speed) || (a - b));
 }
 
 // helpers for scenarios
@@ -82,7 +95,7 @@ export function addFoe(state, type, x, y, extra = {}, ev = null) {
   const spot = freeSpotNear(state, x, y, extra.swims);
   if (!spot) return null;
   const f = Object.assign({ kind: 'foe', uid: state.nextUid++, type, x: spot[0], y: spot[1], hp: d.hp, maxHp: d.hp,
-    move: d.move, hit: d.hit, asleep: false, age: 0 }, extra);
+    move: d.move, dice: d.dice, el: d.el, asleep: false, age: 0 }, extra);
   if (extra.hp) f.maxHp = extra.hp;
   state.foes.push(f);
   if (ev) ev.push({ e: 'spawn', uid: f.uid, type, x: f.x, y: f.y });
@@ -115,11 +128,18 @@ export function setChoice(state, choice) {
   state.phase = 'choice';
 }
 
-export function heal(state, n, ev, why) {
-  const before = state.courage;
-  state.courage = Math.min(state.maxCourage, state.courage + n);
-  if (state.courage !== before) ev.push({ e: 'heal', amount: state.courage - before, courage: state.courage, why });
+// heal one hero (hero given) or both heroes (hero null)
+export function heal(state, n, ev, why, hero = null) {
+  const list = hero ? [hero] : state.heroes;
+  for (const h of list) {
+    const before = h.hearts;
+    h.hearts = Math.min(h.maxHearts, h.hearts + n);
+    if (h.hearts !== before) ev.push({ e: 'heal', hero: h.slot, amount: h.hearts - before, hearts: h.hearts, why });
+  }
 }
+
+export function teamHearts(state) { return state.heroes.reduce((s, h) => s + h.hearts, 0); }
+export function teamMaxHearts(state) { return state.heroes.reduce((s, h) => s + h.maxHearts, 0); }
 
 export function pushMist(state, delta, ev, why) {
   const before = state.mist;
@@ -138,6 +158,14 @@ function scenarioOf(state) { return SCENARIOS[state.scenarioId]; }
 let SCENARIOS = {};
 export function registerScenarios(map) { SCENARIOS = map; }
 
+function startRound(state, ev) {
+  state.order = turnOrder(state);
+  state.turnIdx = 0;
+  for (const h of state.heroes) h.stage = 'wait';
+  ev.push({ e: 'round', round: state.round, order: state.order.slice() });
+  startTurn(state, state.order[0], ev);
+}
+
 function startTurn(state, slot, ev) {
   state.active = slot;
   const h = state.heroes[slot];
@@ -145,30 +173,27 @@ function startTurn(state, slot, ev) {
   h.moveBonus = 0;
   h.acted = false;
   h.moved = false;
+  h.pending = null;
+  h.stage = 'move';
   h.startX = h.x; h.startY = h.y;
   for (const k of Object.keys(h.cd)) h.cd[k] = Math.max(0, h.cd[k] - 1);
-  if (h.id === 'morag' && !h.runeCharged && (nearStone(state, h) || state.campaign.tokens.includes('stoneshard'))) { h.runeCharged = true; ev.push({ e: 'recharge', hero: slot, why: 'stone' }); }
-  ev.push({ e: 'turn', hero: slot, round: state.round });
+  ev.push({ e: 'turn', hero: slot, round: state.round, first: state.turnIdx === 0 });
   if (h.skip) {
     h.skip = false;
+    h.stage = 'done';
     ev.push({ e: 'skipturn', hero: slot });
     endTurn(state, ev);
   }
 }
 
-function nearStone(state, h) {
-  for (const d of ORTHO) {
-    const t = terrainAt(state, h.x + DIRS[d][0], h.y + DIRS[d][1]);
-    if (t === 'stone') return true;
-  }
-  return false;
-}
-
 function endTurn(state, ev) {
   if (state.phase !== 'hero') return;
   const sc = scenarioOf(state);
-  if (sc.onTurnEnd) { sc.onTurnEnd(state, state.heroes[state.active], ev); if (checkWin(state, ev)) return; }
-  if (state.active === 0) startTurn(state, 1, ev);
+  const h = state.heroes[state.active];
+  h.stage = 'done'; h.pending = null;
+  if (sc.onTurnEnd) { sc.onTurnEnd(state, h, ev); if (checkWin(state, ev)) return; }
+  state.turnIdx++;
+  if (state.turnIdx < state.order.length) startTurn(state, state.order[state.turnIdx], ev);
   else roundEnd(state, ev);
 }
 
@@ -180,9 +205,7 @@ function roundEnd(state, ev) {
   if (state.weather === 'sunny') heal(state, 1, ev, 'sun');
   if (sc.onRoundEnd) sc.onRoundEnd(state, ev);
   if (checkWin(state, ev)) return;
-  // reset per-round shields
-  state.shield = { wallUsed: false, dragon: false, prickles: false, hidden: false, frozen: false };
-  // Mist tick
+  state.shield = { dragon: false, prickles: false, hidden: false, frozen: false };
   const rate = sc.mistRate ? sc.mistRate(state) : 1;
   for (let i = 0; i < rate; i++) {
     pushMist(state, 1, ev, 'tick');
@@ -190,9 +213,9 @@ function roundEnd(state, ev) {
     if (state.phase === 'over') return;
   }
   state.round++;
-  state.teamCd = Math.max(0, state.teamCd - 1);
+  for (const h of state.heroes) h.swims = false;
   if (state.phase === 'choice') { state.resume = 'hero'; state.pendingTurn = true; return; }
-  startTurn(state, 0, ev);
+  startRound(state, ev);
 }
 
 function afterMistRise(state, ev) {
@@ -218,55 +241,52 @@ function checkWin(state, ev) {
 
 function finish(state, result, ev) {
   state.phase = 'over';
-  state.outcome = { result, mist: state.mist, round: state.round, courage: state.courage, flags: state.flags };
+  state.outcome = { result, mist: state.mist, round: state.round, hearts: teamHearts(state), maxHearts: teamMaxHearts(state), flags: state.flags };
   ev.push({ e: 'outcome', result });
+}
+
+// ---------------------------------------------------------------- dice
+
+export function rollDice(state, n) {
+  const faces = [];
+  for (let i = 0; i < Math.max(0, n); i++) faces.push(dieFace(rand(state)));
+  return faces;
+}
+
+// How many dice a hero rolls with an element against a foe (for the UI preview too).
+export function attackDice(state, hero, el, foe, extra = 0) {
+  const base = (hero.elements[el] || 0) + hero.bonusDice + extra;
+  const m = foe ? matchup(el, foe.el) : 0;
+  const n = Math.max(1, base + (m > 0 ? STRONG_BONUS : m < 0 ? -WEAK_PENALTY : 0));
+  return { n, m, base };
+}
+
+// best element against a foe (used by hints and the bot)
+export function bestElement(state, hero, foe, extra = 0) {
+  let best = hero.main, bn = -1;
+  for (const el of ELEMENTS) { const { n, m } = attackDice(state, hero, el, foe, extra); const v = n + (m > 0 ? 0.5 : 0); if (v > bn) { bn = v; best = el; } }
+  return best;
+}
+
+// How many dice a foe rolls against a hero.
+export function foeDice(state, foe, hero) {
+  const m = matchup(foe.el, hero.main);
+  return { n: Math.max(1, foe.dice + (m > 0 ? 1 : m < 0 ? -1 : 0)), m };
 }
 
 // ---------------------------------------------------------------- damage
 
-function hurtTeam(state, hero, amount, ev, from) {
+export function hurtHero(state, hero, amount, ev, from) {
   if (amount <= 0) return;
-  if (state.shield.dragon) { ev.push({ e: 'block', hero: hero.slot, by: 'dragonshield', from }); return; }
-  const ham = state.heroes.find(h => h.id === 'hamish');
-  if (ham && !state.shield.wallUsed && (ham === hero || dist(ham.x, ham.y, hero.x, hero.y) === 1)) {
-    state.shield.wallUsed = true;
-    ev.push({ e: 'block', hero: hero.slot, by: 'shieldwall', from });
-    return;
-  }
-  state.courage -= amount;
+  hero.hearts -= amount;
   state.stats.hurt += amount;
-  ev.push({ e: 'hurt', hero: hero.slot, amount, courage: Math.max(0, state.courage), from });
-  if (state.courage <= 0) {
+  ev.push({ e: 'hurt', hero: hero.slot, amount, hearts: Math.max(0, hero.hearts), from });
+  if (hero.hearts <= 0) {
     state.stats.tired++;
-    state.courage = 5;
-    ev.push({ e: 'tired', courage: 5 });
+    hero.hearts = Math.ceil(hero.maxHearts / 2);
+    ev.push({ e: 'tired', hero: hero.slot, hearts: hero.hearts });
     pushMist(state, 1, ev, 'tired');
     afterMistRise(state, ev);
-  }
-}
-
-function drawLuck(state) {
-  if (!state.luck.deck.length) {
-    state.luck.deck = shuffle(state, state.luck.discard);
-    state.luck.discard = [];
-  }
-  const c = state.luck.deck.pop();
-  state.luck.discard.push(c);
-  if (c === 'x2' || c === 'miss') {
-    state.luck.deck = shuffle(state, state.luck.deck.concat(state.luck.discard));
-    state.luck.discard = [];
-  }
-  return c;
-}
-
-function luckDamage(base, card) {
-  switch (card) {
-    case 'miss': return 0;
-    case 'x2': return base * 2;
-    case '+1': return base + 1;
-    case '+2': return base + 2;
-    case '-1': return Math.max(1, base - 1);
-    default: return base;
   }
 }
 
@@ -307,33 +327,31 @@ function foePhase(state, ev) {
     if (f.asleep || f.lurk) continue;
     const def = FOES[f.type];
     if (def.summonEvery && f.age % def.summonEvery === 0) {
-      const s = addFoe(state, 'mistwalker', f.x, f.y, {}, ev);
-      if (s && f.type === 'bogroot') { s.type = 'ogre'; s.hp = s.maxHp = FOES.ogre.hp; s.move = 2; s.hit = 2; }
+      const s = addFoe(state, f.type === 'bogroot' ? 'ogre' : 'mistwalker', f.x, f.y, {}, ev);
       if (s) say(ev, def.says, f.type);
     }
     if (!state.shield.frozen && !state.shield.hidden && f.move > 0) foeMove(state, f, ev);
     if (state.shield.hidden) continue;
-    // attack
-    let target = null;
-    if (f.ranged) {
-      let best = Infinity;
-      for (const h of state.heroes) { const d = dist(f.x, f.y, h.x, h.y); if (d <= f.ranged && d < best) { best = d; target = h; } }
-    } else {
-      target = state.heroes.find(h => dist(h.x, h.y, f.x, f.y) === 1) || null;
-    }
+    const target = state.heroes.filter(h => dist(h.x, h.y, f.x, f.y) === 1).sort((a, b) => a.hearts - b.hearts)[0];
     if (target) {
-      let dmg = f.hit;
+      if (state.shield.dragon) { ev.push({ e: 'block', hero: target.slot, by: 'dragonshield', from: f.uid }); continue; }
+      const { n, m } = foeDice(state, f, target);
+      const faces = rollDice(state, n);
+      let stars = faces.reduce((s, x) => s + x, 0);
       const p = partnerOf(state, target);
       const apart = dist(p.x, p.y, target.x, target.y) > 2;
-      if (target.id === 'isla' && apart) dmg += 1;
-      if (state.flags.split && apart) dmg += 1;
-      ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, ranged: !!f.ranged });
-      hurtTeam(state, target, dmg, ev, f.uid);
+      let extra = 0;
+      if (state.flags.split && apart) extra = 1;
+      let shield = 0;
+      if (target.id === 'hamish' && stars > 0) shield = Math.min(stars, HAMISH_SHIELD);
+      const dmg = Math.max(0, stars - shield) + (stars > 0 ? extra : 0);
+      ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, faces, stars, m, shield, dmg, el: f.el });
+      if (dmg > 0) hurtHero(state, target, dmg, ev, f.uid);
+      else ev.push({ e: 'block', hero: target.slot, by: shield ? 'shield' : 'miss', from: f.uid });
       if (state.shield.prickles) damageFoe(state, f, 1, ev, 'prickles');
       if (state.phase === 'over') return;
     }
   }
-  // tidy dead foes out after animations had a chance (keep list small)
   state.foes = state.foes.filter(f => f.hp > 0);
 }
 
@@ -370,34 +388,43 @@ function foeMove(state, f, ev) {
 
 export function activeHero(state) { return state.heroes[state.active]; }
 
+export function heroPowers(state, hero) {
+  const list = [];
+  const p = HEROES[hero.id].power;
+  list.push(p);
+  if (hero.id === 'isla' && state.fog.some(Boolean)) list.push('mapread');
+  if (hero.id === 'morag' && state.campaign.unicorn) list.push('unicorn');
+  return list;
+}
+
 export function powerStatus(state, hero, power) {
   const p = POWERS[power];
-  if (hero.acted) return { ok: false, why: 'You already did your action.' };
-  if ((hero.cd[power] || 0) > 0) return { ok: false, why: power === 'firepuff' ? 'Ember is catching her breath.' : 'Needs a turn to recharge.' };
+  if (hero.acted || hero.stage === 'roll') return { ok: false, why: 'You already did your action.' };
+  if ((hero.cd[power] || 0) > 0) return { ok: false, why: `Recharging: ready in ${hero.cd[power]} turn${hero.cd[power] === 1 ? '' : 's'}.` };
   if (power === 'firepuff') {
     if (state.ember === 'egg') return { ok: false, why: 'Ember has not hatched yet!' };
-    const p2 = partnerOf(state, hero);
-    if (state.mist >= 5 && dist(p2.x, p2.y, hero.x, hero.y) > 2) return { ok: false, why: 'Ember is sleepy in the Mist. Stand near your friend!' };
+    if (!ORTHO.some(d => lineTiles(state, hero.x, hero.y, d, 3).some(([x, y]) => { const f = foeAt(state, x, y); return f && !f.untargetable; }))) return { ok: false, why: 'No foes in a straight line from you.' };
   }
-  if (power === 'caber') {
-    if (!adjacentFoes(state, hero).length) return { ok: false, why: 'Stand next to a foe to toss your caber.' };
-  }
-  if (power === 'rune') {
-    if (!hero.runeCharged) return { ok: false, why: 'The rune needs a rest. Huddle or stand by a standing stone.' };
-    if (state.courage >= state.maxCourage) return { ok: false, why: 'Courage is already full!' };
-  }
+  if (power === 'caber' && !adjacentFoes(state, hero).length) return { ok: false, why: 'Stand next to a foe to toss your caber.' };
+  if (power === 'rune' && state.heroes.every(h => h.hearts >= h.maxHearts)) return { ok: false, why: 'Everyone has full hearts!' };
+  if (power === 'glide' && !glideTiles(state, hero).length) return { ok: false, why: 'Nowhere to glide.' };
   if (power === 'mapread' && !state.fog.some(Boolean)) return { ok: false, why: 'No fog to read here.' };
   if (power === 'unicorn' && (!state.campaign.unicorn || hero.unicornUsed)) return { ok: false, why: 'Sorcha is resting.' };
   return { ok: true, help: p.help };
 }
 
-export function heroPowers(state, hero) {
-  const list = [];
-  if (hero.id === 'rory') list.push('firepuff');
-  if (hero.id === 'isla') { list.push('compass'); if (state.fog.some(Boolean)) list.push('mapread'); }
-  if (hero.id === 'hamish') list.push('caber');
-  if (hero.id === 'morag') { list.push('rune'); if (state.campaign.unicorn) list.push('unicorn'); }
-  return list;
+export function glideTiles(state, hero) {
+  const out = [];
+  const r = 4 + hero.powerUp;
+  for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) {
+    const d = dist(hero.x, hero.y, x, y);
+    if (d === 0 || d > r) continue;
+    const t = terrainAt(state, x, y);
+    if (BLOCKING.has(t) || t === 'water' || foeAt(state, x, y) || heroAt(state, x, y)) continue;
+    if (state.objects.some(o => !o.gone && o.block && o.x === x && o.y === y)) continue;
+    out.push([x, y]);
+  }
+  return out;
 }
 
 export function adjacentFoes(state, hero) {
@@ -409,33 +436,24 @@ export function usableObjects(state, hero) {
     && (!o.canUse || o.canUse(state, hero)));
 }
 
-export function teamUpStatus(state) {
-  const [a, b] = state.heroes;
-  const t = teamUpFor(a.id, b.id);
-  if (!t) return { ok: false, why: 'No team-up.' };
-  if (state.phase !== 'hero' || state.active !== 0) return { ok: false, why: 'Team-Ups start on the first hero\'s turn.', t };
-  if (a.acted) return { ok: false, why: 'You already did your action.', t };
-  if (b.skip) return { ok: false, why: 'Your friend is busy this round.', t };
-  if (state.teamCd > 0) return { ok: false, why: 'The Team Star is still filling up.', t };
-  if (dist(a.x, a.y, b.x, b.y) !== 1) return { ok: false, why: 'Stand side by side to Team-Up!', t };
-  return { ok: true, t };
-}
-
 export function canHighFive(state) {
   if (state.phase !== 'hero') return false;
   const h = activeHero(state), p = partnerOf(state, h);
-  return state.highFived < state.round && dist(h.x, h.y, p.x, p.y) === 1;
+  return state.highFived < state.round && dist(h.x, h.y, p.x, p.y) === 1 && h.stage !== 'roll';
 }
 
+// what the active hero can do right now
 export function options(state) {
   const h = activeHero(state);
-  const o = { hero: h.slot, moves: [], attacks: [], powers: [], uses: [], teamup: teamUpStatus(state), highfive: canHighFive(state), cards: [] };
+  const o = { hero: h.slot, stage: h.stage, moves: [], attacks: [], powers: [], uses: [], rest: false, highfive: canHighFive(state), cards: [], roll: null };
   if (state.phase !== 'hero') return o;
+  if (h.stage === 'roll') { o.roll = h.pending; return o; }
   if (!h.acted) {
-    o.moves = [...reachable(state, h, h.steps).values()].filter(n => n.cost > 0);
+    if (h.stage === 'move' && !h.moved) o.moves = [...reachable(state, h, h.steps).values()].filter(n => n.cost > 0);
     o.attacks = adjacentFoes(state, h).map(f => f.uid);
     o.powers = heroPowers(state, h).map(p => Object.assign({ power: p }, powerStatus(state, h, p)));
     o.uses = usableObjects(state, h).map(x => x.id);
+    o.rest = h.hearts < h.maxHearts;
   }
   o.cards = state.cards.filter(c => !c.used).map(c => c.id);
   return o;
@@ -454,17 +472,19 @@ export function apply(state, a) {
     const want = q.answer[q.progress || 0];
     if (want[0] === a.x && want[1] === a.y) {
       q.progress = (q.progress || 0) + 1;
+      q.misses = 0;
       ev.push({ e: 'questok', x: a.x, y: a.y, step: q.progress, of: q.answer.length });
       if (q.progress >= q.answer.length) {
         state.quest.done = true;
         state.phase = 'hero';
         if (sc.onQuestSolved) sc.onQuestSolved(state, ev);
-        if (state.phase === 'hero') startTurn(state, 0, ev);
+        if (state.phase === 'hero') startRound(state, ev);
         else state.pendingTurn = true;
       }
     } else {
       state.stats.questMisses++;
-      ev.push({ e: 'questmiss', x: a.x, y: a.y, hint: q.hint });
+      q.misses = (q.misses || 0) + 1;
+      ev.push({ e: 'questmiss', x: a.x, y: a.y, hint: q.hint, misses: q.misses, answer: q.misses >= 3 ? want : null });
     }
     return ev;
   }
@@ -478,7 +498,7 @@ export function apply(state, a) {
     sc.onChoice(state, c.id, a.option, ev);
     if (state.phase === 'choice') return ev; // chained choice
     if (checkWin(state, ev)) return ev;
-    if (state.pendingTurn) { state.pendingTurn = false; startTurn(state, 0, ev); }
+    if (state.pendingTurn) { state.pendingTurn = false; startRound(state, ev); }
     else if (state.endAfterChoice && state.phase === 'hero') { state.endAfterChoice = false; endTurn(state, ev); }
     return ev;
   }
@@ -486,91 +506,104 @@ export function apply(state, a) {
   if (state.phase !== 'hero') return ev;
   const h = activeHero(state);
 
-  switch (a.t) {
-    case 'move': {
-      if (h.acted) return ev;
-      const r = reachable(state, h, h.steps).get(key(a.x, a.y));
-      if (!r || r.cost === 0) return ev;
-      h.steps -= r.cost;
-      h.x = a.x; h.y = a.y; h.moved = true;
-      ev.push({ e: 'move', hero: h.slot, path: r.path });
-      revealAround(state, h, 1, ev);
-      if (sc.onEnter) sc.onEnter(state, h, ev);
-      break;
+  // free actions, any time on your turn (except mid-roll)
+  if (a.t === 'highfive') {
+    if (!canHighFive(state)) return ev;
+    state.highFived = state.round;
+    state.stats.highfives++;
+    ev.push({ e: 'highfive', hero: h.slot });
+    heal(state, 1, ev, 'highfive');
+    return ev;
+  }
+  if (a.t === 'card') {
+    const c = state.cards.find(x => x.id === a.id && !x.used);
+    if (!c || h.stage === 'roll') return ev;
+    c.used = true;
+    ev.push({ e: 'card', id: c.id });
+    playCard(state, h, c.id, ev);
+    checkWin(state, ev);
+    return ev;
+  }
+
+  if (h.stage === 'roll') {
+    if (a.t !== 'roll') return ev;
+    resolveRoll(state, h, ev);
+    h.acted = true;
+  } else {
+    switch (a.t) {
+      case 'move': {
+        if (h.acted || h.moved || h.stage !== 'move') return ev;
+        const r = reachable(state, h, h.steps).get(key(a.x, a.y));
+        if (!r || r.cost === 0) return ev;
+        h.steps -= r.cost;
+        h.x = a.x; h.y = a.y; h.moved = true; h.stage = 'action';
+        ev.push({ e: 'move', hero: h.slot, path: r.path });
+        revealAround(state, h, 1, ev);
+        if (sc.onEnter) sc.onEnter(state, h, ev);
+        break;
+      }
+      case 'stay': {
+        if (h.stage !== 'move') return ev;
+        h.stage = 'action';
+        ev.push({ e: 'stay', hero: h.slot });
+        return ev;
+      }
+      case 'attack': {
+        const f = state.foes.find(x => x.uid === a.uid && x.hp > 0);
+        if (!f || h.acted || dist(f.x, f.y, h.x, h.y) !== 1 || f.untargetable) return ev;
+        const el = ELEMENTS.includes(a.el) ? a.el : h.main;
+        const { n, m } = attackDice(state, h, el, f);
+        h.pending = { kind: 'attack', uid: f.uid, el, dice: n, m };
+        h.stage = 'roll';
+        ev.push({ e: 'aim', hero: h.slot, uid: f.uid, el, dice: n, m });
+        return ev;
+      }
+      case 'power': {
+        const st = powerStatus(state, h, a.power);
+        if (!st.ok || !heroPowers(state, h).includes(a.power)) return ev;
+        const r = usePower(state, h, a, ev);
+        if (!r) return ev;
+        state.stats.powers++;
+        if (r === 'roll') { h.stage = 'roll'; return ev; }
+        h.acted = true;
+        break;
+      }
+      case 'use': {
+        const o = usableObjects(state, h).find(x => x.id === a.id);
+        if (!o || h.acted) return ev;
+        ev.push({ e: 'use', hero: h.slot, id: o.id, type: o.type });
+        sc.onUse(state, h, o, ev);
+        if (!o.free) h.acted = true;
+        break;
+      }
+      case 'rest': {
+        if (h.acted) return ev;
+        state.stats.rests++;
+        ev.push({ e: 'rest', hero: h.slot });
+        heal(state, 2, ev, 'rest', h);
+        h.acted = true;
+        break;
+      }
+      case 'end': {
+        h.acted = true;
+        break;
+      }
+      default: return ev;
     }
-    case 'attack': {
-      const f = state.foes.find(x => x.uid === a.uid && x.hp > 0);
-      if (!f || h.acted || dist(f.x, f.y, h.x, h.y) !== 1) return ev;
-      heroAttack(state, h, f, h.attack, ev, 'attack');
-      h.acted = true;
-      break;
-    }
-    case 'power': {
-      const st = powerStatus(state, h, a.power);
-      if (!st.ok || !heroPowers(state, h).includes(a.power)) return ev;
-      if (!usePower(state, h, a, ev)) return ev;
-      h.acted = true;
-      break;
-    }
-    case 'use': {
-      const o = usableObjects(state, h).find(x => x.id === a.id);
-      if (!o || h.acted) return ev;
-      ev.push({ e: 'use', hero: h.slot, id: o.id, type: o.type });
-      sc.onUse(state, h, o, ev);
-      if (!o.free) h.acted = true;
-      break;
-    }
-    case 'huddle': {
-      if (h.acted) return ev;
-      heal(state, 2, ev, 'huddle');
-      if (h.id === 'morag' && !h.runeCharged) { h.runeCharged = true; ev.push({ e: 'recharge', hero: h.slot, why: 'rest' }); }
-      ev.push({ e: 'huddle', hero: h.slot });
-      h.acted = true;
-      break;
-    }
-    case 'highfive': {
-      if (!canHighFive(state)) return ev;
-      state.highFived = state.round;
-      state.stats.highfives++;
-      ev.push({ e: 'highfive', hero: h.slot });
-      heal(state, 1, ev, 'highfive');
-      return ev;
-    }
-    case 'card': {
-      const c = state.cards.find(x => x.id === a.id && !x.used);
-      if (!c) return ev;
-      c.used = true;
-      ev.push({ e: 'card', id: c.id });
-      playCard(state, h, c.id, ev);
-      checkWin(state, ev);
-      return ev;
-    }
-    case 'teamup': {
-      const st = teamUpStatus(state);
-      if (!st.ok) return ev;
-      if (!doTeamUp(state, st.t, a, ev)) return ev;
-      state.teamCd = TEAM_COOLDOWN + 1; // +1 because the round end ticks it once
-      state.stats.teamups++;
-      if (checkWin(state, ev)) return ev;
-      state.heroes[0].acted = true; state.heroes[1].acted = true;
-      roundEnd(state, ev);
-      return ev;
-    }
-    case 'end': {
-      h.acted = true;
-      break;
-    }
-    default: return ev;
   }
   if (checkWin(state, ev)) return ev;
   if (state.phase === 'choice') {
-    // a scenario asked a question mid-turn; finish the turn after the answer if the hero acted
     if (h.acted) state.endAfterChoice = true;
     return ev;
   }
   if (h.acted) endTurn(state, ev);
+  else if (h.moved && h.stage === 'action' && !hasAnyAction(state, h)) {
+    // nothing to do after moving: the turn ends on its own so nobody gets stuck
+  }
   return ev;
 }
+
+function hasAnyAction(state, h) { const o = options(state); return o.attacks.length || o.uses.length || o.powers.some(p => p.ok) || o.rest; }
 
 // After a mid-turn choice resolves, the UI calls this to continue.
 export function continueAfterChoice(state) {
@@ -598,16 +631,37 @@ export function wakeUncovered(state, ev) {
   if (sc.onReveal) sc.onReveal(state, ev);
 }
 
-function heroAttack(state, h, f, base, ev, src) {
-  const card = drawLuck(state);
+function resolveRoll(state, h, ev) {
+  const p = h.pending; h.pending = null;
+  const sc = scenarioOf(state);
+  const faces = rollDice(state, p.dice);
+  const stars = faces.reduce((s, x) => s + x, 0);
   state.stats.attacks++;
-  if (card === 'x2') state.stats.sparks++;
-  if (card === 'miss') state.stats.whoops++;
-  const dmg = luckDamage(base, card);
-  ev.push({ e: 'attack', hero: h.slot, uid: f.uid, card, dmg, src });
-  if (dmg > 0) damageFoe(state, f, dmg, ev, src);
-  else ev.push({ e: 'whoops', uid: f.uid });
-  return dmg;
+  state.stats.stars += stars;
+  if (!stars) state.stats.misses++;
+  if (p.m > 0) state.stats.strong++;
+  if (p.m < 0) state.stats.weak++;
+  if (p.kind === 'attack' || p.kind === 'caber') {
+    const f = state.foes.find(x => x.uid === p.uid && x.hp > 0);
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, stars, m: p.m, uid: p.uid });
+    if (f && stars > 0) damageFoe(state, f, stars, ev, p.kind);
+    else if (f) ev.push({ e: 'whoops', uid: f.uid });
+    if (p.kind === 'caber' && f && f.hp > 0 && !f.heavy) knockback(state, f, h.x, h.y, 2 + h.powerUp, ev);
+  }
+  if (p.kind === 'firepuff') {
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: 'fire', faces, stars, m: 0 });
+    ev.push({ e: 'firepuff', hero: h.slot, dir: p.dir, tiles: p.tiles });
+    for (const [x, y] of p.tiles) {
+      if (state.fog[key(x, y)]) { state.fog[key(x, y)] = false; ev.push({ e: 'unfog', x, y }); }
+      const f = foeAt(state, x, y);
+      if (f && !f.untargetable) {
+        const m = matchup('fire', f.el);
+        damageFoe(state, f, Math.max(0, stars + m), ev, 'fire');
+      }
+    }
+    wakeUncovered(state, ev);
+    if (sc.onFire) sc.onFire(state, h, p.tiles, ev);
+  }
 }
 
 function usePower(state, h, a, ev) {
@@ -616,36 +670,35 @@ function usePower(state, h, a, ev) {
     case 'firepuff': {
       if (!ORTHO.includes(a.dir)) return false;
       const em = EMBER[state.ember];
-      const len = em.puffLen + h.powerUp;
-      const tiles = lineTiles(state, h.x, h.y, a.dir, len);
-      ev.push({ e: 'firepuff', hero: h.slot, dir: a.dir, tiles });
-      for (const [x, y] of tiles) {
-        if (state.fog[key(x, y)]) { state.fog[key(x, y)] = false; ev.push({ e: 'unfog', x, y }); }
-        const f = foeAt(state, x, y);
-        if (f && !f.untargetable) damageFoe(state, f, em.puffDmg, ev, 'fire');
-      }
-      wakeUncovered(state, ev);
-      if (sc.onFire) sc.onFire(state, h, tiles, ev);
-      h.cd.firepuff = POWERS.firepuff.cooldown;
+      const tiles = lineTiles(state, h.x, h.y, a.dir, em.puffLen + h.powerUp);
+      const dice = Math.max(1, h.elements.fire - 2 + em.puffDice + h.bonusDice);
+      h.pending = { kind: 'firepuff', dir: a.dir, tiles, dice, el: 'fire', m: 0 };
+      h.cd.firepuff = POWERS.firepuff.cooldown + 1;
+      ev.push({ e: 'aim', hero: h.slot, kind: 'firepuff', dir: a.dir, tiles, el: 'fire', dice, m: 0 });
+      return 'roll';
+    }
+    case 'caber': {
+      const f = state.foes.find(x => x.uid === a.uid && x.hp > 0);
+      if (!f || dist(f.x, f.y, h.x, h.y) !== 1) return false;
+      const { n, m } = attackDice(state, h, 'earth', f, 2 + h.powerUp);
+      h.pending = { kind: 'caber', uid: f.uid, el: 'earth', dice: n, m };
+      h.cd.caber = POWERS.caber.cooldown + 1;
+      ev.push({ e: 'aim', hero: h.slot, kind: 'caber', uid: f.uid, el: 'earth', dice: n, m });
+      return 'roll';
+    }
+    case 'glide': {
+      if (a.x == null || !glideTiles(state, h).some(([x, y]) => x === a.x && y === a.y)) return false;
+      ev.push({ e: 'glide', hero: h.slot, from: [h.x, h.y], to: [a.x, a.y] });
+      h.x = a.x; h.y = a.y;
+      h.cd.glide = POWERS.glide.cooldown + 1;
+      revealAround(state, h, 1, ev);
+      if (sc.onEnter) sc.onEnter(state, h, ev);
       return true;
     }
-    case 'compass': {
-      if (!ORTHO.includes(a.dir)) return false;
-      const n = 2 + h.powerUp;
-      ev.push({ e: 'compass', hero: h.slot, dir: a.dir });
-      const [dx, dy] = DIRS[a.dir];
-      // move the hero further along the direction first so they don't block each other
-      const order = [...state.heroes].sort((p, q) => (q.x * dx + q.y * dy) - (p.x * dx + p.y * dy));
-      for (const hero of order) {
-        const path = [];
-        for (let i = 0; i < n; i++) {
-          const nx = hero.x + dx, ny = hero.y + dy;
-          if (!inBounds(nx, ny) || !canEnterTerrain(state, nx, ny, hero) || foeAt(state, nx, ny) || heroAt(state, nx, ny)) break;
-          hero.x = nx; hero.y = ny; path.push([nx, ny]);
-        }
-        if (path.length) { ev.push({ e: 'move', hero: hero.slot, path, slide: true }); revealAround(state, hero, 1, ev); if (sc.onEnter) sc.onEnter(state, hero, ev); }
-      }
-      h.cd.compass = POWERS.compass.cooldown;
+    case 'rune': {
+      ev.push({ e: 'rune', hero: h.slot });
+      heal(state, 3 + h.powerUp, ev, 'rune');
+      h.cd.rune = POWERS.rune.cooldown + 1;
       return true;
     }
     case 'mapread': {
@@ -658,21 +711,6 @@ function usePower(state, h, a, ev) {
       if (sc.onMapRead) sc.onMapRead(state, h, tiles, ev);
       return true;
     }
-    case 'caber': {
-      const f = state.foes.find(x => x.uid === a.uid && x.hp > 0);
-      if (!f || dist(f.x, f.y, h.x, h.y) !== 1) return false;
-      ev.push({ e: 'caber', hero: h.slot, uid: f.uid });
-      heroAttack(state, h, f, h.attack, ev, 'caber');
-      if (f.hp > 0 && !f.heavy) knockback(state, f, h.x, h.y, 2 + h.powerUp, ev);
-      h.cd.caber = POWERS.caber.cooldown;
-      return true;
-    }
-    case 'rune': {
-      ev.push({ e: 'rune', hero: h.slot });
-      heal(state, 3 + h.powerUp, ev, 'rune');
-      h.runeCharged = state.campaign.tokens.includes('stoneshard');
-      return true;
-    }
     case 'unicorn': {
       const target = state.heroes[a.who ?? h.slot];
       if (!target || a.x == null) return false;
@@ -681,91 +719,9 @@ function usePower(state, h, a, ev) {
       if (BLOCKING.has(t) || foeAt(state, a.x, a.y) || heroAt(state, a.x, a.y)) return false;
       ev.push({ e: 'unicorn', hero: target.slot, from: [target.x, target.y], to: [a.x, a.y] });
       target.x = a.x; target.y = a.y;
-      heal(state, 1, ev, 'unicorn');
+      heal(state, 1, ev, 'unicorn', target);
       h.unicornUsed = true;
       if (sc.onEnter) sc.onEnter(state, target, ev);
-      return true;
-    }
-  }
-  return false;
-}
-
-function doTeamUp(state, t, a, ev) {
-  const sc = scenarioOf(state);
-  const [a0, a1] = state.heroes;
-  const byId = id => state.heroes.find(h => h.id === id);
-  switch (t.id) {
-    case 'caber_flame': {
-      if (!ORTHO.includes(a.dir)) return false;
-      const ham = byId('hamish');
-      const tiles = lineTiles(state, ham.x, ham.y, a.dir, 5);
-      ev.push({ e: 'teamup', id: t.id, dir: a.dir, tiles, from: [ham.x, ham.y] });
-      for (const [x, y] of tiles) {
-        const f = foeAt(state, x, y);
-        if (f && !f.untargetable) { damageFoe(state, f, 3, ev, 'teamup'); if (f.hp > 0 && !f.heavy) knockback(state, f, ham.x, ham.y, 1, ev); }
-        if (state.fog[key(x, y)]) { state.fog[key(x, y)] = false; ev.push({ e: 'unfog', x, y }); }
-      }
-      if (sc.onFire) sc.onFire(state, byId('rory'), tiles, ev);
-      return true;
-    }
-    case 'star_path': {
-      if (a.x == null) return false;
-      const mor = byId('morag'), isl = byId('isla');
-      if (dist(mor.x, mor.y, a.x, a.y) > 6) return false;
-      if (!canEnterTerrain(state, a.x, a.y, mor) || foeAt(state, a.x, a.y) || state.fog[key(a.x, a.y)]) return false;
-      const occ = heroAt(state, a.x, a.y);
-      const tmp = [mor.x, mor.y];
-      mor.x = -9; mor.y = -9; isl.x = -9; isl.y = -9; // lift both
-      if (occ) { /* landing on yourself is fine: both lifted */ }
-      const land2 = freeSpotNear(state, a.x, a.y) && (() => {
-        for (const d of ORTHO) { const nx = a.x + DIRS[d][0], ny = a.y + DIRS[d][1]; if (inBounds(nx, ny) && canEnterTerrain(state, nx, ny, isl) && !foeAt(state, nx, ny)) return [nx, ny]; }
-        return null;
-      })();
-      if (!land2) { mor.x = tmp[0]; mor.y = tmp[1]; return false; }
-      mor.x = a.x; mor.y = a.y; isl.x = land2[0]; isl.y = land2[1];
-      ev.push({ e: 'teamup', id: t.id, to: [[mor.slot, a.x, a.y], [isl.slot, land2[0], land2[1]]] });
-      heal(state, 2, ev, 'teamup');
-      mor.runeCharged = true;
-      if (sc.onEnter) { sc.onEnter(state, mor, ev); sc.onEnter(state, isl, ev); }
-      return true;
-    }
-    case 'dragon_shield': {
-      ev.push({ e: 'teamup', id: t.id });
-      state.shield.dragon = true;
-      const hit = new Set();
-      for (const h of state.heroes) for (const f of adjacentFoes(state, h)) hit.add(f);
-      for (const f of hit) damageFoe(state, f, 1, ev, 'teamup');
-      pushMist(state, -1, ev, 'teamup');
-      return true;
-    }
-    case 'trailblazer': {
-      if (!ORTHO.includes(a.dir)) return false;
-      const ham = byId('hamish');
-      const [dx, dy] = DIRS[a.dir];
-      const tiles = [];
-      for (let i = 1; i <= 3; i++) {
-        const x = ham.x + dx * i, y = ham.y + dy * i;
-        if (!inBounds(x, y)) break;
-        tiles.push([x, y]);
-        const tt = terrainAt(state, x, y);
-        if (tt === 'wall' || tt === 'crag' || tt === 'tree') { state.tiles[key(x, y)] = 'cobble'; ev.push({ e: 'smash', x, y }); }
-        const f = foeAt(state, x, y);
-        if (f && !f.untargetable) damageFoe(state, f, 2, ev, 'teamup');
-        if (state.fog[key(x, y)]) { state.fog[key(x, y)] = false; ev.push({ e: 'unfog', x, y }); }
-      }
-      ev.push({ e: 'teamup', id: t.id, dir: a.dir, tiles });
-      if (sc.onSmash) sc.onSmash(state, tiles, ev);
-      // both charge up to 3 along the cleared line
-      const order = [...state.heroes].sort((p, q) => (q.x * dx + q.y * dy) - (p.x * dx + p.y * dy));
-      for (const hero of order) {
-        const path = [];
-        for (let i = 0; i < 3; i++) {
-          const nx = hero.x + dx, ny = hero.y + dy;
-          if (!inBounds(nx, ny) || !canEnterTerrain(state, nx, ny, hero) || foeAt(state, nx, ny) || heroAt(state, nx, ny)) break;
-          hero.x = nx; hero.y = ny; path.push([nx, ny]);
-        }
-        if (path.length) { ev.push({ e: 'move', hero: hero.slot, path, slide: true }); if (sc.onEnter) sc.onEnter(state, hero, ev); }
-      }
       return true;
     }
   }
@@ -784,8 +740,8 @@ function playCard(state, h, id, ev) {
       break;
     case 'selkie': heal(state, 2, ev, 'card'); for (const hero of state.heroes) hero.swims = true; break;
     case 'granite': state.shield.frozen = true; break;
-    case 'ailsa': heal(state, 4, ev, 'card'); pushMist(state, -1, ev, 'card'); break;
-    case 'stonewing': for (const hero of state.heroes) { hero.cd = {}; hero.runeCharged = true; } state.teamCd = 0; break;
+    case 'ailsa': heal(state, 3, ev, 'card'); pushMist(state, -1, ev, 'card'); break;
+    case 'stonewing': for (const hero of state.heroes) hero.cd = {}; break;
   }
 }
 

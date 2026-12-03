@@ -1,0 +1,66 @@
+// Character and foe cards (simplified "trading card" style) plus the element wheel.
+import { HEROES, FOES, POWERS, ELEMENTS, ELEMENT_INFO, weakTo } from '../engine/index.js';
+import { ICON, heroFace } from './icons.js';
+
+const pips = (n, color, max = 5) => Array.from({ length: max }, (_, i) => `<i class="pip ${i < n ? 'on' : ''}" style="${i < n ? `background:${color}` : ''}"></i>`).join('');
+
+export function elementRows(elements, main) {
+  return ELEMENTS.map(el => {
+    const info = ELEMENT_INFO[el];
+    return `<div class="el-row ${el === main ? 'main' : ''}"><span class="el-ico">${ICON['el_' + el]}</span><span class="el-name">${info.name}</span><span class="pips">${pips(elements[el] || 0, info.color)}</span></div>`;
+  }).join('');
+}
+
+// Full hero card. h may be a hero definition id or a live hero (hearts etc.).
+export function heroCardHTML(id, { name, cloak, live = null, compact = false } = {}) {
+  const d = HEROES[id];
+  const main = d.main, info = ELEMENT_INFO[main];
+  const hearts = live ? `${live.hearts}/${live.maxHearts}` : d.hearts;
+  const move = live ? live.move : d.move;
+  const p = POWERS[d.power];
+  const strong = ELEMENT_INFO[info.beats].name, weak = ELEMENT_INFO[weakTo(main)].name;
+  return `<div class="hcard ${compact ? 'compact' : ''}" style="--el:${info.color}">
+    <div class="hcard-top"><span class="hcard-face">${heroFace(cloak || d.cloaks[0])}</span>
+      <div class="hcard-title"><b>${name || d.names[0]}</b><small>${d.role}</small></div>
+      <span class="hcard-el" title="${info.name}">${ICON['el_' + main]}</span></div>
+    <div class="hcard-stats">
+      <span>${ICON.heart}<b>${hearts}</b><small>Hearts</small></span>
+      <span>${ICON.boot}<b>${move}</b><small>Move</small></span>
+      <span>${ICON.wind}<b>${d.speed}</b><small>Speed</small></span>
+    </div>
+    <div class="hcard-els">${elementRows(live ? live.elements : d.elements, main)}</div>
+    <div class="hcard-power"><span class="pico">${ICON[p.icon] || ICON.star}</span><div><b>${p.name}</b><small>${p.help}</small></div></div>
+    <div class="hcard-sw"><span class="good">Strong vs ${strong}</span><span class="bad">Weak vs ${weak}</span></div>
+    ${compact ? '' : `<p class="hcard-weak">${d.weakness}</p>`}
+  </div>`;
+}
+
+export function foeCardHTML(f) {
+  const d = FOES[f.type];
+  const info = ELEMENT_INFO[f.el];
+  const weak = ELEMENT_INFO[weakTo(f.el)].name;
+  return `<div class="fcard" style="--el:${info.color}">
+    <div class="hcard-top"><span class="hcard-el">${ICON['el_' + f.el]}</span><div class="hcard-title"><b>${d.name}</b><small>${info.name} creature${f.asleep ? ' · asleep' : ''}</small></div></div>
+    <div class="hcard-stats"><span>${ICON.heart}<b>${f.hp}/${f.maxHp}</b><small>Hearts</small></span><span>${ICON.die_star}<b>${f.dice}</b><small>Bump dice</small></span><span>${ICON.boot}<b>${f.move}</b><small>Move</small></span></div>
+    <p class="hcard-weak">Weak to <b>${weak}</b>! ${ELEMENT_INFO[weakTo(f.el)].why}</p>
+  </div>`;
+}
+
+// The element wheel: fire > ice > wind > earth > water > fire.
+export function elementWheelSVG() {
+  const order = ['fire', 'ice', 'wind', 'earth', 'water'];
+  const R = 70, c = 100;
+  const pos = order.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [c + R * Math.cos(a), c + R * Math.sin(a)]; });
+  let s = `<svg viewBox="0 0 200 200" class="el-wheel" aria-label="Element wheel"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34503a"/></marker></defs>`;
+  for (let i = 0; i < 5; i++) {
+    const [x1, y1] = pos[i], [x2, y2] = pos[(i + 1) % 5];
+    const k = 0.26;
+    s += `<line x1="${x1 + (x2 - x1) * k}" y1="${y1 + (y2 - y1) * k}" x2="${x2 - (x2 - x1) * k}" y2="${y2 - (y2 - y1) * k}" stroke="#34503a" stroke-width="2.5" marker-end="url(#arw)"/>`;
+  }
+  order.forEach((el, i) => {
+    const [x, y] = pos[i];
+    s += `<circle cx="${x}" cy="${y}" r="19" fill="#fff" stroke="${ELEMENT_INFO[el].color}" stroke-width="3"/><g transform="translate(${x - 13} ${y - 13}) scale(0.54)">${ICON['el_' + el].replace(/<\/?svg[^>]*>/g, '')}</g>`;
+  });
+  s += `<text x="100" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="#34503a">beats →</text></svg>`;
+  return s;
+}

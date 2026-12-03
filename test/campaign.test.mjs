@@ -16,7 +16,7 @@ test('either-order pairs: after S1 both Stirling and Loch Lomond are open', () =
 
 test('finishing a pair scenario first hands a helper token to the other', () => {
   const p = newProgress(); p.done[1] = 'full';
-  const res = applyOutcome(p, SCENARIOS[2], { outcome: { result: 'full' }, flags: {}, courage: 7, stickers: [], friendsMade: [] });
+  const res = applyOutcome(p, SCENARIOS[2], { outcome: { result: 'full', hearts: 12, maxHearts: 17 }, flags: {}, stickers: [], friendsMade: [] });
   assert.equal(res.token.id, 'riverpebble');
   assert.deepEqual(campaignFor(p, 3).tokens, ['riverpebble']);
   assert.equal(res.medal, 'gold');

@@ -41,6 +41,7 @@
       <p class="step-label" id="create-step">Player 1 · the young hero</p>
       <h2 id="create-title">Pick your hero!</h2>
       <div class="role-row" id="role-row"></div>
+      <div id="role-card"></div>
       <p class="blurb" id="role-blurb"></p>
       <h3>Pick a name</h3>
       <div class="name-row" id="name-row"></div>
@@ -79,7 +80,7 @@
   <!-- In-game HUD -->
   <section id="hud" class="hud" hidden>
     <header class="hud-top">
-      <div class="courage" id="courage" aria-label="Courage"></div>
+      <div class="order" id="order" aria-label="Turn order"></div>
       <div class="mist" id="mist" aria-label="Mist Clock"></div>
       <button class="icon-btn" id="btn-menu" aria-label="Menu"></button>
     </header>
@@ -87,6 +88,7 @@
     <div class="quest" id="quest" hidden><span class="compass-rose" aria-hidden="true"></span><span id="quest-text"></span></div>
     <div class="bubble" id="bubble" hidden><span id="bubble-text"></span></div>
     <footer class="hud-bottom" id="hud-bottom">
+      <div class="steps" id="steps"></div>
       <div class="turn-chip" id="turn-chip"></div>
       <div class="actions" id="actions"></div>
     </footer>
@@ -94,6 +96,17 @@
 
   <!-- Banner (turn change, twist) -->
   <div id="banner" class="banner" hidden><div class="banner-inner" id="banner-inner"></div></div>
+
+  <!-- Dice tray -->
+  <div id="dice" class="dice-tray" hidden><div class="dice-title" id="dice-title"></div><div class="dice-row" id="dice-row"></div><div class="dice-result" id="dice-result"></div></div>
+
+  <!-- Card viewer (hero / foe / how to play) -->
+  <section id="scr-card" class="screen dim">
+    <div class="sheet card-sheet">
+      <div id="card-body"></div>
+      <div class="sheet-actions"><button class="btn primary" id="btn-card-close">OK</button></div>
+    </div>
+  </section>
 
   <!-- Choice -->
   <section id="scr-choice" class="screen dim">
@@ -126,6 +139,7 @@
       <label class="toggle"><input type="checkbox" id="set-voice" checked> Narrator voice</label>
       <label class="toggle"><input type="checkbox" id="set-calm"> Calm mode (less shaking and flashing)</label>
       <div class="sheet-actions col">
+        <button class="btn" id="btn-menu-help">How to play</button>
         <button class="btn" id="btn-menu-restart">Restart this adventure</button>
         <button class="btn" id="btn-menu-title">Back to title</button>
         <button class="btn primary" id="btn-menu-close">Keep playing</button>

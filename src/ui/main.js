@@ -1,6 +1,8 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
-import { createGame, apply, clone, options, activeHero, partnerOf, teamUpStatus, canHighFive, goalOf, scenarioDef,
-  SCENARIOS, HEROES, POWERS, LUCK_LABEL, TEAMUPS, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist } from '../engine/index.js';
+import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, goalOf, scenarioDef,
+  SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist,
+  attackDice, bestElement, glideTiles, lineTiles, EMBER } from '../engine/index.js';
+import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
 import { BoardScene } from './scene.js';
 import { ICON, heroFace } from './icons.js';
 import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
@@ -11,7 +13,7 @@ import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, 
   ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS } from '../engine/index.js';
 import { mapSVG, driveVehicle, vehicleFor, DIR_LONG } from './livingmap.js';
 
-export const VERSION = '0.2.0 · Act 1 preview';
+export const VERSION = '0.3.0 · Board-game rules';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -25,6 +27,7 @@ const app = {
 };
 window.__dotm = app; // handy for debugging and automated checks
 window.__dotmAct = a => act(a);
+window.__dotmFast = k => { app.fast = k; if (app.scene) app.scene.timeScale = k; };
 
 // ---------------------------------------------------------------- screens
 function show(id) {
@@ -108,15 +111,15 @@ function renderCreate() {
   const roles = step === 0 ? ['rory', 'isla'] : ['hamish', 'morag'];
   $('role-row').innerHTML = roles.map(id => {
     const d = HEROES[id];
-    return `<button class="role ${pick.id === id ? 'sel' : ''}" data-role="${id}"><div class="face">${heroFace(d.cloaks[0])}</div><b>${d.names[0]}</b><small>${d.role}</small></button>`;
+    return `<button class="role ${pick.id === id ? 'sel' : ''}" data-role="${id}"><span class="face">${heroFace(d.cloaks[0])}</span><div><b>${d.names[0]}</b><small>${d.role}</small></div></button>`;
   }).join('');
   const d = HEROES[pick.id];
+  $('role-card').innerHTML = heroCardHTML(pick.id, { name: pick.name, cloak: pick.cloak });
   $('role-blurb').textContent = d.blurb;
   $('name-row').innerHTML = d.names.map(n => `<button class="chip ${pick.name === n ? 'sel' : ''}" data-name="${n}">${n}</button>`).join('');
   $('name-custom').value = d.names.includes(pick.name) ? '' : pick.name;
   $('cloak-row').innerHTML = d.cloaks.map(c => `<button class="swatch ${pick.cloak === c ? 'sel' : ''}" data-cloak="${c}" style="background:${c}" aria-label="cloak colour"></button>`).join('');
   $('btn-create-next').textContent = step === 0 ? 'Next' : 'Begin!';
-  // show the chosen hero on the board
   previewHeroes();
 }
 function previewHeroes() {
@@ -205,18 +208,16 @@ async function beginPlay() {
   await playEvents(app.state.introEvents || []);
   app.busy = false;
   afterEvents();
+  if (!app.save.settings.seenHelp) { app.save.settings.seenHelp = true; persist(); showCard(howToPlayHTML()); }
 }
 
 function persist() { writeSave(app.save); }
 
 // ---------------------------------------------------------------- HUD
+// The turn has clear board-game steps: 1 Tap your hero · 2 Move · 3 Action · 4 Roll.
 function renderHUD() {
   const st = app.state;
-  // courage
-  let hearts = '';
-  for (let i = 0; i < st.maxCourage; i++) hearts += ICON.heart.replace('<svg', `<svg class="${i < st.courage ? '' : 'lost'}"`);
-  $('courage').innerHTML = hearts;
-  // mist clock
+  renderOrder();
   const sc = scenarioDef(st);
   let pips = '<span class="label">Mist</span>';
   for (let i = 1; i <= 8; i++) {
@@ -224,60 +225,123 @@ function renderHUD() {
     pips += `<span class="${cls}"></span>`;
   }
   $('mist').innerHTML = pips;
-  // goals
   $('goals').innerHTML = goalOf(st).map(g => `<div class="goal ${g.done ? 'done' : ''} ${g.meter >= 0.6 || /scared/.test(g.text) ? 'alert' : ''}">${ICON[g.icon] || ''}<span>${g.text}</span>${g.meter != null ? `<span class="meter"><i style="width:${Math.round(g.meter * 100)}%"></i></span>` : ''}</div>`).join('');
-  // quest
   if (st.phase === 'quest') {
     $('quest').hidden = false;
-    $('quest-text').textContent = st.quest.prompts[st.quest.progress || 0];
+    $('quest-text').innerHTML = `<span class="quest-tag">MAP PUZZLE</span>${st.quest.prompts[st.quest.progress || 0]}`;
     $('quest').querySelector('.compass-rose').innerHTML = ICON.compass;
   } else $('quest').hidden = true;
   renderActions();
 }
 
+function heartsMini(h) { return `<span class="hh">${ICON.heart}${h.hearts}</span>`; }
+
+function renderOrder() {
+  const st = app.state;
+  const order = st.order || [0, 1];
+  const idx = order.indexOf(st.active);
+  const chips = order.map((slot, i) => {
+    const h = st.heroes[slot];
+    const cls = st.phase === 'hero' && slot === st.active ? 'now' : (st.phase === 'hero' && i < idx ? 'done' : '');
+    return `<button class="oc ${cls}" data-card="hero${slot}" aria-label="${h.name}">${heroFace(h.cloak)}${heartsMini(h)}</button>`;
+  });
+  chips.push(`<span class="oc ${st.phase !== 'hero' && st.phase !== 'quest' && st.phase !== 'choice' ? 'now' : ''}" aria-label="Mist creatures">${ICON.mist}</span>`);
+  $('order').innerHTML = chips.join('<span class="arrow">›</span>');
+}
+
+const STEP_NAMES = ['Tap hero', 'Move', 'Action', 'Roll'];
+function renderSteps(n) {
+  $('steps').innerHTML = n < 0 ? '' : STEP_NAMES.map((t, i) => `<span class="${i < n ? 'done' : i === n ? 'now' : ''}">${i + 1}. ${t}</span>`).join('');
+}
+
+function stepIndex(h) {
+  if (!app.selected) return 0;
+  if (h.stage === 'move') return 1;
+  if (h.stage === 'roll') return 3;
+  return 2;
+}
+
 function renderActions() {
   const st = app.state;
   const bar = $('actions'), chip = $('turn-chip');
+  app.scene.clearMarks();
   if (st.phase !== 'hero' || app.busy) {
-    bar.innerHTML = ''; chip.innerHTML = st.phase === 'quest' ? '<span>Map Quest! Tap the board.</span>' : '';
+    bar.innerHTML = '';
+    renderSteps(-1);
+    chip.innerHTML = st.phase === 'quest' ? '<span class="say">Map Puzzle! Nobody moves yet. The young hero taps the right square on the board.</span>' : '';
+    if (st.phase === 'quest' && !app.busy) {
+      const q = st.quest;
+      if ((q.progress || 0) === 0 && q.from) app.scene.markTiles([q.from], 'quest');
+      if (app.questAnswer) app.scene.markTiles([app.questAnswer], 'hint');
+    }
     return;
   }
   const h = activeHero(st), o = options(st);
-  chip.innerHTML = `<span class="dot" style="background:${h.cloak}"></span><span>${h.name}'s turn</span>` +
-    `<span class="steps">${h.acted ? '' : h.steps + ' step' + (h.steps === 1 ? '' : 's') + ' left'}</span>` +
-    `<button class="icon-btn" id="btn-hint" aria-label="Hint" style="margin-left:6px">${ICON.owl}</button>` +
-    (app.undo && !h.acted && h.moved ? `<button class="icon-btn" id="btn-undo" aria-label="Undo">${ICON.undo}</button>` : '');
+  const n = stepIndex(h);
+  renderSteps(n);
+  const mini = `<button class="mini" data-card="hero${h.slot}">${heroFace(h.cloak)}<span>${h.name}</span>${heartsMini(h)}<span class="elm">${ICON['el_' + h.main]}</span></button>`;
+  const tools = `<button class="icon-btn" id="btn-hint" aria-label="Hint">${ICON.owl}</button>` +
+    (app.undo && h.moved && h.stage === 'action' ? `<button class="icon-btn" id="btn-undo" aria-label="Undo move">${ICON.undo}</button>` : '');
   const btns = [];
-  for (const id of o.uses) {
-    const ob = st.objects.find(x => x.id === id);
-    btns.push(`<button class="act hot" data-use="${id}">${ICON[ob.type] || ICON.hand}<span>${ob.useLabel || 'Use'}</span></button>`);
+  let say = '';
+  if (n === 0) {
+    say = `${h.name}'s turn! Tap ${h.name} on the board to start.`;
+    btns.push(`<button class="act start" data-act="select">${heroFace(h.cloak)}<span>Start ${h.name}'s turn</span></button>`);
+    app.scene.markTiles([[h.x, h.y]], 'hint');
+  } else if (n === 1) {
+    say = o.attacks.length ? `Move up to ${h.steps} squares (tap a glowing circle), or tap the red foe to attack from here.` : `Move up to ${h.steps} squares: tap a glowing circle, or Stay here.`;
+    app.scene.markTiles(o.attacks.map(u => foeXY(u)), "attack");
+    app.scene.markTiles(o.moves.map(m => [m.x, m.y]), 'move');
+    btns.push(`<button class="act" data-act="stay">${ICON.check}<span>Stay here</span></button>`);
+  } else if (n === 2) {
+    if (app.mode === 'target') { say = 'Tap the foe to toss your caber at!'; app.scene.markTiles(o.attacks.map(u => foeXY(u)), 'target'); }
+    else if (app.mode === 'dir') { say = 'Tap an arrow to pick a direction!'; app.scene.markArrows(h.x, h.y, ['N', 'E', 'S', 'W'].filter(d => inBoard(h.x, h.y, d))); }
+    else if (app.mode === 'tile') { say = 'Tap a glowing square!'; app.scene.markTiles(app.tileChoices, 'target'); }
+    else {
+      say = o.attacks.length ? 'Pick one action. Tap a red foe to attack it!' : 'Pick one action, or tap Done.';
+      app.scene.markTiles(o.attacks.map(u => foeXY(u)), 'attack');
+    }
+    if (o.attacks.length) btns.push(`<button class="act hot" data-act="attack">${ICON.bonk}<span>Attack</span></button>`);
+    for (const id of o.uses) {
+      const ob = st.objects.find(x => x.id === id);
+      btns.push(`<button class="act hot" data-use="${id}">${ICON[ob.type] || ICON.hand}<span>${ob.useLabel || 'Use'}</span></button>`);
+    }
+    for (const p of o.powers) {
+      const def = POWERS[p.power];
+      btns.push(`<button class="act team ${app.armed === p.power ? 'armed' : ''}" data-power="${p.power}" ${p.ok ? '' : 'data-why="' + esc(p.why) + '" style="opacity:.45"'}>${ICON[def.icon] || ICON.star}<span>${def.name}</span></button>`);
+    }
+    if (o.rest) btns.push(`<button class="act" data-act="rest">${ICON.rest}<span>Rest +2♥</span></button>`);
+    btns.push(`<button class="act go" data-act="end">${ICON.check}<span>Done</span></button>`);
+  } else {
+    const p = h.pending;
+    const info = ELEMENT_INFO[p.el];
+    say = p.m > 0 ? `${info.name} is super strong here! Roll the dice!` : p.m < 0 ? `${info.name} is weak here... roll and hope!` : 'Roll the dragon dice! Every star is a hit.';
+    btns.push(`<button class="act roll" data-act="roll">${ICON.die_star}<span>Roll ${p.dice} ${info.name} dice!</span></button>`);
   }
-  if (o.cards.length) btns.push(`<button class="act team" data-act="cards">${ICON.card}<span>Dragon Card</span></button>`);
-  for (const p of o.powers) {
-    const def = POWERS[p.power];
-    btns.push(`<button class="act hot ${app.armed === p.power ? 'armed' : ''}" data-power="${p.power}" ${p.ok ? '' : 'data-why="' + esc(p.why) + '"'} ${p.ok ? '' : 'style="opacity:.45"'}>${ICON[def.icon] || ICON.star}<span>${def.name}</span></button>`);
+  if (n > 0 && n < 3) {
+    if (o.highfive) btns.unshift(`<button class="act" data-act="highfive">${ICON.hand}<span>High Five</span></button>`);
+    if (o.cards.length) btns.unshift(`<button class="act team" data-act="cards">${ICON.card}<span>Dragon Card</span></button>`);
   }
-  const tu = o.teamup;
-  if (tu.t) btns.push(`<button class="act team ${app.armed === 'teamup' ? 'armed' : ''}" data-act="teamup" ${tu.ok ? '' : 'data-why="' + esc(tu.why) + '" style="opacity:.45"'}>${ICON.star}<span>${tu.t.name}</span></button>`);
-  if (o.highfive || btns.length < 3) btns.push(`<button class="act" data-act="highfive" ${o.highfive ? '' : 'data-why="Stand next to your friend for a High Five!" style="opacity:.45"'}>${ICON.hand}<span>High Five</span></button>`);
-  btns.push(`<button class="act" data-act="huddle" ${h.acted ? 'disabled' : ''}>${ICON.hug}<span>Huddle +2</span></button>`);
-  btns.push(`<button class="act go" data-act="end">${ICON.check}<span>Done</span></button>`);
+  chip.innerHTML = mini + `<span class="say">${say}</span>` + tools;
   bar.innerHTML = btns.join('');
   bar.classList.toggle('many', btns.length > 5);
-  // board marks
-  app.scene.clearMarks();
-  if (!h.acted) {
-    if (app.mode === 'dir') app.scene.markArrows(h.x, h.y, ['N', 'E', 'S', 'W'].filter(d => inBoard(h.x, h.y, d)));
-    else if (app.mode === 'target') app.scene.markTiles(o.attacks.map(u => { const f = st.foes.find(x => x.uid === u); return [f.x, f.y]; }), 'target');
-    else if (app.mode === 'tile') app.scene.markTiles(app.tileChoices, 'target');
-    else {
-      app.scene.markTiles(o.moves.map(m => [m.x, m.y]), 'move');
-      app.scene.markTiles(o.attacks.map(u => { const f = st.foes.find(x => x.uid === u); return [f.x, f.y]; }), 'attack');
-    }
-  }
 }
+function foeXY(uid) { const f = app.state.foes.find(x => x.uid === uid); return [f.x, f.y]; }
 function inBoard(x, y, d) { const D = { N: [0, 1], S: [0, -1], E: [1, 0], W: [-1, 0] }[d]; const nx = x + D[0], ny = y + D[1]; return nx >= 0 && ny >= 0 && nx < COLS && ny < ROWS; }
 function esc(s) { return String(s || '').replace(/"/g, '&quot;'); }
+
+function showCard(html) {
+  $('card-body').innerHTML = html;
+  overlay('scr-card', true);
+}
+function howToPlayHTML() {
+  return `<h2>How to play</h2>
+  <p><b>Each round</b> the fastest hero goes first, then the other hero, then the Mist creatures. The Mist Clock goes up 1 every round. Finish the goal before it reaches 8!</p>
+  <p><b>On your turn:</b> 1. tap your hero · 2. move · 3. pick ONE action · 4. roll the dragon dice.</p>
+  <p><b>Attacking:</b> pick one of your 5 elements. You roll as many dice as its number. If your element beats the foe's element, roll 2 extra dice! If it is weak, roll 2 fewer. Every ★ is one heart off the foe.</p>
+  ${elementWheelSVG()}
+  <p class="tiny muted">Fire melts Ice · Ice freezes Wind · Wind blows away Earth · Earth soaks up Water · Water puts out Fire</p>`;
+}
 
 // ---------------------------------------------------------------- input
 function wireUI() {
@@ -289,11 +353,15 @@ function wireUI() {
   $('board').addEventListener('pointerup', onBoardTap);
   $('actions').addEventListener('click', onAction);
   $('turn-chip').addEventListener('click', e => {
-    if (e.target.closest('#btn-undo')) doUndo();
-    if (e.target.closest('#btn-hint')) doHint();
+    if (e.target.closest('#btn-undo')) return doUndo();
+    if (e.target.closest('#btn-hint')) return doHint();
+    const c = e.target.closest('[data-card]'); if (c) openCardFor(c.dataset.card);
   });
+  $('order').addEventListener('click', e => { const c = e.target.closest('[data-card]'); if (c) openCardFor(c.dataset.card); });
+  $('btn-card-close').onclick = () => { sfx.tap(); overlay('scr-card', false); };
   $('btn-menu').onclick = () => { sfx.tap(); overlay('scr-menu', true); };
   $('btn-menu-close').onclick = () => { sfx.tap(); overlay('scr-menu', false); };
+  $('btn-menu-help').onclick = () => { sfx.tap(); overlay('scr-menu', false); showCard(howToPlayHTML()); };
   $('btn-menu-restart').onclick = () => { overlay('scr-menu', false); if (app.state) { $('hud').hidden = true; startScenario(app.scenarioId); } };
   $('btn-menu-title').onclick = () => { overlay('scr-menu', false); $('hud').hidden = true; stopDrone(); stopVoice(); titleBoard(); show('scr-title'); updateTitle(); };
   for (const [id, k] of [['set-sound', 'sound'], ['set-voice', 'voice'], ['set-calm', 'calm']]) {
@@ -303,44 +371,111 @@ function wireUI() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopVoice(); });
 }
 
+function openCardFor(tag) {
+  sfx.tap();
+  const st = app.state;
+  if (tag.startsWith('hero')) { const h = st.heroes[+tag.slice(4)]; showCard(heroCardHTML(h.id, { name: h.name, cloak: h.cloak, live: h })); }
+}
+
+function selectHero() {
+  app.selected = true; sfx.good();
+  const h = activeHero(app.state);
+  app.scene.hop(app.scene.heroObjs[h.slot], 1, 0.4);
+  renderActions();
+  const o = options(app.state);
+  if (h.stage === 'move' && !o.moves.length) act({ t: 'stay' });
+}
+
 function onBoardTap(e) {
   unlockAudio();
   const st = app.state;
   if (!st || app.busy || $('hud').hidden) return;
-  const p = app.scene.pick(e.clientX, e.clientY);
-  if (!p) return;
-  if (st.phase === 'quest') return act({ t: 'quest', x: p.x, y: p.y });
+  const pk = app.scene.pick(e.clientX, e.clientY);
+  if (!pk) return;
+  if (st.phase === 'quest') { const g = pk.ground || pk; return act({ t: 'quest', x: g.x, y: g.y }); }
   if (st.phase !== 'hero') return;
+  // the finger may touch a tall character standing on the square behind; take whichever square makes sense right now
+  const cands = [pk.ground, ...pk.alts].filter(Boolean);
+  const p = cands.find(c => tapMeans(c) !== 'nothing') || cands[0];
+  boardTapAt(p);
+}
+
+function tapMeans(p) {
+  const st = app.state, h = activeHero(st);
+  const f = st.foes.find(x => x.hp > 0 && x.x === p.x && x.y === p.y);
+  const heroHere = st.heroes.find(x => x.x === p.x && x.y === p.y);
+  if (!app.selected) return heroHere === h ? 'select' : 'nothing';
+  const o = options(st);
+  if (app.mode === 'tile') return app.tileChoices.some(([x, y]) => x === p.x && y === p.y) ? 'tile' : 'nothing';
+  if (app.mode === 'target') return f && o.attacks.includes(f.uid) ? 'target' : 'nothing';
+  if (app.mode === 'dir') return dist(p.x, p.y, h.x, h.y) === 1 ? 'dir' : 'nothing';
+  if (f && o.attacks.includes(f.uid)) return 'attack';
+  if (h.stage === 'move' && o.moves.some(m => m.x === p.x && m.y === p.y)) return 'move';
+  if (st.objects.some(x => !x.gone && x.x === p.x && x.y === p.y && o.uses.includes(x.id))) return 'use';
+  return 'nothing';
+}
+
+function boardTapAt(p) {
+  const st = app.state;
   const h = activeHero(st);
-  // victory-dance easter egg handled elsewhere; here: normal play
+  const f = st.foes.find(x => x.hp > 0 && x.x === p.x && x.y === p.y);
+  const heroHere = st.heroes.find(x => x.x === p.x && x.y === p.y);
+  // step 1: tap your hero
+  if (!app.selected) {
+    if (heroHere === h) return selectHero();
+    if (f) return showCard(foeCardHTML(f));
+    if (heroHere) return toastHint(`It's ${h.name}'s turn! Tap ${h.name} to start.`);
+    return toastHint(`Tap ${h.name} (with the gold ring) to start the turn!`);
+  }
+  const o = options(st);
+  if (h.stage === 'roll') return toastHint('Tap the big Roll button!');
   if (app.mode === 'dir') {
     const d = dirFrom(h.x, h.y, p.x, p.y);
     if (!d) { cancelArm(); return; }
-    const a = app.armed === 'teamup' ? { t: 'teamup', dir: d } : { t: 'power', power: app.armed, dir: d };
-    cancelArm(true);
-    return act(a);
+    const pw = app.armed; cancelArm(true);
+    return act({ t: 'power', power: pw, dir: d });
   }
   if (app.mode === 'target') {
-    const f = st.foes.find(x => x.hp > 0 && x.x === p.x && x.y === p.y);
-    if (f) { const pw = app.armed; cancelArm(true); return act({ t: 'power', power: pw, uid: f.uid }); }
+    if (f && o.attacks.includes(f.uid)) { const pw = app.armed; cancelArm(true); return act({ t: 'power', power: pw, uid: f.uid }); }
     cancelArm(); return;
   }
   if (app.mode === 'tile') {
-    if (app.tileChoices.some(([x, y]) => x === p.x && y === p.y)) { const pw = app.armed; cancelArm(true); return act(pw === 'teamup' ? { t: 'teamup', x: p.x, y: p.y } : { t: 'power', power: pw, x: p.x, y: p.y, who: h.slot }); }
+    if (app.tileChoices.some(([x, y]) => x === p.x && y === p.y)) { const pw = app.armed; cancelArm(true); return act({ t: 'power', power: pw, x: p.x, y: p.y, who: h.slot }); }
     cancelArm(); return;
   }
-  const o = options(st);
-  const f = st.foes.find(x => x.hp > 0 && x.x === p.x && x.y === p.y);
-  if (f && o.attacks.includes(f.uid)) return act({ t: 'attack', uid: f.uid });
+  if (f && o.attacks.includes(f.uid)) return chooseElement(f);
+  if (h.stage === 'move' && o.moves.some(m => m.x === p.x && m.y === p.y)) return act({ t: 'move', x: p.x, y: p.y });
   const ob = st.objects.find(x => !x.gone && x.x === p.x && x.y === p.y && o.uses.includes(x.id));
   if (ob) return act({ t: 'use', id: ob.id });
+  if (f) return showCard(foeCardHTML(f));
+  if (heroHere) return openCardFor('hero' + heroHere.slot);
   const near = st.objects.find(x => !x.gone && x.use && x.x === p.x && x.y === p.y);
-  if (near && !o.moves.some(m => m.x === p.x && m.y === p.y)) { toastHint(h.acted ? 'You already did your action. Tap Done!' : `Walk next to it first, then tap ${near.useLabel || 'Use'}!`); return; }
-  if (o.moves.some(m => m.x === p.x && m.y === p.y)) return act({ t: 'move', x: p.x, y: p.y });
-  // gentle feedback
-  if (f) toastHint(h.acted ? 'You already did your action. Tap Done!' : 'Walk next to the Mistwalker first, then tap it!');
-  else if (p.x === h.x && p.y === h.y) toastHint(`That's you, ${h.name}! Tap a glowing circle to walk.`);
-  else if (!h.acted) toastHint('Too far! Tap one of the glowing circles.');
+  if (near) return toastHint(`Walk next to it first, then tap ${near.useLabel || 'Use'}!`);
+  if (h.stage === 'move') toastHint('Too far! Tap one of the glowing circles, or Stay here.');
+  else toastHint('You already moved. Pick an action, or tap Done.');
+}
+
+// attack: show the foe, pick an element, see how many dice you'd roll
+async function chooseElement(f) {
+  const st = app.state, h = activeHero(st);
+  const best = bestElement(st, h, f);
+  const opts = ELEMENTS.map(el => {
+    const { n, m } = attackDice(st, h, el, f);
+    const info = ELEMENT_INFO[el];
+    return { el, n, m, html: `<span class="eli">${ICON['el_' + el]}</span><b>${info.name}</b>${m > 0 ? '<span class="tag s">Super strong!</span>' : m < 0 ? '<span class="tag w">Weak</span>' : ''}<span class="eld">${n} 🎲</span>` };
+  }).sort((a, b) => (b.n + (b.m > 0 ? 0.5 : 0)) - (a.n + (a.m > 0 ? 0.5 : 0)));
+  $('choice-kicker').textContent = `${h.name} attacks!`;
+  $('choice-prompt').textContent = `Which element? ${FOES[f.type].name} is ${ELEMENT_INFO[f.el].name}.`;
+  $('scr-choice').querySelector('.sheet').classList.remove('kid');
+  $('choice-options').classList.add('compact');
+  $('choice-options').innerHTML = foeCardHTML(f) + opts.map(o => `<button class="opt el-opt ${o.el === best ? 'best' : ''}" data-opt="${o.el}">${o.html}</button>`).join('') + '<button class="opt ghost-opt" data-opt="__cancel"><b>Not now</b></button>';
+  overlay('scr-choice', true);
+  speak(`Which element? Look for super strong!`);
+  $('choice-options').onclick = e => {
+    const b = e.target.closest('[data-opt]'); if (!b) return;
+    sfx.good(); overlay('scr-choice', false); $('choice-options').classList.remove('compact');
+    if (b.dataset.opt !== '__cancel') act({ t: 'attack', uid: f.uid, el: b.dataset.opt });
+  };
 }
 
 function dirFrom(hx, hy, x, y) {
@@ -357,37 +492,36 @@ function onAction(e) {
   unlockAudio();
   const st = app.state, h = activeHero(st);
   if (b.dataset.why) { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); toastHint(b.dataset.why); sfx.nope(); return; }
+  if (b.dataset.use) return act({ t: 'use', id: b.dataset.use });
   if (b.dataset.power) {
     const pw = b.dataset.power, def = POWERS[pw];
     if (app.armed === pw) return cancelArm();
     if (def.needsDir) { app.mode = 'dir'; app.armed = pw; toastHint(`${def.help} Tap an arrow!`); sfx.tap(); return renderActions(); }
-    if (def.needsTarget) { app.mode = 'target'; app.armed = pw; toastHint('Tap a foe next to you!'); sfx.tap(); return renderActions(); }
+    if (def.needsTarget) {
+      const o = options(st);
+      if (o.attacks.length === 1) return act({ t: 'power', power: pw, uid: o.attacks[0] });
+      app.mode = 'target'; app.armed = pw; toastHint('Tap a foe next to you!'); sfx.tap(); return renderActions();
+    }
     if (def.needsTile) {
       app.mode = 'tile'; app.armed = pw;
-      app.tileChoices = [];
-      for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) if (dist(h.x, h.y, x, y) <= 5 && dist(h.x, h.y, x, y) > 0) app.tileChoices.push([x, y]);
-      toastHint('Tap where Sorcha should gallop to!'); return renderActions();
+      if (pw === 'glide') app.tileChoices = glideTiles(st, h);
+      else { app.tileChoices = []; for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) if (dist(h.x, h.y, x, y) <= 5 && dist(h.x, h.y, x, y) > 0) app.tileChoices.push([x, y]); }
+      toastHint(pw === 'glide' ? 'Tap where to glide!' : 'Tap where Sorcha should gallop to!'); sfx.tap(); return renderActions();
     }
     return act({ t: 'power', power: pw });
   }
   const a = b.dataset.act;
-  if (a === 'teamup') {
-    const tu = teamUpStatus(st);
-    if (app.armed === 'teamup') return cancelArm();
-    if (tu.t.needsDir) { app.mode = 'dir'; app.armed = 'teamup'; toastHint(`${tu.t.help} Tap an arrow!`); sfx.tap(); return renderActions(); }
-    if (tu.t.needsTile) {
-      app.mode = 'tile'; app.armed = 'teamup';
-      const mor = st.heroes.find(x => x.id === 'morag');
-      app.tileChoices = [];
-      for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) if (dist(mor.x, mor.y, x, y) <= 6 && dist(mor.x, mor.y, x, y) > 1) app.tileChoices.push([x, y]);
-      toastHint('Tap where to leap together!'); return renderActions();
-    }
-    return act({ t: 'teamup' });
+  if (a === 'select') return selectHero();
+  if (a === 'stay') return act({ t: 'stay' });
+  if (a === 'attack') {
+    const o = options(st);
+    if (o.attacks.length === 1) return chooseElement(st.foes.find(f => f.uid === o.attacks[0]));
+    return toastHint('Tap the foe with the red ring!');
   }
-  if (b.dataset.use) return act({ t: 'use', id: b.dataset.use });
+  if (a === 'roll') return act({ t: 'roll' });
   if (a === 'cards') return openCards();
   if (a === 'highfive') return act({ t: 'highfive' });
-  if (a === 'huddle') return act({ t: 'huddle' });
+  if (a === 'rest') return act({ t: 'rest' });
   if (a === 'end') return act({ t: 'end' });
 }
 
@@ -402,18 +536,20 @@ function doUndo() {
 
 function doHint() {
   const st = app.state;
-  const a = chooseAction(clone(st), { bot: { s: 99 }, mistake: 0 });
   sfx.tap();
-  if (!a) return;
   const h = activeHero(st);
+  if (!app.selected) return toastHint(`Hoo! Tap ${h.name} to start the turn.`);
+  const a = chooseAction(clone(st), { bot: { s: 99 }, mistake: 0 });
+  if (!a) return;
   const msgs = {
     move: () => { app.scene.clearMarks(); app.scene.markTiles([[a.x, a.y]], 'hint'); return `Hoo hoo! Try walking to ${coordName(a.x, a.y)}.`; },
-    attack: () => 'Hoo! Bonk that foe next to you!',
+    stay: () => 'Hoo! Stay where you are this time.',
+    attack: () => `Hoo! Attack with ${ELEMENT_INFO[a.el].name}!`,
     power: () => `Hoo! Try ${POWERS[a.power].name}${a.dir ? ' to the ' + DIR_WORDS[a.dir] : ''}!`,
-    teamup: () => `Hoo hoo! Team-Up time! ${teamUpStatus(st).t.name}!`,
-    huddle: () => 'Hoo... maybe Huddle to get Courage back.',
+    rest: () => 'Hoo... Rest to get 2 hearts back.',
     highfive: () => 'Hoo! High Five your friend!',
     use: () => { const ob = st.objects.find(x => x.id === a.id); return `Hoo! Tap ${ob?.useLabel || 'Use'}!`; },
+    roll: () => 'Hoo! Roll the dice!',
     end: () => `Hoo. Nothing more to do, ${h.name}. Tap Done!`,
     card: () => `Hoo! Play a Dragon Card: ${DRAGON_CARDS[a.id]?.name || ''}!`,
   };
@@ -426,8 +562,8 @@ async function act(a) {
   if (app.busy) return;
   const h = st.phase === 'hero' ? activeHero(st) : null;
   // snapshot for undo at the start of a hero's turn (before their first move)
-  if (a.t === 'move' && h && !h.moved) app.undo = clone(st);
-  if (a.t !== 'move') app.undo = (a.t === 'highfive') ? app.undo : null;
+  if (a.t === 'move' && h && !h.moved) app.undo = Object.assign(clone(st), {});
+  else if (a.t !== 'highfive' && a.t !== 'card') app.undo = null;
   const ev = apply(st, a);
   if (!ev.length) { sfx.nope(); return; }
   app.busy = true; app.mode = null; app.armed = null;
@@ -443,12 +579,8 @@ function afterEvents() {
   renderHUD();
   if (st.phase === 'choice') return showChoice();
   if (st.phase === 'over') return showOutcome();
-  if (st.phase === 'quest') {
-    app.scene.clearMarks();
-    const q = st.quest;
-    if (q.progress === 0 && q.from) app.scene.markTiles([q.from], 'quest');
-    speak(q.prompts[q.progress || 0]);
-  }
+  if (st.phase === 'quest') speak(st.quest.prompts[st.quest.progress || 0]);
+  else app.questAnswer = null;
 }
 
 function showChoice() {
@@ -475,12 +607,13 @@ async function playEvents(evs) {
         await bubble(e.text, e.who !== 'narrator');
         break;
       }
+      case 'round': break;
       case 'turn': {
         const h = st.heroes[e.hero];
-        app.undo = null;
-        if (e.hero === 0 && e.round > 1) await banner(`Round ${e.round}`, `${h.name} goes first`, h.cloak, 900);
-        else if (e.hero === 1) await banner(`${h.name}'s turn!`, 'Pass the phone if you need to', h.cloak, 900);
-        else await banner(`${h.name}'s turn!`, 'Walk, then do one thing', h.cloak, 900);
+        app.undo = null; app.selected = false;
+        renderOrder();
+        if (e.first) await banner(`Round ${e.round}`, `${h.name} is fastest, so ${h.name} goes first!`, h.cloak, 1100);
+        else await banner(`${h.name}'s turn!`, e.hero === 1 ? 'Grown-up, it\'s you! Tap your hero.' : 'Young hero, it\'s you! Tap your hero.', h.cloak, 1000);
         sfx.turn();
         break;
       }
@@ -499,14 +632,21 @@ async function playEvents(evs) {
         confetti(30);
         break;
       }
-      case 'attack': {
-        const o = sc.heroObjs[e.hero];
-        const f = st.foes.find(x => x.uid === e.uid) || { x: 0, y: 0 };
-        await luckCard(e.card);
-        const fo = sc.foeObjs.get(e.uid);
-        await sc.lunge(o, fo ? Math.round(fo.position.x + 3) : f.x, fo ? Math.round(-fo.position.z + 4) : f.y);
+      case 'aim': break;
+      case 'stay': break;
+      case 'roll': {
+        const h = st.heroes[e.hero];
+        const f = e.uid != null ? st.foes.find(x => x.uid === e.uid) : null;
+        const fo = e.uid != null ? sc.foeObjs.get(e.uid) : null;
+        const what = e.kind === 'firepuff' ? 'Fire Puff' : e.kind === 'caber' ? 'Caber Toss' : `${ELEMENT_INFO[e.el].name} attack`;
+        const tag = e.m > 0 ? ' <span class="strong">Super strong!</span>' : e.m < 0 ? ' <span class="weak">Weak...</span>' : '';
+        await rollTray(`${h.name}'s ${what}: ${e.faces.length} dice`, e.faces, e.stars ? `${e.stars} star${e.stars > 1 ? 's' : ''}! ${e.kind === 'firepuff' ? 'Every foe in the line is hit.' : `${e.stars} heart${e.stars > 1 ? 's' : ''} off!`}${tag}` : `No stars. Missed!${tag}`);
+        if (fo) await sc.lunge(sc.heroObjs[e.hero], Math.round(fo.position.x + (COLS - 1) / 2), Math.round(-fo.position.z + (ROWS - 1) / 2));
+        else if (f) await sc.lunge(sc.heroObjs[e.hero], f.x, f.y);
         break;
       }
+      case 'glide': { sfx.travel(); await sc.arc(sc.heroObjs[e.hero], e.to[0], e.to[1], 2.4, 0.8); break; }
+      case 'rest': await bubble(`${st.heroes[e.hero].name} rests. +2 hearts`, false, 800); break;
       case 'foehit': {
         const fo = sc.foeObjs.get(e.uid);
         sfx.hit();
@@ -536,25 +676,24 @@ async function playEvents(evs) {
       case 'rune': case 'unicorn': sfx.heal(); break;
       case 'heal': {
         sfx.heal();
-        for (const h of st.heroes) sc.floatText(h.x, h.y, '+' + e.amount, '#e2506b', 1.3);
-        renderCourage(); await sc.wait(0.35);
+        const h = st.heroes[e.hero];
+        sc.floatText(h.x, h.y, '+' + e.amount + ' ♥', '#e2506b', 1.3);
+        renderOrder(); await sc.wait(0.3);
         break;
       }
-      case 'huddle': await bubble('Group hug! +2 Courage', false, 700); break;
       case 'highfive': {
         sfx.highfive(); confetti(18);
         for (const o of sc.heroObjs) sc.hop(o, 1, 0.35);
-        await bubble('High Five! +1 Courage', false, 700);
+        await bubble('High Five! +1 heart each', false, 700);
         break;
       }
-      case 'teamup': {
-        sfx.teamup(); sc.shakeCam(0.3); confetti(40);
-        await banner((Object.values(TEAMUPS).find(t => t.id === e.id) || {}).name || 'Team-Up!', 'Stronger Together!', '#e8b64a', 900);
-        if (e.tiles) { const ham = st.heroes.find(h => h.id === 'hamish'); await sc.fireLine(e.from ? e.from[0] : ham.x, e.from ? e.from[1] : ham.y, e.tiles, '#ff6a2a'); }
-        if (e.to) for (const [slot, x, y] of e.to) await sc.arc(sc.heroObjs[slot], x, y, 2.2, 0.6);
+      case 'foephase': {
+        app.scene.clearMarks(); $('actions').innerHTML = ''; renderSteps(-1);
+        $('turn-chip').innerHTML = '<span class="say">The Mist creatures\' turn: they move and roll to bump you...</span>';
+        $('order').querySelectorAll('.oc').forEach((c, i, all) => c.classList.toggle('now', i === all.length - 1));
+        if (st.foes.some(f => f.hp > 0 && !f.asleep && !f.lurk)) await banner('Mist creatures\' turn', 'They move, then roll to bump', '#8d96a0', 800);
         break;
       }
-      case 'foephase': app.scene.clearMarks(); $('actions').innerHTML = ''; $('turn-chip').innerHTML = '<span>The Mist creatures move...</span>'; await sc.wait(0.2); break;
       case 'foemove': {
         const fo = sc.foeObjs.get(e.uid);
         if (fo) await sc.walk(fo, e.path, 0.22);
@@ -562,25 +701,34 @@ async function playEvents(evs) {
       }
       case 'foeattack': {
         const fo = sc.foeObjs.get(e.uid), h = st.heroes[e.hero];
+        const f = st.foes.find(x => x.uid === e.uid);
+        const name = f ? FOES[f.type].name : 'A foe';
         if (fo) { sfx.groan(); await sc.lunge(fo, h.x, h.y); }
+        let res = e.stars ? `${e.stars} star${e.stars > 1 ? 's' : ''}` : 'No stars! Missed!';
+        if (e.shield) res += `. ${h.name}'s shield blocks ${e.shield}!`;
+        if (e.m > 0) res += ` (${ELEMENT_INFO[e.el].name} is strong vs ${h.name})`;
+        if (e.m < 0) res += ` (${h.name} resists ${ELEMENT_INFO[e.el].name})`;
+        await rollTray(`${name} bumps ${h.name}: ${e.faces.length} dice`, e.faces, res, true);
         break;
       }
       case 'hurt': {
         sfx.hurt(); sc.shakeCam(0.12);
         const h = st.heroes[e.hero];
         sc.floatText(h.x, h.y, '-' + e.amount + ' ♥', '#e2506b');
+        const chip = $('order').querySelector(`[data-card="hero${e.hero}"] .hh`);
+        if (chip) chip.innerHTML = ICON.heart + e.hearts;
         await sc.squash(sc.heroObjs[e.hero]);
-        renderCourage(Math.max(0, e.courage));
         break;
       }
       case 'block': {
+        if (e.by === 'miss') break;
         sfx.block();
         const h = st.heroes[e.hero];
-        sc.floatText(h.x, h.y, e.by === 'shieldwall' ? 'BLOCKED!' : 'SHIELD!', '#5d8159');
+        sc.floatText(h.x, h.y, e.by === 'shield' ? 'SHIELD!' : 'BLOCKED!', '#5d8159');
         await sc.wait(0.3);
         break;
       }
-      case 'tired': { await banner('Too tired!', 'Huddle up... the Mist creeps closer', '#8d96a0', 1300); renderCourage(e.courage); break; }
+      case 'tired': { const h = st.heroes[e.hero]; await banner(`${h.name} is too tired!`, `Back up with ${e.hearts} hearts. The Mist creeps closer...`, '#8d96a0', 1400); renderOrder(); break; }
       case 'mist': {
         if (e.to > e.from) sfx.mist();
         renderMist(e.to); sc.setMistLevel(e.to);
@@ -629,7 +777,8 @@ async function playEvents(evs) {
         sfx.nope();
         $('quest').classList.remove('wiggle'); void $('quest').offsetWidth; $('quest').classList.add('wiggle');
         app.scene.floatText(e.x, e.y, '?', '#8a6bb8', 0.8);
-        toastHint(e.hint);
+        if (e.answer) { app.questAnswer = e.answer; toastHint('Here it is, glowing gold. Tap it!'); }
+        else toastHint(e.hint);
         break;
       }
       case 'chose': break;
@@ -736,11 +885,6 @@ function revealAt(x, y) {
   for (const ob of st.objects) if (!ob.gone && !ob.hidden && !ob.hiddenUntil && ob.x === x && ob.y === y) { const o = sc.objObjs.get(ob.id); if (o) o.visible = true; }
 }
 
-function renderCourage(n) {
-  const st = app.state; const c = n ?? st.courage;
-  const svgs = $('courage').querySelectorAll('svg');
-  svgs.forEach((s, i) => { s.classList.toggle('lost', i >= c); });
-}
 function renderMist(n) {
   $('mist').querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i < n));
 }
@@ -753,7 +897,7 @@ function bubble(text, foe = false, ms = null) {
     b.classList.toggle('foe', foe);
     b.hidden = false; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
     const p = speak(text);
-    const wait = ms ?? Math.min(4200, 900 + text.length * 38);
+    const wait = (ms ?? Math.min(4200, 900 + text.length * 38)) * (app.fast ?? 1);
     let done = false;
     const fin = () => { if (done) return; done = true; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, 1600); res(); };
     setTimeout(fin, wait);
@@ -772,15 +916,30 @@ function banner(title, sub, color, ms = 1000, cls = '') {
     let done = false;
     const fin = () => { if (done) return; done = true; b.hidden = true; app.bannerDone = null; res(); };
     app.bannerDone = fin;
-    setTimeout(fin, ms);
+    setTimeout(fin, ms * (app.fast ?? 1));
   });
 }
 
-async function luckCard(card) {
-  const label = LUCK_LABEL[card];
-  if (card === 'x2') { sfx.spark(); confetti(25); }
-  if (card === 'miss') sfx.whoops();
-  await bubble(card === 'x2' ? 'DRAGON SPARK! Double damage!' : card === 'miss' ? 'Whoops! A miss!' : `Luck card: ${label}`, false, card === 'x2' || card === 'miss' ? 900 : 500);
+// dice tray: spin, then land on stars and blanks
+async function rollTray(title, faces, result, small = false) {
+  const tray = $('dice');
+  $('dice-title').textContent = title;
+  $('dice-result').innerHTML = '';
+  $('dice-row').innerHTML = faces.map(() => `<span class="die spin">${ICON.die_blank}</span>`).join('');
+  tray.hidden = false; tray.style.transform = `translate(-50%, -50%) scale(${small ? 0.85 : 1})`;
+  sfx.tap();
+  await app.scene.wait(small ? 0.45 : 0.7);
+  const dice = $('dice-row').children;
+  for (let i = 0; i < faces.length; i++) {
+    dice[i].classList.remove('spin');
+    dice[i].innerHTML = faces[i] ? ICON.die_star : ICON.die_blank;
+    if (faces[i]) { dice[i].classList.add('star'); sfx.good(); } else sfx.tap();
+    await app.scene.wait(small ? 0.08 : 0.14);
+  }
+  $('dice-result').innerHTML = result;
+  if (!small) speak($('dice-result').textContent);
+  await app.scene.wait(small ? 0.9 : 1.4);
+  tray.hidden = true;
 }
 
 function flash() {

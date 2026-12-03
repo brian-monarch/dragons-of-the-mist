@@ -67,13 +67,16 @@ export function mapSVG(progress, { highlight = null } = {}) {
   // compass
   s += `<g transform="translate(300 50)"><circle r="20" fill="#fffaf0" stroke="#34503a" stroke-width="2"/><path d="M0 -16l5 14h-10z" fill="#e2506b"/><path d="M0 16l-5-14h10z" fill="#8fb08a"/><text y="-23" text-anchor="middle" class="lm-n">N</text></g>`;
   // places
-  for (let id = 1; id <= 12; id++) {
+  // draw locked places first and the places you can go to last, so an open place is always on top for a finger
+  const rank = id => done[id] ? 1 : open.includes(id) ? 2 : 0;
+  const ids = Array.from({ length: 12 }, (_, i) => i + 1).sort((a, b) => rank(a) - rank(b));
+  for (const id of ids) {
     const [x, y] = placeXY(id);
     const state = done[id] ? 'done' : open.includes(id) ? 'open' : 'locked';
     const medal = progress.medals?.[id];
     const fill = state === 'done' ? (medal === 'gold' ? '#e8b64a' : medal === 'silver' ? '#cfd6dc' : '#d9a066') : state === 'open' ? '#fffaf0' : '#b8c0ba';
     s += `<g class="lm-place ${state}" data-place="${id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`;
-    s += `<circle r="17" fill="transparent"/>`; // big tap target
+    if (state !== 'locked') s += `<circle r="17" fill="transparent"/>`; // big tap target
     if (state === 'open') s += `<circle r="15" class="lm-pulse"/>`;
     s += `<circle r="10" fill="${fill}" stroke="#34503a" stroke-width="2"/><text y="4" text-anchor="middle" class="lm-num">${id}</text>`;
     if (state !== 'locked') s += `<text y="${labelDy(id)}" x="${labelDx(id)}" text-anchor="${labelAnchor(id)}" class="lm-label">${PLACES[id].name}</text>`;

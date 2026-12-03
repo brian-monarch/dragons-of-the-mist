@@ -36,6 +36,17 @@ export const ICON = {
   whistle: s('<rect x="6" y="18" width="26" height="14" rx="7" fill="#e8b64a" stroke="#c48d1d" stroke-width="2.5"/><circle cx="32" cy="25" r="9" fill="#e8b64a" stroke="#c48d1d" stroke-width="2.5"/><rect x="12" y="15" width="8" height="5" fill="#2c3a30"/>'),
   badge: s('<path d="M24 4l17 7v12c0 10-7 18-17 21C14 41 7 33 7 23V11z" fill="#9c3b3b" stroke="#6a2626" stroke-width="2.5"/><path d="M7 20h34M7 28h34M18 11v30M30 11v30" stroke="#3f7d4e" stroke-width="2.5" opacity=".7"/><circle cx="24" cy="24" r="7" fill="#e8b64a"/>'),
   medalBronze: s('<path d="M16 4h16l-4 14h-8z" fill="#5d8159"/><circle cx="24" cy="30" r="14" fill="#d9a066" stroke="#a86b3c" stroke-width="3"/><path d="M24 21l3 6 6 .8-4.5 4.2 1.2 6.4L24 35.4l-5.7 3 1.2-6.4L15 27.8l6-.8z" fill="#fbe3d6"/>'),
+  el_fire: s('<path d="M24 44c-9 0-15-6-15-14 0-7 5-11 7-17 1 4 3 6 5 7 0-6 3-11 8-15-1 6 2 9 5 13 3 4 5 7 5 12 0 8-6 14-15 14z" fill="#e0703a"/><path d="M24 44c-5 0-8-3-8-8 0-4 3-6 4-9 1 2 2 3 4 4 0-3 2-6 4-7 0 4 4 6 4 12 0 5-3 8-8 8z" fill="#ffc35a"/>'),
+  el_water: s('<path d="M24 5C18 15 10 23 10 31a14 14 0 0028 0c0-8-8-16-14-26z" fill="#3f8fd0"/><ellipse cx="18" cy="31" rx="3" ry="5" fill="#fff" opacity=".55"/>'),
+  el_earth: s('<path d="M4 40l13-22 7 9 6-13 14 26z" fill="#a0703c"/><path d="M17 18l4 7-4-2-3 4zM30 14l4 7-4-1-2 3z" fill="#fff" opacity=".7"/><circle cx="12" cy="39" r="3" fill="#7a5230"/>'),
+  el_wind: s('<path d="M6 18h22a6 6 0 10-6-6M6 26h30a6 6 0 11-6 6M6 34h14" stroke="#6f93a8" stroke-width="4.5" fill="none" stroke-linecap="round"/>'),
+  el_ice: s('<g stroke="#5fb4e0" stroke-width="4" stroke-linecap="round"><path d="M24 4v40M7 14l34 20M7 34l34-20"/><path d="M19 8l5 5 5-5M19 40l5-5 5 5" fill="none"/></g>'),
+  die_star: s('<rect x="4" y="4" width="40" height="40" rx="10" fill="#fff" stroke="#c48d1d" stroke-width="3"/><path d="M24 10l4.2 9 9.8 1.1-7.3 6.6 2 9.7L24 31.5l-8.7 4.9 2-9.7-7.3-6.6 9.8-1.1z" fill="#e8b64a"/>'),
+  die_blank: s('<rect x="4" y="4" width="40" height="40" rx="10" fill="#fff" stroke="#c6d8c1" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#dfe9dc"/>'),
+  boot: s('<path d="M14 6h12v20l12 6c3 2 4 4 4 8v2H8V30l6-4z" fill="#a86b3c"/><path d="M8 40h34" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>'),
+  bonk: s('<path d="M30 6l12 12-20 20-12-12z" fill="#dfe6ea" stroke="#6c7b70" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 40l8-8" stroke="#a86b3c" stroke-width="6" stroke-linecap="round"/>'),
+  rest: s('<path d="M8 34c0-8 7-14 16-14s16 6 16 14z" fill="#8fb08a"/><path d="M6 34h36v4H6z" fill="#5d8159"/><text x="32" y="16" font-size="12" font-weight="900" fill="#4f86a8">z</text><text x="38" y="9" font-size="9" font-weight="900" fill="#4f86a8">z</text>'),
+  wind: s('<path d="M6 18h22a6 6 0 10-6-6M6 26h30a6 6 0 11-6 6M6 34h14" stroke="#6f93a8" stroke-width="4.5" fill="none" stroke-linecap="round"/>'),
   campfire: s('<path d="M10 40l28-8M10 32l28 8" stroke="#a86b3c" stroke-width="5" stroke-linecap="round"/><path d="M24 34c-6 0-9-4-9-8 0-5 4-7 5-11 2 3 3 4 4 4 0-3 2-7 5-9 0 5 4 8 4 14 0 6-4 10-9 10z" fill="#e0703a"/>'),
 };
 

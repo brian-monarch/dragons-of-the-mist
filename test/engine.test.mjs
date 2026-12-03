@@ -39,10 +39,33 @@ test('same seed replays identically', () => {
 });
 
 test('clone gives an independent copy (undo)', () => {
-  const s = mk(); const c = clone(s); c.courage = 1; assert.equal(s.courage, 10);
+  const s = mk(); const c = clone(s); c.heroes[0].hearts = 1; assert.equal(s.heroes[0].hearts, 7);
 });
 
 test('scenario 1 is a gentle tutorial (>=95% wins)', () => {
   const r = runScenario(SCENARIOS[1], 400);
   assert.ok(r.win >= 0.95, 'win rate ' + r.win);
+});
+
+test('turn flow: fastest hero first, move once, then action, then roll', async () => {
+  const s = createGame({ scenario: SCENARIOS[1], heroes: [{ id: 'rory' }, { id: 'hamish' }], seed: 5 });
+  apply(s, { t: 'quest', x: 2, y: 3 }); apply(s, { t: 'quest', x: 4, y: 3 }); apply(s, { t: 'choose', option: 'run' });
+  assert.equal(s.active, 0, 'Rory (speed 3) goes before Hamish (speed 1)');
+  const h = s.heroes[0];
+  assert.equal(h.stage, 'move');
+  const { options } = await import('../src/engine/index.js');
+  const m = options(s).moves[0];
+  apply(s, { t: 'move', x: m.x, y: m.y });
+  assert.equal(h.stage, 'action');
+  assert.equal(options(s).moves.length, 0, 'only one move per turn');
+  apply(s, { t: 'end' });
+  assert.equal(s.active, 1);
+});
+
+test('elements: each beats one, is weak to one, neutral to two', async () => {
+  const { ELEMENTS, matchup } = await import('../src/engine/index.js');
+  for (const a of ELEMENTS) {
+    const r = ELEMENTS.filter(b => b !== a).map(b => matchup(a, b)).sort().join(',');
+    assert.equal(r, '-1,0,0,1', a);
+  }
 });

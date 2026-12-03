@@ -76,7 +76,7 @@ export default {
         prompt: 'Grumbleguts blocks the bridge. What will you do?',
         options: [
           coin ? { id: 'toll', label: 'Give him the Shiny Coin', help: 'He loves shiny things! It costs you nothing.' }
-            : { id: 'toll', label: 'Pay the toll', help: `Give him your shiny buttons. Lose ${TUNE.tollCost} Courage, but he becomes a friend.` },
+            : { id: 'toll', label: 'Pay the toll', help: `Give him your shiny buttons. Each hero loses ${TUNE.tollCost} hearts, but he becomes a friend.` },
           { id: 'riddle', label: 'Answer his riddle', help: 'The young hero answers. Get it right and he becomes a friend!' },
           { id: 'fight', label: 'Fight the troll!', help: `He is big and stubborn (${troll.hp} hearts).` },
         ],
@@ -87,7 +87,7 @@ export default {
   onChoice(state, id, opt, ev) {
     if (id === 'troll') {
       if (opt === 'toll') {
-        if (!state.campaign.tokens.includes('shinycoin')) { state.courage = Math.max(1, state.courage - TUNE.tollCost); ev.push({ e: 'hurt', hero: 0, amount: TUNE.tollCost, courage: state.courage, from: 'toll' }); }
+        if (!state.campaign.tokens.includes('shinycoin')) for (const h of state.heroes) { const n = Math.min(TUNE.tollCost, h.hearts - 1); h.hearts -= n; ev.push({ e: 'hurt', hero: h.slot, amount: n, hearts: h.hearts, from: 'toll' }); }
         state.stickers.push('s2.toll');
         befriend(state, ev, 'Ooh, SHINY! Grumbleguts says thank you and steps aside. "Friends?"');
       } else if (opt === 'riddle') {

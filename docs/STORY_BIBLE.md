@@ -8,7 +8,7 @@ _Built from Brian's storyboard (Dec 2, 2026). This is the source of truth for st
 
 **Logline.** Nessie found a glowing Gloom Pearl at the bottom of Loch Ness. Ever since, a sleepy grey Mist has crept over Scotland. The Mist sends the dragons to sleep and wakes the shuffling Mistwalkers. Only a team of two can bring the dragon fire back.
 
-**Theme: Stronger Together.** Almost every big win needs both heroes acting at once. Heroes share one pool of Courage, so nobody is ever knocked out alone.
+**Theme: Stronger Together.** Almost every big win needs both heroes acting at once. Nobody is ever knocked out: a tired hero bounces back and the Mist creeps closer instead.
 
 **Central question.** Can two heroes, working as one team, wake the dragons before the Mist covers Scotland?
 
@@ -48,12 +48,14 @@ Two heroes per game. **Player 1 (the young hero)** picks Rory or Isla, the spotl
 
 Each hero offers **5 names** (the first is the default) plus a **type-your-own** name. Each hero also picks one of **3 colour styles** for their cloak.
 
-| Hero (role) | Name options | Move | Attack | Special power | Weakness | Personal hook (pays off in) |
-|---|---|---|---|---|---|---|
-| **Rory Flameheart** (Dragon Rider) | Rory, Callum, Finn, Ailie, Bonnie | 3 | 2 | **Fire Puff:** Ember breathes 1 fire down a straight line of 3 squares, hitting every foe and burning away fog. Then Ember needs a turn to catch her breath. Grows with Ember. | **Sleepy Ember:** at Mist step 5+, Fire Puff only works if a friend is within 2 squares. | Ember is the last egg; Rory promised to bring him home to the Dragon Mother. (Scenario 9) |
-| **Isla Compass** (Pathfinder) | Isla, Skye, Elspeth, Jamie, Mairi | 3 | 1 | **Compass Call:** shout a direction ("North!") and both heroes slide up to 2 squares that way for free. **Map Read:** flip every fog tile within 2 squares and spot secret paths. | **Brave but small:** if no friend is within 2 squares when foes act, foes hit her for 1 extra. | Her grandfather Old Fergus drew the first map and vanished in the Mist. (Scenario 10) |
-| **Big Hamish** (Shield of the Glen) | Hamish, Angus, Duncan, Fraser, Kirsty | 2 | 3 | **Caber Toss:** a mighty hit that also knocks the foe back 2 squares. **Shield Wall (always on):** blocks the first bump each round on Hamish or a friend next to him. | **Slow and can't swim:** only 2 steps, never into water. | His clan's castle, Eilean Donan, is under attack. (Scenario 8) |
-| **Morag Moonbright** (Rune-Weaver) | Morag, Fiona, Iona, Lachlan, Rowan | 3 | 1 | **Healing Rune:** +3 Courage. **Unicorn Call** (from Scenario 3): Sorcha gallops in, carries a hero up to 5 squares across land or water and heals 1. | **Runes need rest:** after a Rune, she must Rest a turn or stand on a standing stone before the next one. | She hears Nessie singing and thinks Nessie is sad, not bad. (Scenario 12) |
+Every hero has a **character card** (shown when picking heroes and any time in play by tapping their portrait): Hearts, Move, Speed, a 1–5 rating in each of the **5 elements**, one special power, what they are strong and weak against.
+
+| Hero (role) | Main element | Hearts | Move | Speed | Fire | Water | Earth | Wind | Ice | Power | Weakness |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Rory** (Dragon Rider) | Fire | 7 | 3 | 3 | 5 | 1 | 3 | 2 | 2 | **Fire Puff:** roll Fire dice against every foe in a line of 3 (needs Ember hatched). Recharges in 2 turns. | Water foes hit harder. |
+| **Isla** (Sky Pathfinder) | Wind | 6 | 4 | 4 | 2 | 2 | 1 | 5 | 3 | **Glide:** fly up to 4 more squares over water, walls and foes. **Map Read** in fog. | Ice foes hit harder; fewest hearts. |
+| **Hamish** (Shield of the Glen) | Earth | 10 | 2 | 1 | 2 | 2 | 5 | 1 | 3 | **Caber Toss:** Earth dice +2 and knock the foe back 2. **Shield:** blocks 1 star of every bump. | Slow, goes last; wind foes hit harder. |
+| **Morag** (Frost Rune-Weaver) | Ice | 8 | 3 | 2 | 1 | 4 | 1 | 2 | 5 | **Healing Rune:** both heroes +3 hearts. **Unicorn Call** after Scenario 3. | Fire foes hit harder. |
 
 ### Ember's growth (shown on Rory's model, the Roost and the map)
 
@@ -64,32 +66,29 @@ Each hero offers **5 names** (the first is the default) plus a **type-your-own**
 | Small Dragon | after Scenario 5 | line of 4, 2 damage | Rory can glide over 1 gap or wall per turn |
 | Big Dragon | after Scenario 9 | line of 5, 2 damage, also pushes the Mist Clock back 1 once per scenario | Rory flies: ignores water and terrain |
 
-### Team-Ups (Stronger Together)
+### Team-Ups
 
-When the two heroes stand **side by side** at the start of the young hero's turn and the **Team Star** is full, they may play their Team-Up **instead of both turns**. The Team Star refills after 2 rounds.
+Parked in v0.3 to keep the first turns simple. They come back once the basic turn is second nature.
 
-| Pair | Team-Up | Effect |
-|---|---|---|
-| Rory + Hamish | **Flaming Caber** | Ember lights the caber; Hamish hurls it in a straight line up to 5 squares: 3 damage to every foe in the line, knocking each back 1. |
-| Isla + Morag | **Star Path** | Both heroes leap to any standing stone or revealed square within 6 squares, +2 Courage, Morag's rune recharges. |
-| Rory + Morag | **Dragon Shield** | A ring of dragon fire: no damage to either hero until next round, every adjacent foe takes 1, and the Mist Clock goes back 1. |
-| Isla + Hamish | **Trailblazer** | Isla points, Hamish smashes: turn any wall, crag or rubble square next to them into a path, both heroes move 3, and adjacent foes take 2. |
-
-**High Five.** Whenever a hero ends a turn next to their partner, they can tap the High Five button: +1 Courage (once per round) and a little celebration. It teaches "stay together" through joy rather than rules.
+**High Five.** Whenever a hero ends a turn next to their partner, they can tap the High Five button: +1 heart for both heroes (once per round) and a little celebration. It teaches "stay together" through joy rather than rules.
 
 ### Clan Badges (between acts)
 
-At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 Move**, **+1 Attack**, or **Power+** (Fire Puff +1 square, Compass Call +1 square, Caber knocks back 3, Rune heals 4).
+At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 Move**, **+1 Attack** (one extra die on every attack), or **Power+** (Fire Puff +1 square, Compass Call +1 square, Caber knocks back 3, Rune heals 4).
 
 ---
 
 ## 4. Core rules for the screen
 
-**Shared Courage:** 10 hearts. Foe hits remove hearts. **Huddle** (instead of an action): +2 Courage. If Courage hits 0, the heroes are "Too tired!": they huddle automatically, Courage refills to 5, and the Mist Clock moves up 1. No one is ever out.
+**A round (board-game style).** 1) The heroes take turns, **fastest Speed first** (ties go to the young hero). 2) Then the **Mist creatures' turn**: each moves and rolls to bump an adjacent hero. 3) The **Mist Clock** goes up 1. A turn-order strip at the top of the screen always shows who is next.
 
-**A turn:** Move up to your Move in squares (tap a glowing square), then one action: **Attack** (an adjacent foe), **Power**, **Use** (an object on or next to you), or **Huddle**. Tap **Done** to finish. Moves can be undone until an action is taken.
+**A turn, in four steps shown on screen:** **1. Tap your hero** to start. **2. Move** once, up to your Move (tap a glowing circle) or **Stay here**. **3. Pick ONE action:** Attack (tap an adjacent foe), Power, Use (an object next to you), **Rest** (+2 hearts) or Done. **4. Roll** the dragon dice. Free any time: Dragon Card, High Five.
 
-**The Luck deck (Gloomhaven-style attack modifiers).** Every hero attack flips a card: `+0 ×3, +1 ×2, −1 ×2, +2 ×1, Dragon Spark ×2 ×1, Whoops! (miss) ×1`. Spark and Whoops reshuffle the deck. Helper tokens and some choices add extra Spark cards.
+**Elements (the 5-way wheel).** Fire melts **Ice** · Ice freezes **Wind** · Wind blows away **Earth** · Earth soaks up **Water** · Water puts out **Fire**. Every element beats one, is weak to one and is neutral to two. Every foe has one element (Mistwalkers are Wind, trolls and ogres Earth, Bogroot Water, Rattlebones Ice).
+
+**Dragon dice.** To attack, pick one of your 5 elements. Roll dice equal to your rating in it: **+2 dice** if it beats the foe's element, **−2** if it is weak (always at least 1). Each die is a 50/50 star; **every star is 1 heart** off the foe. Foes roll their bump dice the same way (+1 die if their element beats your hero's main element, −1 if yours beats theirs).
+
+**Hearts.** Each hero has their own hearts. At 0 a hero is "Too tired!": back up at half hearts and the Mist Clock moves up 1. No one is ever out.
 
 **Foes act after both heroes.** Each foe moves toward the nearest hero by the shortest path and bumps for its damage if next to one. Foes never act randomly, so the grown-up can plan.
 

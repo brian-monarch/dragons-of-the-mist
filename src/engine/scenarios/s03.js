@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, key } from '../grid.js';
 
-export const TUNE = { wakeAt: 5, lunchCost: 2, startWalkers: 4, ogreHp: 6, boatRange: 2 };
+export const TUNE = { wakeAt: 5, lunchCost: 2, startWalkers: 4, ogreHp: 6, boatRange: 3 };
 
 const SORCHA = [2, 6];                      // C7
 const KNOTS = [[2, 5], [2, 7], [3, 6]];     // C6 C8 D7
@@ -71,8 +71,8 @@ export default {
       id: 'lunch',
       prompt: 'The ogres are snoring. Leave them your packed lunch so they stay asleep?',
       options: [
-        { id: 'lunch', label: 'Leave our lunch', help: `Lose ${TUNE.lunchCost} Courage (hungry tummies!), but Mudge and Fudge sleep all day and remember your kindness.` },
-        { id: 'sneak', label: 'Sneak past', help: 'Keep your Courage. But shhh! Noisy fighting will wake them.' },
+        { id: 'lunch', label: 'Leave our lunch', help: `Each hero loses ${TUNE.lunchCost} hearts (hungry tummies!), but Mudge and Fudge sleep all day and remember your kindness.` },
+        { id: 'sneak', label: 'Sneak past', help: 'Keep your hearts. But shhh! Noisy fighting will wake them.' },
       ],
     });
   },
@@ -81,8 +81,7 @@ export default {
     if (id !== 'lunch') return;
     if (opt === 'lunch') {
       state.flags.lunch = true;
-      state.courage = Math.max(1, state.courage - TUNE.lunchCost);
-      ev.push({ e: 'hurt', hero: 0, amount: TUNE.lunchCost, courage: state.courage, from: 'lunch' });
+      for (const h of state.heroes) { const n = Math.min(TUNE.lunchCost, h.hearts - 1); h.hearts -= n; ev.push({ e: 'hurt', hero: h.slot, amount: n, hearts: h.hearts, from: 'lunch' }); }
       for (const f of state.foes) if (f.type === 'mudge' || f.type === 'fudge') f.deepSleep = true;
       state.stickers.push('s3.lunch');
       state.friendsMade.push('ogres');
@@ -117,7 +116,7 @@ export default {
   },
 
   onMist(state, step, ev) {
-    const spawn = { 1: [6, 8], 2: [6, 2], 3: [3, 8], 5: [6, 5] }[step];
+    const spawn = { 2: [6, 2], 3: [3, 8], 5: [6, 5] }[step];
     if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker squelches out of the reeds!', 'mistwalker'); }
   },
 

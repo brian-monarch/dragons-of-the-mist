@@ -304,29 +304,35 @@ export class BoardScene {
     return { x: (p.x + 1) / 2 * this.W, y: (1 - p.y) / 2 * this.H };
   }
 
+  // Returns the ground square under the finger, plus any characters the finger touched (which may stand on
+  // a different square because they are tall and the camera is tilted). The game decides which one makes sense.
   pick(clientX, clientY) {
     const r = this.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     this.raycaster.setFromCamera(ndc, this.camera);
-    // characters first (taller than the tile plane)
+    const alts = [];
     const hits = this.raycaster.intersectObjects(this.ents.children, true);
     for (const h of hits) {
       let o = h.object; while (o && o.parent !== this.ents) o = o.parent;
-      if (o) {
+      if (o && o.visible) {
         const gx = Math.round(o.position.x + (COLS - 1) / 2), gy = Math.round(-o.position.z + (ROWS - 1) / 2);
-        if (gx >= 0 && gy >= 0 && gx < COLS && gy < ROWS) return { x: gx, y: gy };
+        if (gx >= 0 && gy >= 0 && gx < COLS && gy < ROWS && !alts.some(a => a.x === gx && a.y === gy)) alts.push({ x: gx, y: gy });
       }
     }
     const p = new THREE.Vector3();
-    if (!this.raycaster.ray.intersectPlane(this.ground, p)) return null;
-    const gx = Math.round(p.x + (COLS - 1) / 2), gy = Math.round(-p.z + (ROWS - 1) / 2);
-    if (gx < 0 || gy < 0 || gx >= COLS || gy >= ROWS) return null;
-    return { x: gx, y: gy };
+    let ground = null;
+    if (this.raycaster.ray.intersectPlane(this.ground, p)) {
+      const gx = Math.round(p.x + (COLS - 1) / 2), gy = Math.round(-p.z + (ROWS - 1) / 2);
+      if (gx >= 0 && gy >= 0 && gx < COLS && gy < ROWS) ground = { x: gx, y: gy };
+    }
+    if (!ground && !alts.length) return null;
+    const first = ground || alts[0];
+    return { x: first.x, y: first.y, ground, alts };
   }
 
   // ---------------------------------------------------------------- animation helpers
   tween(dur, fn, ease = easeInOut) {
-    return new Promise(res => this.tweens.push({ t0: performance.now(), dur: dur * 1000, fn, ease, res }));
+    return new Promise(res => this.tweens.push({ t0: performance.now(), dur: dur * 1000 * (this.timeScale ?? 1), fn, ease, res }));
   }
   wait(s) { return this.tween(s, () => {}); }
 
