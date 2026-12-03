@@ -7,7 +7,7 @@ The podcast's advice, applied: **"Use HTML and Three.js to build a mobile-friend
 | Layer | Choice | Why |
 |---|---|---|
 | Game client | Plain HTML + CSS + JavaScript ES modules, **no build step** | Opens anywhere from a URL. Nothing to compile, nothing to break. |
-| 3D | **Three.js r170**, vendored at `vendor/three.module.min.js` | The library every agent knows best (podcast). Vendored so the game never depends on a third-party CDN being up. |
+| 3D | **Three.js r170**, vendored at `vendor/three-r170.module.min.js` | The library every agent knows best (podcast). Vendored so the game never depends on a third-party CDN being up. |
 | Art | **Procedural low-poly "toy" models** built in code (rounded shapes, big eyes, soft colours) | No image files to manage, tiny download, consistent look, fast on phones. See §4. |
 | Audio | **Web Audio synthesis** (pops, bagpipe drone, train chuffs, biplane buzz) | No audio files; works offline. |
 | Narration | Browser **Web Speech** voice (prefers a British English voice), with text always on screen | Free, instant, no files. Voice can be turned off. |

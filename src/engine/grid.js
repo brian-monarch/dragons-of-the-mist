@@ -1,0 +1,154 @@
+// Board geometry. Pure: runs in browser and Node.
+// x = column 0..6 (A..G, west→east), y = row 0..8 (1..9, south→north).
+
+export const COLS = 7;
+export const ROWS = 9;
+export const LETTERS = 'ABCDEFGHIJ';
+
+export const DIRS = {
+  N: [0, 1], S: [0, -1], E: [1, 0], W: [-1, 0],
+  NE: [1, 1], NW: [-1, 1], SE: [1, -1], SW: [-1, -1],
+};
+export const DIR_WORDS = { N: 'North', S: 'South', E: 'East', W: 'West', NE: 'North-East', NW: 'North-West', SE: 'South-East', SW: 'South-West' };
+export const ORTHO = ['N', 'E', 'S', 'W'];
+
+// Terrain codes used in scenario map strings.
+export const TERRAIN = {
+  '.': 'grass',
+  ',': 'cobble',
+  '#': 'wall',
+  'h': 'heather',
+  'b': 'bog',
+  'w': 'water',
+  'i': 'ice',
+  's': 'stone',   // standing stone: blocks, recharges runes when adjacent
+  'c': 'crag',
+  '=': 'bridge',
+  't': 'tree',
+};
+
+export const BLOCKING = new Set(['wall', 'stone', 'crag', 'tree']);
+
+export function inBounds(x, y) { return x >= 0 && y >= 0 && x < COLS && y < ROWS; }
+export function key(x, y) { return y * COLS + x; }
+export function coordName(x, y) { return LETTERS[x] + (y + 1); }
+export function parseCoord(s) { return [LETTERS.indexOf(s[0]), parseInt(s.slice(1), 10) - 1]; }
+export function dist(ax, ay, bx, by) { return Math.abs(ax - bx) + Math.abs(ay - by); }
+export function cheb(ax, ay, bx, by) { return Math.max(Math.abs(ax - bx), Math.abs(ay - by)); }
+export function adjacent(a, b) { return dist(a.x, a.y, b.x, b.y) === 1; }
+
+// rows given north (row 9) first, as they look on screen.
+export function parseMap(rows) {
+  if (rows.length !== ROWS) throw new Error('map needs ' + ROWS + ' rows');
+  const tiles = new Array(COLS * ROWS);
+  rows.forEach((r, i) => {
+    if (r.length !== COLS) throw new Error('row ' + i + ' needs ' + COLS + ' cols: ' + r);
+    const y = ROWS - 1 - i;
+    for (let x = 0; x < COLS; x++) {
+      const t = TERRAIN[r[x]];
+      if (!t) throw new Error('bad terrain ' + r[x]);
+      tiles[key(x, y)] = t;
+    }
+  });
+  return tiles;
+}
+
+export function terrainAt(state, x, y) { return inBounds(x, y) ? state.tiles[key(x, y)] : null; }
+
+export function heroAt(state, x, y) { return state.heroes.find(h => h.x === x && h.y === y) || null; }
+export function foeAt(state, x, y) { return state.foes.find(f => f.hp > 0 && f.x === x && f.y === y) || null; }
+export function objectsAt(state, x, y) { return state.objects.filter(o => !o.gone && o.x === x && o.y === y); }
+export function blockingObjectAt(state, x, y) { return state.objects.find(o => !o.gone && o.block && o.x === x && o.y === y) || null; }
+
+// Can a walker of kind ('hero' with hero ref, or 'foe' with foe ref) stand on this tile?
+export function canEnterTerrain(state, x, y, who) {
+  const t = terrainAt(state, x, y);
+  if (!t || BLOCKING.has(t)) return false;
+  if (blockingObjectAt(state, x, y)) return false;
+  if (who && who.kind === 'foe' && state.objects.some(o => !o.gone && o.foeBlock && o.x === x && o.y === y)) return false;
+  if (t === 'water') {
+    if (who && who.kind === 'hero') return !!who.swims;
+    if (who && who.kind === 'foe') return !!who.swims;
+    return false;
+  }
+  return true;
+}
+
+// BFS of reachable tiles for a hero given step budget. Bog stops movement. Heroes may pass through partner but not end on them.
+export function reachable(state, hero, steps) {
+  const res = new Map();
+  const start = key(hero.x, hero.y);
+  res.set(start, { x: hero.x, y: hero.y, cost: 0, path: [] });
+  const q = [{ x: hero.x, y: hero.y, cost: 0, path: [] }];
+  const bogCost = state.weather === 'drizzle' ? 2 : 1;
+  while (q.length) {
+    const cur = q.shift();
+    const curT = terrainAt(state, cur.x, cur.y);
+    if (cur.cost > 0 && curT === 'bog') continue; // bog stops you
+    for (const d of ORTHO) {
+      const nx = cur.x + DIRS[d][0], ny = cur.y + DIRS[d][1];
+      if (!inBounds(nx, ny)) continue;
+      if (!canEnterTerrain(state, nx, ny, hero)) continue;
+      if (foeAt(state, nx, ny)) continue;
+      const t = terrainAt(state, nx, ny);
+      const c = cur.cost + (t === 'bog' ? bogCost : 1);
+      if (c > steps) continue;
+      const k = key(nx, ny);
+      const prev = res.get(k);
+      if (prev && prev.cost <= c) continue;
+      const node = { x: nx, y: ny, cost: c, path: cur.path.concat([[nx, ny]]) };
+      res.set(k, node);
+      q.push(node);
+    }
+  }
+  // cannot end on the partner
+  for (const h of state.heroes) if (h !== hero) res.delete(key(h.x, h.y));
+  return res;
+}
+
+// Shortest path distance map from a set of goal tiles, for foes/AI. passFn(x,y) -> bool.
+export function distanceField(goals, passFn) {
+  const d = new Array(COLS * ROWS).fill(Infinity);
+  const q = [];
+  for (const [x, y] of goals) { d[key(x, y)] = 0; q.push([x, y]); }
+  while (q.length) {
+    const [x, y] = q.shift();
+    const base = d[key(x, y)];
+    for (const dd of ORTHO) {
+      const nx = x + DIRS[dd][0], ny = y + DIRS[dd][1];
+      if (!inBounds(nx, ny)) continue;
+      const k = key(nx, ny);
+      if (d[k] <= base + 1) continue;
+      if (!passFn(nx, ny)) continue;
+      d[k] = base + 1;
+      q.push([nx, ny]);
+    }
+  }
+  return d;
+}
+
+// Tiles in a straight line from (x,y) in dir, up to len, stopping before blocking terrain.
+export function lineTiles(state, x, y, dir, len, stopAtWalls = true) {
+  const out = [];
+  const [dx, dy] = DIRS[dir];
+  for (let i = 1; i <= len; i++) {
+    const nx = x + dx * i, ny = y + dy * i;
+    if (!inBounds(nx, ny)) break;
+    const t = terrainAt(state, nx, ny);
+    if (stopAtWalls && BLOCKING.has(t)) break;
+    out.push([nx, ny]);
+  }
+  return out;
+}
+
+// Compass direction word from a to b using real-world-ish bearings (for travel and quests).
+export function compassBetween(ax, ay, bx, by, allowDiagonal = true) {
+  const dx = bx - ax, dy = by - ay;
+  const ang = Math.atan2(dy, dx) * 180 / Math.PI; // 0 = east, 90 = north
+  const sectors = allowDiagonal
+    ? [['E', 0], ['NE', 45], ['N', 90], ['NW', 135], ['W', 180], ['SW', -135], ['S', -90], ['SE', -45], ['W', -180]]
+    : [['E', 0], ['N', 90], ['W', 180], ['S', -90], ['W', -180]];
+  let best = null, bestD = 1e9;
+  for (const [n, a] of sectors) { const dd = Math.abs(ang - a); if (dd < bestD) { bestD = dd; best = n; } }
+  return best;
+}

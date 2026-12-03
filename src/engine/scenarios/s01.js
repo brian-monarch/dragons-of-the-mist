@@ -1,0 +1,181 @@
+// Scenario 1 · The Sleeping Castle (Edinburgh Castle). Tutorial. Target win rate 95%+.
+import { addFoe, addObject, placeHero, say, setChoice, heal } from '../game.js';
+import { dist, cheb, coordName } from '../grid.js';
+
+export const TUNE = {
+  startWalkers: 3,
+  rattleHp: 5,
+  hatchRounds: 3,
+};
+
+const EGG = [4, 3];         // E4
+const GATE = [2, 0];        // C1
+
+export default {
+  id: 1,
+  key: 'castle',
+  name: 'The Sleeping Castle',
+  place: 'Edinburgh Castle',
+  act: 1,
+  target: 0.95,
+  weather: 'clear',
+  dragon: 'ember',
+  twistAt: 4,
+  map: [
+    '.t...t.',
+    '...#...',
+    '.#,,,#.',
+    '.,,,,,h',
+    '#,,#,,,',
+    '.,,,,,.',
+    '.,#,,#.',
+    '.,,,,,.',
+    '##,,,##',
+  ],
+  arrive: 'The castle dragons are snoring on the walls, and Mistwalkers are climbing the Castle Rock! Somewhere inside, the last dragon egg is wobbling.',
+  goalIcon: 'egg',
+
+  setup(state, ev) {
+    placeHero(state, 0, GATE[0], GATE[1]);
+    placeHero(state, 1, GATE[0] + 1, GATE[1]);
+    const starts = [[1, 7], [5, 5], [3, 8], [0, 6]];
+    for (let i = 0; i < TUNE.startWalkers; i++) addFoe(state, 'mistwalker', starts[i][0], starts[i][1]);
+    state.flags.hatch = 0;
+    state.flags.eggFound = false;
+    state.quest = {
+      prompts: [
+        'From the Castle Gate, go 3 squares North. Tap where you land!',
+        'Now go 2 squares East. Tap to find the egg!',
+      ],
+      answer: [[2, 3], [4, 3]],
+      from: GATE,
+      hint: 'North is up the board. Count the squares from the gate!',
+      progress: 0,
+    };
+  },
+
+  onQuestSolved(state, ev) {
+    addObject(state, { type: 'egg', x: EGG[0], y: EGG[1], foeBlock: true });
+    say(ev, 'There it is! The last dragon egg, wobbling in the Great Hall. Get to it and keep it safe while it hatches!');
+    setChoice(state, {
+      id: 'guards',
+      prompt: 'Wake the sleepy castle guards first? They will hold the gate, but it takes a turn.',
+      options: [
+        { id: 'wake', label: 'Wake the guards', help: 'The grown-up hero spends a turn. No Mistwalkers climb up from the south.' },
+        { id: 'run', label: 'Run for the egg!', help: 'No waiting. Go go go!' },
+      ],
+    });
+  },
+
+  onChoice(state, id, opt, ev) {
+    if (id === 'guards') {
+      state.flags.guards = opt === 'wake';
+      if (state.flags.guards) {
+        state.heroes[1].skip = true;
+        addObject(state, { type: 'guard', x: 0, y: 0 });
+        addObject(state, { type: 'guard', x: 6, y: 0 });
+        say(ev, 'The guards yawn, stretch, and stand tall at the gate. "We have it covered!"');
+      } else {
+        say(ev, 'No time to lose. Run for the egg!');
+      }
+    }
+  },
+
+  onEnter(state, hero, ev) {
+    const map = state.objects.find(o => o.type === 'livingmap' && !o.gone);
+    if (map && hero.x === map.x && hero.y === map.y) {
+      map.gone = true;
+      state.flags.mapCaught = true;
+      ev.push({ e: 'pickup', id: map.id, type: 'livingmap', hero: hero.slot });
+      say(ev, 'Got it! The Living Map is safe!');
+    }
+    const egg = state.objects.find(o => o.type === 'egg' && !o.gone);
+    if (egg && !state.flags.eggFound && cheb(hero.x, hero.y, egg.x, egg.y) <= 1) {
+      state.flags.eggFound = true;
+      ev.push({ e: 'eggfound' });
+      say(ev, 'You found the egg! Stay next to it so it can hatch.');
+    }
+  },
+
+  onUse() {},
+
+  onRoundEnd(state, ev) {
+    const egg = state.objects.find(o => o.type === 'egg' && !o.gone);
+    if (egg && state.heroes.some(h => cheb(h.x, h.y, egg.x, egg.y) <= 1)) {
+      state.flags.hatch++;
+      ev.push({ e: 'hatchtick', n: state.flags.hatch, of: TUNE.hatchRounds });
+      if (state.flags.hatch >= TUNE.hatchRounds) {
+        egg.gone = true;
+        state.flags.hatched = true;
+        state.ember = 'hatchling';
+        ev.push({ e: 'hatch', x: egg.x, y: egg.y });
+        say(ev, 'Crack... crack... POP! A baby dragon! Meet Ember! Ember can puff fire now!');
+      } else {
+        say(ev, state.flags.hatch === 1 ? 'The egg is wobbling!' : 'Crack! Almost there!');
+      }
+    }
+  },
+
+  onMist(state, step, ev) {
+    // Mistwalkers climb the Castle Rock at certain steps. South climbers are stopped by the guards.
+    const climbs = { 2: { at: [6, 1], south: true }, 3: { at: [0, 5] }, 5: { at: [0, 1], south: true }, 6: { at: [6, 7] } };
+    const c = climbs[step];
+    if (!c) return;
+    if (c.south && state.flags.guards) { say(ev, 'A Mistwalker tries to climb in, but the guards shoo it away!'); ev.push({ e: 'guardblock' }); return; }
+    addFoe(state, 'mistwalker', c.at[0], c.at[1], {}, ev);
+    say(ev, 'Mmmisty... A Mistwalker climbs over the wall!', 'mistwalker');
+  },
+
+  onTwist(state, ev) {
+    ev.push({ e: 'boom' });
+    say(ev, "BOOM! The castle's One O'Clock Gun! The Living Map flies out of your hands and flutters away! Catch it!");
+    // the map lands about 4 squares from the nearest hero
+    const cands = [[0, 7], [6, 7], [6, 4], [0, 3], [2, 8], [6, 2]];
+    let best = null, bestScore = Infinity;
+    for (const [x, y] of cands) {
+      if (state.foes.some(f => f.hp > 0 && f.x === x && f.y === y)) continue;
+      const near = Math.min(...state.heroes.map(h => dist(h.x, h.y, x, y)));
+      const score = Math.abs(near - 4);
+      if (score < bestScore) { bestScore = score; best = [x, y]; }
+    }
+    addObject(state, { type: 'livingmap', x: best[0], y: best[1], foeBlock: true });
+    ev.push({ e: 'mapflies', x: best[0], y: best[1] });
+    const r = addFoe(state, 'rattlebones', 3, 8, { hp: TUNE.rattleHp }, ev);
+    if (r) say(ev, 'Toot toot! Captain Rattlebones marches in with his kazoo!', 'rattlebones');
+  },
+
+  checkWin(state) {
+    return !!(state.flags.hatched && state.flags.mapCaught);
+  },
+
+  goal(state) {
+    const f = state.flags;
+    const steps = [];
+    steps.push({ icon: 'egg', text: f.hatched ? 'Ember hatched!' : f.eggFound ? `Guard the egg ${f.hatch}/${TUNE.hatchRounds}` : 'Find the egg', done: !!f.hatched });
+    if (state.twisted) steps.push({ icon: 'map', text: f.mapCaught ? 'Map caught!' : 'Catch the Living Map', done: !!f.mapCaught });
+    return steps;
+  },
+
+  aiTargets(state, hero) {
+    const map = state.objects.find(o => o.type === 'livingmap' && !o.gone);
+    const egg = state.objects.find(o => o.type === 'egg' && !o.gone);
+    const eggTiles = egg ? ring(egg.x, egg.y) : null;
+    if (map) {
+      const [a, b] = state.heroes;
+      const da = dist(a.x, a.y, map.x, map.y), db = dist(b.x, b.y, map.x, map.y);
+      const chaser = egg ? (da <= db ? a : b) : null;
+      if (!egg || hero === chaser) return [[map.x, map.y]];
+      return eggTiles;
+    }
+    if (egg) return eggTiles;
+    return null;
+  },
+};
+
+function ring(x, y) {
+  const out = [];
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) out.push([x + dx, y + dy]);
+  return out;
+}
+
+export { coordName };
