@@ -3,6 +3,8 @@ import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones,
   makeLivingMap, makeTile, fogTexture, makeBrute, makeSleepDragon, makeUnicorn, makeKnot, makeBoat, makeHoof, makeDecoy, makeExit,
   makeFogPuff } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
+import { FOES } from '../engine/index.js';
+import { artIdFor, makeStandee, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
 
 export class BoardScene {
   constructor(canvas) {
@@ -147,7 +149,8 @@ export class BoardScene {
     }
     this._labels();
     state.heroes.forEach((h, i) => {
-      const o = makeHero(h.id, h.cloak);
+      const art = artIdFor('hero', h);
+      const o = art ? makeStandee(art, { base: h.cloak, kind: 'hero' }) : makeHero(h.id, h.cloak);
       o.position.copy(this.w(h.x, h.y));
       this.ents.add(o); this.heroObjs[i] = o;
     });
@@ -260,10 +263,17 @@ export class BoardScene {
 
   attachEmber(state) {
     const host = this.heroObjs[0];
-    this.ember = makeEmber(state.ember);
-    this.ember.position.set(0.32, 0.55, -0.05);
-    this.ember.scale.setScalar(0.85);
-    host.add(this.ember);
+    const art = artIdFor('ember', { stage: state.ember });
+    if (art) {
+      // a small standee without its own base, riding at the hero's shoulder
+      this.ember = makeStandee(art, { kind: 'friend', scale: state.ember === 'hatchling' ? 1 : 0.7 });
+      this.ember.children.slice(0, 3).forEach(c => { c.visible = false; }); // no shadow or base while riding
+    } else {
+      this.ember = makeEmber(state.ember);
+      this.ember.scale.setScalar(0.85);
+    }
+    if (host.userData.mount) host.userData.mount(this.ember);
+    else { this.ember.position.set(0.32, 0.55, -0.05); host.add(this.ember); }
   }
 
   // ---------------------------------------------------------------- highlights
@@ -437,7 +447,8 @@ export class BoardScene {
     this.ents.remove(o); this.foeObjs.delete(uid);
     const gx = Math.round(pos.x + (COLS - 1) / 2), gy = Math.round(-pos.z + (ROWS - 1) / 2);
     this.puff(gx, gy);
-    const v = makeVillager(seed);
+    const va = artIdFor('object', { type: 'villager' });
+    const v = va ? makeStandee(va, { kind: 'friend', base: BASE_FRIEND }) : makeVillager(seed);
     v.position.copy(pos); v.rotation.y = 0;
     this.ents.add(v);
     this.tween(1.6, k => { v.position.y = k < 0.2 ? Math.sin(k / 0.2 * Math.PI) * 0.4 : 0; v.scale.setScalar(k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1); }).then(() => this.ents.remove(v));
@@ -480,12 +491,20 @@ export class BoardScene {
 }
 
 function makeFoe(type) {
+  const art = artIdFor('foe', { type });
+  if (art) { const o = makeStandee(art, { kind: 'foe', base: FOES[type] && FOES[type].boss ? BASE_BOSS : BASE_FOE }); if (FOES[type] && FOES[type].boss) o.userData.boss = true; return o; }
   if (type === 'rattlebones') return makeRattlebones();
   if (['grumbleguts', 'ogre', 'mudge', 'fudge', 'bogroot'].includes(type)) return makeBrute(type);
   return makeMistwalker(type);
 }
 
 function makeObject(ob) {
+  const art = artIdFor('object', ob);
+  if (art) {
+    const o = makeStandee(art, { kind: 'friend', base: BASE_FRIEND, scale: ob.type === 'trollfriend' ? 1.15 : 1 });
+    if (ob.type === 'sleepdragon') o.userData.isDragon = true;
+    return o;
+  }
   switch (ob.type) {
     case 'egg': return makeEgg();
     case 'livingmap': return makeLivingMap();

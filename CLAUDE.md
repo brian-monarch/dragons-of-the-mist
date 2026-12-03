@@ -7,6 +7,7 @@ Read `docs/CHARTER.md` and `docs/STORY_BIBLE.md` before changing gameplay. The s
 - Three.js r170 and supabase-js are **vendored** in `vendor/`. Never load scripts from a CDN at runtime.
 - `src/engine/` is **pure**: no DOM, no `window`, no `Math.random` (use the seeded RNG in state). It must run in Node.
 - All art is procedural Three.js or inline SVG; all sound is Web Audio synthesis. No image/audio files unless Brian supplies them.
+- Character art: Brian generates pictures in Gemini from the prompts in `docs/ART_GUIDE.md` (source: `tools/art/characters.mjs`). Import them with `python3 tools/art/import.py <id>=<image> ...` (needs `pip install rembg onnxruntime`). Art in `assets/art/` shows as standees on the board and on cards; characters without art keep their toy model.
 - Supabase: only the Project URL and publishable key in `src/ui/config.js`. Never commit a service-role key or Google client secret.
 - Push tested changes straight to `main` (Brian's choice). Small commits with plain messages.
 

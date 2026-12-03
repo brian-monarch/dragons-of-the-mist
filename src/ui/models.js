@@ -42,7 +42,7 @@ function eyes(spread = 0.12, size = 0.085, y = 0, z = 0.0, sleepy = false) {
   return g;
 }
 
-function blobShadow() {
+export function blobShadow() {
   const tex = shadowTexture();
   const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.5 });
   const s = new THREE.Mesh(geo('plane', () => new THREE.PlaneGeometry(1, 1)), m);
@@ -353,7 +353,7 @@ export function makeBrute(kind = 'ogre') {
 }
 
 // little floating text badge (Zzz etc.)
-function textBadge(txt) {
+export function textBadge(txt) {
   const c = document.createElement('canvas'); c.width = 64; c.height = 64;
   const g = c.getContext('2d'); g.font = '900 48px ui-rounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.lineWidth = 6; g.strokeStyle = '#fff'; g.strokeText(txt, 32, 34); g.fillStyle = '#4f86a8'; g.fillText(txt, 32, 34);

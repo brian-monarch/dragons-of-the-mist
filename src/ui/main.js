@@ -4,7 +4,9 @@ import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, 
   attackDice, bestElement, glideTiles, lineTiles, EMBER } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
 import { BoardScene } from './scene.js';
-import { ICON, heroFace } from './icons.js';
+import { ICON, heroFace as plainFace } from './icons.js';
+import { faceSVG } from './art.js';
+const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
 import { speak, setVoice, stop as stopVoice } from './narrator.js';
 import { loadSave, writeSave } from './save.js';
@@ -111,7 +113,7 @@ function renderCreate() {
   const roles = step === 0 ? ['rory', 'isla'] : ['hamish', 'morag'];
   $('role-row').innerHTML = roles.map(id => {
     const d = HEROES[id];
-    return `<button class="role ${pick.id === id ? 'sel' : ''}" data-role="${id}"><span class="face">${heroFace(d.cloaks[0])}</span><div><b>${d.names[0]}</b><small>${d.role}</small></div></button>`;
+    return `<button class="role ${pick.id === id ? 'sel' : ''}" data-role="${id}"><span class="face">${heroFace(d.cloaks[0], id)}</span><div><b>${d.names[0]}</b><small>${d.role}</small></div></button>`;
   }).join('');
   const d = HEROES[pick.id];
   $('role-card').innerHTML = heroCardHTML(pick.id, { name: pick.name, cloak: pick.cloak });
@@ -243,7 +245,7 @@ function renderOrder() {
   const chips = order.map((slot, i) => {
     const h = st.heroes[slot];
     const cls = st.phase === 'hero' && slot === st.active ? 'now' : (st.phase === 'hero' && i < idx ? 'done' : '');
-    return `<button class="oc ${cls}" data-card="hero${slot}" aria-label="${h.name}">${heroFace(h.cloak)}${heartsMini(h)}</button>`;
+    return `<button class="oc ${cls}" data-card="hero${slot}" aria-label="${h.name}">${heroFace(h.cloak, h.id)}${heartsMini(h)}</button>`;
   });
   chips.push(`<span class="oc ${st.phase !== 'hero' && st.phase !== 'quest' && st.phase !== 'choice' ? 'now' : ''}" aria-label="Mist creatures">${ICON.mist}</span>`);
   $('order').innerHTML = chips.join('<span class="arrow">›</span>');
@@ -279,14 +281,14 @@ function renderActions() {
   const h = activeHero(st), o = options(st);
   const n = stepIndex(h);
   renderSteps(n);
-  const mini = `<button class="mini" data-card="hero${h.slot}">${heroFace(h.cloak)}<span>${h.name}</span>${heartsMini(h)}<span class="elm">${ICON['el_' + h.main]}</span></button>`;
+  const mini = `<button class="mini" data-card="hero${h.slot}">${heroFace(h.cloak, h.id)}<span>${h.name}</span>${heartsMini(h)}<span class="elm">${ICON['el_' + h.main]}</span></button>`;
   const tools = `<button class="icon-btn" id="btn-hint" aria-label="Hint">${ICON.owl}</button>` +
     (app.undo && h.moved && h.stage === 'action' ? `<button class="icon-btn" id="btn-undo" aria-label="Undo move">${ICON.undo}</button>` : '');
   const btns = [];
   let say = '';
   if (n === 0) {
     say = `${h.name}'s turn! Tap ${h.name} on the board to start.`;
-    btns.push(`<button class="act start" data-act="select">${heroFace(h.cloak)}<span>Start ${h.name}'s turn</span></button>`);
+    btns.push(`<button class="act start" data-act="select">${heroFace(h.cloak, h.id)}<span>Start ${h.name}'s turn</span></button>`);
     app.scene.markTiles([[h.x, h.y]], 'hint');
   } else if (n === 1) {
     say = o.attacks.length ? `Move up to ${h.steps} squares (tap a glowing circle), or tap the red foe to attack from here.` : `Move up to ${h.steps} squares: tap a glowing circle, or Stay here.`;

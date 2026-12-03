@@ -1,6 +1,7 @@
 // Character and foe cards (simplified "trading card" style) plus the element wheel.
 import { HEROES, FOES, POWERS, ELEMENTS, ELEMENT_INFO, weakTo } from '../engine/index.js';
 import { ICON, heroFace } from './icons.js';
+import { faceSVG, cardArtHTML } from './art.js';
 
 const pips = (n, color, max = 5) => Array.from({ length: max }, (_, i) => `<i class="pip ${i < n ? 'on' : ''}" style="${i < n ? `background:${color}` : ''}"></i>`).join('');
 
@@ -20,9 +21,10 @@ export function heroCardHTML(id, { name, cloak, live = null, compact = false } =
   const p = POWERS[d.power];
   const strong = ELEMENT_INFO[info.beats].name, weak = ELEMENT_INFO[weakTo(main)].name;
   return `<div class="hcard ${compact ? 'compact' : ''}" style="--el:${info.color}">
-    <div class="hcard-top"><span class="hcard-face">${heroFace(cloak || d.cloaks[0])}</span>
+    <div class="hcard-top"><span class="hcard-face">${faceSVG(id, cloak || d.cloaks[0]) || heroFace(cloak || d.cloaks[0])}</span>
       <div class="hcard-title"><b>${name || d.names[0]}</b><small>${d.role}</small></div>
       <span class="hcard-el" title="${info.name}">${ICON['el_' + main]}</span></div>
+    ${compact ? '' : cardArtHTML(id, name || d.names[0])}
     <div class="hcard-stats">
       <span>${ICON.heart}<b>${hearts}</b><small>Hearts</small></span>
       <span>${ICON.boot}<b>${move}</b><small>Move</small></span>
@@ -41,6 +43,7 @@ export function foeCardHTML(f) {
   const weak = ELEMENT_INFO[weakTo(f.el)].name;
   return `<div class="fcard" style="--el:${info.color}">
     <div class="hcard-top"><span class="hcard-el">${ICON['el_' + f.el]}</span><div class="hcard-title"><b>${d.name}</b><small>${info.name} creature${f.asleep ? ' · asleep' : ''}</small></div></div>
+    ${cardArtHTML(f.type, d.name)}
     <div class="hcard-stats"><span>${ICON.heart}<b>${f.hp}/${f.maxHp}</b><small>Hearts</small></span><span>${ICON.die_star}<b>${f.dice}</b><small>Bump dice</small></span><span>${ICON.boot}<b>${f.move}</b><small>Move</small></span></div>
     <p class="hcard-weak">Weak to <b>${weak}</b>! ${ELEMENT_INFO[weakTo(f.el)].why}</p>
   </div>`;
