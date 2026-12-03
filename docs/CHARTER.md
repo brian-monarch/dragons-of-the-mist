@@ -21,7 +21,7 @@ A two-player co-op mobile board game that lets a D&D- and Gloomhaven-loving dad 
 2. **Never scary, never a game over.** Monsters bumble. Beaten Mistwalkers puff back into villagers. Failing means a Retreat and a replay with a free helper.
 3. **The kid drives the map.** Every Map Quest, travel direction and the finale grid hunt are the 6-year-old's calls. Difficulty climbs from N/S/E/W to grid squares to diagonals.
 4. **Joy over complexity.** One clear goal icon per scenario. Few numbers on screen. Every good thing gets a celebration.
-5. **Instant play.** A URL or QR code. No install, no login, no ads, no network needed after it loads.
+5. **Instant play.** A URL or QR code. No install, no ads. Google sign-in is optional, never a wall in front of play.
 
 ## 4. Scope
 
@@ -36,11 +36,11 @@ A two-player co-op mobile board game that lets a D&D- and Gloomhaven-loving dad 
 - Friends won over by choices return later (Grumbleguts, Gorm, Mudge & Fudge, Sorcha).
 - Narrated story (device voice), read-aloud text, stickers, medals, victory dances, Easter eggs.
 - Vehicles in the fiction and on screen: Dragon Express steam train (Scenario 6), Ember's aviator-goggles biplane drop for fast travel to Skye, boats for sea travel.
-- Progress saved on the device, plus a "save code" to move to another phone.
+- Optional **Sign in with Google** (Supabase Auth) to back up the campaign and continue on any device. Without signing in, progress saves on the phone and the game plays fully.
 - Headless simulator that plays every scenario thousands of times to tune win rates.
 
 ### Out of scope (for Christmas)
-- Online multiplayer, accounts, logins, leaderboards, in-app purchases, ads, analytics.
+- Online multiplayer, passwords or custom accounts, leaderboards, in-app purchases, ads, analytics.
 - Hand-drawn or AI-generated image assets (see Infrastructure: procedural 3D is the plan).
 - App store builds.
 
@@ -66,7 +66,7 @@ A two-player co-op mobile board game that lets a D&D- and Gloomhaven-loving dad 
 | Load time on a mid-range phone, 4G | < 3 seconds to title screen |
 | Frame rate on a mid-range phone | Smooth (target 60 fps, never below 30) |
 | Kid can take a turn without help | By Scenario 2 |
-| Taps to start playing from the QR code | ≤ 3 after first setup |
+| Taps to start playing from the QR code | ≤ 3 after first setup (sign-in remembered) |
 
 Win rates are measured by the headless simulator using a "reasonable family" play style that makes occasional kid-style mistakes, and confirmed by real playtests.
 
@@ -100,8 +100,9 @@ Win rates are measured by the headless simulator using a "reasonable family" pla
 
 ## 9. Privacy and safety
 
-- No accounts, no personal data sent anywhere, no network calls after load.
-- Hero names live only in the device's storage.
+- Sign-in is Google only, through Supabase. The Google app stays in "Testing" mode with only family Gmail addresses allowed, so nobody else can sign in.
+- The cloud stores one row per Google account: the campaign save (hero names, shards, badges, choices). Row-level security means each account can only read its own row. No analytics, no ads, no tracking.
+- Playing as a guest sends nothing anywhere; the save stays on the device.
 - Nothing on screen is scary: groaning "Mmmisty" zombies, sleepy giants, a sad Nessie who just needs friends.
 
 ## 10. Risks

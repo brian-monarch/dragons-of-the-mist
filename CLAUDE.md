@@ -1,0 +1,22 @@
+# Dragons of the Mist — working rules for Claude
+
+Read `docs/CHARTER.md` and `docs/STORY_BIBLE.md` before changing gameplay. The story bible is the source of truth for rules and scenarios.
+
+## Hard rules
+- Static site, **no build step**. ES modules loaded directly by the browser. Node 22 for the simulator only.
+- Three.js r170 and supabase-js are **vendored** in `vendor/`. Never load scripts from a CDN at runtime.
+- `src/engine/` is **pure**: no DOM, no `window`, no `Math.random` (use the seeded RNG in state). It must run in Node.
+- All art is procedural Three.js or inline SVG; all sound is Web Audio synthesis. No image/audio files unless Brian supplies them.
+- Supabase: only the Project URL and publishable key in `src/ui/config.js`. Never commit a service-role key or Google client secret.
+- Push tested changes straight to `main` (Brian's choice). Small commits with plain messages.
+
+## Kid UX
+- Portrait-first, tap targets ≥ 48 px, one sentence per prompt, narrated.
+- Wrong tap = wiggle + hint, never a buzzer or red X. No game over: Retreat + helper token.
+- Player 1 (young hero) = Rory or Isla; Player 2 (grown-up) = Hamish or Morag.
+
+## Before pushing
+1. `npm test` (engine checks) passes.
+2. `npm run sim` keeps every built scenario within ±3% of its target win rate (targets in `docs/CHARTER.md` §7).
+3. Screenshot at 375×667 and 390×844 with Playwright and look at them.
+4. Post a 3–6 line plain-words changelog for Brian.
