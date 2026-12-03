@@ -73,17 +73,23 @@ def cut_out(path):
     return canvas
 
 
-def face_crop(img):
+def face_crop(img, box=None):
+    """Square head crop. box = (cx, cy, side) as fractions of the trimmed picture, from characters.mjs `face`."""
     a = np.asarray(img.getchannel('A')) > 24
     h, w = a.shape
-    top = int(np.argmax(a.any(axis=1)))
-    side = int(min(w, h * 0.62))
-    band = a[top:top + side]
-    cols = np.where(band.any(axis=0))[0]
-    cx = int((cols.min() + cols.max()) / 2) if len(cols) else w // 2
+    if box:
+        cx, cy, side = int(box[0] * w), int(box[1] * h), int(box[2] * h)
+    else:
+        top = int(np.argmax(a.any(axis=1)))
+        side = int(min(w, h * 0.42))
+        band = a[top:top + side]
+        ys, xs = np.nonzero(band)
+        cx = int(np.median(xs)) if len(xs) else w // 2
+        cy = top + side // 2 - int(side * 0.04)
     x0 = max(0, min(w - side, cx - side // 2))
-    y0 = max(0, top - int(side * 0.04))
-    sq = img.crop((x0, y0, x0 + side, y0 + side))
+    y0 = max(0, cy - side // 2)
+    sq = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    sq.paste(img.crop((x0, y0, x0 + side, y0 + side)), (0, 0))
     return sq.resize((FACE, FACE), Image.LANCZOS)
 
 
@@ -143,7 +149,7 @@ def main(args):
         board = img.copy()
         board.thumbnail((BOARD_MAX, BOARD_MAX), Image.LANCZOS)
         save_webp(board, os.path.join(OUT, cid + '.webp'))
-        save_webp(face_crop(img), os.path.join(OUT, cid + '-face.webp'))
+        save_webp(face_crop(img, chars[cid].get('face')), os.path.join(OUT, cid + '-face.webp'))
         prev = board.copy()
         prev.thumbnail((384, 384))
         checker(prev).convert('RGB').save(os.path.join(OUT, cid + '-check.png'))
