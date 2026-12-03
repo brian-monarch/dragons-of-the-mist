@@ -17,7 +17,7 @@ export function clone(state) { return JSON.parse(JSON.stringify(state)); }
 // cfg: { scenario, heroes: [{id, name, cloak}, {id, name, cloak}], seed, campaign: {...} }
 export function createGame(cfg) {
   const sc = cfg.scenario;
-  const camp = Object.assign({ ember: 'egg', cards: [], helper: false, sparks: 0, mistStart: 0, flags: {}, upgrades: {}, unicorn: false }, cfg.campaign || {});
+  const camp = Object.assign({ ember: 'egg', cards: [], helper: false, sparks: 0, mistStart: 0, flags: {}, upgrades: {}, unicorn: false, tokens: [], friends: {}, worldMist: 0 }, cfg.campaign || {});
   const state = {
     v: 1,
     scenarioId: sc.id,
@@ -48,11 +48,14 @@ export function createGame(cfg) {
     twisted: false,
     outcome: null,
     nextUid: 1,
+    stickers: [],
+    friendsMade: [],
     stats: { attacks: 0, sparks: 0, whoops: 0, popped: 0, teamups: 0, highfives: 0, tired: 0, questMisses: 0, hurt: 0 },
   };
   state.luck.deck = shuffle(state, baseLuckDeck(camp.sparks + (camp.helper ? 1 : 0)));
   const ev = [];
   sc.setup(state, ev);
+  for (const h of state.heroes) revealAround(state, h, 1, null);
   if (!state.quest) state.phase = state.choice ? 'choice' : 'hero';
   if (state.phase === 'hero') startTurn(state, 0, ev);
   state.introEvents = ev;
@@ -144,7 +147,7 @@ function startTurn(state, slot, ev) {
   h.moved = false;
   h.startX = h.x; h.startY = h.y;
   for (const k of Object.keys(h.cd)) h.cd[k] = Math.max(0, h.cd[k] - 1);
-  if (h.id === 'morag' && !h.runeCharged && nearStone(state, h)) { h.runeCharged = true; ev.push({ e: 'recharge', hero: slot, why: 'stone' }); }
+  if (h.id === 'morag' && !h.runeCharged && (nearStone(state, h) || state.campaign.tokens.includes('stoneshard'))) { h.runeCharged = true; ev.push({ e: 'recharge', hero: slot, why: 'stone' }); }
   ev.push({ e: 'turn', hero: slot, round: state.round });
   if (h.skip) {
     h.skip = false;
@@ -163,6 +166,8 @@ function nearStone(state, h) {
 
 function endTurn(state, ev) {
   if (state.phase !== 'hero') return;
+  const sc = scenarioOf(state);
+  if (sc.onTurnEnd) { sc.onTurnEnd(state, state.heroes[state.active], ev); if (checkWin(state, ev)) return; }
   if (state.active === 0) startTurn(state, 1, ev);
   else roundEnd(state, ev);
 }
@@ -299,7 +304,7 @@ function foePhase(state, ev) {
     if (f.hp <= 0) continue;
     f.age++;
     if (sc.foeTurn && sc.foeTurn(state, f, ev) === true) continue; // scenario handled it
-    if (f.asleep) continue;
+    if (f.asleep || f.lurk) continue;
     const def = FOES[f.type];
     if (def.summonEvery && f.age % def.summonEvery === 0) {
       const s = addFoe(state, 'mistwalker', f.x, f.y, {}, ev);
@@ -318,10 +323,10 @@ function foePhase(state, ev) {
     }
     if (target) {
       let dmg = f.hit;
-      if (target.id === 'isla') {
-        const p = partnerOf(state, target);
-        if (dist(p.x, p.y, target.x, target.y) > 2) dmg += 1;
-      }
+      const p = partnerOf(state, target);
+      const apart = dist(p.x, p.y, target.x, target.y) > 2;
+      if (target.id === 'isla' && apart) dmg += 1;
+      if (state.flags.split && apart) dmg += 1;
       ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, ranged: !!f.ranged });
       hurtTeam(state, target, dmg, ev, f.uid);
       if (state.shield.prickles) damageFoe(state, f, 1, ev, 'prickles');
@@ -489,6 +494,7 @@ export function apply(state, a) {
       h.steps -= r.cost;
       h.x = a.x; h.y = a.y; h.moved = true;
       ev.push({ e: 'move', hero: h.slot, path: r.path });
+      revealAround(state, h, 1, ev);
       if (sc.onEnter) sc.onEnter(state, h, ev);
       break;
     }
@@ -573,6 +579,25 @@ export function continueAfterChoice(state) {
   return ev;
 }
 
+// Fog: clear tiles around a hero. Foes lurking under fog wake when uncovered.
+export function revealAround(state, h, r, ev) {
+  const tiles = [];
+  for (let x = h.x - r; x <= h.x + r; x++) for (let y = h.y - r; y <= h.y + r; y++) {
+    if (x < 0 || y < 0 || x >= COLS || y >= ROWS) continue;
+    if (state.fog[key(x, y)]) { state.fog[key(x, y)] = false; tiles.push([x, y]); }
+  }
+  if (tiles.length) {
+    if (ev) ev.push({ e: 'unfogmany', tiles });
+    wakeUncovered(state, ev);
+  }
+  return tiles;
+}
+export function wakeUncovered(state, ev) {
+  for (const f of state.foes) if (f.hp > 0 && f.lurk && !state.fog[key(f.x, f.y)]) { f.lurk = false; f.asleep = false; if (ev) ev.push({ e: 'reveal', uid: f.uid }); }
+  const sc = scenarioOf(state);
+  if (sc.onReveal) sc.onReveal(state, ev);
+}
+
 function heroAttack(state, h, f, base, ev, src) {
   const card = drawLuck(state);
   state.stats.attacks++;
@@ -599,6 +624,7 @@ function usePower(state, h, a, ev) {
         const f = foeAt(state, x, y);
         if (f && !f.untargetable) damageFoe(state, f, em.puffDmg, ev, 'fire');
       }
+      wakeUncovered(state, ev);
       if (sc.onFire) sc.onFire(state, h, tiles, ev);
       h.cd.firepuff = POWERS.firepuff.cooldown;
       return true;
@@ -617,7 +643,7 @@ function usePower(state, h, a, ev) {
           if (!inBounds(nx, ny) || !canEnterTerrain(state, nx, ny, hero) || foeAt(state, nx, ny) || heroAt(state, nx, ny)) break;
           hero.x = nx; hero.y = ny; path.push([nx, ny]);
         }
-        if (path.length) { ev.push({ e: 'move', hero: hero.slot, path, slide: true }); if (sc.onEnter) sc.onEnter(state, hero, ev); }
+        if (path.length) { ev.push({ e: 'move', hero: hero.slot, path, slide: true }); revealAround(state, hero, 1, ev); if (sc.onEnter) sc.onEnter(state, hero, ev); }
       }
       h.cd.compass = POWERS.compass.cooldown;
       return true;
@@ -628,6 +654,7 @@ function usePower(state, h, a, ev) {
         if (inBounds(x, y) && state.fog[key(x, y)]) { state.fog[key(x, y)] = false; tiles.push([x, y]); }
       }
       ev.push({ e: 'mapread', hero: h.slot, tiles });
+      wakeUncovered(state, ev);
       if (sc.onMapRead) sc.onMapRead(state, h, tiles, ev);
       return true;
     }
@@ -643,7 +670,7 @@ function usePower(state, h, a, ev) {
     case 'rune': {
       ev.push({ e: 'rune', hero: h.slot });
       heal(state, 3 + h.powerUp, ev, 'rune');
-      h.runeCharged = false;
+      h.runeCharged = state.campaign.tokens.includes('stoneshard');
       return true;
     }
     case 'unicorn': {

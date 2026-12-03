@@ -25,9 +25,11 @@ export const TERRAIN = {
   'c': 'crag',
   '=': 'bridge',
   't': 'tree',
+  'o': 'ford',    // stepping stones: walkable, sits in the water
+  'f': 'falls',   // waterfall: blocks until opened
 };
 
-export const BLOCKING = new Set(['wall', 'stone', 'crag', 'tree']);
+export const BLOCKING = new Set(['wall', 'stone', 'crag', 'tree', 'falls']);
 
 export function inBounds(x, y) { return x >= 0 && y >= 0 && x < COLS && y < ROWS; }
 export function key(x, y) { return y * COLS + x; }

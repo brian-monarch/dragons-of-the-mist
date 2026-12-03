@@ -70,7 +70,8 @@ export function chooseAction(state, cfg = {}) {
 
 function fieldTo(state, h, targets) {
   const pass = (x, y) => canEnterTerrain(state, x, y, h);
-  const goals = targets.filter(([x, y]) => inBounds(x, y));
+  let goals = targets.filter(([x, y]) => inBounds(x, y) && pass(x, y));
+  if (!goals.length) goals = targets.filter(([x, y]) => inBounds(x, y));
   return distanceField(goals, (x, y) => pass(x, y) || goals.some(g => g[0] === x && g[1] === y));
 }
 

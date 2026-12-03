@@ -3,7 +3,7 @@
 //   node sim/simulate.mjs                 all scenarios, 2000 games each
 //   node sim/simulate.mjs --s 1 --n 5000  one scenario
 //   node sim/simulate.mjs --mistake 0.2   sloppier players
-import { createGame, apply, chooseAction, SCENARIO_LIST, SCENARIOS } from '../src/engine/index.js';
+import { createGame, apply, chooseAction, SCENARIO_LIST, SCENARIOS, typicalCampaign } from '../src/engine/index.js';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, arr) => {
   if (a.startsWith('--')) acc.push([a.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]);
@@ -14,7 +14,8 @@ const MISTAKE = +(args.mistake ?? 0.12);
 const only = args.s ? [SCENARIOS[+args.s]] : SCENARIO_LIST;
 const PAIRS = [['rory', 'hamish'], ['rory', 'morag'], ['isla', 'hamish'], ['isla', 'morag']];
 
-export function playOne(sc, pair, seed, campaign = {}, mistake = MISTAKE) {
+export function playOne(sc, pair, seed, campaign = null, mistake = MISTAKE) {
+  campaign = campaign || typicalCampaign(sc.id);
   const state = createGame({ scenario: sc, heroes: [{ id: pair[0] }, { id: pair[1] }], seed, campaign });
   const bot = { s: (seed * 7919) & 0x7fffffff };
   let guard = 0;
@@ -33,7 +34,8 @@ export function playOne(sc, pair, seed, campaign = {}, mistake = MISTAKE) {
   return state;
 }
 
-export function runScenario(sc, n = N, campaign = {}, mistake = MISTAKE) {
+export function runScenario(sc, n = N, campaign = null, mistake = MISTAKE) {
+  campaign = campaign || typicalCampaign(sc.id);
   const res = { full: 0, misty: 0, retreat: 0, rounds: 0, courage: 0, tired: 0, teamups: 0, byPair: {} };
   for (const pair of PAIRS) res.byPair[pair.join('+')] = { win: 0, n: 0 };
   for (let i = 0; i < n; i++) {

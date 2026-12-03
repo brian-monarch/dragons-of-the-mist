@@ -1,0 +1,179 @@
+// Scenario 3 · Rescue the Unicorn (Loch Lomond). Target 86%.
+import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
+import { dist, cheb, key } from '../grid.js';
+
+export const TUNE = { wakeAt: 5, lunchCost: 2, startWalkers: 4, ogreHp: 6, boatRange: 2 };
+
+const SORCHA = [2, 6];                      // C7
+const KNOTS = [[2, 5], [2, 7], [3, 6]];     // C6 C8 D7
+const BOAT = [0, 4];                        // A5 (on the water)
+const HOOVES = [[4, 1], [4, 2], [3, 3], [3, 4], [3, 5]];
+const FLOOD = [[1, 2], [2, 1], [1, 1], [2, 2], [1, 3]];
+
+export default {
+  id: 3,
+  key: 'lomond',
+  name: 'Rescue the Unicorn',
+  place: 'Loch Lomond',
+  act: 1,
+  target: 0.86,
+  weather: 'sunny',
+  dragon: 'thistle',
+  twistAt: 4,
+  map: [
+    'ww.h.t.',
+    'ww..h..',
+    'w.....t',
+    'ww.....',
+    'w..h...',
+    'ww.....',
+    'w......',
+    'w.h...t',
+    'w......',
+  ],
+  arrive: 'Sorcha the unicorn is caught in an ogre net on the bonnie banks of Loch Lomond. Mudge and Fudge are fast asleep beside her. Shhh!',
+  goalIcon: 'unicorn',
+
+  setup(state) {
+    placeHero(state, 0, 5, 0);
+    placeHero(state, 1, 6, 1);
+    addObject(state, { type: 'sorcha', x: SORCHA[0], y: SORCHA[1], block: true });
+    KNOTS.forEach(([x, y], i) => addObject(state, { type: 'knot', x, y, block: true, use: true, useLabel: 'Untie' }));
+    addObject(state, { type: 'boat', x: BOAT[0], y: BOAT[1] });
+    for (const [x, y] of HOOVES) addObject(state, { type: 'hoof', x, y, hidden: true });
+    addObject(state, { type: 'sleepdragon', dragon: 'thistle', x: 3, y: 8, color: '#8a6bb8' });
+    addFoe(state, 'mudge', 4, 7, { asleep: true, hp: TUNE.ogreHp });
+    addFoe(state, 'fudge', 5, 6, { asleep: true, hp: TUNE.ogreHp });
+    const starts = [[6, 4], [4, 8], [1, 4], [6, 7]];
+    for (let i = 0; i < TUNE.startWalkers; i++) addFoe(state, 'mistwalker', starts[i][0], starts[i][1]);
+    state.flags.noise = 0;
+    state.flags.knots = 0;
+    state.flags.floodIdx = 0;
+    state.quest = {
+      prompts: [
+        'Map key: the horseshoe means hoofprints! Tap the hoofprint closest to you.',
+        'Tap the next hoofprint!',
+        'And the next one!',
+        'Keep following!',
+        'The last hoofprint, right by Sorcha!',
+      ],
+      answer: HOOVES,
+      from: [5, 0],
+      hint: 'Look for the little horseshoe marks on the ground, one step at a time.',
+      progress: 0,
+      showObjects: 'hoof',
+    };
+  },
+
+  onQuestSolved(state, ev) {
+    say(ev, 'There she is! Sorcha, all tangled in the ogres\' net.');
+    setChoice(state, {
+      id: 'lunch',
+      prompt: 'The ogres are snoring. Leave them your packed lunch so they stay asleep?',
+      options: [
+        { id: 'lunch', label: 'Leave our lunch', help: `Lose ${TUNE.lunchCost} Courage (hungry tummies!), but Mudge and Fudge sleep all day and remember your kindness.` },
+        { id: 'sneak', label: 'Sneak past', help: 'Keep your Courage. But shhh! Noisy fighting will wake them.' },
+      ],
+    });
+  },
+
+  onChoice(state, id, opt, ev) {
+    if (id !== 'lunch') return;
+    if (opt === 'lunch') {
+      state.flags.lunch = true;
+      state.courage = Math.max(1, state.courage - TUNE.lunchCost);
+      ev.push({ e: 'hurt', hero: 0, amount: TUNE.lunchCost, courage: state.courage, from: 'lunch' });
+      for (const f of state.foes) if (f.type === 'mudge' || f.type === 'fudge') f.deepSleep = true;
+      state.stickers.push('s3.lunch');
+      state.friendsMade.push('ogres');
+      say(ev, 'You tiptoe over and leave sandwiches by their noses. Mudge smiles in his sleep. "Mmm... jam..."');
+    } else {
+      say(ev, 'Sneaky sneaky. Watch the Noise meter!');
+    }
+  },
+
+  onUse(state, hero, obj, ev) {
+    if (obj.type === 'knot') {
+      obj.gone = true;
+      state.flags.knots++;
+      ev.push({ e: 'untie', id: obj.id, n: state.flags.knots });
+      say(ev, state.flags.knots >= 3 ? 'The net falls away! Sorcha is free! Now run to the boat!' : `Untied! ${3 - state.flags.knots} more knot${state.flags.knots === 2 ? '' : 's'}!`);
+      if (state.flags.knots >= 3) {
+        const s = state.objects.find(o => o.type === 'sorcha');
+        if (s) { s.free = true; s.block = false; }
+        ev.push({ e: 'sorchafree' });
+      }
+    }
+  },
+
+  onFoeHit(state, foe, dmg, ev) { noise(state, 1, ev); },
+
+  onRoundEnd(state, ev) {
+    noise(state, 1, ev);
+    if (state.twisted) {
+      const slow = state.campaign.tokens.includes('riverpebble');
+      if (!slow || state.round % 2 === 0) flood(state, ev);
+    }
+  },
+
+  onMist(state, step, ev) {
+    const spawn = { 1: [6, 8], 2: [6, 2], 3: [3, 8], 5: [6, 5] }[step];
+    if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker squelches out of the reeds!', 'mistwalker'); }
+  },
+
+  onTwist(state, ev) {
+    say(ev, 'The loch is rising in the Mist! The low ground by the water starts to flood!');
+    flood(state, ev);
+  },
+
+  checkWin(state) {
+    return state.flags.knots >= 3 && state.heroes.every(h => cheb(h.x, h.y, BOAT[0], BOAT[1]) <= TUNE.boatRange);
+  },
+
+  goal(state) {
+    const f = state.flags;
+    const out = [{ icon: 'knot', text: f.knots >= 3 ? 'Sorcha is free!' : `Untie the knots ${f.knots}/3`, done: f.knots >= 3 }];
+    if (f.knots >= 3) out.push({ icon: 'boat', text: 'Everyone to the boat!', done: false });
+    if (!f.lunch && state.foes.some(x => (x.type === 'mudge' || x.type === 'fudge') && x.asleep)) out.push({ icon: 'noise', text: `Noise ${f.noise}/${TUNE.wakeAt}`, done: false, meter: f.noise / TUNE.wakeAt });
+    return out;
+  },
+
+  aiTargets(state, hero) {
+    const knots = state.objects.filter(o => o.type === 'knot' && !o.gone);
+    if (knots.length) {
+      // each hero takes the knot nearest to them; stand next to it
+      const k = knots.sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))[0];
+      return [[k.x + 1, k.y], [k.x - 1, k.y], [k.x, k.y + 1], [k.x, k.y - 1]];
+    }
+    const out = [];
+    for (let x = 0; x < 3; x++) for (let y = 2; y < 7; y++) if (cheb(x, y, BOAT[0], BOAT[1]) <= TUNE.boatRange) out.push([x, y]);
+    return out;
+  },
+
+  aiChoice(state, c, r) { return c.id === 'lunch' ? (r < 0.5 ? 'lunch' : 'sneak') : null; },
+};
+
+function noise(state, n, ev) {
+  if (state.flags.lunch) return;
+  const ogres = state.foes.filter(f => (f.type === 'mudge' || f.type === 'fudge') && f.hp > 0 && f.asleep);
+  if (!ogres.length) return;
+  state.flags.noise = Math.min(TUNE.wakeAt, state.flags.noise + n);
+  ev.push({ e: 'noise', n: state.flags.noise, of: TUNE.wakeAt });
+  if (state.flags.noise >= TUNE.wakeAt) {
+    for (const f of ogres) { f.asleep = false; ev.push({ e: 'wake', uid: f.uid }); }
+    say(ev, 'Too noisy! Mudge and Fudge wake up! "WHO\'S STEALING OUR UNICORN?"', 'mudge');
+  }
+}
+
+function flood(state, ev) {
+  while (state.flags.floodIdx < FLOOD.length) {
+    const [x, y] = FLOOD[state.flags.floodIdx++];
+    if (state.tiles[key(x, y)] === 'water') continue;
+    if (state.objects.some(o => !o.gone && o.block && o.x === x && o.y === y)) continue;
+    state.tiles[key(x, y)] = 'water';
+    ev.push({ e: 'terrain', tiles: [[x, y]], to: 'water' });
+    for (const h of state.heroes) if (h.x === x && h.y === y) { h.x = x + 1; ev.push({ e: 'move', hero: h.slot, path: [[x + 1, y]], slide: true }); }
+    for (const f of state.foes) if (f.hp > 0 && f.x === x && f.y === y) { f.x = x + 1; ev.push({ e: 'shove', uid: f.uid, x: f.x, y: f.y }); }
+    return;
+  }
+}

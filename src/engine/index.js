@@ -4,3 +4,4 @@ export * from './grid.js';
 export * from './data.js';
 export { SCENARIOS, SCENARIO_LIST } from './scenarios/index.js';
 export { chooseAction } from './ai.js';
+export * from './campaign.js';
