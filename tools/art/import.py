@@ -73,7 +73,7 @@ def cut_out(path):
     return canvas
 
 
-def face_crop(img, box=None):
+def face_crop(img, box=None, frac=0.42):
     """Square head crop. box = (cx, cy, side) as fractions of the trimmed picture, from characters.mjs `face`."""
     a = np.asarray(img.getchannel('A')) > 24
     h, w = a.shape
@@ -81,7 +81,7 @@ def face_crop(img, box=None):
         cx, cy, side = int(box[0] * w), int(box[1] * h), int(box[2] * h)
     else:
         top = int(np.argmax(a.any(axis=1)))
-        side = int(min(w, h * 0.42))
+        side = int(min(w, h * frac))
         band = a[top:top + side]
         ys, xs = np.nonzero(band)
         cx = int(np.median(xs)) if len(xs) else w // 2
@@ -149,7 +149,8 @@ def main(args):
         board = img.copy()
         board.thumbnail((BOARD_MAX, BOARD_MAX), Image.LANCZOS)
         save_webp(board, os.path.join(OUT, cid + '.webp'))
-        save_webp(face_crop(img, chars[cid].get('face')), os.path.join(OUT, cid + '-face.webp'))
+        frac = 0.42 if cid in ('rory', 'isla', 'hamish', 'morag', 'fergus', 'villager', 'guard') else 0.62  # people have smaller heads
+        save_webp(face_crop(img, chars[cid].get('face'), frac), os.path.join(OUT, cid + '-face.webp'))
         prev = board.copy()
         prev.thumbnail((384, 384))
         checker(prev).convert('RGB').save(os.path.join(OUT, cid + '-check.png'))
