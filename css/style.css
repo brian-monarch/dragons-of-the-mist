@@ -61,7 +61,8 @@ button { font-family: inherit; }
 .icon-btn svg { width: 24px; height: 24px; }
 
 /* ---------- title ---------- */
-.title-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 34vh; width: 100%; }
+.title-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 18vh; width: 100%; }
+.app-logo { width: 112px; height: 112px; filter: drop-shadow(0 6px 14px rgba(60,50,110,.3)); margin-bottom: -4px; }
 .logo { margin: 0; line-height: .9; color: var(--sage-800); text-shadow: 0 2px 0 #fff, 0 6px 22px rgba(255,255,255,.9); }
 .logo span { display: block; font-size: clamp(44px, 13vw, 72px); letter-spacing: .5px; }
 .logo small { display: block; font-size: 20px; color: var(--heather); letter-spacing: 3px; text-transform: uppercase; margin: 4px 0; }
