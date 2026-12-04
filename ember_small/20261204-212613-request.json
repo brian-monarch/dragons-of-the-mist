@@ -1,0 +1,17 @@
+{
+  "id": "ember_small",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "This is the SAME dragon as the second style picture (grown Ember), but younger: a scrappy young teen dragon halfway between a chubby baby and the grown one: slimmer than a baby, smaller wings, short cream horns, the brown aviator goggles on its head, NO saddle and nothing else floating in the picture, a confident cheeky grin. Same painted style and orange (#e0703a) colour as the second picture. Full body, centred, nothing cropped, square 1:1 on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/ember_big.png"
+  ],
+  "source": "art-source/ember_small.png",
+  "takes": [
+    "../../../../../tmp/review/ember_small/20261204-212613-take1.png",
+    "../../../../../tmp/review/ember_small/20261204-212613-take2.png"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "snowwalker",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it feel dangerous and a little menacing, but still safe for a 6-year-old: no blood or gore. Keep the frosty white-blue misty body, the violet glowing eyes, the ice crystals and the trailing mist. Make it a solid 3D character like the Ogre Grunt, not a painting, and clearly the same creature as the plain Mistwalker with a snowy coat. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background. The second style picture shows the new plain Mistwalker: make this one clearly the same kind of creature.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/mistwalker.png"
+  ],
+  "source": "art-source/snowwalker.png",
+  "takes": [
+    "../../../../../tmp/review/snowwalker/20261204-212529-take1.png",
+    "../../../../../tmp/review/snowwalker/20261204-212529-take2.png"
+  ]
+}

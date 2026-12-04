@@ -1,0 +1,16 @@
+{
+  "id": "donan-night",
+  "kind": "backdrop",
+  "mode": "restyle",
+  "change": "Edit this picture: match the castle and bridge in the second picture (the new dusk version): the big arched gate facing us a third of the way down with an empty flat ledge above it, and a wider, closer footbridge from the lower left up to the gate, with calm open water in the lower right. Keep the night sky and the bonfires. Tip: attach the new dusk picture too. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "art-source/story/donan-dusk.png"
+  ],
+  "source": "art-source/story/donan-night.png",
+  "takes": [
+    "../../../../../tmp/review/donan-night/20261204-212529-take1.png",
+    "../../../../../tmp/review/donan-night/20261204-212529-take2.png"
+  ]
+}

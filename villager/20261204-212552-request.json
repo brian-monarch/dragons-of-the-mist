@@ -1,0 +1,17 @@
+{
+  "id": "villager",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Proportions first, this matters most: a grown-up woman about 40 years old with realistic adult proportions (head about one seventh of her height), plump and friendly but clearly an adult, NOT a child or chibi. Match the grown-up proportions of the second style picture. Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the rosy cheeks, curly brown hair, knitted tartan scarf, wicker basket, wave and happy smile. Real knitted wool and wicker textures and a natural, friendly face, so she clearly looks like a Mistwalker who has been freed. Realistic grown-up proportions, not a chubby toy. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/morag.png"
+  ],
+  "source": "art-source/villager.png",
+  "takes": [
+    "../../../../../tmp/review/villager/20261204-212552-take1.png",
+    "../../../../../tmp/review/villager/20261204-212552-take2.png"
+  ]
+}
