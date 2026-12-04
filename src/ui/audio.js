@@ -12,6 +12,9 @@ export function unlockAudio() {
   if (ctx.state === 'suspended') ctx.resume();
 }
 
+// the shared AudioContext (null until the first tap); the narrator plays its clips through it
+export function audioCtx() { return ctx; }
+
 function tone(freq, dur, type = 'sine', vol = 0.3, slide = 0, delay = 0) {
   if (!ctx || !enabled) return;
   const t = ctx.currentTime + delay;

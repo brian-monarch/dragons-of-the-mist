@@ -8,7 +8,8 @@ import { ICON, heroFace as plainFace } from './icons.js';
 import { faceSVG } from './art.js';
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
-import { speak, setVoice, stop as stopVoice } from './narrator.js';
+import { speak, setVoice, stop as stopVoice, preload } from './narrator.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT } from './script.js';
 import { loadSave, writeSave } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
 import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
@@ -189,6 +190,7 @@ function storySequence(kicker, title, paras, done) {
     $('story-text').innerHTML = `<p>${paras[i]}</p>`;
     $('btn-story-next').textContent = i === paras.length - 1 ? "Let's go!" : 'Next';
     speak(paras[i]);
+    preload(paras[i + 1]);
     i++;
   };
   $('btn-story-next').onclick = () => { sfx.tap(); next(); };
@@ -1047,12 +1049,6 @@ function confetti(n = 40) {
 }
 
 // ---------------------------------------------------------------- outcome
-const VICTORY_LINES = {
-  1: 'Ember is safe, the Living Map is found, and colour is coming back to Edinburgh.',
-  2: 'You crossed Stirling Bridge, and Bramble the river dragon wakes up with a big mossy yawn!',
-  3: 'Sorcha is free! She sails away with you, and Thistle the prickly dragon pops out of the heather.',
-  4: 'Every villager is home, and Corrie the cloud dragon floats out from behind the waterfall!',
-};
 const STICKER_ICON = { egg: 'egg', bridge: 'bridge', star: 'star', coin: 'coin', unicorn: 'unicorn', heart: 'heart', mist: 'mist', hug: 'hug' };
 
 async function showOutcome() {
@@ -1067,7 +1063,7 @@ async function showOutcome() {
   if (r === 'retreat') {
     $('outcome-badge').innerHTML = ICON.campfire;
     $('outcome-title').textContent = 'Great try!';
-    $('outcome-text').textContent = 'The Mist was too thick this time, so the heroes went back to camp for cocoa. The dragons are sending a helper. Try again!';
+    $('outcome-text').textContent = RETREAT_TEXT;
     $('outcome-stickers').innerHTML = `<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>Helper Spark card</div>`;
     $('btn-outcome-replay').hidden = false;
     $('btn-outcome-replay').textContent = 'Living Map';
@@ -1107,11 +1103,6 @@ async function showOutcome() {
 }
 
 // ---------------------------------------------------------------- between scenarios
-const ACT_REVEAL = {
-  1: ['That night, the villagers of Glencoe light a big campfire. "We know where the Mist comes from," whispers an old shepherd.',
-    '"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey Mist has crept out of the loch."',
-    'Ember puffs a brave little smoke ring. Four dragons are awake! The Living Map glows, and a new road climbs north into the Highlands...'],
-};
 
 async function nextAfter(id, res) {
   const act = res && res.actEnd;

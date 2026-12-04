@@ -1,0 +1,156 @@
+// Gathers every line the narrator can say, so tools/voice/generate.mjs can record it in the narrator's voice.
+//   node tools/voice/collect.mjs            writes tools/voice/lines.json and prints a summary
+//
+// Two kinds of unit:
+//   whole     story text spoken as one clip (reels, story cards, quests, choices, scenario lines)
+//   sentence  lines main.js builds from pieces (goals, outcomes, hints, dice): recorded one sentence at a time,
+//             and narrator.js stitches the sentences back together.
+// Hero names come from tools/voice/cast.json (the names the family actually plays with).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENARIOS, typicalCampaign,
+  HEROES, POWERS, ELEMENT_INFO, DRAGON_CARDS, DIR_WORDS, coordName, COLS, ROWS,
+  PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
+import { prologueReel, scenarioReel, ACT_REELS } from '../../src/ui/reels.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT } from '../../src/ui/script.js';
+import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
+
+const here = new URL('.', import.meta.url);
+const cast = JSON.parse(readFileSync(new URL('cast.json', here), 'utf8'));
+const SEEDS = +(process.argv.find(a => a.startsWith('--seeds='))?.slice(8) || 60);
+
+const units = new Map(); // key → { text, kind, from }
+function add(text, kind, from, mode = 'whole') {
+  if (!text) return;
+  const parts = mode === 'sentence' ? splitSentences(text).map(s => s.text) : [text];
+  for (const p of parts) {
+    const t = spokenText(p);
+    if (!/[a-z]/i.test(t)) continue;
+    const k = voiceKey(t);
+    if (!units.has(k)) units.set(k, { key: k, text: t, kind, from });
+  }
+}
+const S = (t, kind, from) => add(t, kind, from, 'sentence');
+
+// ---------------------------------------------------------------- 1. scenarios, played by the bot
+const VEHICLES = { 1: 'pony cart', 2: 'Dragon Express train', 3: 'little red biplane', 4: 'boat' }; // mirrors livingmap.js VEHICLE
+const useLabels = new Set(['Use']);
+for (const sc of SCENARIO_LIST) {
+  add(sc.arrive, 'story', `s${sc.id} arrive`);
+  for (const pair of cast.pairs) {
+    for (let i = 0; i < SEEDS; i++) {
+      const mistake = [0, 0.12, 0.35][i % 3];
+      const state = createGame({ scenario: sc, heroes: pair, seed: 5000 + i * 31, campaign: typicalCampaign(sc.id) });
+      const bot = { s: (i * 7919 + 1) & 0x7fffffff };
+      const seen = ev => {
+        for (const e of ev) {
+          if (e.e === 'say') add(e.text, e.who === 'narrator' ? 'story' : 'foe', `s${sc.id} say`);
+          if (e.e === 'questmiss') add(e.hint, 'hint', `s${sc.id} quest hint`);
+        }
+      };
+      seen(state.introEvents || []);
+      let guard = 0;
+      while (state.phase !== 'over' && guard++ < 2000) {
+        if (state.quest) { for (const p of state.quest.prompts || []) add(p, 'prompt', `s${sc.id} quest`); add(state.quest.hint, 'hint', `s${sc.id} quest hint`); }
+        if (state.phase === 'choice' && state.choice) add(state.choice.prompt, 'prompt', `s${sc.id} choice`);
+        S('Your goal: ' + goalOf(state).filter(g => !g.done).map(g => g.text).join('. '), 'prompt', `s${sc.id} goal`);
+        if (state.phase === 'hero') {
+          const o = options(state);
+          for (const p of o.powers || []) if (p.why) add(p.why, 'hint', 'power why');
+        }
+        for (const ob of state.objects || []) if (ob.useLabel) useLabels.add(ob.useLabel);
+        const a = chooseAction(state, { bot, mistake });
+        if (!a) break;
+        const before = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved, h.stage, h.hearts])]);
+        seen(apply(state, a));
+        const after = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved, h.stage, h.hearts])]);
+        if (before === after && !['highfive', 'card', 'quest', 'choose'].includes(a.t)) seen(apply(state, { t: 'end' }));
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- 2. story reels and story cards
+// every order the built scenarios can be played in, so the "story so far" recap matches
+const built = new Set(SCENARIO_LIST.map(s => s.id));
+const orders = [];
+(function walk(p) {
+  orders.push(p.order.slice());
+  for (const id of available(p)) if (built.has(id) && !p.done[id]) { p.done[id] = true; p.order.push(id); walk(p); p.order.pop(); delete p.done[id]; }
+})(newProgress());
+
+const nameOf = h => h.name || HEROES[h.id].names[0];
+for (const pair of cast.pairs) {
+  const ctx = { ids: pair.map(h => h.id), names: pair.map(nameOf), progress: newProgress() };
+  for (const p of prologueReel(ctx)) add(p.text, 'story', 'prologue');
+  for (const order of orders) {
+    const progress = { ...newProgress(), order };
+    for (const sc of SCENARIO_LIST) for (const p of scenarioReel(sc, { ...ctx, progress })) add(p.text, 'story', `s${sc.id} reel`);
+    for (const act of Object.keys(ACT_REELS)) for (const p of ACT_REELS[act]({ ...ctx, progress })) add(p.text, 'story', `act ${act} reel`);
+  }
+}
+for (const t of Object.values(PAIR_TOKENS)) add(`You brought the ${t.name}! ${t.help}`, 'story', 'token reel');
+add('The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!', 'story', 'helper reel');
+for (const paras of Object.values(ACT_REVEAL)) for (const t of paras) add(t, 'story', 'act reveal');
+
+// ---------------------------------------------------------------- 3. lines main.js builds (keep in step with main.js)
+add(RETREAT_TEXT, 'story', 'retreat');
+S('Full Victory!', 'story', 'outcome'); S('Misty Victory!', 'story', 'outcome');
+for (const line of [...Object.values(VICTORY_LINES), 'Another dragon is awake!']) S(line, 'story', 'outcome');
+S('But the Mist crept a little closer.', 'story', 'outcome');
+for (const t of Object.values(PAIR_TOKENS)) { S(`You found the ${t.name}.`, 'story', 'outcome'); S(t.help, 'story', 'outcome'); }
+
+for (const pair of cast.pairs) {
+  const [a, b] = pair.map(nameOf);
+  S(`${a} and ${b} did it together!`, 'story', 'outcome');
+  S(`${a} and ${b} did it, just in time!`, 'story', 'outcome');
+  for (const n of [a, b]) {
+    S(`It's ${n}'s turn! Tap ${n} to start.`, 'hint', 'turn hint');
+    S(`Tap ${n} (with the gold ring) to start the turn!`, 'hint', 'turn hint');
+    S(`Hoo! Tap ${n} to start the turn.`, 'hint', 'owl');
+    S(`Hoo. Nothing more to do, ${n}. Tap Done!`, 'hint', 'owl');
+    S(`${n} is busy waking the guards!`, 'chatter', 'bubble');
+    S(`${n} rests. +2 hearts`, 'chatter', 'bubble');
+    S(`Clan Badge! ${n}, pick your upgrade.`, 'prompt', 'badge');
+  }
+}
+for (const t of ['Tap the big Roll button!', 'Too far! Tap one of the glowing circles, or Stay here.', 'You already moved. Pick an action, or tap Done.',
+  'Tap a foe next to you!', 'Tap where to glide!', 'Tap where Sorcha should gallop to!', 'Tap the foe with the red ring!',
+  'Here it is, glowing gold. Tap it!', 'Which element? Look for super strong!', 'High Five! +1 heart each',
+  'Hoo! Stay where you are this time.', 'Hoo... Rest to get 2 hearts back.', 'Hoo! High Five your friend!', 'Hoo! Roll the dice!', 'Hoo?']) S(t, 'hint', 'ui');
+for (const l of useLabels) { S(`Walk next to it first, then tap ${l}!`, 'hint', 'ui'); S(`Hoo! Tap ${l}!`, 'hint', 'owl'); }
+for (const [id, def] of Object.entries(POWERS)) { S(`Hoo! Try ${def.name}!`, 'hint', 'owl'); if (def.needsDir) S(`${def.help} Tap an arrow!`, 'hint', 'ui'); }
+for (const n of [1, 2, 3, 4]) add(`Recharging: ready in ${n} turn${n === 1 ? '' : 's'}.`, 'hint', 'power why');
+for (const el of Object.values(ELEMENT_INFO)) S(`Hoo! Attack with ${el.name}!`, 'hint', 'owl');
+for (const c of Object.values(DRAGON_CARDS)) S(`Hoo! Play a Dragon Card: ${c.name}!`, 'hint', 'owl');
+for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) S(`Hoo hoo! Try walking to ${coordName(x, y)}.`, 'hint', 'owl');
+for (const d of Object.values(DIR_WORDS)) S(`${d}!`, 'chatter', 'compass');
+// dice results (only the big rolls are spoken)
+for (let s = 1; s <= 8; s++) {
+  const stars = `${s} star${s > 1 ? 's' : ''}!`;
+  S(stars, 'chatter', 'dice'); S(`${s} heart${s > 1 ? 's' : ''} off!`, 'chatter', 'dice');
+}
+for (const t of ['Every foe in the line is hit.', 'Super strong!', 'Weak...', 'No stars.', 'Missed!']) S(t, 'chatter', 'dice');
+// the Living Map
+S('Edinburgh Castle. Your adventure starts at the castle. Tap it on the map!', 'prompt', 'map');
+S('Where next?', 'prompt', 'map'); S('Coming soon!', 'prompt', 'map'); S('Scotland is saved!', 'prompt', 'map');
+S('Every dragon is awake. What an adventure!', 'prompt', 'map'); S('Not yet! The glowing circle shows where to go.', 'prompt', 'map');
+S('That road is still being built!', 'prompt', 'map'); S('Two places need you. You can go to either one first!', 'prompt', 'map');
+S('A new path glows on the map.', 'prompt', 'map'); S('Come back soon, heroes!', 'prompt', 'map');
+for (const [id, p] of Object.entries(PLACES)) {
+  S(`${p.name}.`, 'prompt', 'map'); S(`Tap ${p.name}!`, 'prompt', 'map');
+  S(`The road to ${p.name} is still being built.`, 'prompt', 'map');
+  S(`You already woke the dragon at ${p.name}!`, 'prompt', 'map');
+  S(`Next stop, ${p.name}!`, 'prompt', 'map');
+}
+for (const v of Object.values(VEHICLES)) S(`All aboard the ${v}!`, 'prompt', 'map');
+for (const g of GROUPS) if (g.length === 2) for (const [x, y] of [g, [...g].reverse()]) S(`Tap ${PLACES[x].name} or ${PLACES[y].name}.`, 'prompt', 'map');
+for (const u of UPGRADES) S(u.help, 'prompt', 'badge');
+
+// ---------------------------------------------------------------- write
+const list = [...units.values()].sort((a, b) => a.from.localeCompare(b.from) || a.text.localeCompare(b.text));
+writeFileSync(new URL('lines.json', here), JSON.stringify(list, null, 1) + '\n');
+const chars = list.reduce((s, u) => s + u.text.length, 0);
+const byKind = {};
+for (const u of list) { byKind[u.kind] = byKind[u.kind] || [0, 0]; byKind[u.kind][0]++; byKind[u.kind][1] += u.text.length; }
+console.log(`${list.length} lines, ${chars.toLocaleString()} characters`);
+for (const [k, [n, c]] of Object.entries(byKind)) console.log(`  ${k.padEnd(8)} ${String(n).padStart(5)} lines  ${c.toLocaleString().padStart(7)} chars`);

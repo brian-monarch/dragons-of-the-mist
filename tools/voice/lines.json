@@ -1,0 +1,2894 @@
+[
+ {
+  "key": "1n2opjqtb2t",
+  "text": "\"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey mist has crept out of the loch.\"",
+  "kind": "story",
+  "from": "act 1 reel"
+ },
+ {
+  "key": "22vgcry0hsq",
+  "text": "Ember puffs a brave little smoke ring. Four dragons are awake! A new road climbs north into the Highlands...",
+  "kind": "story",
+  "from": "act 1 reel"
+ },
+ {
+  "key": "9x4d3gprc1",
+  "text": "That night, the villagers of Glencoe light a big campfire. \"We know where the mist comes from,\" whispers an old shepherd.",
+  "kind": "story",
+  "from": "act 1 reel"
+ },
+ {
+  "key": "239y5nvtdmr",
+  "text": "\"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey Mist has crept out of the loch.\"",
+  "kind": "story",
+  "from": "act reveal"
+ },
+ {
+  "key": "3c76zwsqtj",
+  "text": "Ember puffs a brave little smoke ring. Four dragons are awake! The Living Map glows, and a new road climbs north into the Highlands...",
+  "kind": "story",
+  "from": "act reveal"
+ },
+ {
+  "key": "cj0v4bayjn",
+  "text": "That night, the villagers of Glencoe light a big campfire. \"We know where the Mist comes from,\" whispers an old shepherd.",
+  "kind": "story",
+  "from": "act reveal"
+ },
+ {
+  "key": "1l50h5s34nk",
+  "text": "Bonk foes a little harder.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "15tyskk0oow",
+  "text": "Clan Badge!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "f4hj0euivr",
+  "text": "Hamish, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "8km4rkt5c4",
+  "text": "Isla, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "cr95tjbi0j",
+  "text": "Morag, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "17qljq6dw0r",
+  "text": "Rory, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1woyj3c0ynd",
+  "text": "Walk one more square every turn.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "qa8zt6s9nx",
+  "text": "Your special power gets stronger.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "wc5blyzc1w",
+  "text": "+2 hearts",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1ydtiiius88",
+  "text": "Hamish is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "26a8m3013u9",
+  "text": "Hamish rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1oi2idlch8g",
+  "text": "Isla is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1uhezlayr0a",
+  "text": "Isla rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "15rlay7syka",
+  "text": "Morag is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "12vxjl7a2a",
+  "text": "Morag rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "27budsmzofi",
+  "text": "Rory is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "yoj10j1w1m",
+  "text": "Rory rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "17q541p3ylx",
+  "text": "East!",
+  "kind": "chatter",
+  "from": "compass"
+ },
+ {
+  "key": "1xzw0ey7sq6",
+  "text": "North-East!",
+  "kind": "chatter",
+  "from": "compass"
+ },
+ {
+  "key": "gvubwiqjsw",
+  "text": "North-West!",
+  "kind": "chatter",
+  "from": "compass"
+ },
+ {
+  "key": "1svuvoz66qv",
+  "text": "North!",
+  "kind": "chatter",
+  "from": "compass"
+ },
+ {
+  "key": "r4pmei9hdq",
+  "text": "South-East!",
+  "kind": "chatter",
+  "from": "compass"
+ },
+ {
+  "key": "5zad6a12ob",
+  "text": "South-West!",
+  "kind": "chatter",
+  "from": "compass"
+ },
+ {
+  "key": "16t1e2dmnew",
+  "text": "South!",
+  "kind": "chatter",
+  "from": "compass"
+ },
+ {
+  "key": "1rqdx0kkf44",
+  "text": "West!",
+  "kind": "chatter",
+  "from": "compass"
+ },
+ {
+  "key": "2v1vsdoxji",
+  "text": "1 heart off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1gqpx98pva8",
+  "text": "1 star!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "249p375yzym",
+  "text": "2 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1cmus7y0e7k",
+  "text": "2 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "o72sxgxa2z",
+  "text": "3 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "ax3gvylvwd",
+  "text": "3 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1yiq373nbcm",
+  "text": "4 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "qn8g75fee3",
+  "text": "4 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1pwhv9wmmtj",
+  "text": "5 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "14mh62tju2g",
+  "text": "5 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "oe8lqs204o",
+  "text": "6 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1obtdx0jkig",
+  "text": "6 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "joyocp4jw7",
+  "text": "7 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1ovxy3lt10y",
+  "text": "7 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1u1k88t3292",
+  "text": "8 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1bfxnseqte7",
+  "text": "8 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1v588d5rbq1",
+  "text": "Every foe in the line is hit.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "bh4sow4wk",
+  "text": "Missed!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1jsif03z49b",
+  "text": "No stars.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1z1r7i1amk0",
+  "text": "Super strong!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "2csoa9hj32",
+  "text": "Weak...",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1utop8hsq1m",
+  "text": "The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!",
+  "kind": "story",
+  "from": "helper reel"
+ },
+ {
+  "key": "1s56lfdoaik",
+  "text": "A new path glows on the map.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "oeqio7685t",
+  "text": "All aboard the boat!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "27j6n2b3do7",
+  "text": "All aboard the Dragon Express train!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1qs5fe5bzdt",
+  "text": "All aboard the little red biplane!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "878w67fdht",
+  "text": "All aboard the pony cart!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "14xa5k82pas",
+  "text": "Ben Nevis.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "70f54pyjzz",
+  "text": "Clava Cairns.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "9kt0py8p8l",
+  "text": "Come back soon, heroes!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1p85qsvdt3m",
+  "text": "Coming soon!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "14uxhxdiyt1",
+  "text": "Edinburgh Castle.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1b6dc3hz6vb",
+  "text": "Eilean Donan.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1ydbzrkte5y",
+  "text": "Every dragon is awake.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1i08u7zhtp0",
+  "text": "Glencoe.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "2auwdxe44ok",
+  "text": "Glenfinnan Viaduct.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "m99scrnqde",
+  "text": "Isle of Skye.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "19qum4bpz97",
+  "text": "Loch Lomond.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1uv65chknhd",
+  "text": "Next stop, Ben Nevis!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1m4s1v5g0z4",
+  "text": "Next stop, Clava Cairns!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1q7wjtldc6s",
+  "text": "Next stop, Edinburgh Castle!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1osjvak93l5",
+  "text": "Next stop, Eilean Donan!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1pn6r2o8vs3",
+  "text": "Next stop, Glencoe!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "17qroc58maw",
+  "text": "Next stop, Glenfinnan Viaduct!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "6yp42wipfz",
+  "text": "Next stop, Isle of Skye!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "myrga4p0p9",
+  "text": "Next stop, Loch Lomond!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "11v5di6ou5x",
+  "text": "Next stop, Stirling Bridge!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "2bzuzd6bx90",
+  "text": "Next stop, The Cairngorms!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "2138rf8dfjv",
+  "text": "Next stop, Under Loch Ness!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "11iavl8x95z",
+  "text": "Next stop, Urquhart Castle!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "6fumglno07",
+  "text": "Not yet!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1dlpx48wjrw",
+  "text": "Scotland is saved!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "2k9h3hdxdw",
+  "text": "Stirling Bridge.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1jqfc97i18k",
+  "text": "Tap Ben Nevis!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "tf6jgb7st5",
+  "text": "Tap Clava Cairns or The Cairngorms.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "j4a73g2dn1",
+  "text": "Tap Clava Cairns!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1nwu1ikrt6o",
+  "text": "Tap Edinburgh Castle!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "18p9uth8t8g",
+  "text": "Tap Eilean Donan!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "2eqri8q3jxy",
+  "text": "Tap Glencoe!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "2dqq9wk2t6n",
+  "text": "Tap Glenfinnan Viaduct or Isle of Skye.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "wmfpheg5wm",
+  "text": "Tap Glenfinnan Viaduct!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1fnlydla10t",
+  "text": "Tap Isle of Skye or Glenfinnan Viaduct.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "133sua5r1fz",
+  "text": "Tap Isle of Skye!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1kd0q5cujph",
+  "text": "Tap it on the map!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1v4asy3o1ws",
+  "text": "Tap Loch Lomond or Stirling Bridge.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "oy5fq60tq1",
+  "text": "Tap Loch Lomond!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "rjeqwvtq8t",
+  "text": "Tap Stirling Bridge or Loch Lomond.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "15v4nr0pqbv",
+  "text": "Tap Stirling Bridge!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1y4jtfs6yjw",
+  "text": "Tap The Cairngorms or Clava Cairns.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1xgl12vzowe",
+  "text": "Tap The Cairngorms!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "5o6vbn9vby",
+  "text": "Tap Under Loch Ness!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "29ukr5yqfe2",
+  "text": "Tap Urquhart Castle!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "17xwe8v02iw",
+  "text": "That road is still being built!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "11f5dlu9zek",
+  "text": "The Cairngorms.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1b4d4z5jo3u",
+  "text": "The glowing circle shows where to go.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1rruyv2c3g7",
+  "text": "The road to Ben Nevis is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "2awk00269bh",
+  "text": "The road to Clava Cairns is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "rkvsv5vdi9",
+  "text": "The road to Edinburgh Castle is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1iorwcsy3rd",
+  "text": "The road to Eilean Donan is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "657nhvv9co",
+  "text": "The road to Glencoe is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1vzufon1zu6",
+  "text": "The road to Glenfinnan Viaduct is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1238tc880hv",
+  "text": "The road to Isle of Skye is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "9blu2glu2k",
+  "text": "The road to Loch Lomond is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1ou8acya9h5",
+  "text": "The road to Stirling Bridge is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "j00otglv8n",
+  "text": "The road to The Cairngorms is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1ovjjbp15n0",
+  "text": "The road to Under Loch Ness is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1mvwj7l0iph",
+  "text": "The road to Urquhart Castle is still being built.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1vpvez2dcv3",
+  "text": "Two places need you.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "133v76uczv6",
+  "text": "Under Loch Ness.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1kmud7hjcya",
+  "text": "Urquhart Castle.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "p02izhql5j",
+  "text": "What an adventure!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1ujh3qznvf7",
+  "text": "Where next?",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "lipmg0bc9x",
+  "text": "You already woke the dragon at Ben Nevis!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1p3xm7ig9",
+  "text": "You already woke the dragon at Clava Cairns!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "hjs3rns7gp",
+  "text": "You already woke the dragon at Edinburgh Castle!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1esi2r0igp8",
+  "text": "You already woke the dragon at Eilean Donan!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1wntk8zsx1p",
+  "text": "You already woke the dragon at Glencoe!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "213lcaugewr",
+  "text": "You already woke the dragon at Glenfinnan Viaduct!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1zriwrzqafn",
+  "text": "You already woke the dragon at Isle of Skye!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1w6x1jvztru",
+  "text": "You already woke the dragon at Loch Lomond!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "vv3w5mx91e",
+  "text": "You already woke the dragon at Stirling Bridge!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1j82kqgwgx2",
+  "text": "You already woke the dragon at The Cairngorms!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "zbjf52wncq",
+  "text": "You already woke the dragon at Under Loch Ness!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1a983aioff",
+  "text": "You already woke the dragon at Urquhart Castle!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "1vvka08pkf",
+  "text": "You can go to either one first!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "12j0fkfmx1s",
+  "text": "Your adventure starts at the castle.",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "xkcf24t6xm",
+  "text": "An extra Dragon Spark card in your luck deck.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "126tt874ci4",
+  "text": "Another dragon is awake!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "owum1ff58g",
+  "text": "At Loch Lomond, the loch rises more slowly.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "178brn08kr9",
+  "text": "But the Mist crept a little closer.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1lqk4vnoaoc",
+  "text": "Ember is safe, the Living Map is found, and colour is coming back to Edinburgh.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "zl3jemf961",
+  "text": "Every villager is home, and Corrie the cloud dragon floats out from behind the waterfall!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "28539ybqmcd",
+  "text": "Full Victory!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1wvzkrilix",
+  "text": "Grumbleguts will take it as his toll, for free!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2fr930prqhi",
+  "text": "Isla and Hamish did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1fg9fv0uva8",
+  "text": "Isla and Hamish did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "25xqk1japfg",
+  "text": "Isla and Morag did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "lox1ivfka1",
+  "text": "Isla and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "188disdhqfq",
+  "text": "Misty Victory!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "13bebkder1k",
+  "text": "Morag's rune is always charged.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "i625alijke",
+  "text": "Rory and Hamish did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "yfnge2u62r",
+  "text": "Rory and Hamish did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1johe8u9yg",
+  "text": "Rory and Morag did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "11d354pbqwf",
+  "text": "Rory and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1imsyovfazo",
+  "text": "She sails away with you, and Thistle the prickly dragon pops out of the heather.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2a8sghb41if",
+  "text": "Sorcha is free!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "149kqnil14c",
+  "text": "The Mist starts one step lower on the train.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1molqdm0ih6",
+  "text": "The train whistle scares away one Mistwalker each round.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "19atiyiwef6",
+  "text": "You crossed Stirling Bridge, and Bramble the river dragon wakes up with a big mossy yawn!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "14sx784h3x9",
+  "text": "You found the Bramble's River Pebble.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1cnlatdj67g",
+  "text": "You found the Dragon Egg Warmth.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "226gy32643n",
+  "text": "You found the Lit Stone Shard.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "17giwa5i7i",
+  "text": "You found the Shiny Coin.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1sw1baz6ofi",
+  "text": "You found the Star Pebble.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "dsyuc7isfv",
+  "text": "You found the Train Whistle.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1v6twpbangu",
+  "text": "Attack with Earth!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "15wa9kke9x0",
+  "text": "Attack with Fire!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1fn29krom5l",
+  "text": "Attack with Ice!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1khfkjphpg0",
+  "text": "Attack with Water!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2boonk8sop9",
+  "text": "Attack with Wind!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "94l1fhz6p1",
+  "text": "Hoo hoo!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1pjk2j0amdy",
+  "text": "Hoo!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "c4vuougiqo",
+  "text": "Hoo.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2au016erlpc",
+  "text": "Nothing more to do, Hamish.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2fdy95kqc6d",
+  "text": "Nothing more to do, Isla.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2eclzllslnd",
+  "text": "Nothing more to do, Morag.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "16uhas17hjv",
+  "text": "Nothing more to do, Rory.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "131f9xd7qea",
+  "text": "Play a Dragon Card: Bramble's Splash!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1skwx0vs432",
+  "text": "Play a Dragon Card: Corrie's Cloud!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1k7xlffhcg7",
+  "text": "Play a Dragon Card: Ember's Warm Puff!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "wmtb3vlcv3",
+  "text": "Play a Dragon Card: Frost's Freeze!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1ce8fswu0v2",
+  "text": "Play a Dragon Card: Granite's Wall!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "qa54k4jyep",
+  "text": "Play a Dragon Card: Mother's Wing!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1rzpw0t0n93",
+  "text": "Play a Dragon Card: Puffer's Steam!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "26kgwl1bkmo",
+  "text": "Play a Dragon Card: Selkie's Wave!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "4ajy1kaup1",
+  "text": "Play a Dragon Card: Stonewing's Glow!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "kblohxqkun",
+  "text": "Play a Dragon Card: Thistle's Prickles!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2dr1byxvboy",
+  "text": "Tap Done!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1oszr77bhvz",
+  "text": "Tap Hamish to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "15a526q0v6f",
+  "text": "Tap Isla to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2ghrdzk929h",
+  "text": "Tap Morag to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "o6gzuva6av",
+  "text": "Tap Rory to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "11xhqbp628m",
+  "text": "Tap Untie!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1jo4uaz3v4g",
+  "text": "Tap Use!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "15cp3ddvuqw",
+  "text": "Tap Warm!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "3ebff2khji",
+  "text": "Try Caber Toss!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "u2rjb5uyg",
+  "text": "Try Fire Puff!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "eu1c1wqobq",
+  "text": "Try Glide!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "17tjx6wv1qz",
+  "text": "Try Healing Rune!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1eveeyjzm3u",
+  "text": "Try Map Read!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "d9gn3kqt9f",
+  "text": "Try Unicorn Call!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "20esu66010u",
+  "text": "Try walking to A1.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "d0x3xwwi4r",
+  "text": "Try walking to A2.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "3ssa7ssgcr",
+  "text": "Try walking to A3.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1k137798a37",
+  "text": "Try walking to A4.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "25ssnlroeul",
+  "text": "Try walking to A5.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2eyla020d5s",
+  "text": "Try walking to A6.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1wng5petqqt",
+  "text": "Try walking to A7.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "smsxe2oe24",
+  "text": "Try walking to A8.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "12jw71la3bl",
+  "text": "Try walking to A9.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "tumf9qinc4",
+  "text": "Try walking to B1.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "10st7i9hwdq",
+  "text": "Try walking to B2.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1vyey046ld9",
+  "text": "Try walking to B3.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2byi6mpjt3p",
+  "text": "Try walking to B4.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "18fxt1t9w18",
+  "text": "Try walking to B5.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1hna5l2nlln",
+  "text": "Try walking to B6.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1kdrwspgezc",
+  "text": "Try walking to B7.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1t86vup4pru",
+  "text": "Try walking to B8.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "s05bymkjrr",
+  "text": "Try walking to B9.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1k6jv33dnxf",
+  "text": "Try walking to C1.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2dr0fo18pm9",
+  "text": "Try walking to C2.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "5jnay5lp8t",
+  "text": "Try walking to C3.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "idboapl3xf",
+  "text": "Try walking to C4.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "oo1zr296i7",
+  "text": "Try walking to C5.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "251ykc4ymn1",
+  "text": "Try walking to C6.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1281mf8s0hv",
+  "text": "Try walking to C7.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "fpk5vb1biq",
+  "text": "Try walking to C8.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "26zg2m8l6zi",
+  "text": "Try walking to C9.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "22qg521c0p3",
+  "text": "Try walking to D1.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "9sig3baxq7",
+  "text": "Try walking to D2.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "qygp5ns52b",
+  "text": "Try walking to D3.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "15bni84uzo9",
+  "text": "Try walking to D4.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1za3tgda93w",
+  "text": "Try walking to D5.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1l1cc8fw66o",
+  "text": "Try walking to D6.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "imv3h3r0uf",
+  "text": "Try walking to D7.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "14zzfim9z6p",
+  "text": "Try walking to D8.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "pg4p3w54vk",
+  "text": "Try walking to D9.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "4hxk0ljho7",
+  "text": "Try walking to E1.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2b9wq3lxzk5",
+  "text": "Try walking to E2.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1ovl2av7cbo",
+  "text": "Try walking to E3.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "lbps9my5b2",
+  "text": "Try walking to E4.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1tz5t9fpoq7",
+  "text": "Try walking to E5.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1c7rpmjj4oq",
+  "text": "Try walking to E6.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "11op11pzmdw",
+  "text": "Try walking to E7.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "218hlqvdki4",
+  "text": "Try walking to E8.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "huzz9kw9hw",
+  "text": "Try walking to E9.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1734aul15a0",
+  "text": "Try walking to F1.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1t5agtxwyyu",
+  "text": "Try walking to F2.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "6qkdog7rec",
+  "text": "Try walking to F3.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "xr2se75hbf",
+  "text": "Try walking to F4.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2b90iz36icw",
+  "text": "Try walking to F5.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "t98z65iseb",
+  "text": "Try walking to F6.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "jzxduvvu3q",
+  "text": "Try walking to F7.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "21lhcf5fnyi",
+  "text": "Try walking to F8.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "p7jiu7pyio",
+  "text": "Try walking to F9.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "18c5ifx8i7q",
+  "text": "Try walking to G1.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "4pkhn6r2d4",
+  "text": "Try walking to G2.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1tybtj0yzqr",
+  "text": "Try walking to G3.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "ezt3c5ywt5",
+  "text": "Try walking to G4.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "uow4f6n473",
+  "text": "Try walking to G5.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "zprmm1o5u1",
+  "text": "Try walking to G6.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "iz2a7u1exy",
+  "text": "Try walking to G7.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "141za1ixvap",
+  "text": "Try walking to G8.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "mfaijecn5v",
+  "text": "Try walking to G9.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2cnxxp2aoil",
+  "text": "Ember has not hatched yet!",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "iyx2c7msvs",
+  "text": "Everyone has full hearts!",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "72q76tqdcu",
+  "text": "No foes in a straight line from you.",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "vi7akdfk8c",
+  "text": "Recharging: ready in 1 turn.",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "dpy0yvoxhr",
+  "text": "Recharging: ready in 2 turns.",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "1k8zbwdrx6o",
+  "text": "Recharging: ready in 3 turns.",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "1iu7ohh96q4",
+  "text": "Recharging: ready in 4 turns.",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "2czkurfwklj",
+  "text": "Stand next to a foe to toss your caber.",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "qsabytfdtj",
+  "text": "But high on Edinburgh Castle, one dragon egg was still warm. It wobbled. It glowed. A tiny dragon inside was waiting for heroes.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1tmabbh3k5m",
+  "text": "Deep at the bottom of Loch Ness lived shy, gentle Nessie. One day she found a pearl that glowed a strange grey. It whispered to her: keep all the magic for yourself.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "17k56u68gvr",
+  "text": "Even the Living Map went blank. And old Fergus vanished into the mist.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "2exb2mnjmor",
+  "text": "Every dragon looked after its own corner of the land. Frost kept the mountains snowy. Selkie splashed in the sea. Thistle hid in the heather, and Granite guarded the castle gates.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1j0xusno9dq",
+  "text": "Long, long ago, in a land of castles, lochs and purple heather called Alba, the sky was full of dragons.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "2e7oxeq3iav",
+  "text": "Nessie held the Gloom Pearl tight. And out of Loch Ness rolled a thick, sleepy, grey mist.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "9rzh0tja10",
+  "text": "No dragon can be woken by one hero alone. Only a team can do it. Are you ready to be brave, together?",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "13o4ylaocbm",
+  "text": "That is you! Isla and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1vmzu7w50rt",
+  "text": "That is you! Isla and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "158ty77orcz",
+  "text": "That is you! Rory and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1bfydekjazn",
+  "text": "That is you! Rory and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "28q1sjuje94",
+  "text": "The oldest and kindest of them all was Ailsa, the Dragon Mother. Every night the dragons breathed warm fire into the sky, and that dragon fire kept Alba bright, warm and safe.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "89o0l49nl8",
+  "text": "The people of Alba loved their dragons. An old mapmaker called Fergus drew a magic Living Map. It glowed in every place where a dragon was awake.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "24u0j9yddth",
+  "text": "Then out of the mist came the Mistwalkers, groaning \"Mmmisty...\". Trolls, ogres and even a kazoo-playing captain got misty and muddled too.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1ccbsndg7gm",
+  "text": "Wherever the mist went, the dragons yawned... curled up... and fell fast asleep. One by one their fires went out, and the colour drained out of the land.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "24hxxoqkyh2",
+  "text": "The Mist was too thick this time, so the heroes went back to camp for cocoa. The dragons are sending a helper. Try again!",
+  "kind": "story",
+  "from": "retreat"
+ },
+ {
+  "key": "1qml6kgfq5x",
+  "text": "The castle dragons are snoring on the walls, and Mistwalkers are climbing the Castle Rock! Somewhere inside, the last dragon egg is wobbling.",
+  "kind": "story",
+  "from": "s1 arrive"
+ },
+ {
+  "key": "d6gez7tk5c",
+  "text": "Wake the sleepy castle guards first? They will hold the gate, but it takes a turn.",
+  "kind": "prompt",
+  "from": "s1 choice"
+ },
+ {
+  "key": "1mwx1zad6xr",
+  "text": "Your goal:",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "13ol80qpur3",
+  "text": "Your goal: Catch the Living Map",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "1bfwpy0hpxu",
+  "text": "Your goal: Find the egg",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "ey5881cu9a",
+  "text": "Your goal: Guard the egg 0 of 3",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "2ehfffv61b",
+  "text": "Your goal: Guard the egg 1 of 3",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "2adaynolivd",
+  "text": "Your goal: Guard the egg 2 of 3",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "iyz09zb5q5",
+  "text": "Something is wiggling inside the castle! Tap the glowing purple square to look.",
+  "kind": "prompt",
+  "from": "s1 quest"
+ },
+ {
+  "key": "ycb6fxr41q",
+  "text": "Look for the glowing purple circle on the board, and tap it!",
+  "kind": "hint",
+  "from": "s1 quest hint"
+ },
+ {
+  "key": "jiyo3dhy9h",
+  "text": "2 dragons are awake: Ember and Bramble! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "13wnbuy0fri",
+  "text": "2 dragons are awake: Ember and Thistle! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "6ylbh99j67",
+  "text": "3 dragons are awake: Ember, Bramble and Thistle! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "1dbdxosotud",
+  "text": "3 dragons are awake: Ember, Thistle and Bramble! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "u2mrnn4yh4",
+  "text": "4 dragons are awake: Ember, Bramble, Thistle and Corrie! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "1gosezectlg",
+  "text": "4 dragons are awake: Ember, Thistle, Bramble and Corrie! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "1vjdk0f1e9v",
+  "text": "Edinburgh Castle sits on a giant rock. Tonight its dragons are snoring on the walls, and Mistwalkers are climbing up the Castle Rock!",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "1odmu6glr56",
+  "text": "One dragon is awake: Ember! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "6s9ik3i76",
+  "text": "The castle guards are fast asleep. Somewhere inside the Great Hall, the last dragon egg is wobbling.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "wpz2v3euk9",
+  "text": "Your quest: find the egg, keep a hero next to it while it hatches, and catch the Living Map if it blows away!",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "2dq814s93tn",
+  "text": "A Mistwalker tries to climb in, but the guards shoo it away!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "bmjfye97a6",
+  "text": "BOOM! The castle's One O'Clock Gun! The Living Map flies out of your hands and flutters away! Catch it!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "m2y9t29ic3",
+  "text": "Both heroes hug the egg! It glows twice as bright!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "16ts8e9fatc",
+  "text": "Crack! Almost there!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "n7opepo5rw",
+  "text": "Crack... crack... POP! A baby dragon! Meet Ember! Ember can puff fire now!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "19wv9fst84x",
+  "text": "Got it! The Living Map is safe!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "dhlcwt91ke",
+  "text": "Mmmisty... A Mistwalker climbs over the wall!",
+  "kind": "foe",
+  "from": "s1 say"
+ },
+ {
+  "key": "u0uctdqr26",
+  "text": "No time to lose. Run for the egg!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "28c5ml94q5f",
+  "text": "Rattle rattle! Toot!",
+  "kind": "foe",
+  "from": "s1 say"
+ },
+ {
+  "key": "22e9re6cng1",
+  "text": "The egg is wobbling!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "16cgo34ni8f",
+  "text": "The egg wiggles happily. Something inside kicks!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "m7k6qtrhrn",
+  "text": "The guards yawn, stretch, and stand tall at the gate. \"We have it covered!\"",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "lh8m70bddu",
+  "text": "There it is! The last dragon egg, wobbling in the Great Hall. Get to it and keep it safe while it hatches!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "jvfnltgu5m",
+  "text": "Toot toot! Captain Rattlebones marches in with his kazoo!",
+  "kind": "foe",
+  "from": "s1 say"
+ },
+ {
+  "key": "25qfd8gchri",
+  "text": "You found the egg! Stay next to it so it can hatch.",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "1jtbtnju1eu",
+  "text": "Nobody crosses Stirling Bridge without paying Grumbleguts the Troll. Today he wants something shiny, and he is very stubborn.",
+  "kind": "story",
+  "from": "s2 arrive"
+ },
+ {
+  "key": "agwz6rzfok",
+  "text": "Grumbleguts blocks the bridge. What will you do?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
+  "key": "14u18k5gn21",
+  "text": "Riddle me this! I have a neck but no head, and I wear a little cap. What am I?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
+  "key": "k770vm9whv",
+  "text": "Get past Grumbleguts",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "1pook824cjm",
+  "text": "Your goal: Cross the river 0 of 2",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "2ck4dyuuuc7",
+  "text": "Your goal: Cross the river 0 of 2.",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "1cy0u9uber0",
+  "text": "Your goal: Cross the river 1 of 2",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "27nr64094d",
+  "text": "Your goal: Cross the river 1 of 2.",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "1gdpsrpzsgl",
+  "text": "And the next one!",
+  "kind": "prompt",
+  "from": "s2 quest"
+ },
+ {
+  "key": "dpmkiosjw1",
+  "text": "Keep going!",
+  "kind": "prompt",
+  "from": "s2 quest"
+ },
+ {
+  "key": "jz3utkuxx7",
+  "text": "Last one! Tap the final stone.",
+  "kind": "prompt",
+  "from": "s2 quest"
+ },
+ {
+  "key": "28voh339tvl",
+  "text": "Only some stepping stones are safe! Tap the glowing stone to wake it.",
+  "kind": "prompt",
+  "from": "s2 quest"
+ },
+ {
+  "key": "165oteza4ct",
+  "text": "Splash! Tap the next glowing stone.",
+  "kind": "prompt",
+  "from": "s2 quest"
+ },
+ {
+  "key": "1yrrbbo40bz",
+  "text": "Look for the glowing purple circle in the river, and tap it!",
+  "kind": "hint",
+  "from": "s2 quest hint"
+ },
+ {
+  "key": "1ujum1qw2f1",
+  "text": "2 dragons are awake: Ember and Bramble! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "29vw9fkrpln",
+  "text": "2 dragons are awake: Ember and Thistle! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "ocaprg7qde",
+  "text": "3 dragons are awake: Ember, Bramble and Thistle! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "17jj3m1aj1x",
+  "text": "3 dragons are awake: Ember, Thistle and Bramble! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "iu1ici2mmf",
+  "text": "4 dragons are awake: Ember, Bramble, Thistle and Corrie! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "1wllkzmkfpo",
+  "text": "4 dragons are awake: Ember, Thistle, Bramble and Corrie! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "1navq96eux7",
+  "text": "One dragon is awake: Ember! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "1z5fgh1brxp",
+  "text": "The Living Map shows a road to Stirling Bridge. But nobody crosses this bridge without paying Grumbleguts the Troll.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "2boyzmvmtew",
+  "text": "Under the bridge, a mossy river dragon called Bramble is snoring in the reeds. Grumbleguts wants something shiny, and he is VERY stubborn.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "bp2skx9ea6",
+  "text": "Your quest: get past Grumbleguts and bring both heroes to the far bank. Pay his toll, answer his riddle, or be brave!",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "fzfi6knaux",
+  "text": "CRRRACK! Half of the old bridge crumbles into the river! Use the stepping stones!",
+  "kind": "story",
+  "from": "s2 say"
+ },
+ {
+  "key": "dc10hdk9zq",
+  "text": "Grrr... that's RIGHT! A bottle! Grumbleguts laughs so hard his nose wobbles. \"You can cross, clever friends!\"",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "1cku3dagsi9",
+  "text": "Grumbleguts rolls up his sleeves. \"Nobody beats Grumbleguts!\"",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "2dx8frx2oo0",
+  "text": "Grumbleguts sits down with a big BUMP. \"Fine! Cross my silly bridge!\" He sulks off.",
+  "kind": "story",
+  "from": "s2 say"
+ },
+ {
+  "key": "1iw75epd4mc",
+  "text": "Ha ha! Not quite! Come back and try another riddle.",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "4oynanom0t",
+  "text": "HALT! Grumbleguts wants his toll! Something shiny, or answer my riddle!",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "poo8qitwr0",
+  "text": "Mmmisty... another Mistwalker shuffles out of the reeds!",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "tt4kqha6fx",
+  "text": "Ooh, SHINY! Grumbleguts says thank you and steps aside. \"Friends?\"",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "1k95gn3renh",
+  "text": "SPLASH! Grumbleguts falls in and floats away down the river, grumbling. \"Not fair!\"",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "1p12etaz51q",
+  "text": "The safe stones rise out of the river! Now cross to the far bank, both of you!",
+  "kind": "story",
+  "from": "s2 say"
+ },
+ {
+  "key": "s9fm33qvk0",
+  "text": "Sorcha the unicorn is caught in an ogre net on the bonnie banks of Loch Lomond. Mudge and Fudge are fast asleep beside her. Shhh!",
+  "kind": "story",
+  "from": "s3 arrive"
+ },
+ {
+  "key": "2q7utznpuf",
+  "text": "The ogres are snoring. Leave them your packed lunch so they stay asleep?",
+  "kind": "prompt",
+  "from": "s3 choice"
+ },
+ {
+  "key": "ldcxc5rf5n",
+  "text": "Noise 0 of 4",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "p1w0lfvm5q",
+  "text": "Noise 1 of 4",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "3bn9jucx6y",
+  "text": "Noise 2 of 4",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "2e12qh2bo3e",
+  "text": "Noise 3 of 4",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "1voshyfzqhm",
+  "text": "Your goal: One hero to the boat!",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "1w74ppb9tfp",
+  "text": "Your goal: Untie the knots 0 of 3",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "2bdbq1d3oz0",
+  "text": "Your goal: Untie the knots 0 of 3.",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "1pkkwoxlu74",
+  "text": "Your goal: Untie the knots 1 of 3",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "1cose8ffd9r",
+  "text": "Your goal: Untie the knots 1 of 3.",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "grh229cdv",
+  "text": "Your goal: Untie the knots 2 of 3",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "bboobiit0f",
+  "text": "Your goal: Untie the knots 2 of 3.",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "e4zntwpc8k",
+  "text": "Keep following!",
+  "kind": "prompt",
+  "from": "s3 quest"
+ },
+ {
+  "key": "1ahaj894ckl",
+  "text": "Map key: the horseshoe means hoofprints! Tap the hoofprint closest to you.",
+  "kind": "prompt",
+  "from": "s3 quest"
+ },
+ {
+  "key": "retmv5p5ui",
+  "text": "Tap the next hoofprint!",
+  "kind": "prompt",
+  "from": "s3 quest"
+ },
+ {
+  "key": "rmp6d1zxbs",
+  "text": "The last hoofprint, right by Sorcha!",
+  "kind": "prompt",
+  "from": "s3 quest"
+ },
+ {
+  "key": "1d3e6wtpgf9",
+  "text": "Look for the little horseshoe marks on the ground, one step at a time.",
+  "kind": "hint",
+  "from": "s3 quest hint"
+ },
+ {
+  "key": "2wvbahb36v",
+  "text": "2 dragons are awake: Ember and Bramble! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "14fxg2h27o9",
+  "text": "2 dragons are awake: Ember and Thistle! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "12hw300iig4",
+  "text": "3 dragons are awake: Ember, Bramble and Thistle! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "1ghzkdqt03h",
+  "text": "3 dragons are awake: Ember, Thistle and Bramble! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "1dw9dc6gkxo",
+  "text": "4 dragons are awake: Ember, Bramble, Thistle and Corrie! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "1fcafuzlyp8",
+  "text": "4 dragons are awake: Ember, Thistle, Bramble and Corrie! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "b2360993kh",
+  "text": "On the bonnie banks of Loch Lomond, Sorcha the unicorn is tangled in a big ogre net.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "39z55jnqqp",
+  "text": "One dragon is awake: Ember! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "6iex4z0rvn",
+  "text": "The ogre twins, Mudge and Fudge, are fast asleep beside her. Too much noise and they will wake up. Shhh!",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "1x2sktifh6m",
+  "text": "Your quest: untie the three knots of the net, then get both heroes to the boat. Tiptoe!",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "2co306px5ir",
+  "text": "Mmmisty... a Mistwalker squelches out of the reeds!",
+  "kind": "foe",
+  "from": "s3 say"
+ },
+ {
+  "key": "1xqe0l5ngza",
+  "text": "Shhh! Fighting close to the ogres makes noise. Far away is fine!",
+  "kind": "story",
+  "from": "s3 say"
+ },
+ {
+  "key": "19i8qvff737",
+  "text": "Sneaky sneaky. Watch the Noise meter!",
+  "kind": "story",
+  "from": "s3 say"
+ },
+ {
+  "key": "22wyxnvgc74",
+  "text": "The loch is rising in the Mist! The low ground by the water starts to flood!",
+  "kind": "story",
+  "from": "s3 say"
+ },
+ {
+  "key": "26w6yuwwy46",
+  "text": "The net falls away! Sorcha is free! Get one hero to the boat, and Sorcha will gallop back for the other!",
+  "kind": "story",
+  "from": "s3 say"
+ },
+ {
+  "key": "1y1u6mt78ft",
+  "text": "There she is! Sorcha, all tangled in the ogres' net.",
+  "kind": "story",
+  "from": "s3 say"
+ },
+ {
+  "key": "nqvu580u6s",
+  "text": "Too noisy! Mudge and Fudge wake up! \"WHO'S STEALING OUR UNICORN?\"",
+  "kind": "foe",
+  "from": "s3 say"
+ },
+ {
+  "key": "1rqbddhilz9",
+  "text": "Untied! 1 more knot!",
+  "kind": "story",
+  "from": "s3 say"
+ },
+ {
+  "key": "2b1ijuzus9d",
+  "text": "Untied! 2 more knots!",
+  "kind": "story",
+  "from": "s3 say"
+ },
+ {
+  "key": "25u4ytlvjd5",
+  "text": "You tiptoe over and leave sandwiches by their noses. Mudge smiles in his sleep. \"Mmm... jam...\"",
+  "kind": "story",
+  "from": "s3 say"
+ },
+ {
+  "key": "28cv1omz897",
+  "text": "In Glencoe the mountains are so tall the fog gets stuck. Three paths lead through the valley. Only one is safe.",
+  "kind": "story",
+  "from": "s4 arrive"
+ },
+ {
+  "key": "1hcg9nwi1gq",
+  "text": "Split up to cover two paths, or stay together?",
+  "kind": "prompt",
+  "from": "s4 choice"
+ },
+ {
+  "key": "18qaeav5uwf",
+  "text": "Villagers safe 0 of 3 · 1 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "17jexw2t2uz",
+  "text": "Villagers safe 0 of 3 · 2 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "s28wcykkga",
+  "text": "Villagers safe 0 of 3 · 3 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "kx21q2opz1",
+  "text": "Villagers safe 1 of 3 · 1 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "dvoaszmdf2",
+  "text": "Villagers safe 1 of 3 · 2 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "2fb1z2r97qm",
+  "text": "Villagers safe 2 of 3 · 1 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "1glu4mpp6wa",
+  "text": "Your goal: A villager is too scared to move!",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "1h09tbbbewd",
+  "text": "Your goal: Villagers safe 0 of 3",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "wr3cvkjz0u",
+  "text": "Your goal: Villagers safe 0 of 3 · 1 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "22qjfar9unx",
+  "text": "Your goal: Villagers safe 0 of 3 · 2 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "13y74k56i14",
+  "text": "Your goal: Villagers safe 0 of 3 · 3 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "z4ue4j1hfc",
+  "text": "Your goal: Villagers safe 1 of 3",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "211ifo4rqod",
+  "text": "Your goal: Villagers safe 1 of 3 · 1 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "18f5s0qox6i",
+  "text": "Your goal: Villagers safe 1 of 3 · 2 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "12tkr0u8ufp",
+  "text": "Your goal: Villagers safe 2 of 3",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "21q4oxcs87t",
+  "text": "Your goal: Villagers safe 2 of 3 · 1 following",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "u4lotuydee",
+  "text": "Grid squares! Letters go along the bottom, numbers up the side. The safe path starts at A1. Tap A1!",
+  "kind": "prompt",
+  "from": "s4 quest"
+ },
+ {
+  "key": "lni41gx1ji",
+  "text": "Now find F6: go along to F, then up to 6. Tap F6!",
+  "kind": "prompt",
+  "from": "s4 quest"
+ },
+ {
+  "key": "1w8zgmtg10r",
+  "text": "Find the letter along the bottom first, then count up the side to the number.",
+  "kind": "hint",
+  "from": "s4 quest hint"
+ },
+ {
+  "key": "1rz1jtemhil",
+  "text": "2 dragons are awake: Ember and Bramble! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "bmnc47n0hk",
+  "text": "2 dragons are awake: Ember and Thistle! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "1mf4jod0ag4",
+  "text": "3 dragons are awake: Ember, Bramble and Thistle! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "1cc4amtl4hu",
+  "text": "3 dragons are awake: Ember, Thistle and Bramble! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "4d6y77vf4v",
+  "text": "4 dragons are awake: Ember, Bramble, Thistle and Corrie! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "25sv10nhy9h",
+  "text": "4 dragons are awake: Ember, Thistle, Bramble and Corrie! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "yt1srbetf6",
+  "text": "In Glencoe the mountains are so tall that the fog gets stuck. Three villagers are lost in it, and they are very scared.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "wlqlyjew4h",
+  "text": "Ogre Grunts in saucepan helmets patrol the valley. And behind the waterfall, a cloud dragon called Corrie is dreaming.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "18t9bcn6cjk",
+  "text": "One dragon is awake: Ember! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "17cs5n8wuvc",
+  "text": "Your quest: find the three lost villagers. They follow the closest hero. Lead them all out of the valley!",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "pyhnv6be20",
+  "text": "A villager is safe! 1 to go.",
+  "kind": "story",
+  "from": "s4 say"
+ },
+ {
+  "key": "o8l8dp6x7f",
+  "text": "A villager is safe! 2 to go.",
+  "kind": "story",
+  "from": "s4 say"
+ },
+ {
+  "key": "hhqdtr8e7b",
+  "text": "All 3 villagers are safe! Hooray!",
+  "kind": "story",
+  "from": "s4 say"
+ },
+ {
+  "key": "2bahgv2x4qh",
+  "text": "Bring me eggs!",
+  "kind": "foe",
+  "from": "s4 say"
+ },
+ {
+  "key": "1d2jjwfviz3",
+  "text": "Mmmisty... a Mistwalker drifts down from the mountain!",
+  "kind": "foe",
+  "from": "s4 say"
+ },
+ {
+  "key": "1t4jobol6o",
+  "text": "STOMP STOMP! Ogre King Bogroot blocks the way out! \"Nobody leaves MY glen!\" But look... a secret path behind the waterfall!",
+  "kind": "foe",
+  "from": "s4 say"
+ },
+ {
+  "key": "m7s2fs7og7",
+  "text": "Stronger together! Both heroes roll 1 extra die on every attack.",
+  "kind": "story",
+  "from": "s4 say"
+ },
+ {
+  "key": "jwy5knqspk",
+  "text": "The Living Map glows and the fog thins along the safe path! Find the 3 lost villagers and lead them to the far end of the glen at F9.",
+  "kind": "story",
+  "from": "s4 say"
+ },
+ {
+  "key": "1bwhjsyuii7",
+  "text": "You found a lost villager! \"Thank you! I know the way out now!\"",
+  "kind": "story",
+  "from": "s4 say"
+ },
+ {
+  "key": "gah47ir28s",
+  "text": "You split up to search faster! Careful: when you are far apart, bumps hurt more.",
+  "kind": "story",
+  "from": "s4 say"
+ },
+ {
+  "key": "1l70nrq5yp1",
+  "text": "You brought the Bramble's River Pebble! At Loch Lomond, the loch rises more slowly.",
+  "kind": "story",
+  "from": "token reel"
+ },
+ {
+  "key": "2mk9fr4gwx",
+  "text": "You brought the Dragon Egg Warmth! An extra Dragon Spark card in your luck deck.",
+  "kind": "story",
+  "from": "token reel"
+ },
+ {
+  "key": "pe9m6yejfq",
+  "text": "You brought the Lit Stone Shard! Morag's rune is always charged.",
+  "kind": "story",
+  "from": "token reel"
+ },
+ {
+  "key": "t4vhd4sy24",
+  "text": "You brought the Shiny Coin! Grumbleguts will take it as his toll, for free!",
+  "kind": "story",
+  "from": "token reel"
+ },
+ {
+  "key": "atsyb6pcw4",
+  "text": "You brought the Star Pebble! The Mist starts one step lower on the train.",
+  "kind": "story",
+  "from": "token reel"
+ },
+ {
+  "key": "13c98mk2d1s",
+  "text": "You brought the Train Whistle! The train whistle scares away one Mistwalker each round.",
+  "kind": "story",
+  "from": "token reel"
+ },
+ {
+  "key": "d6apej2rjf",
+  "text": "It's Hamish's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "ul1qkvgg3e",
+  "text": "It's Isla's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "21fferkfdvm",
+  "text": "It's Morag's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "mn5qfolxvc",
+  "text": "It's Rory's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "1kmh39hazzo",
+  "text": "Tap Hamish (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "aau8p3s08k",
+  "text": "Tap Hamish to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "23nstm7wv35",
+  "text": "Tap Isla (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "25ergbbtt8b",
+  "text": "Tap Isla to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "1e4oyvdvpm6",
+  "text": "Tap Morag (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "24xhlyh5ieg",
+  "text": "Tap Morag to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "73npmnl05x",
+  "text": "Tap Rory (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "xqjgjxruid",
+  "text": "Tap Rory to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "hjv42hgdv2",
+  "text": "+1 heart each",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "24e6skf6qix",
+  "text": "Ember puffs fire down a line of 3 squares.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "2y2peljffu",
+  "text": "Here it is, glowing gold.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "2bt87w8yjqa",
+  "text": "High Five your friend!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "tgbqf0kkrg",
+  "text": "High Five!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "fguhijrsd0",
+  "text": "Hoo?",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "l1pfsckt4x",
+  "text": "Hoo...",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "e26k5rh3e3",
+  "text": "Look for super strong!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "2cm1emdm18j",
+  "text": "Pick an action, or tap Done.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "13e7z9flabs",
+  "text": "Rest to get 2 hearts back.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "7xtxmvjxbe",
+  "text": "Roll Fire dice against every foe in it!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1saclcaa4kd",
+  "text": "Roll the dice!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1tq24g9t1lj",
+  "text": "Stay where you are this time.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "vxrm68e201",
+  "text": "Tap a foe next to you!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1j413pa5x5h",
+  "text": "Tap an arrow!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1ckprnbxx4a",
+  "text": "Tap it!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "2bna139mhsu",
+  "text": "Tap one of the glowing circles, or Stay here.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "9m4kp10g30",
+  "text": "Tap the big Roll button!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "a9whxvl02i",
+  "text": "Tap the foe with the red ring!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "18m8keyox4c",
+  "text": "Tap where Sorcha should gallop to!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "4s9f0yol5i",
+  "text": "Tap where to glide!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1wnjmxoubjm",
+  "text": "Too far!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1289mxxumv9",
+  "text": "Walk next to it first, then tap Untie!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1q5kbbo69c0",
+  "text": "Walk next to it first, then tap Use!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "4nfvfhzvtm",
+  "text": "Walk next to it first, then tap Warm!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "3zm50vf5a0",
+  "text": "Which element?",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1zwo1zxazdt",
+  "text": "You already moved.",
+  "kind": "hint",
+  "from": "ui"
+ }
+]
