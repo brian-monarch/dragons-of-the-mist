@@ -172,7 +172,7 @@ The Living Map is the spine of the game: a real map of Scotland that starts grey
 | Pair | Played first gives |
 |---|---|
 | Stirling ⇄ Loch Lomond | Stirling first gives **Bramble's River Pebble** (the loch at Loch Lomond floods more slowly) / Loch Lomond first gives a **Shiny Coin** (pay Grumbleguts' toll for free) |
-| Glenfinnan ⇄ Skye | **Train Whistle** (the train blows away 1 Mistwalker each round on Skye's shore) / **Star Pebble** (Mist starts at −1 on the train) |
+| Glenfinnan ⇄ Skye | **Train Whistle** (on Skye, scares a Bog Mistwalker back into the pools every other round) / **Star Pebble** (Mist starts at −1 on the train) |
 | Cairngorms ⇄ Clava | **Dragon Egg Warmth** (+1 Spark card at Clava) / **Lit Stone Shard** (Morag's rune is always charged in the Cairngorms) |
 
 ### Choices that matter later (the "campaign memory")
@@ -244,36 +244,39 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 
 ### Act 2: Into the Highlands
 
-#### 5 · The Giant of Ben Nevis — Ben Nevis · travel North · target 80%
+#### 5 · The Giant of Ben Nevis — Ben Nevis · travel North · target 80% (built: 83%)
 - **Arrive:** "Ben Nevis is the tallest mountain in all of Britain. Snoring on top is Gorm the Giant, and he is VERY grumpy."
+- **Story link:** Bogroot stomped north out of Glencoe; the Living Map now glows on Ben Nevis.
 - **Map Quest:** Climb the zig-zag path by grid squares: B2 → B4 → D4 → D6 → E7.
-- **Goal:** Reach the summit (row 9) and wake Gorm gently, or beat him.
-- **Foes:** Snowy Mistwalkers; Gorm sleep-throws a boulder-sized snowball every round.
-- **Twist:** **Avalanche!** From now on the Mist Clock moves 2 steps every other round (so 1.5 a round on average).
-- **Choice (at start):** **Fight Gorm** (12 HP) or **Gather heather** (3 heather patches on the climb; bring all 3 to Gorm and he hugs a pillow and becomes a friend).
-- **Dragon woken:** **Frost**, an ice dragon frozen in the summit cairn. **Card — Frost's Freeze:** all foes skip their next move.
-- **Reward:** Shard 5. **Ember grows to Small Dragon.**
+- **Goal:** Climb to Gorm (D9) and make friends (heather pillow) or beat him (10 HP).
+- **Foes:** Snowy Mistwalkers (ice) and Mistwalkers (wind). Gorm never swats: each round he sleep-aims a snowball, shown as a **blue square** one round ahead. Step off it to dodge (neutral dice, Hamish's shield works).
+- **Twist:** **Avalanche!** Heroes slide down one row, a Snowy Mistwalker tumbles in, and Gorm's snowballs get big (they splash a plus shape).
+- **Choice (after the quest):** **Gather heather** (3 glowing patches; walk next to one to pick it; then tap Pillow at Gorm) or **Be brave** (fight Gorm).
+- **Dragon woken:** **Frost**, asleep in the summit cairn. **Card — Frost's Freeze:** all foes skip their next move.
+- **Reward:** Shard 5. **Ember grows to Small Dragon.** Gorm hints that an old man with a glowing map (Fergus) walked east into the Mist.
+- **Spotlight:** Rory (fire beats ice).
 
-#### 6 · The Dragon Express — Glenfinnan Viaduct · travel West · target 77%
+#### 6 · The Dragon Express — Glenfinnan Viaduct · travel West · target 77% (built: 77%)
 - **Arrive:** "A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon is falling asleep, and Mistwalkers are climbing aboard!"
-- **Map Quest:** Set 3 track switches by direction (Left/Right/Straight → West/North/East) to route the train.
-- **Board:** The board is the train: 4 carriages in a column; the viaduct scrolls past.
-- **Goal:** Keep the train moving for 6 rounds: each round a hero must **feed the engine fire** (Use on the coal tender) or the train slows (Mist +1). Push Mistwalkers off the roof.
-- **Foes:** Mistwalkers climb onto the roof every round; an Ogre Grunt sits on the tracks ahead (arrives at round 5).
-- **Twist:** The far end of the bridge is lost in Mist. Ember and the engine dragon must lift the train over the gap: a hero must stand on the engine and use Fire Puff or a Dragon Card that round.
-- **Choice:** **Unhook the treasure carriage** (one fewer carriage to defend, Mist −1, lose the treasure) or **Keep it** (+1 sticker, +1 Spark for Scenario 8, more roof to defend).
-- **Dragon woken:** **Puffer**, the steam-engine dragon. **Card — Puffer's Steam:** blow every foe on one carriage off the train.
+- **Map Quest:** Grid squares (no compass): Puffer D8, the coal tender E6, the treasure carriage D1.
+- **Board:** The board is the train: engine at the top, coal tender, passenger carriage, treasure carriage. The gaps between carriages show the heather rushing by far below.
+- **Goal:** Help Puffer **chug 5 times**. A round chugs only if the coal was fed (Feed is a quick action: you still get your turn), no Mistwalker is next to Puffer's nose, and (after the twist) the lamp is lit. An unfed round also lets the Mist catch up (+1). A pest that spoils a chug gets sneezed off the train.
+- **Foes:** A Mistwalker climbs aboard near the engine every round (two on round 4) and creeps toward Puffer. An Ogre Grunt jumps on at round 3: "Ogre King Bogroot says STOP THIS TRAIN!" A hit on a foe at the roof edge knocks it off the train.
+- **Twist:** The track ahead vanishes in Mist. Light Puffer's lamp at D9 (a quick action) or puff dragon fire at it.
+- **Choice:** **Unhook the treasure carriage** (Mist −1, lose the treasure) or **Keep it** (sticker, +1 Spark at Eilean Donan). Unhook is the easier road today (about 81% vs 73%).
+- **Dragon woken:** **Puffer**, the steam-engine dragon. **Card — Puffer's Steam:** blow away every foe within 2 squares.
 - **Reward:** Shard 6.
 
-#### 7 · The Fairy Pools of Skye — Isle of Skye · fly North-West (biplane) · target 75%
+#### 7 · The Fairy Pools of Skye — Isle of Skye · fly North-West (biplane) · target 75% (built: 76%)
 - **Arrive:** "The Fairy Pools are the clearest blue water in Scotland. Every pool is a secret doorway, and a sea dragon is hiding in one of them."
-- **Map Quest:** Follow the Star Compass arrows from pool to pool.
-- **Goal:** Collect 3 Star Pebbles, then find the pool where the sea dragon sleeps (a memory game: peeking pools by standing next to them; matching symbols point to the right pool).
-- **Foes:** Bog Mistwalkers rise out of the pools each round. **Captain Rattlebones** returns.
-- **Twist (campaign midpoint):** One pool shows a vision of Nessie, crying, the Gloom Pearl glowing on her crown. Morag hears her sad song. "Is Nessie bad... or trapped?"
-- **Choice:** **Keep all 3 Star Pebbles** (+1 Spark card rest of Act 2) or **Throw one in for Nessie** (finale: −1 Gloom Tentacle).
-- **Dragon woken:** **Selkie**, a silver sea dragon. **Card — Selkie's Wave:** move both heroes up to 4 squares across water.
-- **Reward:** Shard 7, sea travel (boat).
+- **Map Quest:** Grid squares to the three Star Pebbles: one on the ground, two glowing inside Bog Mistwalkers.
+- **Goal:** Gather 3 Star Pebbles (bonk a glowing Mistwalker and its pebble pops out). The first pebble shows a picture (fish, seashell, moon, star or heart). Stand next to a pool stone to turn it over; the stone with the matching picture is Selkie's pool. Tap Wake Selkie there.
+- **Foes:** A Bog Mistwalker rises from a far pool every round. **Captain Rattlebones** jumps out of a pool at the vision: "No peeking! The Gloom Pearl is a SECRET!"
+- **Twist (campaign midpoint):** At Mist 4 or the second pebble, a pool shows Nessie crying, the Gloom Pearl grey on her crown. Morag hears her sad song. "Is Nessie bad... or trapped?"
+- **Choice:** **Throw one in for Nessie** (sticker; finale: −1 Gloom Tentacle; a new pebble twinkles next to the young hero) or **Keep all the pebbles** (+1 Spark for the rest of Act 2).
+- **Dragon woken:** **Selkie**, a silver sea dragon. **Card — Selkie's Wave:** both heroes heal 2 and may swim this round.
+- **Reward:** Shard 7, sea travel (boat). Selkie: "Nessie is not bad. The Gloom Pearl has trapped her. And Bogroot's army is marching to Eilean Donan!"
+- **Spotlight:** Isla.
 
 #### 8 · Siege of the Island Castle — Eilean Donan · travel East (boat) · target 72%
 - **Arrive:** "Hamish's family castle sits on a tiny island at the end of a stone bridge. Ogre King Bogroot's army is marching across it!"

@@ -280,11 +280,12 @@ export class BoardScene {
 
   markTiles(list, kind = 'move') {
     const colors = { danger: '#5fb3ff', move: '#ffffff', quest: '#c8b4ff', attack: '#e2506b', target: '#e8b64a', hint: '#e8b64a', path: '#e8b64a' };
-    const g = new THREE.RingGeometry(0.28, 0.4, 28);
+    // geometry and one material per kind are shared, so redrawing the marks every tap allocates nothing on the GPU
+    if (!MARK_GEO.disc) { MARK_GEO.disc = new THREE.CircleGeometry(0.33, 28); MARK_GEO.ring = new THREE.RingGeometry(0.28, 0.4, 28); }
+    const g = kind === 'move' || kind === 'danger' ? MARK_GEO.disc : MARK_GEO.ring;
+    const mm = MARK_MAT[kind] || (MARK_MAT[kind] = new THREE.MeshBasicMaterial({ color: colors[kind], transparent: true, opacity: kind === 'move' ? 0.5 : 0.9, depthWrite: false, depthTest: false }));
     for (const [x, y] of list) {
-      const c = colors[kind];
-      const m = new THREE.Mesh(kind === 'move' || kind === 'danger' ? new THREE.CircleGeometry(0.33, 28) : g,
-        new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: kind === 'move' ? 0.5 : 0.9, depthWrite: false, depthTest: false }));
+      const m = new THREE.Mesh(g, mm);
       m.renderOrder = 20; // drawn over the standees, so a square behind a tall character still shows its circle
       m.rotation.x = -Math.PI / 2;
       m.position.copy(this.w(x, y)); m.position.y = 0.04;
@@ -298,9 +299,13 @@ export class BoardScene {
     const D = { N: [0, 1, 0], S: [0, -1, Math.PI], E: [1, 0, -Math.PI / 2], W: [-1, 0, Math.PI / 2] };
     for (const d of dirs) {
       const [dx, dy, rot] = D[d];
-      const shape = new THREE.Shape();
-      shape.moveTo(0, 0.32); shape.lineTo(0.28, -0.05); shape.lineTo(0.1, -0.05); shape.lineTo(0.1, -0.3); shape.lineTo(-0.1, -0.3); shape.lineTo(-0.1, -0.05); shape.lineTo(-0.28, -0.05);
-      const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color: '#e8b64a', transparent: true, opacity: 0.95, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
+      if (!MARK_GEO.arrow) {
+        const shape = new THREE.Shape();
+        shape.moveTo(0, 0.32); shape.lineTo(0.28, -0.05); shape.lineTo(0.1, -0.05); shape.lineTo(0.1, -0.3); shape.lineTo(-0.1, -0.3); shape.lineTo(-0.1, -0.05); shape.lineTo(-0.28, -0.05);
+        MARK_GEO.arrow = new THREE.ShapeGeometry(shape);
+        MARK_MAT.arrow = new THREE.MeshBasicMaterial({ color: '#e8b64a', transparent: true, opacity: 0.95, depthWrite: false, depthTest: false, side: THREE.DoubleSide });
+      }
+      const m = new THREE.Mesh(MARK_GEO.arrow, MARK_MAT.arrow);
       m.renderOrder = 20;
       m.rotation.x = -Math.PI / 2; m.rotation.z = rot;
       m.position.copy(this.w(hx + dx, hy + dy)); m.position.y = 0.08;
@@ -500,6 +505,8 @@ export class BoardScene {
     this.renderer.render(this.scene, this.camera);
   }
 }
+
+const MARK_GEO = {}, MARK_MAT = {};
 
 function makeFoe(type) {
   const art = artIdFor('foe', { type });
