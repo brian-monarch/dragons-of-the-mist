@@ -32,7 +32,7 @@ function add(text, kind, from, mode = 'whole') {
 const S = (t, kind, from) => add(t, kind, from, 'sentence');
 
 // ---------------------------------------------------------------- 1. scenarios, played by the bot
-const VEHICLES = { 1: 'pony cart', 2: 'Dragon Express train', 3: 'little red biplane', 4: 'boat' }; // mirrors livingmap.js VEHICLE
+const VEHICLES = { 1: 'Highland cow cart', 2: 'Dragon Express train', 3: 'little red biplane', 4: 'boat' }; // mirrors livingmap.js VEHICLE
 const useLabels = new Set(['Use']);
 for (const sc of SCENARIO_LIST) {
   add(sc.arrive, 'story', `s${sc.id} arrive`);

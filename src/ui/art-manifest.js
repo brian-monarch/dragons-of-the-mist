@@ -22,7 +22,7 @@ export const ART_MANIFEST = {
   "mistwalker": {"w": 734, "h": 768, "size": 1.15, "v": "09990ae0", "face": true},
   "morag": {"w": 554, "h": 768, "size": 1.45, "v": "19759078", "face": true},
   "mudge": {"w": 652, "h": 768, "size": 1.5, "v": "d0705edf", "face": true},
-  "nessie": {"w": 687, "h": 768, "size": 2.2, "v": "310d4315", "maxW": 1.8, "face": true},
+  "nessie": {"w": 690, "h": 768, "size": 2.2, "v": "c5a86ecb", "maxW": 1.8, "face": true},
   "ogre": {"w": 697, "h": 768, "size": 1.15, "v": "b3b6c165", "face": true},
   "prop_banner": {"w": 399, "h": 768, "size": 1.6, "v": "a1d14202", "face": true},
   "prop_boat": {"w": 768, "h": 510, "size": 0.75, "v": "9966ddb8", "face": true},

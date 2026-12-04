@@ -152,7 +152,7 @@ function trail(a, b, lit, k0) {
 }
 
 const VEHICLE = {
-  1: { name: 'pony cart', svg: '<g><rect x="-11" y="-9" width="16" height="9" rx="2" fill="#a86b3c"/><circle cx="-7" cy="1" r="4" fill="#5a4636"/><circle cx="2" cy="1" r="4" fill="#5a4636"/><ellipse cx="11" cy="-6" rx="6" ry="4" fill="#c9a26a"/><circle cx="16" cy="-10" r="3" fill="#c9a26a"/></g>' },
+  1: { name: 'Highland cow cart', svg: '<g><rect x="-11" y="-9" width="16" height="9" rx="2" fill="#a86b3c"/><circle cx="-7" cy="1" r="4" fill="#5a4636"/><circle cx="2" cy="1" r="4" fill="#5a4636"/><ellipse cx="11" cy="-6" rx="6" ry="4" fill="#c9a26a"/><circle cx="16" cy="-10" r="3" fill="#c9a26a"/></g>' },
   2: { name: 'Dragon Express train', svg: '<g><rect x="-13" y="-11" width="20" height="11" rx="3" fill="#3a3f4a"/><rect x="5" y="-16" width="9" height="16" rx="2" fill="#9c3b3b"/><rect x="-11" y="-17" width="5" height="7" fill="#3a3f4a"/><circle cx="-8" cy="1" r="3.5" fill="#2c3a30"/><circle cx="1" cy="1" r="3.5" fill="#2c3a30"/><circle cx="10" cy="1" r="3.5" fill="#2c3a30"/><circle cx="-9" cy="-22" r="4" fill="#fff" opacity=".8"/></g>' },
   3: { name: 'little red biplane', svg: '<g><ellipse cx="0" cy="-6" rx="13" ry="4" fill="#e2506b"/><rect x="-4" y="-16" width="5" height="20" rx="2" fill="#c4542a"/><rect x="-3" y="-15" width="16" height="3" rx="1.5" fill="#c4542a" transform="rotate(90 -1 -6)" opacity="0"/><path d="M-13 -6l-5-5v10z" fill="#c4542a"/><circle cx="14" cy="-6" r="2.5" fill="#e8b64a"/></g>' },
   4: { name: 'boat', svg: '<g><path d="M-13 -4h26l-5 7h-16z" fill="#a86b3c"/><rect x="-1" y="-20" width="2" height="16" fill="#7a5230"/><path d="M1 -19l10 13h-10z" fill="#fffaf0"/></g>' },

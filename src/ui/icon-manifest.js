@@ -52,7 +52,7 @@ export const ICON_MANIFEST = {
   "map-whale": "8efffbb9",
   "map-wheel": "4016c58a",
   "vehicle-boat": "409ed68c",
-  "vehicle-cart": "41f4ce77",
+  "vehicle-cart": "99b46707",
   "vehicle-plane": "9655cdc4",
   "vehicle-train": "8b0b90f4",
 };
