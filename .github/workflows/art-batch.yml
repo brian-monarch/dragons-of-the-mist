@@ -1,0 +1,42 @@
+# Runs a whole list of picture edits (a jobs file in tools/art/batches) and saves every take for review.
+name: Edit art (batch)
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: 'Jobs file, e.g. tools/art/batches/round2-a.json'
+        required: true
+permissions:
+  contents: write
+concurrency: art-edit
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get the review branch
+        run: |
+          git fetch origin art-review:art-review
+          git worktree add /tmp/review art-review
+          cp -r /tmp/review/anchors ./anchors
+      - name: Ask Gemini for every edit
+        shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.DRAGONS_IMAGE_GEMINI_API_KEY }}
+          IN_JOBS: ${{ inputs.jobs }}
+        run: node tools/art/batch.mjs --jobs="$IN_JOBS" --out=/tmp/review --ref-root=. | tee /tmp/made.txt
+      - name: Save the takes to the art-review branch
+        if: always()
+        working-directory: /tmp/review
+        env:
+          IN_JOBS: ${{ inputs.jobs }}
+        run: |
+          git config user.name "art-edit bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Art takes (batch): $IN_JOBS" || exit 0
+          git push -q origin art-review

@@ -1,0 +1,155 @@
+[
+ {
+  "id": "rory",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Proportions first: a real 7-year-old boy with natural child proportions (head about one sixth of his height, longer legs), not a toddler and not a toy. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the messy spiky copper-red hair, the freckles, the brown leather aviator goggles pushed up on his forehead, the burnt-orange (#d9643a) hooded cloak, cream tunic, brown belt and boots, and the raised fist. Real wool and leather textures, a brave, cheeky grin and bright determined eyes; a small boy ready for a real adventure. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "isla",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Proportions first: a real 7-year-old girl with natural child proportions (head about one sixth of her height, longer legs), not a toddler and not a toy. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the two long dark-brown braids, rosy cheeks, the teal (#2f9c8f) hooded cloak fluttering in the wind, cream shirt and brown leggings, the brass compass on a cord, the rolled parchment map under one arm and the pointing hand. Real cloth, brass and parchment textures, quick clever eyes and an excited smile; a young explorer who has just spotted something. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "hamish",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Proportions first: a big, broad grown man with realistic adult proportions (head about one seventh of his height), not a chubby toy. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the bushy ginger beard and hair, the red-and-green tartan kilt, the moss-green (#3f7d4e) cloak with its round brass brooch, chunky boots, the caber log on one shoulder and the round wooden shield on his back. Real tartan weave, worn leather and wood grain, strong arms, a weathered kind face and twinkly eyes; a gentle giant you would trust to protect you. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "morag",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Proportions first: a tall grown woman with realistic adult proportions (head about one seventh of her height), not a chubby toy. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the long silver-white hair, rosy cheeks, the tall pointed violet (#6a5acd) hat and long cloak stitched with glowing pale-blue snowflake runes, and the wooden staff topped with a glowing icy-lilac crystal orb with tiny snowflakes around it. Real velvet and wood textures, cold blue magic light on her face, a gentle, knowing smile and wise eyes; a powerful frost witch who is on your side. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "mistwalker",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it feel dangerous and a little menacing, but still safe for a 6-year-old: no blood or gore. Keep the grey misty body, the violet glowing eyes and the wispy mist trailing off it. Make it a solid 3D character like the Ogre Grunt, not a painting: real texture and lighting, the mist curling around a body you could touch. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "rattlebones",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it feel dangerous and a little menacing, but still safe for a 6-year-old: no blood or gore. Keep the rattling bones, the violet glowing eye sockets and the tattered clothes. Make it a solid 3D character like the Ogre Grunt, not a painting: real bone and cloth textures, dramatic light, spooky but not gory. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "bogroot",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it feel dangerous and a little menacing, but still safe for a 6-year-old: no blood or gore. Keep the big belly, murky blue-green skin, the small gold crown, the pondweed cape, the big lumpy nose and the sack of colourful dragon eggs. A hulking swamp ogre warlord with huge shoulders and warty hide streaked with algae; small greedy yellow eyes and a smug, cruel grin with jutting tusks; the battered gold crown jammed on too small; a long dripping pondweed-and-reed cape fastened with a rusted chain. He clutches the egg sack, the eggs glowing softly through the cloth, with a bog-oak club resting on his shoulder. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "stonewing",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the weathered grey-green stone body, the glowing blue runes, the standing-stone wings and the long white whiskers. Ancient and towering, with deep cracks and old scars, runes carved deep and glowing blue, wings like standing stones joined by worn membrane, long white wizard whiskers, and wise, piercing eyes under a heavy brow with only a faint, knowing smile. Make him clearly old, huge and wise, not a chubby baby. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain dark slate background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "ember_small",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the orange (#e0703a) body, cream belly, cream horns, the wings and the brown aviator goggles. A little wilder and scrappier, with real scale texture, slightly sharper horns and claws and a confident, cheeky grin; still clearly Rory\u2019s friendly companion. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "ember",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Keep it cute and huggable. Keep the tiny chubby orange body, cream belly, horn nubs, stubby wings, curly tail, big eyes, happy smile and the tiny goggles. Only add real scale texture and slightly more natural lighting; it stays a baby. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "villager",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the rosy cheeks, curly brown hair, knitted tartan scarf, wicker basket, wave and happy smile. Real knitted wool and wicker textures and a natural, friendly face, so she clearly looks like a Mistwalker who has been freed. Realistic grown-up proportions, not a chubby toy. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "highlands-day",
+  "change": "Edit this picture to make four separate places for characters to stand: (1) upper left, a snowy rocky ledge sticking out of the mountainside; (2) middle right, big flat rocks in the sea inlet with gentle waves; (3) lower left, a purple heather mound; (4) centre, bring the castle closer and lower, with its arched front gate about halfway down and a wide, empty, flat stone plinth beside the gate. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "stirling-day",
+  "change": "Edit this picture: make the bridge much bigger and closer, crossing the middle third, with a flat cobbled walkway between low walls and a small wooden toll gate with a striped bar halfway along. Under the right-hand arch, add a calm shallow pool with one big flat mossy rock. The castle stays small on its crag at the top. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "donan-dusk",
+  "change": "Edit this picture: turn the castle so its big arched gate faces us about a third of the way down, with an empty flat stone ledge right above the gate arch. Make the footbridge wider and closer, running from the lower left up to the gate with a flat walkway. Leave a wide stretch of calm open water in the lower right. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "bennevis-day",
+  "change": "Edit this picture: make a broad, flat snowy shelf at the top in the upper middle, wide enough for a giant to lie on. Move the cairn onto a separate small rocky knob to the right. Make the zig-zag path wider where it meets the shelf, with a flat snowy bend about two thirds of the way down. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "edinburgh-night",
+  "change": "Edit this picture: add a small round stone tower top on the wall, just left of centre, with a flat, empty, lantern-lit platform for a nest. Add a flat open stone courtyard in front of the town in the middle of the picture. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "glenfinnan-day",
+  "change": "Edit this picture: put a bigger red steam train on the viaduct in the middle of the picture: a puffing engine and three carriages with flat roofs, crossing the centre arches. Keep the rest of the track empty. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "id": "snowwalker",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it feel dangerous and a little menacing, but still safe for a 6-year-old: no blood or gore. Keep the frosty white-blue misty body, the violet glowing eyes, the ice crystals and the trailing mist. Make it a solid 3D character like the Ogre Grunt, not a painting, and clearly the same creature as the plain Mistwalker with a snowy coat. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background. The second style picture shows the new plain Mistwalker: make this one clearly the same kind of creature.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png,art-source/mistwalker.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "bogwalker",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it feel dangerous and a little menacing, but still safe for a 6-year-old: no blood or gore. Keep the murky green-brown misty body, the dripping pondweed, the violet glowing eyes and the trailing mist. Make it a solid 3D character like the Ogre Grunt, not a painting, and clearly the same creature as the plain Mistwalker with a boggy coat. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background. The second style picture shows the new plain Mistwalker: make this one clearly the same kind of creature.",
+  "mode": "restyle",
+  "refs": "anchors/ogre.png,art-source/mistwalker.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "donan-night",
+  "change": "Edit this picture: match the castle and bridge in the second picture (the new dusk version): the big arched gate facing us a third of the way down with an empty flat ledge above it, and a wider, closer footbridge from the lower left up to the gate, with calm open water in the lower right. Keep the night sky and the bonfires. Tip: attach the new dusk picture too. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "mode": "restyle",
+  "refs": "art-source/story/donan-dusk.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ }
+]
