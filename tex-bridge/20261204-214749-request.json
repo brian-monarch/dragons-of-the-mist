@@ -1,0 +1,16 @@
+{
+  "id": "tex-bridge",
+  "kind": "texture",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/story/stirling-day.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/tex-bridge/20261204-214749-take1.png",
+    "../../../../../tmp/review/tex-bridge/20261204-214749-take2.png"
+  ]
+}

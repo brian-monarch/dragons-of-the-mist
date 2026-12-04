@@ -1,0 +1,16 @@
+{
+  "id": "tex-bog",
+  "kind": "texture",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/story/glencoe-day.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/tex-bog/20261204-214732-take1.png",
+    "../../../../../tmp/review/tex-bog/20261204-214732-take2.png"
+  ]
+}

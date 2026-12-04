@@ -1,0 +1,16 @@
+{
+  "id": "tex-cobble",
+  "kind": "texture",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/story/highlands-day.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/tex-cobble/20261204-214716-take1.png",
+    "../../../../../tmp/review/tex-cobble/20261204-214716-take2.png"
+  ]
+}

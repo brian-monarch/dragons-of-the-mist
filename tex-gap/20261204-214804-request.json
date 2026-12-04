@@ -1,0 +1,16 @@
+{
+  "id": "tex-gap",
+  "kind": "texture",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/story/glenfinnan-day.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/tex-gap/20261204-214804-take1.png",
+    "../../../../../tmp/review/tex-gap/20261204-214804-take2.png"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "tex-ice",
+  "kind": "texture",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/story/bennevis-day.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/tex-ice/20261204-214733-take1.png",
+    "../../../../../tmp/review/tex-ice/20261204-214733-take2.png"
+  ]
+}
