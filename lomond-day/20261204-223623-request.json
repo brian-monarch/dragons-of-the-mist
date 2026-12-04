@@ -1,0 +1,14 @@
+{
+  "id": "lomond-day",
+  "kind": "backdrop",
+  "mode": "restyle",
+  "change": "Edit this picture: add two shaggy ginger Highland cows with long curved horns standing at the far edge of the loch shore in the distance, one dipping its nose to drink, small in the picture. Keep everything else about this picture exactly the same: the same painted style, colours, lighting, time of day, camera angle, layout and every place where characters stand. Keep it a tall 9:16 portrait picture and keep the bottom quarter simple. Do not add people, dragons, text or signs.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [],
+  "source": "art-source/story/lomond-day.png",
+  "takes": [
+    "../../../../../tmp/review/lomond-day/20261204-223623-take1.png",
+    "../../../../../tmp/review/lomond-day/20261204-223623-take2.png"
+  ]
+}
