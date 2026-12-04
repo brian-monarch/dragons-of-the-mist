@@ -3,10 +3,16 @@
 export const BACKDROP_MANIFEST = {
   "alba-day": {"v": "37a457f5"},
   "alba-gold": {"v": "91f5ca1b"},
+  "bennevis-day": {"v": "84b1d784"},
   "deep-loch": {"v": "4d267acb"},
+  "edinburgh-night": {"v": "2ffdb1b1"},
+  "glencoe-day": {"v": "464f29e0"},
+  "glencoe-night": {"v": "68f93d0c"},
   "highlands-day": {"v": "a1e6a4e7"},
   "highlands-dusk": {"v": "213a39b6"},
   "highlands-night": {"v": "3106c8b6"},
   "living-map": {"v": "dfbd57ef"},
   "lochness-dusk": {"v": "a80bbd09"},
+  "lomond-day": {"v": "4ddd8037"},
+  "stirling-day": {"v": "0ffa2684"},
 };
