@@ -84,6 +84,17 @@ function captionHTML(text) {
 
 const estMs = text => 1400 + text.length * 62;
 
+// The painted picture is 9:16. Size its "world" box like object-fit: cover (anchored 40% from the top),
+// so cast positions given in picture % land on the same painted spot at any screen size.
+function layoutWorld(panel) {
+  const bg = panel.querySelector('.rp-bg'), w = panel.querySelector('.rp-world');
+  if (!bg || !w) return;
+  const W = bg.offsetWidth, H = bg.offsetHeight;
+  const ww = Math.max(W, H * 9 / 16), wh = Math.max(H, W * 16 / 9);
+  Object.assign(w.style, { width: `${ww}px`, height: `${wh}px`, left: `${(W - ww) / 2}px`, top: `${(H - wh) * 0.4}px` });
+}
+addEventListener('resize', () => document.querySelectorAll('#reel-stage .rp').forEach(layoutWorld));
+
 // play(panels) → Promise that resolves when the reel ends (finished or skipped)
 export function playReel(panels, { mood = 'warm', calm = false } = {}) {
   const r = root();
@@ -132,6 +143,7 @@ export function playReel(panels, { mood = 'warm', calm = false } = {}) {
       const old = stage.firstElementChild;
       stage.insertAdjacentHTML('beforeend', panelHTML(p));
       const el = stage.lastElementChild;
+      layoutWorld(el);
       el.style.setProperty('--dur', `${estMs(p.text) + 1500}ms`);
       requestAnimationFrame(() => el.classList.add('in'));
       if (old) { old.classList.add('leaving'); setTimeout(() => old.remove(), 700); }

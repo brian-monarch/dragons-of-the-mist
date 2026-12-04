@@ -354,10 +354,10 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 @property --grey { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --mist { syntax: '<number>'; inherits: true; initial-value: 0; }
 @keyframes greyIn { to { --grey: var(--grey-to); } }
-.rp-bg { position: absolute; inset: -6%; container-type: size; }
+.rp-bg { position: absolute; inset: -6%; }
 /* the painted picture at its own 9:16 shape, covering the stage (like object-fit: cover, 40% from the top);
    cast members are placed in its coordinates so they stand on the painted ground at any screen size */
-.rp-world { position: absolute; width: max(100cqw, 56.25cqh); height: max(100cqh, 177.78cqw); left: calc((100cqw - max(100cqw, 56.25cqh)) * .5); top: calc((100cqh - max(100cqh, 177.78cqw)) * .4); }
+.rp-world { position: absolute; inset: 0; }
 .rp-world > svg, .rp-world > .rp-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .rp.in .rp-bg { animation: camIn var(--dur) ease-out forwards; }
 .rp.in.cam-out .rp-bg { animation-name: camOut; }
