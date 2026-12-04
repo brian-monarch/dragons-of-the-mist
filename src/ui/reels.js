@@ -1,0 +1,216 @@
+// Story reels: the narrated "storybook videos". Each panel is one picture and one or two spoken sentences.
+// Panel fields:
+//   bg      backdrop kind from storyart.js     time  day | gold | dusk | night
+//   grey    0..1 colour drained by the Mist     mist  0..1 how thick the mist layers are
+//   roll    true = the mist rolls in during the panel
+//   cam     in | out | left | right | up (slow Ken Burns move)
+//   cast    painted characters: { art, x, y, h, anim, flip, delay }  (x,y = % of the stage, y is the feet)
+//            anim: bob | fly | sleep | walk-l | walk-r | pop | rise | wobble | sink
+//   fx      extra effects: zzz | sparkle | fire | pearl | boom | hearts | confetti
+//   quest   { title, steps:[{icon,text}] } shows the parchment Quest card
+//   text    what the narrator says (also shown as the caption)
+import { DRAGONS } from '../engine/index.js';
+
+const heroCast = (ctx, a = {}, b = {}) => [
+  { art: ctx.ids[0], x: 34, y: 88, h: 34, anim: 'pop', ...a },
+  { art: ctx.ids[1], x: 66, y: 88, h: 40, anim: 'pop', delay: 0.3, flip: true, ...b },
+];
+
+export function prologueReel(ctx) {
+  const both = `${ctx.names[0]} and ${ctx.names[1]}`;
+  return [
+    { bg: 'alba', time: 'gold', cam: 'in', title: 'Dragons of the Mist',
+      cast: [{ art: 'stonewing', x: 70, y: 40, h: 20, anim: 'fly' }, { art: 'frost', x: 22, y: 30, h: 14, anim: 'fly', delay: 0.6, flip: true }],
+      fx: ['sparkle'],
+      text: 'Long, long ago, in a land of castles, lochs and purple heather called Alba, the sky was full of dragons.' },
+    { bg: 'highlands', time: 'day', cam: 'left',
+      cast: [{ art: 'frost', x: 18, y: 58, h: 20, anim: 'bob' }, { art: 'selkie', x: 42, y: 74, h: 20, anim: 'bob', delay: 0.4 },
+        { art: 'thistle', x: 66, y: 84, h: 20, anim: 'bob', delay: 0.8 }, { art: 'granite', x: 84, y: 62, h: 20, anim: 'bob', delay: 1.2, flip: true }],
+      text: 'Every dragon looked after its own corner of the land. Frost kept the mountains snowy. Selkie splashed in the sea. Thistle hid in the heather, and Granite guarded the castle gates.' },
+    { bg: 'highlands', time: 'dusk', cam: 'up',
+      cast: [{ art: 'ailsa', x: 50, y: 82, h: 52, anim: 'rise' }],
+      fx: ['fire', 'sparkle'],
+      text: 'The oldest and kindest of them all was Ailsa, the Dragon Mother. Every night the dragons breathed warm fire into the sky, and that dragon fire kept Alba bright, warm and safe.' },
+    { bg: 'alba', time: 'day', cam: 'right',
+      cast: [{ art: 'fergus', x: 30, y: 86, h: 36, anim: 'pop' }, { art: 'villager', x: 70, y: 88, h: 30, anim: 'pop', delay: 0.4, flip: true },
+        { art: 'bramble', x: 52, y: 52, h: 16, anim: 'fly', delay: 0.8 }],
+      fx: ['hearts'],
+      text: 'The people of Alba loved their dragons. An old mapmaker called Fergus drew a magic Living Map. It glowed in every place where a dragon was awake.' },
+    { bg: 'deep', time: 'deep', cam: 'in',
+      cast: [{ art: 'nessie', x: 50, y: 84, h: 46, anim: 'bob' }],
+      fx: ['pearl'],
+      text: 'Deep at the bottom of Loch Ness lived shy, gentle Nessie. One day she found a pearl that glowed a strange grey. It whispered to her: keep all the magic for yourself.' },
+    { bg: 'lochness', time: 'dusk', cam: 'out', mist: 1, roll: true, grey: 0.3,
+      text: 'Nessie held the Gloom Pearl tight. And out of Loch Ness rolled a thick, sleepy, grey mist.' },
+    { bg: 'highlands', time: 'dusk', grey: 0.75, mist: 0.8, cam: 'in',
+      cast: [{ art: 'frost', x: 24, y: 74, h: 18, anim: 'sleep' }, { art: 'thistle', x: 52, y: 86, h: 18, anim: 'sleep', delay: 0.5 }, { art: 'granite', x: 78, y: 72, h: 18, anim: 'sleep', delay: 1, flip: true }],
+      fx: ['zzz'],
+      text: 'Wherever the mist went, the dragons yawned... curled up... and fell fast asleep. One by one their fires went out, and the colour drained out of the land.' },
+    { bg: 'highlands', time: 'night', grey: 0.6, mist: 0.9, cam: 'left',
+      cast: [{ art: 'mistwalker', x: 20, y: 90, h: 30, anim: 'walk-r' }, { art: 'rattlebones', x: 50, y: 84, h: 36, anim: 'walk-r', delay: 0.5 },
+        { art: 'bogroot', x: 80, y: 88, h: 38, anim: 'walk-l', delay: 1, flip: true }],
+      text: 'Then out of the mist came the Mistwalkers, groaning "Mmmisty...". Trolls, ogres and even a kazoo-playing captain got misty and muddled too.' },
+    { bg: 'map', time: 'day', cam: 'in', grey: 0.7, mist: 0.5,
+      cast: [{ art: 'fergus', x: 50, y: 86, h: 40, anim: 'vanish' }],
+      text: 'Even the Living Map went blank. And old Fergus vanished into the mist.' },
+    { bg: 'edinburgh', time: 'night', cam: 'up', mist: 0.4,
+      cast: [{ art: 'egg', x: 50, y: 70, h: 18, anim: 'wobble' }],
+      fx: ['sparkle'],
+      text: 'But high on Edinburgh Castle, one dragon egg was still warm. It wobbled. It glowed. A tiny dragon inside was waiting for heroes.' },
+    { bg: 'edinburgh', time: 'dusk', cam: 'in',
+      cast: heroCast(ctx),
+      fx: ['sparkle'],
+      text: `That is you! ${both}. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.` },
+    { bg: 'alba', time: 'gold', cam: 'out',
+      cast: [...heroCast(ctx, { anim: 'bob' }, { anim: 'bob' }), { art: 'egg', x: 50, y: 92, h: 12, anim: 'wobble' }],
+      fx: ['confetti'], final: "Let's go!",
+      text: 'No dragon can be woken by one hero alone. Only a team can do it. Are you ready to be brave, together?' },
+  ];
+}
+
+// One short reel at the start of each scenario: what happened, where we are, and the quest.
+const INTRO = {
+  1: { bg: 'edinburgh', time: 'night',
+    beats: [
+      { cast: [{ art: 'mistwalker', x: 24, y: 90, h: 28, anim: 'walk-r' }, { art: 'mistwalker', x: 74, y: 92, h: 26, anim: 'walk-l', delay: 0.6, flip: true }], mist: 0.6,
+        text: 'Edinburgh Castle sits on a giant rock. Tonight its dragons are snoring on the walls, and Mistwalkers are climbing up the Castle Rock!' },
+      { cast: [{ art: 'egg', x: 50, y: 74, h: 20, anim: 'wobble' }, { art: 'guard', x: 20, y: 90, h: 30, anim: 'sleep' }], fx: ['zzz', 'sparkle'],
+        text: 'The castle guards are fast asleep. Somewhere inside the Great Hall, the last dragon egg is wobbling.' },
+    ],
+    quest: { title: 'Hatch the dragon egg', steps: [{ icon: 'egg', text: 'Find the egg' }, { icon: 'shield', text: 'Stay next to it for 3 rounds' }, { icon: 'map', text: 'Catch the Living Map' }] },
+    say: 'Your quest: find the egg, keep a hero next to it while it hatches, and catch the Living Map if it blows away!' },
+  2: { bg: 'stirling', time: 'day',
+    beats: [
+      { cast: [{ art: 'grumbleguts', x: 50, y: 80, h: 38, anim: 'bob' }], fx: ['sparkle'],
+        text: 'The Living Map shows a road to Stirling Bridge. But nobody crosses this bridge without paying Grumbleguts the Troll.' },
+      { cast: [{ art: 'bramble', x: 50, y: 96, h: 22, anim: 'sleep' }], fx: ['zzz'], mist: 0.5,
+        text: 'Under the bridge, a mossy river dragon called Bramble is snoring in the reeds. Grumbleguts wants something shiny, and he is VERY stubborn.' },
+    ],
+    quest: { title: 'Cross the bridge', steps: [{ icon: 'troll', text: 'Get past Grumbleguts' }, { icon: 'bridge', text: 'Both heroes reach the far bank' }] },
+    say: 'Your quest: get past Grumbleguts and bring both heroes to the far bank. Pay his toll, answer his riddle, or be brave!' },
+  3: { bg: 'lomond', time: 'day',
+    beats: [
+      { cast: [{ art: 'sorcha', x: 50, y: 84, h: 36, anim: 'wobble' }],
+        text: 'On the bonnie banks of Loch Lomond, Sorcha the unicorn is tangled in a big ogre net.' },
+      { cast: [{ art: 'mudge', x: 28, y: 90, h: 32, anim: 'sleep' }, { art: 'fudge', x: 72, y: 90, h: 32, anim: 'sleep', delay: 0.5, flip: true }], fx: ['zzz'],
+        text: 'The ogre twins, Mudge and Fudge, are fast asleep beside her. Too much noise and they will wake up. Shhh!' },
+    ],
+    quest: { title: 'Free the unicorn', steps: [{ icon: 'knot', text: 'Untie 3 knots' }, { icon: 'boat', text: 'Both heroes reach the boat' }, { icon: 'noise', text: 'Stay quiet!' }] },
+    say: 'Your quest: untie the three knots of the net, then get both heroes to the boat. Tiptoe!' },
+  4: { bg: 'glencoe', time: 'day',
+    beats: [
+      { mist: 0.9, cast: [{ art: 'villager', x: 30, y: 90, h: 26, anim: 'wobble' }, { art: 'villager', x: 70, y: 92, h: 24, anim: 'wobble', delay: 0.4, flip: true }],
+        text: 'In Glencoe the mountains are so tall that the fog gets stuck. Three villagers are lost in it, and they are very scared.' },
+      { cast: [{ art: 'ogre', x: 32, y: 88, h: 30, anim: 'walk-r' }, { art: 'corrie', x: 70, y: 50, h: 18, anim: 'sleep' }], fx: ['zzz'], mist: 0.6,
+        text: 'Ogre Grunts in saucepan helmets patrol the valley. And behind the waterfall, a cloud dragon called Corrie is dreaming.' },
+    ],
+    quest: { title: 'Lead the villagers home', steps: [{ icon: 'villager', text: 'Find the 3 lost villagers' }, { icon: 'boot', text: 'Lead them to the exit' }] },
+    say: 'Your quest: find the three lost villagers. They follow the closest hero. Lead them all out of the valley!' },
+  5: { bg: 'bennevis', time: 'day',
+    beats: [
+      { cast: [{ art: 'gorm', x: 50, y: 70, h: 44, anim: 'sleep' }], fx: ['zzz'],
+        text: 'Ben Nevis is the tallest mountain in all of Britain. Snoring on the very top is Gorm the Giant, and he is VERY grumpy.' },
+      { cast: [{ art: 'frost', x: 50, y: 40, h: 16, anim: 'sleep' }, { art: 'snowwalker', x: 26, y: 92, h: 26, anim: 'walk-r' }],
+        text: 'Frost, the ice dragon, is frozen in the summit cairn. Snowy Mistwalkers are sliding down the path.' },
+    ],
+    quest: { title: 'Climb Ben Nevis', steps: [{ icon: 'boot', text: 'Reach the summit' }, { icon: 'rest', text: 'Wake Gorm gently, or be brave' }] },
+    say: 'Your quest: climb to the summit and deal with Gorm. Maybe a soft heather pillow would make him happy?' },
+  6: { bg: 'glenfinnan', time: 'day',
+    beats: [
+      { cast: [{ art: 'puffer', x: 50, y: 66, h: 24, anim: 'sleep' }], fx: ['zzz'],
+        text: 'A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon, Puffer, is falling asleep!' },
+      { cast: [{ art: 'mistwalker', x: 30, y: 70, h: 22, anim: 'walk-r' }, { art: 'mistwalker', x: 70, y: 70, h: 22, anim: 'walk-l', flip: true, delay: 0.4 }], mist: 0.5,
+        text: 'Mistwalkers are climbing onto the roof of the train. All aboard the Dragon Express!' },
+    ],
+    quest: { title: 'Keep the train going', steps: [{ icon: 'fire', text: 'Feed the engine fire' }, { icon: 'wind', text: 'Push Mistwalkers off the roof' }] },
+    say: 'Your quest: keep the train moving. Feed the engine fire every round and push the Mistwalkers off!' },
+  7: { bg: 'skye', time: 'day',
+    beats: [
+      { cast: [{ art: 'ember_small', x: 50, y: 40, h: 18, anim: 'fly' }],
+        text: 'Ember flies the little red biplane over the sea to the Isle of Skye, where the Fairy Pools are the clearest blue water in Scotland.' },
+      { cast: [{ art: 'selkie', x: 50, y: 86, h: 22, anim: 'sleep' }, { art: 'bogwalker', x: 20, y: 92, h: 24, anim: 'rise' }], fx: ['zzz'],
+        text: 'A silver sea dragon called Selkie sleeps in one of the pools. But Bog Mistwalkers keep rising out of the water.' },
+    ],
+    quest: { title: 'Find the sea dragon', steps: [{ icon: 'pebble', text: 'Collect 3 Star Pebbles' }, { icon: 'dragon', text: 'Find the right pool' }] },
+    say: 'Your quest: collect three Star Pebbles, then find the pool where Selkie sleeps.' },
+  8: { bg: 'donan', time: 'dusk',
+    beats: [
+      { cast: [{ art: 'bogroot', x: 30, y: 88, h: 38, anim: 'walk-r' }, { art: 'ogre', x: 68, y: 90, h: 26, anim: 'walk-r', delay: 0.4 }],
+        text: "Hamish's family castle sits on a tiny island at the end of a stone bridge. Ogre King Bogroot's army is marching across it!" },
+      { cast: [{ art: 'granite', x: 50, y: 60, h: 18, anim: 'sleep' }], fx: ['zzz'],
+        text: 'Above the gate, a stone dragon called Granite is carved into the wall, fast asleep.' },
+    ],
+    quest: { title: 'Hold the castle', steps: [{ icon: 'shield', text: 'Keep foes off the banner' }, { icon: 'star', text: 'Let it fly for 6 rounds' }] },
+    say: 'Your quest: protect the Clan Banner until it has flown for six rounds!' },
+  9: { bg: 'cairngorms', time: 'day',
+    beats: [
+      { cast: [{ art: 'ailsa', x: 50, y: 78, h: 44, anim: 'sleep' }], fx: ['zzz'],
+        text: 'High in the snowy Cairngorms sleeps Ailsa, the great Dragon Mother. Her nest is empty.' },
+      { cast: [{ art: 'bogroot', x: 50, y: 90, h: 36, anim: 'walk-l', flip: true }, { art: 'snowtroll', x: 20, y: 92, h: 26, anim: 'walk-r' }],
+        text: 'Ogre King Bogroot stole her eggs and hid them in his snowy camps!' },
+    ],
+    quest: { title: "Save Ailsa's eggs", steps: [{ icon: 'egg', text: 'Take back 3 eggs' }, { icon: 'dragon', text: 'Carry them to the nest' }] },
+    say: 'Your quest: take back the three eggs and carry them home to the nest.' },
+  10: { bg: 'clava', time: 'night',
+    beats: [
+      { cast: [{ art: 'stonewing', x: 50, y: 70, h: 20, anim: 'sleep' }], fx: ['zzz'],
+        text: 'Long ago, dragons lit these stone circles like candles to keep the mist away. Now every stone is cold and dark.' },
+      { cast: [{ art: 'rattlebones', x: 50, y: 90, h: 36, anim: 'walk-l', flip: true }],
+        text: "Captain Rattlebones is here for his last stand, kazoo and all." },
+    ],
+    quest: { title: 'Light the stones', steps: [{ icon: 'fire', text: 'Light all 5 stones, in order' }, { icon: 'mist', text: 'Keep Mistwalkers away from them' }] },
+    say: 'Your quest: light all five standing stones, in order, and keep them glowing!' },
+  11: { bg: 'lochness', time: 'dusk',
+    beats: [
+      { cast: [{ art: 'tentacle', x: 76, y: 86, h: 34, anim: 'rise' }], mist: 0.6,
+        text: "The ruined castle on the shore of Loch Ness is Nessie's front door. Every monster that's left is waiting there." },
+      { cast: [{ art: 'gorm', x: 24, y: 92, h: 36, anim: 'pop' }, { art: 'grumbleguts', x: 52, y: 92, h: 28, anim: 'pop', delay: 0.3 }, { art: 'sorcha', x: 80, y: 92, h: 28, anim: 'pop', delay: 0.6, flip: true }], fx: ['hearts'],
+        text: 'But you are not alone. Every friend you made on your journey has come to help!' },
+    ],
+    quest: { title: 'Storm the castle', steps: [{ icon: 'bonk', text: 'Break through 3 walls' }, { icon: 'boat', text: 'Reach the water gate' }] },
+    say: 'Your quest: break through the three walls of the ruins and reach the water gate!' },
+  12: { bg: 'deep', time: 'deep',
+    beats: [
+      { cast: [{ art: 'ember_big', x: 50, y: 40, h: 26, anim: 'fly' }], fx: ['sparkle'],
+        text: 'The water of Loch Ness is dark and deep. All your dragons are with you. Dive!' },
+      { cast: [{ art: 'nessie', x: 50, y: 86, h: 48, anim: 'bob' }], fx: ['pearl'],
+        text: "Somewhere below, the Gloom Pearl is glowing on Nessie's crown. She is not bad. She is trapped, and she needs friends." },
+    ],
+    quest: { title: 'Free Nessie', steps: [{ icon: 'compass', text: 'Find Nessie' }, { icon: 'fire', text: 'Clear the Gloom Tentacles' }, { icon: 'hug', text: 'Crack the Pearl together' }] },
+    say: 'Your quest: find Nessie, clear the tentacles, then strike the Pearl together!' },
+};
+
+// The quest-card + recap reel for scenario `id`. ctx: { names, ids, progress, extra: [sentences] }
+export function scenarioReel(sc, ctx) {
+  const d = INTRO[sc.id];
+  const panels = [];
+  if (!d) return [{ bg: 'map', text: sc.arrive, final: 'Start!' }];
+  // recap: the dragons already awake fly past
+  const woke = (ctx.progress?.order || []).map(id => DRAGONS[id]).filter(Boolean);
+  if (woke.length) {
+    const cast = woke.slice(-4).map((dr, i, a) => ({ art: dr.id === 'ember' ? emberArt(ctx.progress) : dr.id, x: 16 + i * (68 / Math.max(1, a.length - 1 || 1)), y: 46 + (i % 2) * 14, h: 15, anim: 'fly', delay: i * 0.3, flip: i % 2 === 1 }));
+    const names = woke.map(dr => dr.name);
+    const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+    panels.push({ bg: 'alba', time: 'gold', cam: 'right', cast, fx: ['sparkle'], kicker: 'The story so far',
+      text: `${woke.length === 1 ? 'One dragon is' : `${woke.length} dragons are`} awake: ${list}! The Living Map glows a little brighter, and a new road leads to ${sc.place}.` });
+  }
+  d.beats.forEach((b, i) => panels.push({ bg: d.bg, time: d.time, cam: ['in', 'left', 'right'][i % 3], kicker: `${sc.place}`, ...b }));
+  for (const t of ctx.extra || []) panels.push({ bg: 'alba', time: 'gold', cam: 'in', cast: heroCast(ctx, { anim: 'bob' }, { anim: 'bob' }), fx: ['sparkle'], text: t });
+  panels.push({ bg: 'map', cam: 'in', quest: d.quest, final: 'Start the quest!', kicker: `Scenario ${sc.id}`,
+    cast: heroCast(ctx, { h: 22, y: 96, x: 18 }, { h: 26, y: 96, x: 82 }), text: d.say });
+  return panels;
+}
+
+const emberArt = (p) => p?.ember === 'big' ? 'ember_big' : p?.ember === 'small' ? 'ember_small' : 'ember';
+
+// End-of-act reveal, also as a reel
+export const ACT_REELS = {
+  1: (ctx) => [
+    { bg: 'glencoe', time: 'night', cam: 'in', cast: [{ art: 'villager', x: 30, y: 90, h: 28, anim: 'bob' }, { art: 'villager', x: 70, y: 90, h: 28, anim: 'bob', delay: 0.4, flip: true }], fx: ['fire'], kicker: 'End of Act 1',
+      text: 'That night, the villagers of Glencoe light a big campfire. "We know where the mist comes from," whispers an old shepherd.' },
+    { bg: 'deep', time: 'deep', cam: 'in', cast: [{ art: 'nessie', x: 50, y: 86, h: 46, anim: 'bob' }], fx: ['pearl'],
+      text: '"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey mist has crept out of the loch."' },
+    { bg: 'highlands', time: 'gold', cam: 'up', cast: [{ art: emberArt(ctx.progress), x: 50, y: 60, h: 20, anim: 'fly' }], fx: ['sparkle'], final: 'Onward!',
+      text: 'Ember puffs a brave little smoke ring. Four dragons are awake! A new road climbs north into the Highlands...' },
+  ],
+};

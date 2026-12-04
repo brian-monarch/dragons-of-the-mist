@@ -14,8 +14,10 @@ import { initSync, signIn, syncStatus } from './sync.js';
 import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
   ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS } from '../engine/index.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
+import { playReel } from './storyreel.js';
+import { prologueReel, scenarioReel, ACT_REELS } from './reels.js';
 
-export const VERSION = '0.3.0 · Board-game rules';
+export const VERSION = '0.4.0 · Story reels';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -159,12 +161,22 @@ function wireCreate() {
     app.save.progress = newProgress();
     app.save.run = null;
     persist();
-    storySequence('Prologue', 'The Mist Rises', PROLOGUE, () => startScenario(1));
+    playPrologue().then(() => startScenario(1));
   });
   $('btn-create-back').addEventListener('click', () => {
     sfx.tap();
     if (createState.step === 1) { createState.step = 0; renderCreate(); } else { titleBoard(); show('scr-title'); }
   });
+}
+
+// ---------------------------------------------------------------- story reels
+function reelCtx() {
+  const hs = app.save.heroes || [{ id: 'rory', name: 'Rory' }, { id: 'hamish', name: 'Hamish' }];
+  return { ids: hs.map(h => h.id), names: hs.map(h => h.name), progress: app.save.progress };
+}
+function playPrologue() {
+  show(null);
+  return playReel(prologueReel(reelCtx()), { calm: app.save.settings.calm });
 }
 
 // ---------------------------------------------------------------- story cards
@@ -195,11 +207,12 @@ function startScenario(id, { helper = false } = {}) {
   app.helper = helper;
   app.scene.setMargins(158, 176);
   app.scene.build(app.state);
-  const paras = [sc.arrive];
+  const extra = [];
   const toks = campaign.tokens.map(t => Object.values(PAIR_TOKENS).find(x => x.id === t)).filter(Boolean);
-  for (const t of toks) paras.push(`You brought the ${t.name}! ${t.help}`);
-  if (helper) paras.push('The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!');
-  storySequence(`Scenario ${sc.id} · ${sc.place}`, sc.name, paras, () => beginPlay());
+  for (const t of toks) extra.push(`You brought the ${t.name}! ${t.help}`);
+  if (helper) extra.push('The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!');
+  show(null);
+  playReel(scenarioReel(sc, { ...reelCtx(), extra }), { calm: app.save.settings.calm }).then(() => beginPlay());
 }
 
 async function beginPlay() {
@@ -401,6 +414,7 @@ function wireUI() {
   $('btn-new').onclick = () => { unlockAudio(); sfx.good(); startCreate(); };
   $('btn-continue').onclick = () => { unlockAudio(); sfx.good(); continueCampaign(); };
   $('btn-settings-title').onclick = () => { sfx.tap(); overlay('scr-menu', true); };
+  $('btn-story-title').onclick = () => { unlockAudio(); sfx.tap(); playPrologue().then(() => { titleBoard(); show('scr-title'); }); };
   $('btn-signin').onclick = () => signIn();
   wireCreate();
   $('board').addEventListener('pointerup', onBoardTap);
@@ -1101,6 +1115,7 @@ async function nextAfter(id, res) {
       sfx.teamup(); confetti(40);
     }
     persist();
+    if (ACT_REELS[act]) { show(null); return playReel(ACT_REELS[act](reelCtx()), { mood: 'misty', calm: app.save.settings.calm }).then(() => showMap()); }
     if (ACT_REVEAL[act]) return storySequence(`End of Act ${act}`, 'The Gloom Pearl', ACT_REVEAL[act], () => showMap());
   }
   showMap();

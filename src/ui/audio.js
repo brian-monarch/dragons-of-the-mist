@@ -83,3 +83,31 @@ export function stopDrone() {
   d.g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1);
   setTimeout(() => d.os.forEach(o => o.stop()), 1200);
 }
+
+// Storybook theme for the story reels: a slow harp-like arpeggio on a Scottish pentatonic scale over a soft drone.
+let theme = null;
+export function startTheme(mood = 'warm') {
+  if (!ctx || !enabled || theme) return;
+  const scale = mood === 'misty' ? [196, 220, 233, 294, 330, 392] : [262, 294, 330, 392, 440, 523, 587];
+  const pattern = [0, 2, 4, 5, 4, 2, 1, 3, 5, 6, 5, 3];
+  let i = 0;
+  const g = ctx.createGain(); g.gain.value = 0.0001; g.connect(master);
+  g.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 2);
+  const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380; f.connect(g);
+  const dr = [131, 196].map(fr => { const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = fr; const og = ctx.createGain(); og.gain.value = 0.05; o.connect(og); og.connect(f); o.start(); return o; });
+  const pluck = () => {
+    if (!ctx || !theme) return;
+    const t = ctx.currentTime, fr = scale[pattern[i++ % pattern.length] % scale.length];
+    const o = ctx.createOscillator(), og = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = fr;
+    og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.09, t + 0.02); og.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+    o.connect(og); og.connect(g); o.start(t); o.stop(t + 1.7);
+  };
+  theme = { g, dr, timer: setInterval(pluck, 520) };
+}
+export function stopTheme() {
+  if (!theme || !ctx) return;
+  const th = theme; theme = null; clearInterval(th.timer);
+  th.g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1);
+  setTimeout(() => th.dr.forEach(o => o.stop()), 1200);
+}
