@@ -1,0 +1,119 @@
+[
+ {
+  "id": "tex-grass",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/highlands-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-cobble",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/highlands-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-heather",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/highlands-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-bog",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/glencoe-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-water",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/lomond-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-ice",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/bennevis-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-snow",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/bennevis-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-bridge",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/stirling-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-flagstone",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/highlands-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-crag",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/highlands-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-roof",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/glenfinnan-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-gap",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/glenfinnan-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "tex-plinth",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/story/highlands-day.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ }
+]

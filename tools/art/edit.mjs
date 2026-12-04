@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as chars from './characters.mjs';
 import * as backs from './backdrops.mjs';
+import * as texs from './textures.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = Object.fromEntries(process.argv.slice(2).map(a => {
@@ -38,17 +39,20 @@ if (!key && args['dry-run'] === undefined) fail('Missing GEMINI_API_KEY.');
 
 const ch = chars.CHARACTERS.find(c => c.id === id);
 const bd = backs.BACKDROPS.find(b => b.id === id);
-if (!ch && !bd) fail(`Unknown id "${id}". Characters: ${chars.CHARACTERS.map(c => c.id).join(', ')}. Backdrops: ${backs.BACKDROPS.map(b => b.id).join(', ')}.`);
+const tx = texs.TEXTURES.find(t => t.id === id);
+if (!ch && !bd && !tx) fail(`Unknown id "${id}". Characters: ${chars.CHARACTERS.map(c => c.id).join(', ')}. Backdrops: ${backs.BACKDROPS.map(b => b.id).join(', ')}.`);
 
-const kind = ch ? 'character' : 'backdrop';
+const kind = ch ? 'character' : bd ? 'backdrop' : 'texture';
 const brief = ch
   ? `${ch.desc} ${chars.STYLE} ${chars.BACKGROUNDS[ch.bg]}`
-  : `${bd.desc} ${backs.STYLE} ${backs.FRAMING}`;
-const aspect = ch ? '1:1' : '9:16';
+  : bd ? `${bd.desc} ${backs.STYLE} ${backs.FRAMING}` : `${tx.desc} ${texs.STYLE}`;
+const aspect = bd ? '9:16' : '1:1';
 
-const srcPath = args.source ? path.resolve(args.source)
+// make: a brand-new picture from the brief, with no picture to edit (textures, or redrawing from scratch).
+const making = mode === 'make';
+const srcPath = making ? null : args.source ? path.resolve(args.source)
   : path.join(ROOT, 'art-source', ch ? '' : 'story', `${id}.png`);
-if (!fs.existsSync(srcPath)) fail(`No picture to edit at ${srcPath}.`);
+if (!making && !fs.existsSync(srcPath)) fail(`No picture to edit at ${srcPath}.`);
 
 // Style anchors: finished character pictures. Rory is the house style; skip the picture being edited.
 const refIds = (args.refs ?? (mode === 'restyle' ? '' : 'rory')).split(',').map(s => s.trim()).filter(Boolean).filter(r => r !== id).slice(0, 2);
@@ -68,11 +72,16 @@ const keep = kind === 'character'
   ? 'Keep everything else exactly the same: the same character, face, proportions, pose, colours, outfit, lighting, camera angle, framing and plain flat background.'
   : 'Keep everything else exactly the same: the same place, layout, colours, lighting, time of day, 9:16 framing, open middle ground and darker bottom quarter. Do not add any characters, creatures or text.';
 
-const prompt = mode === 'restyle' ? [
+const prompt = making ? [
+  'Make a new picture. Return the picture only.',
+  change && change !== '-' ? change : '',
+  brief,
+  refs.length ? 'The attached pictures are the target art style only: match their painted style, colours and finish, but do not copy what is in them.' : '',
+].filter(Boolean).join('\n\n') : mode === 'restyle' ? [
   'Edit the FIRST attached picture. Return the edited picture only.',
   change,
   refs.length ? 'The other attached pictures are the target art style: match their 3D style, lighting and finish exactly, but do not copy their characters into this picture.' : '',
-  `For reference, this is who is in the picture: ${ch ? ch.desc : bd.desc}`,
+  `For reference, this is who is in the picture: ${ch ? ch.desc : bd ? bd.desc : tx.desc}`,
 ].filter(Boolean).join('\n\n') : [
   'Edit the FIRST attached picture. Return the edited picture only.',
   `Change only this: ${change}`,
@@ -90,7 +99,7 @@ const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').
 fs.mkdirSync(path.join(outDir, id), { recursive: true });
 
 const body = {
-  contents: [{ role: 'user', parts: [{ text: prompt }, img(srcPath), ...refs.map(img)] }],
+  contents: [{ role: 'user', parts: [{ text: prompt }, ...(making ? [] : [img(srcPath)]), ...refs.map(img)] }],
   generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: aspect, ...(size ? { imageSize: size } : {}) } },
 };
 
@@ -127,6 +136,6 @@ const results = await Promise.allSettled(Array.from({ length: takes }, (_, i) =>
 const made = results.filter(r => r.status === 'fulfilled').map(r => r.value);
 results.filter(r => r.status === 'rejected').forEach(r => console.error(r.reason.message));
 fs.writeFileSync(path.join(outDir, id, `${stamp}-request.json`),
-  JSON.stringify({ id, kind, mode, change, model, size, refs: refIds, source: path.relative(ROOT, srcPath), takes: made }, null, 2));
+  JSON.stringify({ id, kind, mode, change, model, size, refs: refIds, source: srcPath && path.relative(ROOT, srcPath), takes: made }, null, 2));
 made.forEach(f => console.log(f));
 if (!made.length) process.exit(1);
