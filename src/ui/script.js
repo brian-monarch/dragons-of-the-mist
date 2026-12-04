@@ -5,6 +5,9 @@ export const VICTORY_LINES = {
   2: 'You crossed Stirling Bridge, and Bramble the river dragon wakes up with a big mossy yawn!',
   3: 'Sorcha is free! She sails away with you, and Thistle the prickly dragon pops out of the heather.',
   4: 'Every villager is home, and Corrie the cloud dragon floats out from behind the waterfall!',
+  5: 'Frost the ice dragon wakes with a frosty sneeze, and Ember grows bigger and braver! Gorm points east: "An old man with a glowing map walked into the Mist that way."',
+  6: 'Puffer roars awake and the Dragon Express steams safely over the bridge! From the window you can see the sea, and the misty Isle of Skye.',
+  7: 'Selkie splashes awake with a silver smile. "Nessie is not bad," she sings. "The Gloom Pearl has trapped her. And Bogroot\'s army is marching to Eilean Donan castle!"',
 };
 
 export const ACT_REVEAL = {

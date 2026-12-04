@@ -1,7 +1,7 @@
 // Three.js diorama: board, characters, highlights, effects. Knows nothing about rules beyond reading state.
 import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones, makeVillager, makeGuard, makeEgg,
   makeLivingMap, makeTile, fogTexture, makeBrute, makeSleepDragon, makeUnicorn, makeKnot, makeBoat, makeHoof, makeDecoy, makeExit,
-  makeFogPuff } from './models.js';
+  makeFogPuff, makeHeatherPatch, makeCoal, makeLamp, makeChest, makePebble, makePoolStone } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
 import { artIdFor, makeStandee, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
@@ -196,6 +196,7 @@ export class BoardScene {
       o.userData.uid = f.uid;
       o.userData.sleeping = !!f.asleep;
       o.visible = !(f.lurk && fogged(f.x, f.y));
+      if (f.glow && !o.userData.glowRing) { const p = makePebble(); p.position.y = 0.9; p.scale.setScalar(1.3); o.add(p); o.userData.glowRing = p; }
     }
     for (const [uid, o] of this.foeObjs) if (!alive.has(uid) && !o.userData.dying) { this.ents.remove(o); this.foeObjs.delete(uid); }
     // objects
@@ -217,7 +218,10 @@ export class BoardScene {
       if (ob.type === 'lost') { o.userData.found = !!ob.found; o.userData.scared = !!ob.scared; }
       let vis = !fogged(ob.x, ob.y);
       if (ob.hidden) vis = state.phase === 'quest' && state.quest && state.quest.showObjects === ob.type;
-      if (ob.hiddenUntil) vis = vis && !!state.twisted;
+      if (ob.hiddenUntil) vis = vis && (ob.hiddenUntil === 'woken' ? !!state.flags.woken : !!state.twisted);
+      if (ob.type === 'lamp') { o.userData.lit = !!ob.lit; o.userData.ready = !!ob.use; }
+      if (ob.type === 'coal') o.userData.ready = !!ob.use;
+      if (ob.type === 'poolstone') { o.userData.flipped = !!ob.flipped; o.userData.ready = !!ob.use; }
       o.visible = vis;
     }
     for (const [id, o] of this.objObjs) if (!live.has(id) && !o.userData.dying) { this.ents.remove(o); this.objObjs.delete(id); }
@@ -275,11 +279,11 @@ export class BoardScene {
   clearMarks() { while (this.marks.children.length) this.marks.remove(this.marks.children[0]); }
 
   markTiles(list, kind = 'move') {
-    const colors = { move: '#ffffff', quest: '#c8b4ff', attack: '#e2506b', target: '#e8b64a', hint: '#e8b64a', path: '#e8b64a' };
+    const colors = { danger: '#5fb3ff', move: '#ffffff', quest: '#c8b4ff', attack: '#e2506b', target: '#e8b64a', hint: '#e8b64a', path: '#e8b64a' };
     const g = new THREE.RingGeometry(0.28, 0.4, 28);
     for (const [x, y] of list) {
       const c = colors[kind];
-      const m = new THREE.Mesh(kind === 'move' ? new THREE.CircleGeometry(0.33, 28) : g,
+      const m = new THREE.Mesh(kind === 'move' || kind === 'danger' ? new THREE.CircleGeometry(0.33, 28) : g,
         new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: kind === 'move' ? 0.5 : 0.9, depthWrite: false, depthTest: false }));
       m.renderOrder = 20; // drawn over the standees, so a square behind a tall character still shows its circle
       m.rotation.x = -Math.PI / 2;
@@ -523,6 +527,12 @@ function makeObject(ob) {
     case 'hoof': return makeHoof();
     case 'decoy': return makeDecoy();
     case 'exit': return makeExit();
+    case 'heatherpatch': return makeHeatherPatch();
+    case 'coal': return makeCoal();
+    case 'lamp': return makeLamp();
+    case 'chest': return makeChest();
+    case 'pebble': return makePebble();
+    case 'poolstone': return makePoolStone(ob.symbol);
     case 'trollfriend': { const t = makeBrute('grumbleguts'); t.scale.setScalar(1.3); return t; }
     case 'lost': {
       const v = makeVillager(ob.seed || 0);

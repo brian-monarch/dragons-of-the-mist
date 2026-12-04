@@ -468,6 +468,95 @@ export function makeFogPuff() {
   return g;
 }
 
+// ---------------------------------------------------------------- Act 2 objects
+
+const glowRing = (color) => mesh(geo('ring', () => new THREE.RingGeometry(0.3, 0.4, 24)), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.7, depthWrite: false }), [0, 0.03, 0], 1, [-Math.PI / 2, 0, 0]);
+
+export function makeHeatherPatch() {
+  const root = new THREE.Group();
+  for (let i = 0; i < 7; i++) {
+    const a = i * 0.9, r = 0.08 + (i % 3) * 0.08;
+    root.add(mesh(CONE(), mat(i % 2 ? '#9b6fc9' : '#c79be6', { roughness: 1 }), [Math.cos(a) * r, 0.16, Math.sin(a) * r], [0.07, 0.3, 0.07]));
+  }
+  const glow = glowRing('#c79be6'); root.add(glow);
+  root.userData.update = (t) => { glow.material.opacity = 0.35 + Math.sin(t * 3) * 0.3; root.rotation.y = Math.sin(t) * 0.1; };
+  return root;
+}
+
+export function makeCoal() {
+  const root = new THREE.Group();
+  root.add(mesh(CYL(), mat('#5a4a3a'), [0, 0.14, 0], [0.32, 0.28, 0.32]));
+  root.add(mesh(TORUS(), mat('#8a6a3a', { metalness: 0.5 }), [0, 0.28, 0], [0.32, 0.32, 0.2], [Math.PI / 2, 0, 0]));
+  const lumps = [];
+  for (let i = 0; i < 5; i++) {
+    const m = mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), mat('#2a2a2e', { flatShading: true, emissive: '#ff6a2a', emissiveIntensity: 0.15 }), [Math.cos(i * 1.3) * 0.14, 0.32 + (i % 2) * 0.06, Math.sin(i * 1.3) * 0.14], 0.16);
+    root.add(m); lumps.push(m);
+  }
+  const glow = glowRing('#ff9a4a'); root.add(glow);
+  root.userData.update = (t) => { glow.visible = !!root.userData.ready; glow.material.opacity = 0.4 + Math.sin(t * 4) * 0.3; };
+  return root;
+}
+
+export function makeLamp() {
+  const root = new THREE.Group();
+  root.add(mesh(CYL(), mat('#3a3a42', { metalness: 0.5 }), [0, 0.4, 0], [0.04, 0.8, 0.04]));
+  root.add(mesh(BOX(), mat('#3a3a42', { metalness: 0.5 }), [0, 0.86, 0], [0.22, 0.04, 0.22]));
+  const glass = mesh(SPHERE(), mat('#fff3c4', { transparent: true, opacity: 0.6, emissive: '#ffd27a', emissiveIntensity: 0 }), [0, 0.96, 0], [0.13, 0.15, 0.13]);
+  root.add(glass);
+  root.add(mesh(CONE(), mat('#3a3a42', { metalness: 0.5 }), [0, 1.16, 0], [0.16, 0.12, 0.16]));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: fogTexture(), color: '#ffd27a', transparent: true, opacity: 0, depthWrite: false }));
+  halo.position.set(0, 0.96, 0); halo.scale.setScalar(1.4); root.add(halo);
+  root.userData.update = (t) => {
+    const lit = !!root.userData.lit;
+    glass.material.emissiveIntensity = lit ? 1.4 + Math.sin(t * 6) * 0.2 : 0;
+    halo.material.opacity = lit ? 0.8 : (root.userData.ready ? 0.25 + Math.sin(t * 4) * 0.2 : 0);
+  };
+  return root;
+}
+
+export function makeChest() {
+  const root = new THREE.Group();
+  root.add(blobShadow());
+  root.add(mesh(BOX(), mat('#8a5a2e'), [0, 0.18, 0], [0.5, 0.34, 0.36]));
+  root.add(mesh(CYL(), mat('#9c6a38'), [0, 0.35, 0], [0.18, 0.5, 0.18], [0, 0, Math.PI / 2]));
+  root.add(mesh(BOX(), mat('#e8b64a', { metalness: 0.6, roughness: 0.3 }), [0, 0.3, 0.19], [0.08, 0.1, 0.02]));
+  for (const sx of [-1, 1]) root.add(mesh(BOX(), mat('#e8b64a', { metalness: 0.6, roughness: 0.3 }), [sx * 0.18, 0.25, 0], [0.04, 0.42, 0.38]));
+  const spark = textBadge('✦'); spark.position.set(0.2, 0.62, 0); root.add(spark);
+  root.userData.update = (t) => { spark.material.opacity = 0.5 + Math.sin(t * 3) * 0.5; };
+  return root;
+}
+
+export function makePebble(color = '#7fd1d8') {
+  const root = new THREE.Group();
+  const p = mesh(SPHERE(), mat(color, { emissive: color, emissiveIntensity: 0.6, roughness: 0.2 }), [0, 0.16, 0], [0.14, 0.1, 0.12]);
+  root.add(p, glowRing(color));
+  root.userData.update = (t) => { p.position.y = 0.16 + Math.sin(t * 3) * 0.04; p.rotation.y = t; };
+  return root;
+}
+
+// A flat standing stone at the edge of a fairy pool. Flipping it shows its painted symbol.
+const SYMBOL_GLYPH = { fish: '🐟', shell: '🐚', moon: '🌙', star: '⭐', heart: '💖' };
+export function makePoolStone(symbol) {
+  const root = new THREE.Group();
+  root.add(blobShadow());
+  const slab = new THREE.Group(); root.add(slab);
+  slab.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), mat('#9aa3a8', { flatShading: true }), [0, 0.12, 0], [0.7, 0.28, 0.6]));
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#e8f4f6'; g.beginPath(); g.arc(64, 64, 58, 0, Math.PI * 2); g.fill();
+  g.font = '76px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SYMBOL_GLYPH[symbol] || '?', 64, 70);
+  const face = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  face.position.set(0, 0.62, 0); face.scale.setScalar(0.5); face.visible = false; root.add(face);
+  const glow = glowRing('#9fd0ea'); root.add(glow);
+  root.userData.update = (t) => {
+    face.visible = !!root.userData.flipped;
+    face.position.y = 0.62 + Math.sin(t * 2) * 0.04;
+    glow.visible = !!root.userData.ready;
+    glow.material.opacity = 0.4 + Math.sin(t * 4) * 0.3;
+  };
+  return root;
+}
+
 // ---------------------------------------------------------------- terrain
 
 export const TERRAIN_COLORS = {
@@ -484,6 +573,9 @@ export const TERRAIN_COLORS = {
   tree: ['#a9c79a'],
   ford: ['#7fb0cf'],
   falls: ['#7fb0cf'],
+  snow: ['#f4f8fb', '#eaf1f6', '#f8fbfd'],
+  roof: ['#a8473a', '#9c4034'],
+  gap: ['#5b6b52'],
 };
 
 export function makeTile(terrain, x, y) {
@@ -491,6 +583,12 @@ export function makeTile(terrain, x, y) {
   const cols = TERRAIN_COLORS[terrain] || TERRAIN_COLORS.grass;
   const c = cols[(x * 7 + y * 13) % cols.length];
   const wet = terrain === 'water' || terrain === 'ford' || terrain === 'falls';
+  if (terrain === 'gap') {
+    // the open air between carriages: heather rushing past far below
+    g.add(mesh(geo('tile', () => roundedTileGeo()), mat('#4d6a45', { roughness: 1 }), [0, -0.2, 0], [1, 0.3, 1]));
+    for (let i = 0; i < 3; i++) g.add(mesh(BOX(), mat('#8fb08a', { roughness: 1 }), [((x * 3 + y * 5 + i * 7) % 5 - 2) * 0.16, -0.13, -0.3 + i * 0.3], [0.34, 0.01, 0.03]));
+    return g;
+  }
   const h = wet ? 0.12 : 0.22;
   const base = mesh(geo('tile', () => roundedTileGeo()), mat(c, { roughness: wet ? 0.2 : 0.85, transparent: wet, opacity: wet ? 0.9 : 1 }), [0, -h / 2 + (wet ? -0.06 : 0), 0], [1, h / 0.22, 1]);
   g.add(base);
@@ -518,6 +616,11 @@ export function makeTile(terrain, x, y) {
   if (terrain === 'falls') {
     g.add(mesh(BOX(), mat('#9fd0ea', { transparent: true, opacity: 0.75, emissive: '#cfe8f5', emissiveIntensity: 0.3 }), [0, 0.6, 0], [0.9, 1.2, 0.5]));
     g.add(mesh(SPHERE_LO(), mat('#ffffff', { transparent: true, opacity: 0.7 }), [0, 0.05, 0.3], [0.45, 0.12, 0.2]));
+  }
+  if (terrain === 'snow' && (x * 5 + y) % 3 === 0) g.add(mesh(SPHERE_LO(), mat('#ffffff', { roughness: 0.9 }), [0.2, 0.02, -0.18], [0.22, 0.07, 0.18]));
+  if (terrain === 'roof') {
+    g.add(mesh(CYL(), mat('#b8574a', { roughness: 0.7 }), [0, 0.02, 0], [0.5, 0.96, 0.08], [0, 0, Math.PI / 2]));
+    if (x === 0 || x === 6) g.add(mesh(BOX(), mat('#e8b64a', { metalness: 0.4, roughness: 0.4 }), [x === 0 ? -0.44 : 0.44, 0.06, 0], [0.05, 0.05, 0.96]));
   }
   if (terrain === 'bridge') for (let i = -1; i <= 1; i++) g.add(mesh(BOX(), mat('#9c7648'), [0, 0.02, i * 0.3], [0.94, 0.04, 0.22]));
   if (terrain === 'bog') g.add(mesh(SPHERE_LO(), mat('#6d5a3e', { roughness: 0.3 }), [0.1, 0.01, 0.1], [0.25, 0.02, 0.2]));

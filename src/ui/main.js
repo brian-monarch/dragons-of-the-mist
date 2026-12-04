@@ -18,7 +18,7 @@ import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS } from './reels.js';
 
-export const VERSION = '0.4.0 · Story reels';
+export const VERSION = '0.5.0 · Into the Highlands';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -56,6 +56,7 @@ async function boot() {
   $('btn-menu').innerHTML = ICON.menu;
   $('version-line').textContent = 'Version ' + VERSION;
   wireUI();
+  if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, startScenario, beginPlay, act, afterEvents, renderActions, playEvents };
   initSync(app).then(updateSignin).catch(() => {});
   show('scr-title');
   updateTitle();
@@ -320,10 +321,12 @@ function stepIndex(h) {
   return 2;
 }
 
+const USE_ICON = { coal: 'fire', lamp: 'star', poolstone: 'dragon', pillowspot: 'rest' };
 function renderActions() {
   const st = app.state;
   const bar = $('actions'), chip = $('turn-chip');
   app.scene.clearMarks();
+  if (st.danger && st.danger.length && st.phase !== 'quest') app.scene.markTiles(st.danger, 'danger');
   if (st.phase !== 'hero' || app.busy) {
     app.scene.setFocus(st.phase === 'hero' ? st.active : -1, false);
     bar.innerHTML = '';
@@ -366,7 +369,7 @@ function renderActions() {
     if (o.attacks.length) btns.push(`<button class="act hot" data-act="attack">${ICON.bonk}<span>Attack</span></button>`);
     for (const id of o.uses) {
       const ob = st.objects.find(x => x.id === id);
-      btns.push(`<button class="act hot" data-use="${id}">${ICON[ob.type] || ICON.hand}<span>${ob.useLabel || 'Use'}</span></button>`);
+      btns.push(`<button class="act hot" data-use="${id}">${ICON[USE_ICON[ob.type] || ob.type] || ICON.hand}<span>${ob.useLabel || 'Use'}</span></button>`);
     }
     for (const p of o.powers) {
       const def = POWERS[p.power];
@@ -869,7 +872,7 @@ async function playEvents(evs) {
       }
       case 'terrain': {
         for (const [x, y] of e.tiles) sc.setTile(x, y, e.to);
-        if (e.to === 'water') sfx.splash(); else sfx.good();
+        if (e.to === 'water') sfx.splash(); else if (e.to === 'gap') { sfx.boom(); sc.shakeCam(0.4); } else sfx.good();
         await sc.wait(0.35);
         break;
       }
@@ -877,6 +880,8 @@ async function playEvents(evs) {
       case 'rumble': { sfx.boom(); sc.shakeCam(0.5); await sc.wait(0.4); break; }
       case 'floataway': {
         const fo = sc.foeObjs.get(e.uid);
+        if (e.off) { sfx.whoops(); if (fo) bubbleQuick('Bye bye! Off the train!'); }
+        if (e.sneeze) { sfx.boom(); if (fo) bubbleQuick('ACHOO! Puffer sneezes it away!'); }
         if (fo) { fo.userData.dying = true; const from = fo.position.clone(); await sc.tween(1.2, k => { fo.position.set(from.x + k * 5, Math.sin(k * 12) * 0.1 - 0.2, from.z + k * 1.5); fo.rotation.z = Math.sin(k * 10) * 0.3; }); sc.ents.remove(fo); sc.foeObjs.delete(e.uid); }
         break;
       }
@@ -954,6 +959,52 @@ async function playEvents(evs) {
         break;
       }
       case 'use': break;
+      // ---- Act 2
+      case 'spark': {
+        sfx.spark(); const h = st.heroes[e.hero];
+        sc.floatText(h.x, h.y, 'Spark ✦', '#e8b64a', 1.5);
+        await bubble(`No stars... but a Dragon Spark lets ${h.name} roll again!`, false, 1400);
+        break;
+      }
+      case 'aimsnow': {
+        sfx.tap();
+        sc.markTiles(e.tiles, 'danger');
+        for (const [x, y] of e.tiles) sc.floatText(x, y, '❄', '#5fb3ff', 0.9);
+        await sc.wait(0.4);
+        break;
+      }
+      case 'snowball': {
+        sfx.boom(); sc.shakeCam(e.big ? 0.4 : 0.2);
+        for (const [x, y] of e.tiles) sc.puff(x, y, ['#ffffff', '#dcecf5', '#9fd0ea']);
+        await sc.wait(0.35);
+        break;
+      }
+      case 'feed': { sfx.fire(); sc.puff(e.x, e.y, ['#ff9a4a', '#ffc35a', '#3a3a42']); sc.floatText(e.x, e.y, 'Shovel!', '#e0703a', 1.2); await sc.wait(0.3); break; }
+      case 'chug': {
+        sfx.choo(); sc.shakeCam(0.15);
+        const pf = st.objects.find(o => o.type === 'sleepdragon');
+        if (pf) sc.puff(pf.x, pf.y, ['#ffffff', '#e8eef2', '#c9d6df']);
+        renderHUD();
+        await banner(`Chug ${e.n}!`, e.n >= e.of ? 'Full steam to Glenfinnan!' : `${e.of - e.n} more to go`, '#e0703a', 900);
+        break;
+      }
+      case 'lamp': { sfx.fire(); sc.puff(e.x, e.y, ['#ffd27a', '#ffffff']); await bubble('The lamp is lit! Puffer can see the track!', false, 1300); break; }
+      case 'flip': {
+        sfx.tap(); app.scene.sync(st);
+        const o = sc.objObjs.get(e.id);
+        if (o) await sc.hop(o, 1, 0.3);
+        if (e.right) { sfx.good(); confetti(20); }
+        break;
+      }
+      case 'clue': { sfx.spark(); confetti(20); break; }
+      case 'pebblepop': { sfx.good(); confetti(25); sc.floatText(e.x, e.y, '✦ Pebble!', '#7fd1d8', 1.4); await sc.wait(0.3); break; }
+      case 'selkie': { sfx.splash(); app.scene.sync(st); await sc.wakeDragon(); confetti(60); break; }
+      case 'gift': { sfx.heal(); confetti(25); break; }
+      case 'vision': {
+        sfx.mist(); flash();
+        await banner('A vision in the pool...', 'Nessie needs help!', '#4f86a8', 1600, 'twist');
+        break;
+      }
       default: break;
     }
   }
@@ -1089,6 +1140,7 @@ async function showOutcome() {
   const bits = [];
   for (const sid of res.stickers) { const d = stickerDef(sid); bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON[STICKER_ICON[d.icon] || d.icon] || ICON.star}</div>${d.name}</div>`); }
   if (res.dragon && DRAGON_CARDS[res.dragon.id]) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>${DRAGON_CARDS[res.dragon.id].name}</div>`);
+  if (res.unlocks.includes('ember-small')) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.dragon}</div>Ember grew!</div>`);
   if (res.token) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON[res.token.id === 'shinycoin' ? 'coin' : res.token.id === 'whistle' ? 'whistle' : 'pebble']}</div>${res.token.name}</div>`);
   $('outcome-stickers').innerHTML = bits.join('');
   $('btn-outcome-replay').hidden = false;
