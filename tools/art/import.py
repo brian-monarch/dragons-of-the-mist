@@ -47,14 +47,19 @@ def background_colour(rgb):
     return np.median(corners, axis=0)
 
 
-def cut_out(path):
+def cut_out(path, soft=False):
     img = Image.open(path).convert('RGB')
     rgb = np.asarray(img, dtype=np.float32)
     a = matte(img)
     bg = background_colour(rgb)
+    if soft:
+        # see-through magic (glowing mist, sparkles) on a white background: the background remover drops it,
+        # so keep anything that is tinted away from the background colour as partly see-through
+        tint = np.abs(rgb - bg).max(axis=2) / 255.0
+        a = np.maximum(a, np.clip((tint - 0.03) * 1.9, 0, 1))
     # Pixels that are basically the flat background become fully clear.
     dist = np.sqrt(((rgb - bg) ** 2).sum(axis=2))
-    a = np.where((dist < 14) & (a < 0.6), 0.0, a)
+    a = np.where((dist < (6 if soft else 14)) & (a < 0.6), 0.0, a)
     a = np.where(a < 0.04, 0.0, a)
     a = np.where(a > 0.96, 1.0, a)
     # Un-mix the background colour out of soft edges so there is no white or blue halo.
@@ -154,7 +159,7 @@ def main(args):
         cid, path = arg.split('=', 1)
         if cid not in chars:
             raise SystemExit(f'unknown character id {cid!r}; see tools/art/characters.mjs')
-        img = cut_out(path)
+        img = cut_out(path, soft=bool(chars[cid].get('soft')))
         if chars[cid].get('wisps'):
             img = clear_dark_wisps(img)
         board = img.copy()

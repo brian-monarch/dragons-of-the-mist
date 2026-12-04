@@ -97,7 +97,7 @@ export const CHARACTERS = [
     desc: 'A Snow Troll: a fluffy, round white troll with long shaggy fur, an icicle beard, a blue nose, little horns and grumpy but cute eyes. Arms up as if about to throw a snowball.' },
   { id: 'tentacle', batch: 4, name: 'Gloom Tentacle', size: 1.4, bg: 'white', face: [0.5, 0.5, 0.4],
     desc: 'A Gloom Tentacle rising straight up out of a small swirl of dark loch water: a soft, wiggly tentacle in deep purple-teal with a faint gloomy glow, curling at the tip, with a pair of sulky droopy eyes. Glum, not scary.' },
-  { id: 'nessie', batch: 4, name: 'Nessie, Queen of the Loch', size: 2.2, maxW: 1.8, bg: 'white',
+  { id: 'nessie', soft: true, batch: 4, name: 'Nessie, Queen of the Loch', size: 2.2, maxW: 1.8, bg: 'white',
     desc: 'Nessie, the Loch Ness monster as a gentle queen. Soft teal (#3f8f8a) body with a long graceful neck, small flippers, big sad watery eyes, a little silver crown with a glowing grey-purple Gloom Pearl set in it. She looks lonely and sad, not evil.' },
   { id: 'fergus', batch: 4, name: 'Old Fergus the mapmaker', size: 1.3, bg: 'white',
     desc: 'Old Fergus, Isla\'s grandfather and the first mapmaker. A small, round, cheerful old man with a long white beard, round spectacles, a green tweed jacket and a tartan cap, holding a quill pen and an unrolled old map.' },
