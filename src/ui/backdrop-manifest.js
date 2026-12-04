@@ -8,7 +8,7 @@ export const BACKDROP_MANIFEST = {
   "clava-night": {"v": "380340a2"},
   "deep-loch": {"v": "4d267acb"},
   "donan-dusk": {"v": "ee714b40"},
-  "donan-night": {"v": "1f94f359"},
+  "donan-night": {"v": "6794d63f"},
   "edinburgh-night": {"v": "1a1cbee6"},
   "glencoe-day": {"v": "464f29e0"},
   "glencoe-night": {"v": "68f93d0c"},
