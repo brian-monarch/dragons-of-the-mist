@@ -1,0 +1,11 @@
+[
+ {
+  "id": "nessie",
+  "change": "Edit this picture: change only her face and expression. She is calm, composed and reserved, not sad, not lonely and not angry. A quiet, dignified look: relaxed brow (no frown and no worried tilt), steady calm eyes looking at the viewer with a little curiosity, mouth closed with the faintest neutral hint of a smile, head held a little lower and slightly turned away, like someone shy who keeps to herself. Keep everything else exactly the same: the same Loch Ness Monster body, pose, size, colours, silver crown with the violet pearl, the glowing lavender magic mist with sparkles and stars, the painted style and the plain white background.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 4,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ }
+]
