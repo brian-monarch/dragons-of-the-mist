@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, key } from '../grid.js';
 
-export const TUNE = { wakeAt: 5, lunchCost: 2, startWalkers: 4, ogreHp: 6, boatRange: 3 };
+export const TUNE = { quietRange: 3, wakeAt: 4, lunchCost: 2, startWalkers: 4, ogreHp: 6, boatRange: 1 };
 
 const SORCHA = [2, 6];                      // C7
 const KNOTS = [[2, 5], [2, 7], [3, 6]];     // C6 C8 D7
@@ -42,8 +42,8 @@ export default {
     addObject(state, { type: 'boat', x: BOAT[0], y: BOAT[1] });
     for (const [x, y] of HOOVES) addObject(state, { type: 'hoof', x, y, hidden: true });
     addObject(state, { type: 'sleepdragon', dragon: 'thistle', x: 3, y: 8, color: '#8a6bb8' });
-    addFoe(state, 'mudge', 4, 7, { asleep: true, hp: TUNE.ogreHp });
-    addFoe(state, 'fudge', 5, 6, { asleep: true, hp: TUNE.ogreHp });
+    addFoe(state, 'mudge', 4, 7, { asleep: true, untargetable: true, hp: TUNE.ogreHp }); // never poke a sleeping ogre
+    addFoe(state, 'fudge', 5, 6, { asleep: true, untargetable: true, hp: TUNE.ogreHp });
     const starts = [[6, 4], [4, 8], [1, 4], [6, 7]];
     for (let i = 0; i < TUNE.startWalkers; i++) addFoe(state, 'mistwalker', starts[i][0], starts[i][1]);
     state.flags.noise = 0;
@@ -96,7 +96,7 @@ export default {
       obj.gone = true;
       state.flags.knots++;
       ev.push({ e: 'untie', id: obj.id, n: state.flags.knots });
-      say(ev, state.flags.knots >= 3 ? 'The net falls away! Sorcha is free! Now run to the boat!' : `Untied! ${3 - state.flags.knots} more knot${state.flags.knots === 2 ? '' : 's'}!`);
+      say(ev, state.flags.knots >= 3 ? 'The net falls away! Sorcha is free! Get one hero to the boat, and Sorcha will gallop back for the other!' : `Untied! ${3 - state.flags.knots} more knot${state.flags.knots === 2 ? '' : 's'}!`);
       if (state.flags.knots >= 3) {
         const s = state.objects.find(o => o.type === 'sorcha');
         if (s) { s.free = true; s.block = false; }
@@ -105,7 +105,13 @@ export default {
     }
   },
 
-  onFoeHit(state, foe, dmg, ev) { noise(state, 1, ev); },
+  // Only fighting close to the sleeping ogres makes noise, so a brave 6-year-old can still pop Mistwalkers far away.
+  onFoeHit(state, foe, dmg, ev) {
+    const near = state.foes.some(o => (o.type === 'mudge' || o.type === 'fudge') && o.asleep && o.hp > 0 && cheb(o.x, o.y, foe.x, foe.y) <= TUNE.quietRange);
+    if (!near) return;
+    if (!state.flags.shushed && !state.flags.lunch) { state.flags.shushed = true; say(ev, 'Shhh! Fighting close to the ogres makes noise. Far away is fine!'); }
+    noise(state, 1, ev);
+  },
 
   onRoundEnd(state, ev) {
     noise(state, 1, ev);
@@ -116,7 +122,7 @@ export default {
   },
 
   onMist(state, step, ev) {
-    const spawn = { 2: [6, 2], 3: [3, 8], 5: [6, 5] }[step];
+    const spawn = { 2: [6, 2], 3: [3, 8], 4: [1, 7], 5: [6, 5], 6: [2, 8] }[step];
     if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker squelches out of the reeds!', 'mistwalker'); }
   },
 
@@ -126,13 +132,14 @@ export default {
   },
 
   checkWin(state) {
-    return state.flags.knots >= 3 && state.heroes.every(h => cheb(h.x, h.y, BOAT[0], BOAT[1]) <= TUNE.boatRange);
+    // Sorcha's Ride: once she is free, one hero at the boat is enough. Sorcha gallops back for the other one.
+    return state.flags.knots >= 3 && state.heroes.some(h => cheb(h.x, h.y, BOAT[0], BOAT[1]) <= TUNE.boatRange);
   },
 
   goal(state) {
     const f = state.flags;
     const out = [{ icon: 'knot', text: f.knots >= 3 ? 'Sorcha is free!' : `Untie the knots ${f.knots}/3`, done: f.knots >= 3 }];
-    if (f.knots >= 3) out.push({ icon: 'boat', text: 'Everyone to the boat!', done: false });
+    if (f.knots >= 3) out.push({ icon: 'boat', text: 'One hero to the boat!', done: false });
     if (!f.lunch && state.foes.some(x => (x.type === 'mudge' || x.type === 'fudge') && x.asleep)) out.push({ icon: 'noise', text: `Noise ${f.noise}/${TUNE.wakeAt}`, done: false, meter: f.noise / TUNE.wakeAt });
     return out;
   },
@@ -159,7 +166,7 @@ function noise(state, n, ev) {
   state.flags.noise = Math.min(TUNE.wakeAt, state.flags.noise + n);
   ev.push({ e: 'noise', n: state.flags.noise, of: TUNE.wakeAt });
   if (state.flags.noise >= TUNE.wakeAt) {
-    for (const f of ogres) { f.asleep = false; ev.push({ e: 'wake', uid: f.uid }); }
+    for (const f of ogres) { f.asleep = false; f.untargetable = false; ev.push({ e: 'wake', uid: f.uid }); }
     say(ev, 'Too noisy! Mudge and Fudge wake up! "WHO\'S STEALING OUR UNICORN?"', 'mudge');
   }
 }

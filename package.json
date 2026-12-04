@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "sim": "node sim/simulate.mjs",
-    "balance": "node sim/simulate.mjs --balance"
+    "balance": "node sim/simulate.mjs --balance",
+    "audit": "node sim/audit.mjs"
   }
 }

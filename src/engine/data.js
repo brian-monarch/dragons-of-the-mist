@@ -23,7 +23,7 @@ export function dieFace(r) { return r < 0.5 ? 0 : 1; }
 
 export const HEROES = {
   rory: {
-    id: 'rory', role: 'Dragon Rider', slot: 0, move: 3, speed: 3, hearts: 7, main: 'fire',
+    id: 'rory', role: 'Dragon Rider', slot: 0, move: 4, speed: 3, hearts: 7, main: 'fire',
     elements: { fire: 5, earth: 3, wind: 2, ice: 2, water: 1 },
     names: ['Rory', 'Callum', 'Finn', 'Ailie', 'Bonnie'],
     cloaks: ['#d9643a', '#3a7bd9', '#7a4bc4'],
@@ -41,7 +41,7 @@ export const HEROES = {
     weakness: 'Ice freezes the wind: ice foes hit Isla harder. Fewest hearts.',
   },
   hamish: {
-    id: 'hamish', role: 'Shield of the Glen', slot: 1, move: 2, speed: 1, hearts: 10, main: 'earth',
+    id: 'hamish', role: 'Shield of the Glen', slot: 1, move: 3, speed: 1, hearts: 10, main: 'earth',
     elements: { earth: 5, ice: 3, water: 2, fire: 2, wind: 1 },
     names: ['Hamish', 'Angus', 'Duncan', 'Fraser', 'Kirsty'],
     cloaks: ['#3f7d4e', '#9c3b3b', '#36598f'],

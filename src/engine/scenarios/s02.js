@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, key } from '../grid.js';
 
-export const TUNE = { trollHp: 8, startWalkers: 4, tollCost: 2, riddleOdds: 0.85 };
+export const TUNE = { trollHp: 8, startWalkers: 5, tollCost: 3, riddleOdds: 0.7 };
 
 const STONES = [[6, 3], [5, 3], [5, 4], [4, 4], [4, 5]];   // G4 F4 F5 E5 E6
 const BRIDGE = [[3, 3], [3, 4], [3, 5]];                    // D4 D5 D6
@@ -115,7 +115,7 @@ export default {
   onUse() {},
 
   onMist(state, step, ev) {
-    const spawn = { 3: [3, 8], 5: [1, 0], 6: [6, 7] }[step];
+    const spawn = { 3: [3, 8], 4: [0, 8], 5: [6, 8], 6: [6, 7] }[step];
     if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... another Mistwalker shuffles out of the reeds!', 'mistwalker'); }
   },
 

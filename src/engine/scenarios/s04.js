@@ -109,7 +109,7 @@ export default {
   onUse() {},
 
   onMist(state, step, ev) {
-    const spawn = { 3: [2, 8], 5: [6, 4], 6: [0, 7] }[step];
+    const spawn = { 3: [2, 8], 4: [0, 7], 5: [6, 4], 6: [0, 7] }[step];
     if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker drifts down from the mountain!', 'mistwalker'); }
   },
 

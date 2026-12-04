@@ -52,9 +52,9 @@ Every hero has a **character card** (shown when picking heroes and any time in p
 
 | Hero (role) | Main element | Hearts | Move | Speed | Fire | Water | Earth | Wind | Ice | Power | Weakness |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **Rory** (Dragon Rider) | Fire | 7 | 3 | 3 | 5 | 1 | 3 | 2 | 2 | **Fire Puff:** roll Fire dice against every foe in a line of 3 (needs Ember hatched). Recharges in 2 turns. | Water foes hit harder. |
+| **Rory** (Dragon Rider) | Fire | 7 | 4 | 3 | 5 | 1 | 3 | 2 | 2 | **Fire Puff:** roll Fire dice against every foe in a line of 3 (needs Ember hatched). Recharges in 2 turns. | Water foes hit harder. |
 | **Isla** (Sky Pathfinder) | Wind | 6 | 4 | 4 | 2 | 2 | 1 | 5 | 3 | **Glide:** fly up to 4 more squares over water, walls and foes. **Map Read** in fog. | Ice foes hit harder; fewest hearts. |
-| **Hamish** (Shield of the Glen) | Earth | 10 | 2 | 1 | 2 | 2 | 5 | 1 | 3 | **Caber Toss:** Earth dice +2 and knock the foe back 2. **Shield:** blocks 1 star of every bump. | Slow, goes last; wind foes hit harder. |
+| **Hamish** (Shield of the Glen) | Earth | 10 | 3 | 1 | 2 | 2 | 5 | 1 | 3 | **Caber Toss:** Earth dice +2 and knock the foe back 2. **Shield:** blocks 1 star of every bump. | Slow, goes last; wind foes hit harder. |
 | **Morag** (Frost Rune-Weaver) | Ice | 8 | 3 | 2 | 1 | 4 | 1 | 2 | 5 | **Healing Rune:** both heroes +3 hearts. **Unicorn Call** after Scenario 3. | Fire foes hit harder. |
 
 ### Ember's growth (shown on Rory's model, the Roost and the map)
@@ -203,7 +203,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "The castle dragons are snoring on the walls, and Mistwalkers are climbing the Castle Rock! Somewhere inside, the last dragon egg is wobbling."
 - **Map Quest:** "Something is wiggling inside the castle!" The kid taps the glowing square and finds the egg.
 - **Board:** Castle Gate at C1, Great Hall around E4, castle walls, the half-moon battery on the east.
-- **Goal:** Reach the egg, then keep a hero next to it for 3 rounds while it hatches.
+- **Goal:** Reach the egg, then keep a hero next to it for 3 rounds while it hatches. **Warm the egg** (Use): +1 heart and a happy wiggle; if both heroes warm it in the same round it counts double (Stronger Together).
 - **Foes:** 3 Mistwalkers to start; 1 more climbs the rock at Mist steps 2, 3 and 5 (6 in all). Captain Rattlebones arrives at the twist.
 - **Twist (step 4):** "BOOM! The One O'Clock Gun! The Living Map flies out of Isla's hands!" The map flutters to a far corner. A hero must step on it to catch it.
 - **Choice (after the Map Quest):** **Wake the castle guards** (the grown-up hero spends their first turn; two guards hold the gate, so no Mistwalkers climb from the south) or **Run for the egg** (no delay).
@@ -216,7 +216,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "Nobody crosses Stirling Bridge without paying Grumbleguts the Troll. Today he wants something shiny, and he is very stubborn."
 - **Map Quest:** "Only some stepping stones are safe!" Kid taps each glowing stone in turn.
 - **Goal:** Get both heroes to the far bank (north side).
-- **Foes:** Grumbleguts on the bridge middle; 4 Mistwalkers on the riverbank; 1 more at step 3.
+- **Foes:** Grumbleguts on the bridge middle; 5 Mistwalkers on the riverbank; more come from the far bank at Mist steps 3–6 (never from behind, so a fight-happy kid keeps heading forward). Toll costs 3 hearts each.
 - **Twist:** Half the bridge crumbles into the river. The stepping stones from the Map Quest are now the only way.
 - **Choice (when a hero first reaches Grumbleguts):** **Pay the toll** (lose 1 treasure; he steps aside, friend), **Answer his riddle** (the kid answers a picture riddle; he steps aside, friend), or **Fight** (8 HP).
 - **Dragon woken:** **Bramble**, a mossy river dragon under the bridge. **Card — Bramble's Splash:** every foe in the river or next to it is pushed 1 square away.
@@ -225,8 +225,8 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 #### 3 · Rescue the Unicorn — Loch Lomond · target 86%
 - **Arrive:** "Sorcha the unicorn is caught in an ogre net on the bonnie banks of Loch Lomond. Mudge and Fudge are fast asleep beside her. Shhh!"
 - **Map Quest:** Read the map key: follow the hoofprint symbols to Sorcha.
-- **Goal:** Untie 3 knots of the net (Use action on each knot), then both heroes reach the boat.
-- **Foes:** Mudge & Fudge asleep. A **Noise meter** fills by 1 for every attack or Fire Puff and by 1 each round; at 6 they wake. 3 Mistwalkers.
+- **Goal:** Untie 3 knots of the net (Use action on each knot), then **one** hero reaches the boat: Sorcha gallops back and carries the other (Sorcha's Ride).
+- **Foes:** Mudge & Fudge asleep (sleeping ogres can't be attacked). A **Noise meter** fills by 1 each round and by 1 for every hit within 3 squares of a sleeping ogre (fights far away are quiet); at 4 they wake. 4 Mistwalkers. Extra Mistwalkers squelch out at Mist steps 2–6.
 - **Twist:** The loch rises in the Mist. One island square floods each round.
 - **Choice (at start):** **Give the ogres your packed lunch** (−2 Courage; they stay asleep the whole scenario and remember the kindness) or **Sneak past** (keep your Courage; the Noise meter is live).
 - **Dragon woken:** **Thistle**, a purple, prickly dragon hidden in the heather. **Card — Thistle's Prickles:** for one round, any foe that hits a hero takes 1 back.

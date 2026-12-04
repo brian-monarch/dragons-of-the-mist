@@ -54,7 +54,7 @@ export default {
   },
 
   onQuestSolved(state, ev) {
-    addObject(state, { type: 'egg', x: EGG[0], y: EGG[1], foeBlock: true });
+    addObject(state, { type: 'egg', x: EGG[0], y: EGG[1], foeBlock: true, use: true, useLabel: 'Warm' });
     say(ev, 'There it is! The last dragon egg, wobbling in the Great Hall. Get to it and keep it safe while it hatches!');
     setChoice(state, {
       id: 'guards',
@@ -96,12 +96,20 @@ export default {
     }
   },
 
-  onUse() {},
+  // Warm the egg: something to tap while guarding. Both heroes warming in one round = twice as fast (Stronger Together).
+  onUse(state, hero, obj, ev) {
+    if (obj.type !== 'egg') return;
+    if (state.flags.warmRound !== state.round) { state.flags.warmRound = state.round; state.flags.warm = 0; }
+    state.flags.warm++;
+    heal(state, 1, ev, 'warm', hero);
+    ev.push({ e: 'eggwarm', x: obj.x, y: obj.y, n: state.flags.warm });
+    say(ev, state.flags.warm >= 2 ? 'Both heroes hug the egg! It glows twice as bright!' : 'The egg wiggles happily. Something inside kicks!');
+  },
 
   onRoundEnd(state, ev) {
     const egg = state.objects.find(o => o.type === 'egg' && !o.gone);
     if (egg && state.heroes.some(h => cheb(h.x, h.y, egg.x, egg.y) <= 1)) {
-      state.flags.hatch++;
+      state.flags.hatch += (state.flags.warmRound === state.round && state.flags.warm >= 2) ? 2 : 1;
       ev.push({ e: 'hatchtick', n: state.flags.hatch, of: TUNE.hatchRounds });
       if (state.flags.hatch >= TUNE.hatchRounds) {
         egg.gone = true;
@@ -110,7 +118,7 @@ export default {
         ev.push({ e: 'hatch', x: egg.x, y: egg.y });
         say(ev, 'Crack... crack... POP! A baby dragon! Meet Ember! Ember can puff fire now!');
       } else {
-        say(ev, state.flags.hatch === 1 ? 'The egg is wobbling!' : 'Crack! Almost there!');
+        say(ev, state.flags.hatch <= 1 ? 'The egg is wobbling!' : 'Crack! Almost there!');
       }
     }
   },

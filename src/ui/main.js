@@ -823,6 +823,14 @@ async function playEvents(evs) {
         if (o) { const h = st.heroes[0]; o.position.copy(sc.w(h.x, h.y)); await sc.arc(o, e.x, e.y, 3.5, 1.2); }
         break;
       }
+      case 'eggwarm': {
+        const ob = st.objects.find(o => o.type === 'egg' && !o.gone);
+        const o = ob && sc.objObjs.get(ob.id);
+        sfx.heal(); sc.puff(e.x, e.y, ['#ffc35a', '#ffe9a8', '#ffffff']);
+        sc.floatText(e.x, e.y, e.n >= 2 ? 'x2!' : 'warm!', '#e0703a', 1.6);
+        if (o) await sc.hop(o, 2, 0.35);
+        break;
+      }
       case 'hatchtick': { const egg = [...sc.objObjs.values()][0]; sfx.tap(); await sc.wait(0.2); break; }
       case 'hatch': {
         sfx.hatch(); confetti(60); sc.shakeCam(0.15);
