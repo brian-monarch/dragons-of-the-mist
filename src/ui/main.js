@@ -16,7 +16,8 @@ import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, 
   ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS } from '../engine/index.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
-import { prologueReel, scenarioReel, ACT_REELS } from './reels.js';
+import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace } from './reels.js';
+import { paintedBackdrop } from './storyart.js';
 
 export const VERSION = '0.6.0 · The Dragon Lands';
 const $ = id => document.getElementById(id);
@@ -80,7 +81,7 @@ function titleBoard() {
   const st = createGame({ scenario: SCENARIOS[1], heroes: [{ id: 'rory' }, { id: 'hamish' }], seed: 1 });
   st.heroes[0].x = 2; st.heroes[0].y = 3; st.heroes[1].x = 4; st.heroes[1].y = 3;
   app.scene.setMargins(60, 60);
-  app.scene.build(st);
+  app.scene.build(st); app.scene.setPlace(null);
 }
 
 function updateTitle() {
@@ -134,7 +135,7 @@ function renderCreate() {
 function previewHeroes() {
   const st = createGame({ scenario: SCENARIOS[1], heroes: createState.picks.map(p => ({ id: p.id, cloak: p.cloak })), seed: 1 });
   st.heroes[0].x = 2; st.heroes[0].y = 3; st.heroes[1].x = 4; st.heroes[1].y = 3;
-  app.scene.build(st);
+  app.scene.build(st); app.scene.setPlace(null);
   const o = app.scene.heroObjs[createState.step];
   app.scene.hop(o, 1, 0.4);
 }
@@ -209,6 +210,8 @@ function startScenario(id, { helper = false } = {}) {
   app.helper = helper;
   app.scene.setMargins(158, 176);
   app.scene.build(app.state);
+  const place = scenarioPlace(id);
+  app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time);
   const extra = [];
   const toks = campaign.tokens.map(t => Object.values(PAIR_TOKENS).find(x => x.id === t)).filter(Boolean);
   for (const t of toks) extra.push(`You brought the ${t.name}! ${t.help}`);

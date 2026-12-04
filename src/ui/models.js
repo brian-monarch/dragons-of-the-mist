@@ -1,5 +1,6 @@
 // Procedural "Pixar-toy" models. Everything is built from simple rounded shapes so it stays tiny and fast on phones.
 import * as THREE from '../../vendor/three-r170.module.min.js';
+import { TILE_MANIFEST } from './tile-manifest.js';
 
 const matCache = new Map();
 export function mat(color, o = {}) {
@@ -678,6 +679,43 @@ export const TERRAIN_COLORS = {
   gap: ['#5b6b52'],
 };
 
+// Painted ground (assets/tiles, made with tools/art/textures.mjs). Squares without a picture keep their colour.
+const TEX_OF = { grass: 'tex-grass', stone: 'tex-grass', tree: 'tex-grass', path: 'tex-grass', floor: 'tex-flagstone',
+  cobble: 'tex-cobble', heather: 'tex-heather', bog: 'tex-bog', water: 'tex-water', ford: 'tex-water', falls: 'tex-water',
+  ice: 'tex-ice', snow: 'tex-snow', bridge: 'tex-bridge', wall: 'tex-flagstone', crag: 'tex-crag', roof: 'tex-roof', gap: 'tex-gap' };
+const NO_TURN = new Set(['tex-bridge', 'tex-roof', 'tex-water']); // planks, roof panels and ripples run one way
+const texCache = new Map();
+let texLoader;
+export function boardTex(id, { turn = 0, repeat = null } = {}) {
+  const m = TILE_MANIFEST[id];
+  if (!m) return null;
+  const k = `${id}|${turn}|${repeat}`;
+  if (!texCache.has(k)) {
+    texLoader ||= new THREE.TextureLoader();
+    const t = texLoader.load(new URL(`../../assets/tiles/${id}.webp?v=${m.v}`, import.meta.url).href);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); }
+    else { t.offset.set(0.5, 0.5); t.center.set(0, 0); t.rotation = turn * Math.PI / 2; }
+    texCache.set(k, t);
+  }
+  return texCache.get(k);
+}
+// Textured materials get their own cache: mat() keys on JSON, which a texture cannot be turned into.
+const texMatCache = new Map();
+function texMat(key, color, map, o = {}) {
+  const k = `${key}|${color}|${JSON.stringify(o)}`;
+  if (!texMatCache.has(k)) texMatCache.set(k, new THREE.MeshStandardMaterial(Object.assign({ color, map, roughness: 0.9, metalness: 0 }, o)));
+  return texMatCache.get(k);
+}
+// The top of a square: the tile's cap UVs run -0.5..0.5, so the picture is shifted to fill it once.
+function topMat(terrain, x, y, o = {}) {
+  const id = TEX_OF[terrain];
+  if (!id || !TILE_MANIFEST[id]) return null;
+  const turn = NO_TURN.has(id) ? ((x + y) % 2) * 2 : (x * 3 + y * 7) % 4;
+  return texMat(`${id}|${turn}`, '#ffffff', boardTex(id, { turn }), o);
+}
+
 export function makeTile(terrain, x, y) {
   const g = new THREE.Group();
   const cols = TERRAIN_COLORS[terrain] || TERRAIN_COLORS.grass;
@@ -685,15 +723,20 @@ export function makeTile(terrain, x, y) {
   const wet = terrain === 'water' || terrain === 'ford' || terrain === 'falls';
   if (terrain === 'gap') {
     // the open air between carriages: heather rushing past far below
-    g.add(mesh(geo('tile', () => roundedTileGeo()), mat('#4d6a45', { roughness: 1 }), [0, -0.1, 0], [1, 0.3, 1]));
+    const side = mat('#4d6a45', { roughness: 1 }), top = topMat('gap', x, y);
+    g.add(mesh(geo('tile', () => roundedTileGeo()), top ? [top, side] : side, [0, -0.1, 0], [1, 0.3, 1]));
+    if (top) return g;
     for (let i = 0; i < 3; i++) g.add(mesh(BOX(), mat('#8fb08a', { roughness: 1 }), [((x * 3 + y * 5 + i * 7) % 5 - 2) * 0.16, -0.03, -0.3 + i * 0.3], [0.34, 0.01, 0.03]));
     return g;
   }
   const h = wet ? 0.12 : 0.22;
-  const base = mesh(geo('tile', () => roundedTileGeo()), mat(c, { roughness: wet ? 0.2 : 0.85, transparent: wet, opacity: wet ? 0.9 : 1 }), [0, -h / 2 + (wet ? -0.06 : 0), 0], [1, h / 0.22, 1]);
+  const sideM = mat(c, { roughness: wet ? 0.2 : 0.85, transparent: wet, opacity: wet ? 0.9 : 1 });
+  const topM = topMat(terrain, x, y, wet ? { roughness: 0.25, transparent: true, opacity: 0.94 } : {});
+  const base = mesh(geo('tile', () => roundedTileGeo()), topM ? [topM, sideM] : sideM, [0, -h / 2 + (wet ? -0.06 : 0), 0], [1, h / 0.22, 1]);
   g.add(base);
   if (terrain === 'wall') {
-    g.add(mesh(BOX(), mat('#b3ab9a', { roughness: 0.95 }), [0, 0.32, 0], [0.92, 0.64, 0.92]));
+    const wallTex = boardTex('tex-plinth', { repeat: [1, 0.7] });
+    g.add(mesh(BOX(), wallTex ? texMat('wall', '#e8e2d6', wallTex, { roughness: 0.95 }) : mat('#b3ab9a', { roughness: 0.95 }), [0, 0.32, 0], [0.92, 0.64, 0.92]));
     for (const [dx, dz] of [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]]) g.add(mesh(BOX(), mat('#c2baa8'), [dx, 0.72, dz], [0.24, 0.18, 0.24]));
   }
   if (terrain === 'tree') {
@@ -717,16 +760,16 @@ export function makeTile(terrain, x, y) {
     g.add(mesh(BOX(), mat('#9fd0ea', { transparent: true, opacity: 0.75, emissive: '#cfe8f5', emissiveIntensity: 0.3 }), [0, 0.6, 0], [0.9, 1.2, 0.5]));
     g.add(mesh(SPHERE_LO(), mat('#ffffff', { transparent: true, opacity: 0.7 }), [0, 0.05, 0.3], [0.45, 0.12, 0.2]));
   }
-  if (terrain === 'snow' && (x * 5 + y) % 3 === 0) g.add(mesh(SPHERE_LO(), mat('#ffffff', { roughness: 0.9 }), [0.2, 0.02, -0.18], [0.22, 0.07, 0.18]));
+  if (terrain === 'snow' && !topM && (x * 5 + y) % 3 === 0) g.add(mesh(SPHERE_LO(), mat('#ffffff', { roughness: 0.9 }), [0.2, 0.02, -0.18], [0.22, 0.07, 0.18]));
   if (terrain === 'roof') {
     g.add(mesh(CYL(), mat('#b8574a', { roughness: 0.7 }), [0, 0.02, 0], [0.5, 0.96, 0.08], [0, 0, Math.PI / 2]));
     if (x === 0 || x === 6) g.add(mesh(BOX(), mat('#e8b64a', { metalness: 0.4, roughness: 0.4 }), [x === 0 ? -0.44 : 0.44, 0.06, 0], [0.05, 0.05, 0.96]));
   }
-  if (terrain === 'bridge') for (let i = -1; i <= 1; i++) g.add(mesh(BOX(), mat('#9c7648'), [0, 0.02, i * 0.3], [0.94, 0.04, 0.22]));
-  if (terrain === 'bog') g.add(mesh(SPHERE_LO(), mat('#6d5a3e', { roughness: 0.3 }), [0.1, 0.01, 0.1], [0.25, 0.02, 0.2]));
-  if (terrain === 'crag') g.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), mat('#8d887d', { flatShading: true }), [0, 0.25, 0], [1, 0.8, 1]));
-  if (terrain === 'cobble' && (x + y) % 3 === 0) g.add(mesh(SPHERE_LO(), mat('#c9c2b2'), [0.25, 0.01, -0.2], [0.12, 0.03, 0.1]));
-  if (terrain === 'grass' && (x * 3 + y) % 4 === 0) {
+  if (terrain === 'bridge' && !topM) for (let i = -1; i <= 1; i++) g.add(mesh(BOX(), mat('#9c7648'), [0, 0.02, i * 0.3], [0.94, 0.04, 0.22]));
+  if (terrain === 'bog' && !topM) g.add(mesh(SPHERE_LO(), mat('#6d5a3e', { roughness: 0.3 }), [0.1, 0.01, 0.1], [0.25, 0.02, 0.2]));
+  if (terrain === 'crag') { const ct = boardTex('tex-crag', { repeat: [1, 1] }); g.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), ct ? texMat('crag', '#d8d4cc', ct, { flatShading: true }) : mat('#8d887d', { flatShading: true }), [0, 0.25, 0], [1, 0.8, 1])); }
+  if (terrain === 'cobble' && !topM && (x + y) % 3 === 0) g.add(mesh(SPHERE_LO(), mat('#c9c2b2'), [0.25, 0.01, -0.2], [0.12, 0.03, 0.1]));
+  if (terrain === 'grass' && !topM && (x * 3 + y) % 4 === 0) {
     for (let i = 0; i < 3; i++) g.add(mesh(CONE(), mat('#7faa6e'), [-0.25 + i * 0.12, 0.06, 0.25], [0.03, 0.14, 0.03]));
   }
   return g;

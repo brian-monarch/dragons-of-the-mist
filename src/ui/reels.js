@@ -194,6 +194,9 @@ const INTRO = {
     say: 'Your quest: find Nessie, clear the tentacles, then strike the Pearl together!' },
 };
 
+// Where scenario `id` happens, as a story backdrop kind and time of day (the board shows it behind the play).
+export function scenarioPlace(id) { const d = INTRO[id]; return d ? { bg: d.bg, time: d.time } : null; }
+
 // The quest-card + recap reel for scenario `id`. ctx: { names, ids, progress, extra: [sentences] }
 export function scenarioReel(sc, ctx) {
   const d = INTRO[sc.id];

@@ -2,7 +2,7 @@
 import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones, makeVillager, makeGuard, makeEgg,
   makeLivingMap, makeTile, fogTexture, makeBrute, makeSleepDragon, makeUnicorn, makeKnot, makeBoat, makeHoof, makeDecoy, makeExit,
   makeFogPuff, makeHeatherPatch, makeCoal, makeLamp, makeChest, makePebble, makePoolStone,
-  makeBanner, makeLever, makePortcullis, makeRingStone, makeSpellStone } from './models.js';
+  makeBanner, makeLever, makePortcullis, makeRingStone, makeSpellStone, boardTex } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
 import { artIdFor, makeStandee, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
@@ -19,8 +19,8 @@ export class BoardScene {
     this.scene.background = new THREE.Color('#e3ebe4');
     this.scene.fog = new THREE.Fog('#e3ebe4', 30, 50);
     this.camera = new THREE.PerspectiveCamera(34, 1, 0.1, 80);
-    const hemi = new THREE.HemisphereLight('#fffaf0', '#9bb59a', 1.5);
-    const sun = new THREE.DirectionalLight('#fff3dc', 1.6);
+    const hemi = this.hemi = new THREE.HemisphereLight('#fffaf0', '#9bb59a', 1.5);
+    const sun = this.sun = new THREE.DirectionalLight('#fff3dc', 1.6);
     sun.position.set(-4, 10, 6);
     this.scene.add(hemi, sun);
     this.root = new THREE.Group();
@@ -51,6 +51,7 @@ export class BoardScene {
     this.renderer.setSize(W, H, false);
     this.camera.aspect = W / H;
     this.W = W; this.H = H;
+    this._fitBackdrop();
     this._frameCamera();
   }
 
@@ -99,14 +100,18 @@ export class BoardScene {
     // big misty ground and a rocky plinth under the board
     const ground = mesh(new THREE.CircleGeometry(40, 40), mat('#a9c49f', { roughness: 1 }), [0, -0.7, 0], 1, [-Math.PI / 2, 0, 0]);
     this.scene.add(ground);
-    const plinth = mesh(new THREE.BoxGeometry(COLS + 0.6, 0.6, ROWS + 0.6), mat('#9aa391', { roughness: 1 }), [0, -0.42, 0]);
+    this.decor = [ground];
+    // the board stands on an old mossy stone plinth (painted texture when there is one)
+    const stoneTex = boardTex('tex-plinth', { repeat: [7, 0.85] });
+    const plinthM = stoneTex ? new THREE.MeshStandardMaterial({ color: '#e6e1d6', map: stoneTex, roughness: 1 }) : mat('#9aa391', { roughness: 1 });
+    const plinth = mesh(new THREE.BoxGeometry(COLS + 0.6, 0.9, ROWS + 0.6), plinthM, [0, -0.57, 0]);
     this.scene.add(plinth);
     const rockM = mat('#8f9888', { flatShading: true, roughness: 1 });
     for (let i = 0; i < 18; i++) {
       const a = (i / 18) * Math.PI * 2, r = 7.5 + (i % 3);
       if (Math.sin(a) > 0.35) continue; // keep the near side (bottom of the screen) clear
       const rock = mesh(new THREE.DodecahedronGeometry(0.5 + (i % 4) * 0.2, 0), rockM, [Math.cos(a) * r, -0.6, Math.sin(a) * r * 1.2], 1, [i, i * 2, 0]);
-      this.scene.add(rock);
+      this.scene.add(rock); this.decor.push(rock);
     }
     const treeM1 = mat('#5d8f57'), treeM2 = mat('#4f7d4a'), trunk = mat('#7a5230');
     for (let i = 0; i < 16; i++) {
@@ -115,7 +120,7 @@ export class BoardScene {
       t.add(mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.6), trunk, [0, 0.3, 0]));
       t.add(mesh(new THREE.ConeGeometry(0.6, 1.3, 10), i % 2 ? treeM1 : treeM2, [0, 1.1, 0]));
       t.position.set(Math.cos(a) * r, -0.7, Math.sin(a) * r * 1.25);
-      this.scene.add(t);
+      this.scene.add(t); this.decor.push(t);
     }
     // drifting mist puffs around the edges
     this.mistPuffs = [];
@@ -129,6 +134,48 @@ export class BoardScene {
       this.scene.add(s); this.mistPuffs.push(s);
     }
     this.mistLevel = 0;
+  }
+
+  // The scenario's own painted place stands behind the board, softened so the board stays the star.
+  // url: a story backdrop (assets/story); time tints the light (day, dusk, night). No url = the plain meadow.
+  setPlace(url, time = 'day') {
+    const LIGHT = { day: ['#fffaf0', '#9bb59a', 1.5, '#fff3dc', 1.6], gold: ['#fff1d8', '#b0a882', 1.5, '#ffe2b0', 1.6],
+      dusk: ['#ffe6dc', '#8e86a8', 1.45, '#ffd0b0', 1.5], night: ['#dfe6ff', '#6f7da0', 1.35, '#e6ecff', 1.35] };
+    const [sky, gnd, hi, sunC, sunI] = LIGHT[time] || LIGHT.day;
+    this.hemi.color.set(sky); this.hemi.groundColor.set(gnd); this.hemi.intensity = hi;
+    this.sun.color.set(sunC); this.sun.intensity = sunI;
+    this._placeUrl = url;
+    if (!url) { this.scene.background = new THREE.Color('#e3ebe4'); this.scene.fog.color.set('#e3ebe4'); this.decor.forEach(d => { d.visible = true; }); return; }
+    const img = new Image();
+    img.onload = () => {
+      if (this._placeUrl !== url) return;
+      // drawn small, then stretched by the GPU: a soft, cheap blur that works in every phone browser
+      const c = document.createElement('canvas'); c.width = 144; c.height = 256;
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0, c.width, c.height);
+      const px = g.getImageData(0, 0, c.width, c.height).data;
+      let r = 0, gg = 0, b = 0, n = 0;
+      for (let i = 0; i < px.length; i += 16) { r += px[i]; gg += px[i + 1]; b += px[i + 2]; n++; }
+      g.fillStyle = time === 'night' ? 'rgba(10,16,34,.18)' : 'rgba(255,255,255,.10)';
+      g.fillRect(0, 0, c.width, c.height);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      if (this.scene.background && this.scene.background.isTexture) this.scene.background.dispose();
+      this.scene.background = tex;
+      this.scene.fog.color.setRGB(r / n / 255, gg / n / 255, b / n / 255, THREE.SRGBColorSpace);
+      this.decor.forEach(d => { d.visible = false; });
+      this._fitBackdrop();
+    };
+    img.src = url;
+  }
+
+  // cover the screen with the backdrop (crop, never stretch), like CSS background-size: cover
+  _fitBackdrop() {
+    const t = this.scene && this.scene.background;
+    if (!t || !t.isTexture || !this.W) return;
+    const a = t.image.width / t.image.height, s = this.W / this.H;
+    if (s < a) { t.repeat.set(s / a, 1); t.offset.set((1 - s / a) / 2, 0); }
+    else { t.repeat.set(1, a / s); t.offset.set(0, (1 - a / s) / 2); }
   }
 
   setMistLevel(n) {
