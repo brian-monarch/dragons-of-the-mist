@@ -24,6 +24,7 @@ const id = (args.id || '').trim();
 const change = (args.change || '').trim();
 const takes = Math.min(4, Math.max(1, parseInt(args.takes || '2', 10) || 2));
 const model = (args.model || 'gemini-3.1-flash-image').trim();
+const size = (args.size || '').trim(); // 1K, 2K or 4K; empty = the model's default
 const outDir = path.resolve(ROOT, args.out || 'art-review');
 // tweak (default): change one thing, keep the house style. restyle: the change text is the whole brief
 // (new art direction), so the house-style text is left out and no style anchor is sent unless asked for.
@@ -81,7 +82,7 @@ const prompt = mode === 'restyle' ? [
 ].filter(Boolean).join('\n\n');
 
 if (args['dry-run'] !== undefined) {
-  console.log(JSON.stringify({ id, kind, mode, model, aspect, source: srcPath, refs, takes, prompt }, null, 2));
+  console.log(JSON.stringify({ id, kind, mode, model, size, aspect, source: srcPath, refs, takes, prompt }, null, 2));
   process.exit(0);
 }
 
@@ -90,7 +91,7 @@ fs.mkdirSync(path.join(outDir, id), { recursive: true });
 
 const body = {
   contents: [{ role: 'user', parts: [{ text: prompt }, img(srcPath), ...refs.map(img)] }],
-  generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: aspect } },
+  generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: aspect, ...(size ? { imageSize: size } : {}) } },
 };
 
 async function oneTake(n) {
@@ -126,6 +127,6 @@ const results = await Promise.allSettled(Array.from({ length: takes }, (_, i) =>
 const made = results.filter(r => r.status === 'fulfilled').map(r => r.value);
 results.filter(r => r.status === 'rejected').forEach(r => console.error(r.reason.message));
 fs.writeFileSync(path.join(outDir, id, `${stamp}-request.json`),
-  JSON.stringify({ id, kind, mode, change, model, refs: refIds, source: path.relative(ROOT, srcPath), takes: made }, null, 2));
+  JSON.stringify({ id, kind, mode, change, model, size, refs: refIds, source: path.relative(ROOT, srcPath), takes: made }, null, 2));
 made.forEach(f => console.log(f));
 if (!made.length) process.exit(1);

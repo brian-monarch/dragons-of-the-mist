@@ -30,6 +30,11 @@ on:
         type: choice
         default: gemini-3.1-flash-image
         options: [gemini-3.1-flash-image, gemini-3-pro-image]
+      size:
+        description: 'Picture size'
+        type: choice
+        default: 2K
+        options: [1K, 2K, 4K]
       source:
         description: 'Optional: edit a picture on the art-review branch instead (e.g. inbox/hamish-v2.png or hamish/20261204-180000-take1.png)'
         default: ''
@@ -60,6 +65,7 @@ jobs:
           IN_MODE: ${{ inputs.mode }}
           IN_TAKES: ${{ inputs.takes }}
           IN_MODEL: ${{ inputs.model }}
+          IN_SIZE: ${{ inputs.size }}
           IN_SOURCE: ${{ inputs.source }}
         run: |
           SRC=""
@@ -67,7 +73,7 @@ jobs:
           REFS=""
           if [ -n "$IN_REFS" ]; then REFS="--refs=$IN_REFS"; fi
           node tools/art/edit.mjs --id="$IN_ID" --mode="$IN_MODE" --change="$IN_CHANGE" $REFS \
-            --takes="$IN_TAKES" --model="$IN_MODEL" --out=/tmp/review --ref-root=/tmp/review $SRC | tee /tmp/made.txt
+            --takes="$IN_TAKES" --model="$IN_MODEL" --size="$IN_SIZE" --out=/tmp/review --ref-root=/tmp/review $SRC | tee /tmp/made.txt
       - name: Save the takes to the art-review branch
         working-directory: /tmp/review
         env:
