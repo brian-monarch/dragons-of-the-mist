@@ -822,8 +822,26 @@
   "from": "map"
  },
  {
+  "key": "12m4kgn31dt",
+  "text": "\"Nessie is not bad,\" she sings.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "rs5d9j5qyn",
+  "text": "\"The Gloom Pearl has trapped her.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "xkcf24t6xm",
   "text": "An extra Dragon Spark card in your luck deck.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "21f9oxzleet",
+  "text": "And Bogroot's army is marching to Eilean Donan castle!\"",
   "kind": "story",
   "from": "outcome"
  },
@@ -836,6 +854,12 @@
  {
   "key": "owum1ff58g",
   "text": "At Loch Lomond, the loch rises more slowly.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1axf6j5dtl1",
+  "text": "At the Fairy Pools, the whistle scares a Bog Mistwalker away every other round.",
   "kind": "story",
   "from": "outcome"
  },
@@ -858,8 +882,26 @@
   "from": "outcome"
  },
  {
+  "key": "9emsdw1xtr",
+  "text": "From the window you can see the sea, and the misty Isle of Skye.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "19rfc6c4evo",
+  "text": "Frost the ice dragon wakes with a frosty sneeze, and Ember grows bigger and braver!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "28539ybqmcd",
   "text": "Full Victory!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "5rsp1v12wb",
+  "text": "Gorm points east: \"An old man with a glowing map walked into the Mist that way.\"",
   "kind": "story",
   "from": "outcome"
  },
@@ -906,6 +948,18 @@
   "from": "outcome"
  },
  {
+  "key": "1k4uuhbhbtj",
+  "text": "On the Dragon Express, the Mist Clock starts one step lower.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "cmfame8yna",
+  "text": "Puffer roars awake and the Dragon Express steams safely over the bridge!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "i625alijke",
   "text": "Rory and Hamish did it together!",
   "kind": "story",
@@ -930,6 +984,12 @@
   "from": "outcome"
  },
  {
+  "key": "13is4vt3enj",
+  "text": "Selkie splashes awake with a silver smile.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "1imsyovfazo",
   "text": "She sails away with you, and Thistle the prickly dragon pops out of the heather.",
   "kind": "story",
@@ -938,18 +998,6 @@
  {
   "key": "2a8sghb41if",
   "text": "Sorcha is free!",
-  "kind": "story",
-  "from": "outcome"
- },
- {
-  "key": "149kqnil14c",
-  "text": "The Mist starts one step lower on the train.",
-  "kind": "story",
-  "from": "outcome"
- },
- {
-  "key": "1molqdm0ih6",
-  "text": "The train whistle scares away one Mistwalker each round.",
   "kind": "story",
   "from": "outcome"
  },
@@ -1134,6 +1182,12 @@
   "from": "owl"
  },
  {
+  "key": "faaybxj7d2",
+  "text": "Tap Feed!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "1oszr77bhvz",
   "text": "Tap Hamish to start the turn.",
   "kind": "hint",
@@ -1146,8 +1200,20 @@
   "from": "owl"
  },
  {
+  "key": "49hrmhf2b1",
+  "text": "Tap Light!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "2ghrdzk929h",
   "text": "Tap Morag to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "bdieyyj9iy",
+  "text": "Tap Pillow!",
   "kind": "hint",
   "from": "owl"
  },
@@ -1166,6 +1232,12 @@
  {
   "key": "1jo4uaz3v4g",
   "text": "Tap Use!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "y0ffsvzc2c",
+  "text": "Tap Wake Selkie!",
   "kind": "hint",
   "from": "owl"
  },
@@ -1794,38 +1866,38 @@
   "from": "s1 quest hint"
  },
  {
-  "key": "jiyo3dhy9h",
-  "text": "2 dragons are awake: Ember and Bramble! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "key": "1ypobg2f914",
+  "text": "2 dragons are awake: Bramble and Thistle! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s1 reel"
  },
  {
-  "key": "13wnbuy0fri",
-  "text": "2 dragons are awake: Ember and Thistle! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "key": "1qk51w5ij79",
+  "text": "3 dragons are awake: Bramble, Thistle and Corrie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s1 reel"
  },
  {
-  "key": "6ylbh99j67",
-  "text": "3 dragons are awake: Ember, Bramble and Thistle! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "key": "1kvp2qrz5po",
+  "text": "4 dragons are awake: Bramble, Thistle, Corrie and Frost! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s1 reel"
  },
  {
-  "key": "1dbdxosotud",
-  "text": "3 dragons are awake: Ember, Thistle and Bramble! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "key": "73ixjfeqgf",
+  "text": "5 dragons are awake: Bramble, Thistle, Corrie, Frost and Puffer! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s1 reel"
  },
  {
-  "key": "u2mrnn4yh4",
-  "text": "4 dragons are awake: Ember, Bramble, Thistle and Corrie! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "key": "tx5fq8iavi",
+  "text": "5 dragons are awake: Bramble, Thistle, Corrie, Frost and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s1 reel"
  },
  {
-  "key": "1gosezectlg",
-  "text": "4 dragons are awake: Ember, Thistle, Bramble and Corrie! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "key": "1u50h8j5rdo",
+  "text": "6 dragons are awake: Bramble, Thistle, Corrie, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s1 reel"
  },
@@ -1836,8 +1908,14 @@
   "from": "s1 reel"
  },
  {
-  "key": "1odmu6glr56",
-  "text": "One dragon is awake: Ember! The Living Map glows a little brighter, and a new road leads to Edinburgh Castle.",
+  "key": "lgeeify7y3",
+  "text": "One dragon is awake: Bramble! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "30mcbk919r",
+  "text": "One dragon is awake: Thistle! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s1 reel"
  },
@@ -2028,44 +2106,44 @@
   "from": "s2 quest hint"
  },
  {
-  "key": "1ujum1qw2f1",
-  "text": "2 dragons are awake: Ember and Bramble! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "key": "hx11f0l87x",
+  "text": "2 dragons are awake: Ember and Thistle! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s2 reel"
  },
  {
-  "key": "29vw9fkrpln",
-  "text": "2 dragons are awake: Ember and Thistle! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "key": "byo0sogoys",
+  "text": "3 dragons are awake: Ember, Thistle and Corrie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s2 reel"
  },
  {
-  "key": "ocaprg7qde",
-  "text": "3 dragons are awake: Ember, Bramble and Thistle! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "key": "4v3ijfnpn5",
+  "text": "4 dragons are awake: Ember, Thistle, Corrie and Frost! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s2 reel"
  },
  {
-  "key": "17jj3m1aj1x",
-  "text": "3 dragons are awake: Ember, Thistle and Bramble! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "key": "279aalf6i55",
+  "text": "5 dragons are awake: Ember, Thistle, Corrie, Frost and Puffer! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s2 reel"
  },
  {
-  "key": "iu1ici2mmf",
-  "text": "4 dragons are awake: Ember, Bramble, Thistle and Corrie! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "key": "1ixy20hff2o",
+  "text": "5 dragons are awake: Ember, Thistle, Corrie, Frost and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s2 reel"
  },
  {
-  "key": "1wllkzmkfpo",
-  "text": "4 dragons are awake: Ember, Thistle, Bramble and Corrie! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "key": "14fewtqz9bl",
+  "text": "6 dragons are awake: Ember, Thistle, Corrie, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s2 reel"
  },
  {
-  "key": "1navq96eux7",
-  "text": "One dragon is awake: Ember! The Living Map glows a little brighter, and a new road leads to Stirling Bridge.",
+  "key": "9jvcu82ury",
+  "text": "One dragon is awake: Ember! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s2 reel"
  },
@@ -2256,38 +2334,38 @@
   "from": "s3 quest hint"
  },
  {
-  "key": "2wvbahb36v",
-  "text": "2 dragons are awake: Ember and Bramble! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "key": "27icqelfas8",
+  "text": "2 dragons are awake: Ember and Bramble! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s3 reel"
  },
  {
-  "key": "14fxg2h27o9",
-  "text": "2 dragons are awake: Ember and Thistle! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "key": "ldycq45dqf",
+  "text": "3 dragons are awake: Ember, Bramble and Corrie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s3 reel"
  },
  {
-  "key": "12hw300iig4",
-  "text": "3 dragons are awake: Ember, Bramble and Thistle! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "key": "tyditkaqn0",
+  "text": "4 dragons are awake: Ember, Bramble, Corrie and Frost! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s3 reel"
  },
  {
-  "key": "1ghzkdqt03h",
-  "text": "3 dragons are awake: Ember, Thistle and Bramble! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "key": "1iz3a0gvz0w",
+  "text": "5 dragons are awake: Ember, Bramble, Corrie, Frost and Puffer! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s3 reel"
  },
  {
-  "key": "1dw9dc6gkxo",
-  "text": "4 dragons are awake: Ember, Bramble, Thistle and Corrie! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "key": "1ukox0j8msj",
+  "text": "5 dragons are awake: Ember, Bramble, Corrie, Frost and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s3 reel"
  },
  {
-  "key": "1fcafuzlyp8",
-  "text": "4 dragons are awake: Ember, Thistle, Bramble and Corrie! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
+  "key": "2gtk867eg1",
+  "text": "6 dragons are awake: Ember, Bramble, Corrie, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s3 reel"
  },
@@ -2298,20 +2376,14 @@
   "from": "s3 reel"
  },
  {
-  "key": "39z55jnqqp",
-  "text": "One dragon is awake: Ember! The Living Map glows a little brighter, and a new road leads to Loch Lomond.",
-  "kind": "story",
-  "from": "s3 reel"
- },
- {
   "key": "6iex4z0rvn",
   "text": "The ogre twins, Mudge and Fudge, are fast asleep beside her. Too much noise and they will wake up. Shhh!",
   "kind": "story",
   "from": "s3 reel"
  },
  {
-  "key": "1x2sktifh6m",
-  "text": "Your quest: untie the three knots of the net, then get both heroes to the boat. Tiptoe!",
+  "key": "162kiu39caj",
+  "text": "Your quest: untie the three knots of the net, then get a hero to the boat. Tiptoe!",
   "kind": "story",
   "from": "s3 reel"
  },
@@ -2502,38 +2574,32 @@
   "from": "s4 quest hint"
  },
  {
-  "key": "1rz1jtemhil",
-  "text": "2 dragons are awake: Ember and Bramble! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "key": "2456psncu8j",
+  "text": "3 dragons are awake: Ember, Bramble and Thistle! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s4 reel"
  },
  {
-  "key": "bmnc47n0hk",
-  "text": "2 dragons are awake: Ember and Thistle! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "key": "28ar190igad",
+  "text": "4 dragons are awake: Ember, Bramble, Thistle and Frost! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s4 reel"
  },
  {
-  "key": "1mf4jod0ag4",
-  "text": "3 dragons are awake: Ember, Bramble and Thistle! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "key": "mm86rr98nu",
+  "text": "5 dragons are awake: Ember, Bramble, Thistle, Frost and Puffer! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s4 reel"
  },
  {
-  "key": "1cc4amtl4hu",
-  "text": "3 dragons are awake: Ember, Thistle and Bramble! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "key": "8msgk4ceet",
+  "text": "5 dragons are awake: Ember, Bramble, Thistle, Frost and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s4 reel"
  },
  {
-  "key": "4d6y77vf4v",
-  "text": "4 dragons are awake: Ember, Bramble, Thistle and Corrie! The Living Map glows a little brighter, and a new road leads to Glencoe.",
-  "kind": "story",
-  "from": "s4 reel"
- },
- {
-  "key": "25sv10nhy9h",
-  "text": "4 dragons are awake: Ember, Thistle, Bramble and Corrie! The Living Map glows a little brighter, and a new road leads to Glencoe.",
+  "key": "cifq3p0cw8",
+  "text": "6 dragons are awake: Ember, Bramble, Thistle, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s4 reel"
  },
@@ -2546,12 +2612,6 @@
  {
   "key": "wlqlyjew4h",
   "text": "Ogre Grunts in saucepan helmets patrol the valley. And behind the waterfall, a cloud dragon called Corrie is dreaming.",
-  "kind": "story",
-  "from": "s4 reel"
- },
- {
-  "key": "18t9bcn6cjk",
-  "text": "One dragon is awake: Ember! The Living Map glows a little brighter, and a new road leads to Glencoe.",
   "kind": "story",
   "from": "s4 reel"
  },
@@ -2622,6 +2682,1110 @@
   "from": "s4 say"
  },
  {
+  "key": "21h8k3js9un",
+  "text": "Ben Nevis is the tallest mountain in all of Britain. Snoring on top is Gorm the Giant, and he is VERY grumpy.",
+  "kind": "story",
+  "from": "s5 arrive"
+ },
+ {
+  "key": "v8oi0y2emd",
+  "text": "How will you get past Gorm the Giant?",
+  "kind": "prompt",
+  "from": "s5 choice"
+ },
+ {
+  "key": "h8ymcthyp8",
+  "text": "Bonk Gorm: 10 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "11xkufx3wwa",
+  "text": "Bonk Gorm: 10 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "eq1gvces5x",
+  "text": "Bonk Gorm: 2 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1y68scy6c0c",
+  "text": "Bonk Gorm: 3 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1s019rvc9r9",
+  "text": "Bonk Gorm: 4 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1199k6vplpw",
+  "text": "Bonk Gorm: 5 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "pz02qoikmx",
+  "text": "Bonk Gorm: 5 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "kf3r2gx3ip",
+  "text": "Bonk Gorm: 6 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1fup6ry4av0",
+  "text": "Bonk Gorm: 6 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1d048feltta",
+  "text": "Bonk Gorm: 7 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1uhuny9kz2p",
+  "text": "Bonk Gorm: 7 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "17wkr6i18ku",
+  "text": "Bonk Gorm: 8 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1yt2k6305zy",
+  "text": "Bonk Gorm: 8 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "23oqas9kipl",
+  "text": "Bonk Gorm: 9 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "125y9dw4agr",
+  "text": "Bonk Gorm: 9 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "vesfykjtu4",
+  "text": "Dodge the blue squares",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "b3j0zs3do4",
+  "text": "Give Gorm the pillow",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1uamb4hw4v5",
+  "text": "Give Gorm the pillow.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "s4ih2rdht4",
+  "text": "Pick heather 0 of 3",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "h9ereheo52",
+  "text": "Pick heather 1 of 3",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1fsrz4wsjcz",
+  "text": "Pick heather 1 of 3.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "b0bdlf9gxl",
+  "text": "Pick heather 2 of 3",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1igrna0hq0v",
+  "text": "Pick heather 2 of 3.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1ms62zy9432",
+  "text": "Snowball coming!",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "299pr2zuevz",
+  "text": "Your goal: Bonk Gorm: 1 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1xk3tfdb7o2",
+  "text": "Your goal: Bonk Gorm: 10 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "szzuxeqhml",
+  "text": "Your goal: Bonk Gorm: 10 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1kayl14480",
+  "text": "Your goal: Bonk Gorm: 2 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "23ma8wkb4k5",
+  "text": "Your goal: Bonk Gorm: 2 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1x4pylagsjw",
+  "text": "Your goal: Bonk Gorm: 3 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1ct2ejzj9mf",
+  "text": "Your goal: Bonk Gorm: 3 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "cc9h7t1z95",
+  "text": "Your goal: Bonk Gorm: 4 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1pba8gfmt9u",
+  "text": "Your goal: Bonk Gorm: 4 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "wz8kb0fgci",
+  "text": "Your goal: Bonk Gorm: 5 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "zl0kssfy5h",
+  "text": "Your goal: Bonk Gorm: 5 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1t5pd0qtes8",
+  "text": "Your goal: Bonk Gorm: 6 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "mj1u1uxkla",
+  "text": "Your goal: Bonk Gorm: 6 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1e8ljboqbtr",
+  "text": "Your goal: Bonk Gorm: 7 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1nr4hur0kjb",
+  "text": "Your goal: Bonk Gorm: 7 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "16tuwcua4zc",
+  "text": "Your goal: Bonk Gorm: 8 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "6pp1hrohsw",
+  "text": "Your goal: Bonk Gorm: 8 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "28n2afkt0w5",
+  "text": "Your goal: Bonk Gorm: 9 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "e2o39syzx6",
+  "text": "Your goal: Bonk Gorm: 9 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "xmarx0nw5s",
+  "text": "Your goal: Climb to the summit",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "mwnbbz60lw",
+  "text": "Your goal: Climb to the summit.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "qxpcy3dsgz",
+  "text": "Your goal: Give Gorm the pillow",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "v8njzbn7m3",
+  "text": "Your goal: Give Gorm the pillow.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "bik3xiia8f",
+  "text": "Your goal: Pick heather 2 of 3",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "8hrpngiu7w",
+  "text": "Your goal: Pick heather 2 of 3.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "22bfhkrlnsr",
+  "text": "Grid squares! The zig-zag path starts at B2. Find B along the bottom, then go up to 2. Tap B2!",
+  "kind": "prompt",
+  "from": "s5 quest"
+ },
+ {
+  "key": "1tvclcfqbcj",
+  "text": "Last one, near the top: E7. Tap E7!",
+  "kind": "prompt",
+  "from": "s5 quest"
+ },
+ {
+  "key": "1cen4venft2",
+  "text": "Now along to D4. Tap D4!",
+  "kind": "prompt",
+  "from": "s5 quest"
+ },
+ {
+  "key": "1z3uad9d2r0",
+  "text": "Up the path to B4. Tap B4!",
+  "kind": "prompt",
+  "from": "s5 quest"
+ },
+ {
+  "key": "ovn4mzemr",
+  "text": "Up to D6. Tap D6!",
+  "kind": "prompt",
+  "from": "s5 quest"
+ },
+ {
+  "key": "1afdpk0mr35",
+  "text": "4 dragons are awake: Ember, Bramble, Thistle and Corrie! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "2el5mbc3ig",
+  "text": "5 dragons are awake: Ember, Bramble, Thistle, Corrie and Puffer! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "1ezly42c92m",
+  "text": "5 dragons are awake: Ember, Bramble, Thistle, Corrie and Selkie! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "2dv9xysdmf1",
+  "text": "6 dragons are awake: Ember, Bramble, Thistle, Corrie, Puffer and Selkie! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "edc6m5ren9",
+  "text": "After Glencoe, Ogre King Bogroot stomped away north, grumbling. Now the Living Map glows on the tallest mountain in all of Britain: Ben Nevis!",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "2b6r694ehoe",
+  "text": "Frost the ice dragon is fast asleep in a pile of stones by the giant. Snowy Mistwalkers are sliding down the path.",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "md5f4u4r8e",
+  "text": "Snoring on the very top is Gorm the Giant. When he rolls over in his sleep, he throws GIANT snowballs!",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "5fpuvasw12",
+  "text": "Your quest: climb to the top and help grumpy Gorm. Pick three heather patches to make him a soft pillow, or be brave and bonk him. Step off the blue squares to dodge snowballs!",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "1vgxjyrk6n5",
+  "text": "All 3 heather! Now walk up next to Gorm and give him the pillow.",
+  "kind": "story",
+  "from": "s5 say"
+ },
+ {
+  "key": "1z3f187wq2s",
+  "text": "Brave heroes! Climb to the top and bonk Gorm. Watch out for his snowballs!",
+  "kind": "story",
+  "from": "s5 say"
+ },
+ {
+  "key": "1ogjwopg9t3",
+  "text": "Gorm hugs the heather pillow and opens one sleepy eye. \"Ooh... soft. Nobody ever made me a pillow before.\" He smiles a giant smile. You have a new friend!",
+  "kind": "foe",
+  "from": "s5 say"
+ },
+ {
+  "key": "14761x51sdh",
+  "text": "Gorm rolls over in his sleep... a snowball is coming! Step off the glowing blue square to dodge it.",
+  "kind": "foe",
+  "from": "s5 say"
+ },
+ {
+  "key": "1qv6aan7vfk",
+  "text": "Gorm sits down with a THUMP that shakes the mountain. \"All right, all right! You win! Ow.\"",
+  "kind": "foe",
+  "from": "s5 say"
+ },
+ {
+  "key": "pwlmgn6n6t",
+  "text": "Look for the glowing purple heather. Walk up to a patch to pick it. Shhh, let the giant sleep!",
+  "kind": "story",
+  "from": "s5 say"
+ },
+ {
+  "key": "1hyedswfb2e",
+  "text": "Mmmbrrr... a Snowy Mistwalker slides down from the top!",
+  "kind": "foe",
+  "from": "s5 say"
+ },
+ {
+  "key": "1vg9bm15zwm",
+  "text": "Mmmisty... a Mistwalker drifts down the mountain!",
+  "kind": "foe",
+  "from": "s5 say"
+ },
+ {
+  "key": "1a6j3py1yrc",
+  "text": "RUMBLE RUMBLE! An avalanche! Whoosh, the snow slides everybody down the mountain!",
+  "kind": "story",
+  "from": "s5 say"
+ },
+ {
+  "key": "z77rlow158",
+  "text": "Soft purple heather! 1 more to go.",
+  "kind": "story",
+  "from": "s5 say"
+ },
+ {
+  "key": "6a00y94i6d",
+  "text": "Soft purple heather! 2 more to go.",
+  "kind": "story",
+  "from": "s5 say"
+ },
+ {
+  "key": "26wln7qpi62",
+  "text": "The avalanche woke Gorm a little. His snowballs are BIGGER now: they splash the squares around too!",
+  "kind": "foe",
+  "from": "s5 say"
+ },
+ {
+  "key": "103b54mj8e5",
+  "text": "The Living Map lights up the zig-zag path! At the very top, Gorm the Giant is snoring like thunder.",
+  "kind": "story",
+  "from": "s5 say"
+ },
+ {
+  "key": "lgr1sxijbx",
+  "text": "A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon is falling asleep, and Mistwalkers are climbing aboard!",
+  "kind": "story",
+  "from": "s6 arrive"
+ },
+ {
+  "key": "xzwr3wdvhf",
+  "text": "The treasure carriage is heavy. Unhook it so the train goes faster?",
+  "kind": "prompt",
+  "from": "s6 choice"
+ },
+ {
+  "key": "17uzr85zoch",
+  "text": "Keep Mistwalkers away from Puffer",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "12przzbp079",
+  "text": "Light Puffer's lamp!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "3psaov71eb",
+  "text": "Your goal: Chugs 0 of 5 · feed the coal.",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "ykto386dar",
+  "text": "Your goal: Chugs 0 of 5 · fire fed!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "8wb4xng9x9",
+  "text": "Your goal: Chugs 1 of 5 · feed the coal.",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "1nvqmwnxso5",
+  "text": "Your goal: Chugs 1 of 5 · fire fed!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "1cn23pil0h2",
+  "text": "Your goal: Chugs 2 of 5 · feed the coal.",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "p14vzdkrcj",
+  "text": "Your goal: Chugs 2 of 5 · fire fed!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "27wxxt98rd3",
+  "text": "Your goal: Chugs 3 of 5 · feed the coal.",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "e1dd31rab7",
+  "text": "Your goal: Chugs 3 of 5 · fire fed!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "bu5tda5c2d",
+  "text": "Your goal: Chugs 4 of 5 · feed the coal.",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "2eb6q4atz2t",
+  "text": "Your goal: Chugs 4 of 5 · fire fed!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "sz30udgrwr",
+  "text": "And the treasure carriage at the back is at D1. Tap D1!",
+  "kind": "prompt",
+  "from": "s6 quest"
+ },
+ {
+  "key": "26rhxnrcuml",
+  "text": "Grid squares! Puffer, the sleepy engine dragon, is at D8. Find D along the bottom, then go up to 8. Tap D8!",
+  "kind": "prompt",
+  "from": "s6 quest"
+ },
+ {
+  "key": "bpeto871fh",
+  "text": "The coal tender is at E6. Tap E6!",
+  "kind": "prompt",
+  "from": "s6 quest"
+ },
+ {
+  "key": "1geutj5kh22",
+  "text": "5 dragons are awake: Ember, Bramble, Thistle, Corrie and Frost! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "1ahzn8q6m27",
+  "text": "6 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost and Selkie! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "7v44hta9in",
+  "text": "A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon, Puffer, is getting sleepy in the Mist!",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "1b3xdpmpkmn",
+  "text": "Mistwalkers are climbing onto the carriage roofs, and Bogroot's ogres are hiding in the trees. All aboard the Dragon Express!",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "1wgke2vbcus",
+  "text": "Your quest: help Puffer chug five times. Shovel coal into the fire every round, and keep the Mistwalkers away from Puffer's nose!",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "c9ay2lo43",
+  "text": "A Mistwalker blew mist at Puffer! Puffer yawns and the train slows down. Keep them away from Puffer!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "1fjeuho022u",
+  "text": "AH-CHOO! Puffer sneezes the Mistwalker right off the train.",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "5qrs6m23mh",
+  "text": "All aboard the Dragon Express! Shovel coal into the fire every round to keep the train chugging, and keep the Mistwalkers away from Puffer.",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "vddw64zkov",
+  "text": "BONK! Right off the edge of the roof! Hits at the edge knock Mistwalkers off the train!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "2dyxgc1uqw6",
+  "text": "CHUFF CHUFF CHUFF! The Dragon Express makes it across the bridge!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "2a3bg905qsg",
+  "text": "Chuff chuff! The train rolls on. 1 more to go!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "22n86w2c7mp",
+  "text": "Chuff chuff! The train rolls on. 2 more to go!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "1watwcm953d",
+  "text": "Chuff chuff! The train rolls on. 3 more to go!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "21ti2zsr7tg",
+  "text": "Chuff chuff! The train rolls on. 4 more to go!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "167camhp186",
+  "text": "Clunk! The treasure carriage rolls away down the track. The train feels lighter already!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "1h8lzfqaqk8",
+  "text": "Mmmisty... a Mistwalker climbs up the side of the train!",
+  "kind": "foe",
+  "from": "s6 say"
+ },
+ {
+  "key": "yu562qh7by",
+  "text": "Nobody fed the fire! The train slows down... Feed the coal next round!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "20f3s5ia3h0",
+  "text": "Oh no! The track ahead is lost in thick Mist. The train can't see where to go! Light Puffer's lamp at the front of the engine. A puff of dragon fire works too!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "1wgvyun7ryq",
+  "text": "Shovel, shovel! Puffer's fire roars. Chuff chuff!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "29rfgudnrq5",
+  "text": "The lamp blazes bright! It shines a path through the Mist, and Puffer can see the track again!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "2fyk7ty01ed",
+  "text": "The train can't see the track in the Mist! Light Puffer's lamp at the front!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "c5wj4ltl49",
+  "text": "THUD! An Ogre Grunt jumps onto the engine from a tree. \"Ogre King Bogroot says STOP THIS TRAIN!\"",
+  "kind": "foe",
+  "from": "s6 say"
+ },
+ {
+  "key": "26mjo6g44cw",
+  "text": "We keep the treasure! Guard the back of the train too.",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "lmkvsv8p0p",
+  "text": "The Fairy Pools are the clearest blue water in Scotland. Every pool is a secret doorway, and a sea dragon is hiding in one of them.",
+  "kind": "story",
+  "from": "s7 arrive"
+ },
+ {
+  "key": "zlseneek5c",
+  "text": "Nessie looks so sad. Throw a Star Pebble into the pool for her?",
+  "kind": "prompt",
+  "from": "s7 choice"
+ },
+ {
+  "key": "1qig85mkymb",
+  "text": "Find Selkie's pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "jgwcocml5d",
+  "text": "Find the fish stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "mc94h8rqf0",
+  "text": "Find the heart stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1s2b58ef60x",
+  "text": "Find the moon stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "28cmw73fhyi",
+  "text": "Find the seashell stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "17s2tw8ah1q",
+  "text": "Find the star stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "2e9g5iqlv1s",
+  "text": "Selkie's pool: the fish stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1ii0oqadna0",
+  "text": "Selkie's pool: the heart stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1al4zm0gw8l",
+  "text": "Selkie's pool: the moon stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1uoi131vijd",
+  "text": "Selkie's pool: the seashell stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "fnbul82ael",
+  "text": "Selkie's pool: the star stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1lh2smyoqho",
+  "text": "Your goal: Find the heart stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "7u1nb1y284",
+  "text": "Your goal: Find the star stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "f32scjzvgu",
+  "text": "Your goal: Selkie's pool: the fish stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1epnsh1spvc",
+  "text": "Your goal: Selkie's pool: the heart stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "ra2pex5fqd",
+  "text": "Your goal: Selkie's pool: the moon stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "20euwmun62i",
+  "text": "Your goal: Selkie's pool: the seashell stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "26i2fg6sjlq",
+  "text": "Your goal: Selkie's pool: the star stone",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "9uq706tuvt",
+  "text": "Your goal: Star Pebbles 0 of 3.",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1zjohp8llzw",
+  "text": "Your goal: Star Pebbles 1 of 3.",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1say9xfe36b",
+  "text": "Your goal: Star Pebbles 2 of 3.",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "25chawsui7b",
+  "text": "And a Mistwalker has swallowed one at D9. Tap D9!",
+  "kind": "prompt",
+  "from": "s7 quest"
+ },
+ {
+  "key": "1k17auak1ha",
+  "text": "Look! The next star is glowing inside a Bog Mistwalker at A7. Tap A7!",
+  "kind": "prompt",
+  "from": "s7 quest"
+ },
+ {
+  "key": "r0ext251ml",
+  "text": "Map key: a star means a Star Pebble! The first star is at G4. Find G along the bottom, then go up to 4. Tap G4!",
+  "kind": "prompt",
+  "from": "s7 quest"
+ },
+ {
+  "key": "1slujpl09g0",
+  "text": "6 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost and Puffer! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
+  "key": "200ruzqt675",
+  "text": "Ember puts on aviator goggles and flies the little red biplane over the sea to the Isle of Skye, where the Fairy Pools sparkle bright blue.",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
+  "key": "18pvau7q05v",
+  "text": "Selkie the sea dragon is asleep in one of the pools. But which one? Greedy Bog Mistwalkers have gobbled up the magic Star Pebbles.",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
+  "key": "4gv6moxa1e",
+  "text": "Your quest: gather three Star Pebbles. The first one shows a secret picture. Find the pool stone with the same picture, and wake Selkie!",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
+  "key": "101pihw4m05",
+  "text": "A fish. Not this pool. Keep looking!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "6eogzfxbnr",
+  "text": "A heart. Not this pool. Keep looking!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "g4hbagqhva",
+  "text": "A moon. Not this pool. Keep looking!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1k2uoq7f0o2",
+  "text": "A seashell. Not this pool. Keep looking!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1v5cz2uikhy",
+  "text": "A Star Pebble! It glows, and a picture appears on it: a fish! Selkie sleeps in the pool with the fish stone. Stand next to a stone to turn it over.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1ttx57dhxb8",
+  "text": "A Star Pebble! It glows, and a picture appears on it: a heart! Selkie sleeps in the pool with the heart stone. Stand next to a stone to turn it over.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "5j52g3yspe",
+  "text": "A Star Pebble! It glows, and a picture appears on it: a moon! Selkie sleeps in the pool with the moon stone. Stand next to a stone to turn it over.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "4hpzwpznrv",
+  "text": "A Star Pebble! It glows, and a picture appears on it: a seashell! Selkie sleeps in the pool with the seashell stone. Stand next to a stone to turn it over.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "2572yerc36f",
+  "text": "A Star Pebble! It glows, and a picture appears on it: a star! Selkie sleeps in the pool with the star stone. Stand next to a stone to turn it over.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "2azxk0zl699",
+  "text": "A star. Not this pool. Keep looking!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1hi4k9w9u0n",
+  "text": "Another Star Pebble! 1 more to go.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "ucgaas5c52",
+  "text": "Another Star Pebble! 2 more to go.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "i14rl8d4ft",
+  "text": "Mmmsquelch... a Bog Mistwalker rises out of a pool!",
+  "kind": "foe",
+  "from": "s7 say"
+ },
+ {
+  "key": "tz36ldge0q",
+  "text": "Morag hears a sad song in the water. Is Nessie bad... or is she trapped?",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1a2voza1yrv",
+  "text": "Pop! A Star Pebble flies out of the Mistwalker and into your hand!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "111o2ne1yei",
+  "text": "Rattle rattle, toot! Captain Rattlebones jumps out of a pool. \"No peeking! The Gloom Pearl is a SECRET!\"",
+  "kind": "foe",
+  "from": "s7 say"
+ },
+ {
+  "key": "17ra3p4kjqn",
+  "text": "Step on the Star Pebble to pick it up. Two greedy Mistwalkers swallowed the others: bonk the glowing ones and the pebbles pop out! The first pebble shows a secret picture.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "jvd6dwgjds",
+  "text": "That's all the Star Pebbles! Now find the fish stone and wake Selkie.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "kl1b5qez",
+  "text": "That's all the Star Pebbles! Now find the heart stone and wake Selkie.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1afb1lbpl1c",
+  "text": "That's all the Star Pebbles! Now find the moon stone and wake Selkie.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1dhjd6b1kfs",
+  "text": "That's all the Star Pebbles! Now find the seashell stone and wake Selkie.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "2ngwg3uu80",
+  "text": "That's all the Star Pebbles! Now find the star stone and wake Selkie.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "715skc26oz",
+  "text": "The fish! This is Selkie's pool!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1safqfomc48",
+  "text": "The heart! This is Selkie's pool!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1sbvs07m5vf",
+  "text": "The moon! This is Selkie's pool!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "4s0okye3tu",
+  "text": "The pools go still. In the water you see a picture: Nessie, deep under Loch Ness, crying. The Gloom Pearl glows grey on her crown.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "mo2gbfy04s",
+  "text": "The seashell! This is Selkie's pool!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "uztvx048p9",
+  "text": "The star! This is Selkie's pool!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "19iabim0vyw",
+  "text": "This stone has a fish on it. Remember it!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "73knwz4152",
+  "text": "This stone has a heart on it. Remember it!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1mdqgizw4c5",
+  "text": "This stone has a moon on it. Remember it!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1y1tqhdn9td",
+  "text": "This stone has a seashell on it. Remember it!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "15d9ca5idiu",
+  "text": "This stone has a star on it. Remember it!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "1ha8smk03e",
+  "text": "You drop the Star Pebbles into the pool. Plip, plop, plip! The water glows silver... and up pops Selkie the sea dragon, wide awake!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "jfdjd31rzv",
+  "text": "You hear a sad song in the water. Is Nessie bad... or is she trapped?",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "2eo9wezgz7x",
+  "text": "You keep all your pebbles safe. They will glow in your pocket for the rest of the journey.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "lgn42yaefo",
+  "text": "You throw a Star Pebble into the pool for Nessie. Far away, a sad song turns a tiny bit happier. And look: a new pebble twinkles nearby!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
   "key": "1l70nrq5yp1",
   "text": "You brought the Bramble's River Pebble! At Loch Lomond, the loch rises more slowly.",
   "kind": "story",
@@ -2646,14 +3810,14 @@
   "from": "token reel"
  },
  {
-  "key": "atsyb6pcw4",
-  "text": "You brought the Star Pebble! The Mist starts one step lower on the train.",
+  "key": "e4jm3mdvbc",
+  "text": "You brought the Star Pebble! On the Dragon Express, the Mist Clock starts one step lower.",
   "kind": "story",
   "from": "token reel"
  },
  {
-  "key": "13c98mk2d1s",
-  "text": "You brought the Train Whistle! The train whistle scares away one Mistwalker each round.",
+  "key": "29plbkcrzjd",
+  "text": "You brought the Train Whistle! At the Fairy Pools, the whistle scares a Bog Mistwalker away every other round.",
   "kind": "story",
   "from": "token reel"
  },
@@ -2862,6 +4026,24 @@
   "from": "ui"
  },
  {
+  "key": "p9fqok0t31",
+  "text": "Walk next to it first, then tap Feed!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1y7qfkjet3g",
+  "text": "Walk next to it first, then tap Light!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "18adq57vats",
+  "text": "Walk next to it first, then tap Pillow!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "1289mxxumv9",
   "text": "Walk next to it first, then tap Untie!",
   "kind": "hint",
@@ -2870,6 +4052,12 @@
  {
   "key": "1q5kbbo69c0",
   "text": "Walk next to it first, then tap Use!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "23irl9z9434",
+  "text": "Walk next to it first, then tap Wake Selkie!",
   "kind": "hint",
   "from": "ui"
  },

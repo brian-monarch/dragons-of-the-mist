@@ -188,13 +188,14 @@ export function scenarioReel(sc, ctx) {
   const panels = [];
   if (!d) return [{ bg: 'map', text: sc.arrive, final: 'Start!' }];
   // recap: the dragons already awake fly past
-  const woke = (ctx.progress?.order || []).map(id => DRAGONS[id]).filter(Boolean);
+  // listed in map order (not play order) and without the destination, so the narrator needs one clip per set of dragons
+  const woke = [...(ctx.progress?.order || [])].filter(id => id !== sc.id).sort((a, b) => a - b).map(id => DRAGONS[id]).filter(Boolean);
   if (woke.length) {
     const cast = woke.slice(-4).map((dr, i, a) => ({ art: dr.id === 'ember' ? emberArt(ctx.progress) : dr.id, x: 16 + i * (68 / Math.max(1, a.length - 1 || 1)), y: 46 + (i % 2) * 14, h: 15, anim: 'fly', delay: i * 0.3, flip: i % 2 === 1 }));
     const names = woke.map(dr => dr.name);
     const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
     panels.push({ bg: 'alba', time: 'gold', cam: 'right', cast, fx: ['sparkle'], kicker: 'The story so far',
-      text: `${woke.length === 1 ? 'One dragon is' : `${woke.length} dragons are`} awake: ${list}! The Living Map glows a little brighter, and a new road leads to ${sc.place}.` });
+      text: `${woke.length === 1 ? 'One dragon is' : `${woke.length} dragons are`} awake: ${list}! The Living Map glows a little brighter.` });
   }
   d.beats.forEach((b, i) => panels.push({ bg: d.bg, time: d.time, cam: ['in', 'left', 'right'][i % 3], kicker: `${sc.place}`, ...b }));
   for (const t of ctx.extra || []) panels.push({ bg: 'alba', time: 'gold', cam: 'in', cast: heroCast(ctx, { anim: 'bob' }, { anim: 'bob' }), fx: ['sparkle'], text: t });
