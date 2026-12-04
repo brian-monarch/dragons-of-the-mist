@@ -4,6 +4,7 @@
 // Tap = next picture · tap the left edge = back · ⏸ = pause · Skip = jump to the end.
 import { backdropSVG } from './storyart.js';
 import { artURL, hasArt } from './art.js';
+import { ART_MANIFEST } from './art-manifest.js';
 import { ICON } from './icons.js';
 import { speak, stop as stopVoice, voiceOn, preload } from './narrator.js';
 import { sfx, startTheme, stopTheme, unlockAudio, stopDrone } from './audio.js';
@@ -44,7 +45,8 @@ function castHTML(c, i) {
   const style = `left:${c.x}%;top:${c.y}%;height:${c.h}%;--d:${(c.delay || 0) + 0.2}s;--i:${i}${c.wade ? `;--wade:${c.wade}` : ''}`;
   const z = c.anim === 'sleep' ? `<span class="zzz" style="--d:${(c.delay || 0) + 0.8}s">z<b>z</b><i>z</i></span>` : '';
   const cls = `rc a-${c.anim || 'pop'}${c.wade ? ' wade' : ''}${air ? ' air' : ''}`;
-  return `<div class="${cls}" style="${style}">${air ? '' : '<i class="rc-sh"></i>'}<img src="${artURL(c.art)}" alt="" class="${c.flip ? 'flip' : ''}" draggable="false">${z}</div>`;
+  const m = ART_MANIFEST[c.art];
+  return `<div class="${cls}" style="${style}" data-x="${c.x}" data-h="${c.h}" data-ar="${(m.w / m.h).toFixed(3)}">${air ? '' : '<i class="rc-sh"></i>'}<img src="${artURL(c.art)}" alt="" class="${c.flip ? 'flip' : ''}" draggable="false">${z}</div>`;
 }
 
 function fxHTML(fx = [], glow = [50, 60]) {
@@ -91,7 +93,18 @@ function layoutWorld(panel) {
   if (!bg || !w) return;
   const W = bg.offsetWidth, H = bg.offsetHeight;
   const ww = Math.max(W, H * 9 / 16), wh = Math.max(H, W * 16 / 9);
-  Object.assign(w.style, { width: `${ww}px`, height: `${wh}px`, left: `${(W - ww) / 2}px`, top: `${(H - wh) * 0.4}px` });
+  const left = (W - ww) / 2;
+  Object.assign(w.style, { width: `${ww}px`, height: `${wh}px`, left: `${left}px`, top: `${(H - wh) * 0.4}px` });
+  // Keep every character fully on screen on narrow phones, even at the end of the slow camera move
+  // (zoom up to 1.1 plus a small pan): nudge it sideways only as far as needed.
+  const half = (W / 1.12) / 2 / 1.1 - W * 0.04, lo = W / 2 - half, hi = W / 2 + half;
+  for (const rc of w.querySelectorAll('.rc')) {
+    const cw = (+rc.dataset.h / 100) * wh * +rc.dataset.ar;
+    let cx = left + (+rc.dataset.x / 100) * ww;
+    if (cw >= hi - lo) cx = W / 2;
+    else cx = Math.min(hi - cw / 2, Math.max(lo + cw / 2, cx));
+    rc.style.left = `${cx - left}px`;
+  }
 }
 addEventListener('resize', () => document.querySelectorAll('#reel-stage .rp').forEach(layoutWorld));
 
