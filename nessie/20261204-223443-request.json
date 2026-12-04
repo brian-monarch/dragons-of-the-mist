@@ -1,0 +1,18 @@
+{
+  "id": "nessie",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character, keeping her the same Loch Ness Monster: the same teal-green scaly body, pale belly, long neck, back fins, flippers, fish-like tail, and the small silver crown with its glowing violet Gloom Pearl. Keep the same painted style and plain white background.\n\nChange her mood: she is shy, gentle and reserved, not angry. Remove the scowl and the frowning brow. Her head is lowered and tucked a little to one side, and she peeks at the viewer from under her brow with big, soft, wary eyes that are a little sad and lonely. Her mouth is closed and her front flipper is drawn in close, as if she wants to hide. She must still feel huge and a little intimidating because she is the Loch Ness Monster: make her massive and towering, with a long powerful neck, heavy body and big shadowy flippers, seen from slightly below.\n\nChange the purple: replace the stringy purple strands that look like hair with whimsical, magical mist. Soft, glowing, see-through lavender and violet mist that curls in loose spirals and little puffs, drifting out from the glowing pearl in her crown and around her neck, filled with tiny twinkling sparkles and a few small stars. It should look like enchanted fairy-tale magic, light and airy, not like hair, ribbons or smoke.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/nessie.png",
+  "takes": [
+    "../../../../../tmp/review/nessie/20261204-223443-take1.png",
+    "../../../../../tmp/review/nessie/20261204-223443-take2.png",
+    "../../../../../tmp/review/nessie/20261204-223443-take3.png",
+    "../../../../../tmp/review/nessie/20261204-223443-take4.png"
+  ]
+}
