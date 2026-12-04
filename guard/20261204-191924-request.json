@@ -1,0 +1,10 @@
+{
+  "id": "guard",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Keep it clearly the same character: the tall black bearskin hat, navy coat with gold buttons, white belt, long pike and the yawn with one eye closed. Change the art style from a cute soft-vinyl toy to a stylized 3D animated-feature character, like How to Train Your Dragon or Trollhunters: not a toy, and not realistic. Hand-sculpted forms with a painterly finish and tactile surfaces (weathered hide, chipped scales, coarse matted fur, scuffed leather, dented metal) instead of smooth glossy vinyl. Dramatic lighting on the character only: a cool key light from the upper left, deeper shadows under the brow and jaw, and a strong cold rim light around the silhouette. Slightly deeper, richer colours. It must stay a 3D render with sculpted volume, like a frame from an animated film, not a flat painting, drawing or illustration. Light touch only: keep it warm and friendly, just less toy-like, with more natural proportions (a smaller head and less oversized eyes), real textures and grounded lighting, so it belongs in the same world as the fiercer creatures. Make him a real soldier rather than a toy soldier: natural proportions and real wool and brass textures, still mid-yawn. Keep it right for a 6-year-old: no blood, gore, wounds, exposed bones, rotting flesh or horror faces. Keep the framing of the attached picture: full body, standing, three-quarter view turned slightly to the viewer's right, centred with empty space all around, nothing cropped. Square 1:1 image. Background: plain solid flat pure white, with no floor, no shadow, no props, no text and no border.",
+  "model": "gemini-3.1-flash-image",
+  "refs": [],
+  "source": "art-source/guard.png",
+  "takes": []
+}
