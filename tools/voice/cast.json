@@ -1,5 +1,5 @@
 {
-  "_note": "Hero pairs to record lines for. Add the names your family actually plays with, e.g. { \"id\": \"rory\", \"name\": \"Callum\" }. Kid hero: rory or isla. Grown-up: hamish or morag.",
+  "_note": "Hero pairs to record lines for: every combination of the names a player can pick (Rory or Nolan, Isla; Hamish or Chris, Morag). Keep in step with names in src/engine/data.js.",
   "pairs": [
     [
       {
@@ -17,6 +17,46 @@
         "name": "Rory"
       },
       {
+        "id": "hamish",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Rory"
+      },
+      {
+        "id": "morag",
+        "name": "Morag"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
+        "id": "hamish",
+        "name": "Hamish"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
+        "id": "hamish",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
         "id": "morag",
         "name": "Morag"
       }
@@ -37,18 +77,18 @@
         "name": "Isla"
       },
       {
-        "id": "morag",
-        "name": "Morag"
+        "id": "hamish",
+        "name": "Chris"
       }
     ],
     [
       {
-        "id": "rory",
-        "name": "Nolan"
+        "id": "isla",
+        "name": "Isla"
       },
       {
-        "id": "hamish",
-        "name": "Chris"
+        "id": "morag",
+        "name": "Morag"
       }
     ]
   ]

@@ -18,3 +18,13 @@ test('sentences keep their offsets', () => {
   for (const s of splitSentences(t)) assert.equal(t.slice(s.start, s.start + s.text.length), s.text);
   assert.deepEqual(splitSentences(t).map(s => s.text), ['Full Victory!', 'Rory and Hamish did it together!', 'Hoo...']);
 });
+
+test('the narrator has recorded every pair of names a player can pick', async () => {
+  const { HEROES } = await import('../src/engine/data.js');
+  const { readFileSync } = await import('node:fs');
+  const cast = JSON.parse(readFileSync(new URL('../tools/voice/cast.json', import.meta.url), 'utf8'));
+  const have = new Set(cast.pairs.map(p => p.map(h => `${h.id}:${h.name}`).join('+')));
+  for (const k of ['rory', 'isla']) for (const kn of HEROES[k].names)
+    for (const a of ['hamish', 'morag']) for (const an of HEROES[a].names)
+      assert.ok(have.has(`${k}:${kn}+${a}:${an}`), `cast.json is missing ${kn} + ${an}`);
+});

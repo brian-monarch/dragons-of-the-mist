@@ -64,6 +64,8 @@ async function boot() {
 
 // Saves from the Scenario 1 preview had a smaller progress object. Fill in the new fields.
 function migrateSave(save) {
+  // names are a fixed choice now (the narrator has each one recorded): an older typed name goes back to the default
+  for (const h of save.heroes || []) if (HEROES[h.id] && !HEROES[h.id].names.includes(h.name)) h.name = HEROES[h.id].names[0];
   if (!save.progress) return;
   const p = save.progress;
   if (!p.order) {
@@ -123,8 +125,8 @@ function renderCreate() {
   const d = HEROES[pick.id];
   $('role-card').innerHTML = heroCardHTML(pick.id, { name: esc(pick.name), cloak: pick.cloak });
   $('role-blurb').textContent = d.blurb;
-  $('name-custom').value = pick.name === d.names[0] ? '' : pick.name;
-  $('name-custom').placeholder = `${d.names[0]}, or type a new name`;
+  $('name-pick').hidden = d.names.length < 2;
+  $('name-row').innerHTML = d.names.map(n => `<button class="chip ${pick.name === n ? 'sel' : ''}" data-name="${esc(n)}">${esc(n)}</button>`).join('');
   $('cloak-row').innerHTML = d.cloaks.map(c => `<button class="swatch ${pick.cloak === c ? 'sel' : ''}" data-cloak="${c}" style="background:${c}" aria-label="cloak colour"></button>`).join('');
   $('btn-create-next').textContent = step === 0 ? 'Next' : 'Begin!';
   previewHeroes();
@@ -144,13 +146,10 @@ function wireCreate() {
     createState.picks[createState.step] = { id, name: d.names[0], cloak: d.cloaks[0] };
     renderCreate();
   });
-  $('name-custom').addEventListener('input', e => {
-    // one name everywhere: the tile, the card and the game all read pick.name; empty means the default name
-    const pick = createState.picks[createState.step];
-    const v = e.target.value.replace(/[^\p{L}\p{N} '\-]/gu, '').slice(0, 12).trim();
-    pick.name = v || HEROES[pick.id].names[0];
-    const tile = document.querySelector('#role-row .role.sel .role-name'); if (tile) tile.textContent = pick.name;
-    const title = document.querySelector('#role-card .hcard-title b'); if (title) title.textContent = pick.name;
+  $('name-row').addEventListener('click', e => {
+    // one name everywhere: the tile, the card and the game all read pick.name
+    const b = e.target.closest('[data-name]'); if (!b) return;
+    sfx.tap(); createState.picks[createState.step].name = b.dataset.name; renderCreate();
   });
   $('cloak-row').addEventListener('click', e => {
     const b = e.target.closest('[data-cloak]'); if (!b) return;

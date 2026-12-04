@@ -1008,6 +1008,18 @@
   "from": "outcome"
  },
  {
+  "key": "29q7rhul66p",
+  "text": "Isla and Chris did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1xp97356ynv",
+  "text": "Isla and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "2fr930prqhi",
   "text": "Isla and Hamish did it together!",
   "kind": "story",
@@ -1050,6 +1062,30 @@
   "from": "outcome"
  },
  {
+  "key": "1avwb0xi1ek",
+  "text": "Nolan and Hamish did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2shxrqx1qt",
+  "text": "Nolan and Hamish did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "4851lnn9o7",
+  "text": "Nolan and Morag did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1twjeim3ixf",
+  "text": "Nolan and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "1k4uuhbhbtj",
   "text": "On the Dragon Express, the Mist Clock starts one step lower.",
   "kind": "story",
@@ -1058,6 +1094,18 @@
  {
   "key": "cmfame8yna",
   "text": "Puffer roars awake and the Dragon Express steams safely over the bridge!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "new6axjnbq",
+  "text": "Rory and Chris did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "71lpy71017",
+  "text": "Rory and Chris did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -1896,6 +1944,12 @@
   "from": "prologue"
  },
  {
+  "key": "1o94qyrywiz",
+  "text": "That is you! Isla and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
   "key": "13o4ylaocbm",
   "text": "That is you! Isla and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
   "kind": "story",
@@ -1910,6 +1964,24 @@
  {
   "key": "3b4pyhecs3",
   "text": "That is you! Nolan and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "exe4l2htny",
+  "text": "That is you! Nolan and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "k05qw77w8j",
+  "text": "That is you! Nolan and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "18jd6tk9gv6",
+  "text": "That is you! Rory and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
   "kind": "story",
   "from": "prologue"
  },

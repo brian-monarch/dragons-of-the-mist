@@ -1,6 +1,7 @@
 // Optional Google sign-in + cloud save through Supabase. If config is blank, everything stays local.
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
 import { onSaveWritten, writeSave, progressScore } from './save.js';
+import { HEROES } from '../engine/index.js';
 
 let client = null, user = null, app = null, pushTimer = null;
 
@@ -45,6 +46,10 @@ async function pullAndMerge() {
   if (!cloud) { if (local.progress) push(local); return; }
   if (progressScore(cloud) > progressScore(local) || (!local.progress && cloud.progress)) {
     const ok = !local.progress || confirm('Your Google account has a saved adventure that is further along. Use it on this device?');
-    if (ok) { Object.assign(local, { heroes: cloud.heroes, progress: cloud.progress }); writeSave(local); }
+    if (ok) {
+      Object.assign(local, { heroes: cloud.heroes, progress: cloud.progress });
+      for (const h of local.heroes || []) if (HEROES[h.id] && !HEROES[h.id].names.includes(h.name)) h.name = HEROES[h.id].names[0]; // only the recorded names
+      writeSave(local);
+    }
   } else if (progressScore(local) > progressScore(cloud)) push(local);
 }

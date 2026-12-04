@@ -25,25 +25,25 @@ export const HEROES = {
   rory: {
     id: 'rory', role: 'Dragon Rider', slot: 0, move: 4, speed: 3, hearts: 7, main: 'fire',
     elements: { fire: 5, earth: 3, wind: 2, ice: 2, water: 1 },
-    names: ['Rory', 'Callum', 'Finn', 'Ailie', 'Bonnie'],
+    names: ['Rory', 'Nolan'], // the only names: the narrator has a recording of each
     cloaks: ['#d9643a', '#3a7bd9', '#7a4bc4'],
     power: 'firepuff',
     blurb: 'Rides Ember the baby dragon. Brave and fiery!',
-    weakness: 'Water puts out fire: water foes hit Rory harder.',
+    weakness: 'Water puts out fire: water foes hit him harder.',
   },
   isla: {
     id: 'isla', role: 'Sky Pathfinder', slot: 0, move: 4, speed: 4, hearts: 6, main: 'wind',
     elements: { wind: 5, ice: 3, water: 2, fire: 2, earth: 1 },
-    names: ['Isla', 'Skye', 'Elspeth', 'Jamie', 'Mairi'],
+    names: ['Isla'],
     cloaks: ['#2f9c8f', '#e0a93a', '#d65f8c'],
     power: 'glide',
     blurb: 'Carries the Living Map and glides on the wind. The fastest hero!',
-    weakness: 'Ice freezes the wind: ice foes hit Isla harder. Fewest hearts.',
+    weakness: 'Ice freezes the wind: ice foes hit her harder. Fewest hearts.',
   },
   hamish: {
     id: 'hamish', role: 'Shield of the Glen', slot: 1, move: 3, speed: 1, hearts: 10, main: 'earth',
     elements: { earth: 5, ice: 3, water: 2, fire: 2, wind: 1 },
-    names: ['Hamish', 'Angus', 'Duncan', 'Fraser', 'Kirsty'],
+    names: ['Hamish', 'Chris'],
     cloaks: ['#3f7d4e', '#9c3b3b', '#36598f'],
     power: 'caber',
     blurb: 'Big, strong and hard to knock down. His shield blocks 1 star of every bump.',
@@ -52,11 +52,11 @@ export const HEROES = {
   morag: {
     id: 'morag', role: 'Frost Rune-Weaver', slot: 1, move: 3, speed: 2, hearts: 8, main: 'ice',
     elements: { ice: 5, water: 4, wind: 2, earth: 1, fire: 1 },
-    names: ['Morag', 'Fiona', 'Iona', 'Lachlan', 'Rowan'],
+    names: ['Morag'],
     cloaks: ['#6a5acd', '#2e8b9a', '#c25a7c'],
     power: 'rune',
     blurb: 'Snow and water magic. Her Healing Rune gives both heroes hearts back.',
-    weakness: 'Fire melts ice: fire foes hit Morag harder.',
+    weakness: 'Fire melts ice: fire foes hit her harder.',
   },
 };
 
