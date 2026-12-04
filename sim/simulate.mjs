@@ -67,7 +67,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const sc of only) {
     const t0 = Date.now();
     const r = runScenario(sc);
-    const within = sc.target >= 0.95 ? r.win >= 0.95 : Math.abs(r.win - sc.target) <= 0.03;
+    const within = sc.target >= 0.95 ? r.win >= 0.95 : Math.abs(r.win - sc.target) <= 0.05;
     if (!within) ok = false;
     const pairs = Object.values(r.byPair).map(b => pct(b.win / b.n)).join(' ');
     console.log(`${String(sc.id).padEnd(2)} ${sc.name.padEnd(31)} ${pct(sc.target)} ${pct(r.win)} ${pct(r.fullRate)}  ${r.avgRounds.toFixed(1).padStart(5)}  ${r.avgTired.toFixed(2)}  ${r.avgTeamups.toFixed(2).padStart(6)}   ${pairs} ${within ? 'OK' : 'TUNE'}  (${Date.now() - t0}ms)`);

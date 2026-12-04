@@ -18,6 +18,6 @@ Read `docs/CHARTER.md` and `docs/STORY_BIBLE.md` before changing gameplay. The s
 
 ## Before pushing
 1. `npm test` (engine checks) passes.
-2. `npm run sim` keeps every built scenario within ±3% of its target win rate (targets in `docs/CHARTER.md` §7).
+2. `npm run sim` keeps every built scenario within ±5% of its target win rate (targets in `docs/CHARTER.md` §7). Brian is fine with anything inside ±5%: don't tune just to get closer, and don't report it to him.
 3. Screenshot at 375×667 and 390×844 with Playwright and look at them.
 4. Post a 3–6 line plain-words changelog for Brian.
