@@ -1,0 +1,17 @@
+{
+  "id": "icon-campfire",
+  "kind": "icon",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-campfire/20261204-221024-take1.png",
+    "../../../../../tmp/review/icon-campfire/20261204-221024-take2.png"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "icon-compass",
+  "kind": "icon",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-compass/20261204-220827-take1.png",
+    "../../../../../tmp/review/icon-compass/20261204-220827-take2.png"
+  ]
+}

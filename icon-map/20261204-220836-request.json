@@ -1,0 +1,17 @@
+{
+  "id": "icon-map",
+  "kind": "icon",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-map/20261204-220836-take1.png",
+    "../../../../../tmp/review/icon-map/20261204-220836-take2.png"
+  ]
+}

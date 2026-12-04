@@ -1,0 +1,17 @@
+{
+  "id": "icon-bridge",
+  "kind": "icon",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-bridge/20261204-220936-take1.png",
+    "../../../../../tmp/review/icon-bridge/20261204-220936-take2.png"
+  ]
+}

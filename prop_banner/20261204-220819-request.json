@@ -1,0 +1,17 @@
+{
+  "id": "prop_banner",
+  "kind": "character",
+  "mode": "make",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/egg.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/prop_banner/20261204-220819-take1.png",
+    "../../../../../tmp/review/prop_banner/20261204-220819-take2.png"
+  ]
+}

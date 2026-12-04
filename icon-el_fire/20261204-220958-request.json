@@ -1,0 +1,17 @@
+{
+  "id": "icon-el_fire",
+  "kind": "icon",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-el_fire/20261204-220958-take1.png",
+    "../../../../../tmp/review/icon-el_fire/20261204-220958-take2.png"
+  ]
+}

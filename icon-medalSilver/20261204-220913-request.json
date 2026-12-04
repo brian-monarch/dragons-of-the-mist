@@ -1,0 +1,17 @@
+{
+  "id": "icon-medalSilver",
+  "kind": "icon",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-medalSilver/20261204-220913-take1.png",
+    "../../../../../tmp/review/icon-medalSilver/20261204-220913-take2.png"
+  ]
+}

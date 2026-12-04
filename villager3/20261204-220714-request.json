@@ -1,0 +1,17 @@
+{
+  "id": "villager3",
+  "kind": "character",
+  "mode": "make",
+  "change": "Draw a new villager in exactly the same painted style, proportions and finish as the attached villager and Fergus, so all three clearly come from the same Highland village (same knitted red-and-green tartan scarf). Full body, three-quarter view, standing, facing the viewer, centred with empty space all round, nothing cropped. Square 1:1 picture.",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/villager.png",
+    "art-source/fergus.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/villager3/20261204-220714-take1.png",
+    "../../../../../tmp/review/villager3/20261204-220714-take2.png"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "icon-rune",
+  "kind": "icon",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-rune/20261204-220840-take1.png",
+    "../../../../../tmp/review/icon-rune/20261204-220840-take2.png"
+  ]
+}

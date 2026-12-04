@@ -1,0 +1,17 @@
+{
+  "id": "icon-boat",
+  "kind": "icon",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-boat/20261204-220928-take1.png",
+    "../../../../../tmp/review/icon-boat/20261204-220928-take2.png"
+  ]
+}
