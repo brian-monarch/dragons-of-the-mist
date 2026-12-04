@@ -35,18 +35,23 @@ function root() {
   return r;
 }
 
+// Cast members live in the picture's own coordinates (x, y, h = % of the painted backdrop, y = where the feet touch),
+// so they stay on the ground they were placed on at any screen size and move with the camera.
+// Grounded characters get a soft contact shadow; wade (0..1) hides that much of the feet in water, snow or grass.
 function castHTML(c, i) {
   if (!hasArt(c.art)) return '';
-  const style = `left:${c.x}%;top:${c.y}%;height:${c.h}%;--d:${(c.delay || 0) + 0.2}s;--i:${i}`;
+  const air = c.anim === 'fly';
+  const style = `left:${c.x}%;top:${c.y}%;height:${c.h}%;--d:${(c.delay || 0) + 0.2}s;--i:${i}${c.wade ? `;--wade:${c.wade}` : ''}`;
   const z = c.anim === 'sleep' ? `<span class="zzz" style="--d:${(c.delay || 0) + 0.8}s">z<b>z</b><i>z</i></span>` : '';
-  return `<div class="rc a-${c.anim || 'pop'}" style="${style}"><img src="${artURL(c.art)}" alt="" class="${c.flip ? 'flip' : ''}" draggable="false">${z}</div>`;
+  const cls = `rc a-${c.anim || 'pop'}${c.wade ? ' wade' : ''}${air ? ' air' : ''}`;
+  return `<div class="${cls}" style="${style}">${air ? '' : '<i class="rc-sh"></i>'}<img src="${artURL(c.art)}" alt="" class="${c.flip ? 'flip' : ''}" draggable="false">${z}</div>`;
 }
 
-function fxHTML(fx = []) {
+function fxHTML(fx = [], glow = [50, 60]) {
   let s = '';
   if (fx.includes('sparkle')) for (let i = 0; i < 14; i++) s += `<span class="fx-spark" style="left:${(i * 37) % 96 + 2}%;top:${(i * 53) % 70 + 6}%;--d:${(i * 0.37) % 2.4}s">✦</span>`;
   if (fx.includes('hearts')) for (let i = 0; i < 8; i++) s += `<span class="fx-heart" style="left:${12 + i * 11}%;--d:${i * 0.4}s">${ICON.heart}</span>`;
-  if (fx.includes('fire')) s += '<div class="fx-fire"></div>';
+  if (fx.includes('fire')) s += `<div class="fx-fire" style="--gx:${glow[0]}%;--gy:${glow[1]}%"></div>`;
   if (fx.includes('pearl')) s += '<div class="fx-pearl"></div>';
   if (fx.includes('confetti')) for (let i = 0; i < 30; i++) s += `<span class="fx-conf" style="left:${(i * 29) % 100}%;--d:${(i * 0.13) % 2}s;background:${['#e0703a', '#e8b64a', '#8a6bb8', '#4f86a8', '#5d8159', '#e2506b'][i % 6]}"></span>`;
   return s;
@@ -60,9 +65,9 @@ function questHTML(q) {
 function panelHTML(p) {
   const grey = p.grey || 0, mist = p.mist || 0;
   const style = `--grey:${p.roll ? 0 : grey};--grey-to:${grey};--mist:${p.roll ? 0 : mist};--mist-to:${mist}`;
-  return `<div class="rp cam-${p.cam || 'in'} ${p.roll ? 'roll' : ''}" style="${style}">
-    <div class="rp-paint"><div class="rp-bg">${backdropSVG(p.bg, p.time)}</div>
-      <div class="rp-frame">${fxHTML(p.fx)}${(p.cast || []).map(castHTML).join('')}${questHTML(p.quest)}</div></div>
+  return `<div class="rp cam-${p.cam || 'in'} t-${p.bg === 'deep' ? 'deep' : p.time || 'day'} ${p.roll ? 'roll' : ''}" style="${style}">
+    <div class="rp-paint"><div class="rp-bg"><div class="rp-world">${backdropSVG(p.bg, p.time)}${(p.cast || []).map(castHTML).join('')}</div></div>
+      <div class="rp-frame">${fxHTML(p.fx, p.glow)}${questHTML(p.quest)}</div></div>
     <div class="rp-mist m1"></div><div class="rp-mist m2"></div><div class="rp-mist m3"></div>
     ${p.title ? `<h1 class="rp-title">${esc(p.title)}</h1>` : ''}
   </div>`;
