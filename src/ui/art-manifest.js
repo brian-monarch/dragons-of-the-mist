@@ -6,7 +6,7 @@ export const ART_MANIFEST = {
   "bogwalker": {"w": 662, "h": 768, "size": 1.15, "v": "e61597ca", "face": true},
   "bramble": {"w": 768, "h": 725, "size": 1.2, "v": "8d6d3ee2", "maxW": 1.4, "face": true},
   "corrie": {"w": 768, "h": 677, "size": 1.2, "v": "2d569813", "maxW": 1.4, "face": true},
-  "egg": {"w": 768, "h": 748, "size": 0.75, "v": "4fb0f1c2", "face": true},
+  "egg": {"w": 768, "h": 765, "size": 0.75, "v": "8dcc0815", "face": true},
   "ember": {"w": 685, "h": 768, "size": 0.6, "v": "a1caf26d", "face": true},
   "ember_big": {"w": 768, "h": 735, "size": 1.6, "v": "2386febc", "maxW": 1.7, "face": true},
   "ember_small": {"w": 768, "h": 735, "size": 1, "v": "f4b1af7b", "maxW": 1.3, "face": true},
