@@ -1,0 +1,14 @@
+{
+  "id": "prop_lever_down",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Edit this picture: the lever handles are now pulled all the way down to the other side. Keep everything else exactly the same: the same lever, frame, angle, painted style and plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [],
+  "source": "art-source/prop_lever.png",
+  "takes": [
+    "../../../../../tmp/review/prop_lever_down/20261204-221754-take1.png",
+    "../../../../../tmp/review/prop_lever_down/20261204-221754-take2.png"
+  ]
+}

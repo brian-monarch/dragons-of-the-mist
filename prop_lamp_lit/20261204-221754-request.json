@@ -1,0 +1,14 @@
+{
+  "id": "prop_lamp_lit",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Edit this picture: light the lantern. Its glass now glows with a bright warm golden flame inside and soft golden light spilling around it. Keep everything else exactly the same: the same lantern, post, angle, painted style and plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [],
+  "source": "art-source/prop_lamp.png",
+  "takes": [
+    "../../../../../tmp/review/prop_lamp_lit/20261204-221754-take1.png",
+    "../../../../../tmp/review/prop_lamp_lit/20261204-221754-take2.png"
+  ]
+}

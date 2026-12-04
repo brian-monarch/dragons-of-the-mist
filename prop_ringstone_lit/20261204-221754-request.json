@@ -1,0 +1,14 @@
+{
+  "id": "prop_ringstone_lit",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Edit this picture: bright orange and gold dragon fire now burns in the dip on top of the stone, with a warm glow lighting the stone. Keep everything else exactly the same: the same stone, angle, painted style and plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [],
+  "source": "art-source/prop_ringstone.png",
+  "takes": [
+    "../../../../../tmp/review/prop_ringstone_lit/20261204-221754-take1.png",
+    "../../../../../tmp/review/prop_ringstone_lit/20261204-221754-take2.png"
+  ]
+}
