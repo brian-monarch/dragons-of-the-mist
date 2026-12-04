@@ -18,7 +18,7 @@ import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS } from './reels.js';
 
-export const VERSION = '0.5.0 · Into the Highlands';
+export const VERSION = '0.6.0 · The Dragon Lands';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
