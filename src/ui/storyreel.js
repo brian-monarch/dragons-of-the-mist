@@ -5,7 +5,7 @@
 import { backdropSVG } from './storyart.js';
 import { artURL, hasArt } from './art.js';
 import { ICON } from './icons.js';
-import { speak, stop as stopVoice, voiceOn } from './narrator.js';
+import { speak, stop as stopVoice, voiceOn, preload } from './narrator.js';
 import { sfx, startTheme, stopTheme, unlockAudio, stopDrone } from './audio.js';
 
 const $ = id => document.getElementById(id);
@@ -108,6 +108,7 @@ export function playReel(panels, { mood = 'warm', calm = false } = {}) {
       // timed highlight until (and unless) the voice reports real word boundaries
       let real = false, t0 = performance.now();
       wordTimer = setInterval(() => { if (!real) light(((performance.now() - t0) / (dur - 1200)) * p.text.length); }, 120);
+      if (panels[i + 1]) preload(panels[i + 1].text);
       speak(p.text, { rate: 0.92, pitch: 1.04, minMs: voiceOn() ? Math.min(dur, 2500) : dur, onWord: ci => { real = true; light(ci); } }).then(() => {
         if (my !== token || paused) return;
         clearInterval(wordTimer); light(1e9);

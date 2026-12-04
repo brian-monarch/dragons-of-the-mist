@@ -1,0 +1,20 @@
+{
+  "_note": "The narrator's ElevenLabs voice and how each kind of line is performed. Changing a voice setting or direction re-records the lines it touches on the next run.",
+  "narrator": "adam",
+  "voices": {
+    "adam": {
+      "name": "Adam - Classic Scottish Storyteller",
+      "voice_id": "U5UjeJMsOvyhYhXfZdvZ",
+      "model_id": "eleven_v4",
+      "voice_settings": { "stability": 0.5, "similarity_boost": 0.75 },
+      "output_format": "mp3_44100_64",
+      "direction": {
+        "story": "[warm, cozy storyteller, unhurried]",
+        "prompt": "[warm and clear, speaking to a six-year-old]",
+        "hint": "[kind and encouraging]",
+        "chatter": "[cheerful]",
+        "foe": "[playful, silly villain voice]"
+      }
+    }
+  }
+}

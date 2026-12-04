@@ -1,0 +1,41 @@
+# Records the narrator's lines with ElevenLabs and commits the clips.
+# Run it from GitHub: Actions → "Record narrator voice" → Run workflow.
+# Needs the repo secret ELEVENLABS_API_KEY (Settings → Secrets and variables → Actions).
+name: Record narrator voice
+on:
+  workflow_dispatch:
+    inputs:
+      max_chars:
+        description: 'Most characters to record this run (about the ElevenLabs credits it can use)'
+        default: '30000'
+      dry_run:
+        description: 'Only show what would be recorded'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: narrator-voice
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect every line the narrator says
+        run: node tools/voice/collect.mjs
+      - name: Record new or changed lines
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: node tools/voice/generate.mjs --max-chars=${{ inputs.max_chars }} ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Commit the clips
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "narrator-voice bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add tools/voice/lines.json assets/voice
+          git diff --cached --quiet && { echo "Nothing new to commit."; exit 0; }
+          git commit -m "Narrator: record voice clips"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

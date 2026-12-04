@@ -1,0 +1,9 @@
+{
+  "_note": "Hero pairs to record lines for. Add the names your family actually plays with, e.g. { \"id\": \"rory\", \"name\": \"Callum\" }. Kid hero: rory or isla. Grown-up: hamish or morag.",
+  "pairs": [
+    [{ "id": "rory", "name": "Rory" }, { "id": "hamish", "name": "Hamish" }],
+    [{ "id": "rory", "name": "Rory" }, { "id": "morag", "name": "Morag" }],
+    [{ "id": "isla", "name": "Isla" }, { "id": "hamish", "name": "Hamish" }],
+    [{ "id": "isla", "name": "Isla" }, { "id": "morag", "name": "Morag" }]
+  ]
+}

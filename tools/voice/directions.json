@@ -1,0 +1,4 @@
+{
+  "_note": "Hand-tuned performances for single lines: exact spoken text → the same text with ElevenLabs audio tags. Keep the words identical; only add [tags]. Example below.",
+  "Mmmisty... A Mistwalker climbs over the wall!": "[spooky whisper] Mmmisty... [playful] A Mistwalker climbs over the wall!"
+}
