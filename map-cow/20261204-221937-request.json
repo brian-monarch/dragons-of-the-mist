@@ -1,0 +1,17 @@
+{
+  "id": "map-cow",
+  "kind": "icon",
+  "mode": "make",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/icons/vehicle-boat.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/map-cow/20261204-221937-take1.png",
+    "../../../../../tmp/review/map-cow/20261204-221937-take2.png"
+  ]
+}
