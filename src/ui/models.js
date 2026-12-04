@@ -585,8 +585,8 @@ export function makeTile(terrain, x, y) {
   const wet = terrain === 'water' || terrain === 'ford' || terrain === 'falls';
   if (terrain === 'gap') {
     // the open air between carriages: heather rushing past far below
-    g.add(mesh(geo('tile', () => roundedTileGeo()), mat('#4d6a45', { roughness: 1 }), [0, -0.2, 0], [1, 0.3, 1]));
-    for (let i = 0; i < 3; i++) g.add(mesh(BOX(), mat('#8fb08a', { roughness: 1 }), [((x * 3 + y * 5 + i * 7) % 5 - 2) * 0.16, -0.13, -0.3 + i * 0.3], [0.34, 0.01, 0.03]));
+    g.add(mesh(geo('tile', () => roundedTileGeo()), mat('#4d6a45', { roughness: 1 }), [0, -0.1, 0], [1, 0.3, 1]));
+    for (let i = 0; i < 3; i++) g.add(mesh(BOX(), mat('#8fb08a', { roughness: 1 }), [((x * 3 + y * 5 + i * 7) % 5 - 2) * 0.16, -0.03, -0.3 + i * 0.3], [0.34, 0.01, 0.03]));
     return g;
   }
   const h = wet ? 0.12 : 0.22;
