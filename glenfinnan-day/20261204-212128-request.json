@@ -1,0 +1,14 @@
+{
+  "id": "glenfinnan-day",
+  "kind": "backdrop",
+  "mode": "restyle",
+  "change": "Edit this picture: put a bigger red steam train on the viaduct in the middle of the picture: a puffing engine and three carriages with flat roofs, crossing the centre arches. Keep the rest of the track empty. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [],
+  "source": "art-source/story/glenfinnan-day.png",
+  "takes": [
+    "../../../../../tmp/review/glenfinnan-day/20261204-212128-take1.png",
+    "../../../../../tmp/review/glenfinnan-day/20261204-212128-take2.png"
+  ]
+}

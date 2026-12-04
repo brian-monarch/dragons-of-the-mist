@@ -1,0 +1,16 @@
+{
+  "id": "mistwalker",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it feel dangerous and a little menacing, but still safe for a 6-year-old: no blood or gore. Keep the grey misty body, the violet glowing eyes and the wispy mist trailing off it. Make it a solid 3D character like the Ogre Grunt, not a painting: real texture and lighting, the mist curling around a body you could touch. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/mistwalker.png",
+  "takes": [
+    "../../../../../tmp/review/mistwalker/20261204-212002-take1.png",
+    "../../../../../tmp/review/mistwalker/20261204-212002-take2.png"
+  ]
+}

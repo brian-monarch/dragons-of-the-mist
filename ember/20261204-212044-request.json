@@ -1,0 +1,16 @@
+{
+  "id": "ember",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Keep it cute and huggable. Keep the tiny chubby orange body, cream belly, horn nubs, stubby wings, curly tail, big eyes, happy smile and the tiny goggles. Only add real scale texture and slightly more natural lighting; it stays a baby. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/ember.png",
+  "takes": [
+    "../../../../../tmp/review/ember/20261204-212044-take1.png",
+    "../../../../../tmp/review/ember/20261204-212044-take2.png"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "villager",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the rosy cheeks, curly brown hair, knitted tartan scarf, wicker basket, wave and happy smile. Real knitted wool and wicker textures and a natural, friendly face, so she clearly looks like a Mistwalker who has been freed. Realistic grown-up proportions, not a chubby toy. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/villager.png",
+  "takes": [
+    "../../../../../tmp/review/villager/20261204-212046-take1.png",
+    "../../../../../tmp/review/villager/20261204-212046-take2.png"
+  ]
+}

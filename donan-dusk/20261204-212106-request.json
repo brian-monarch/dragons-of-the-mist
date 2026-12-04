@@ -1,0 +1,14 @@
+{
+  "id": "donan-dusk",
+  "kind": "backdrop",
+  "mode": "restyle",
+  "change": "Edit this picture: turn the castle so its big arched gate faces us about a third of the way down, with an empty flat stone ledge right above the gate arch. Make the footbridge wider and closer, running from the lower left up to the gate with a flat walkway. Leave a wide stretch of calm open water in the lower right. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [],
+  "source": "art-source/story/donan-dusk.png",
+  "takes": [
+    "../../../../../tmp/review/donan-dusk/20261204-212106-take1.png",
+    "../../../../../tmp/review/donan-dusk/20261204-212106-take2.png"
+  ]
+}

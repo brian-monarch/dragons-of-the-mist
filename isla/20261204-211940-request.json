@@ -1,0 +1,16 @@
+{
+  "id": "isla",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Proportions first: a real 7-year-old girl with natural child proportions (head about one sixth of her height, longer legs), not a toddler and not a toy. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the two long dark-brown braids, rosy cheeks, the teal (#2f9c8f) hooded cloak fluttering in the wind, cream shirt and brown leggings, the brass compass on a cord, the rolled parchment map under one arm and the pointing hand. Real cloth, brass and parchment textures, quick clever eyes and an excited smile; a young explorer who has just spotted something. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/isla.png",
+  "takes": [
+    "../../../../../tmp/review/isla/20261204-211940-take1.png",
+    "../../../../../tmp/review/isla/20261204-211940-take2.png"
+  ]
+}

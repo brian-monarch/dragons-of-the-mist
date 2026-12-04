@@ -1,0 +1,14 @@
+{
+  "id": "edinburgh-night",
+  "kind": "backdrop",
+  "mode": "restyle",
+  "change": "Edit this picture: add a small round stone tower top on the wall, just left of centre, with a flat, empty, lantern-lit platform for a nest. Add a flat open stone courtyard in front of the town in the middle of the picture. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [],
+  "source": "art-source/story/edinburgh-night.png",
+  "takes": [
+    "../../../../../tmp/review/edinburgh-night/20261204-212126-take1.png",
+    "../../../../../tmp/review/edinburgh-night/20261204-212126-take2.png"
+  ]
+}

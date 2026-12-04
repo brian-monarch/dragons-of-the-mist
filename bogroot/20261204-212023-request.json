@@ -1,0 +1,16 @@
+{
+  "id": "bogroot",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it feel dangerous and a little menacing, but still safe for a 6-year-old: no blood or gore. Keep the big belly, murky blue-green skin, the small gold crown, the pondweed cape, the big lumpy nose and the sack of colourful dragon eggs. A hulking swamp ogre warlord with huge shoulders and warty hide streaked with algae; small greedy yellow eyes and a smug, cruel grin with jutting tusks; the battered gold crown jammed on too small; a long dripping pondweed-and-reed cape fastened with a rusted chain. He clutches the egg sack, the eggs glowing softly through the cloth, with a bog-oak club resting on his shoulder. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/bogroot.png",
+  "takes": [
+    "../../../../../tmp/review/bogroot/20261204-212023-take1.png",
+    "../../../../../tmp/review/bogroot/20261204-212023-take2.png"
+  ]
+}

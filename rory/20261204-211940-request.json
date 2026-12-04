@@ -1,0 +1,16 @@
+{
+  "id": "rory",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Proportions first: a real 7-year-old boy with natural child proportions (head about one sixth of his height, longer legs), not a toddler and not a toy. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the messy spiky copper-red hair, the freckles, the brown leather aviator goggles pushed up on his forehead, the burnt-orange (#d9643a) hooded cloak, cream tunic, brown belt and boots, and the raised fist. Real wool and leather textures, a brave, cheeky grin and bright determined eyes; a small boy ready for a real adventure. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/rory.png",
+  "takes": [
+    "../../../../../tmp/review/rory/20261204-211940-take1.png",
+    "../../../../../tmp/review/rory/20261204-211940-take2.png"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "rattlebones",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it feel dangerous and a little menacing, but still safe for a 6-year-old: no blood or gore. Keep the rattling bones, the violet glowing eye sockets and the tattered clothes. Make it a solid 3D character like the Ogre Grunt, not a painting: real bone and cloth textures, dramatic light, spooky but not gory. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/rattlebones.png",
+  "takes": [
+    "../../../../../tmp/review/rattlebones/20261204-212002-take1.png",
+    "../../../../../tmp/review/rattlebones/20261204-212002-take2.png"
+  ]
+}

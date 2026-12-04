@@ -1,0 +1,16 @@
+{
+  "id": "ember_small",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the orange (#e0703a) body, cream belly, cream horns, the wings and the brown aviator goggles. A little wilder and scrappier, with real scale texture, slightly sharper horns and claws and a confident, cheeky grin; still clearly Rory’s friendly companion. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/ember_small.png",
+  "takes": [
+    "../../../../../tmp/review/ember_small/20261204-212025-take1.png",
+    "../../../../../tmp/review/ember_small/20261204-212025-take2.png"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "morag",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Proportions first: a tall grown woman with realistic adult proportions (head about one seventh of her height), not a chubby toy. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the long silver-white hair, rosy cheeks, the tall pointed violet (#6a5acd) hat and long cloak stitched with glowing pale-blue snowflake runes, and the wooden staff topped with a glowing icy-lilac crystal orb with tiny snowflakes around it. Real velvet and wood textures, cold blue magic light on her face, a gentle, knowing smile and wise eyes; a powerful frost witch who is on your side. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/morag.png",
+  "takes": [
+    "../../../../../tmp/review/morag/20261204-212002-take1.png",
+    "../../../../../tmp/review/morag/20261204-212002-take2.png"
+  ]
+}

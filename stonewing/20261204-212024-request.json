@@ -1,0 +1,16 @@
+{
+  "id": "stonewing",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the weathered grey-green stone body, the glowing blue runes, the standing-stone wings and the long white whiskers. Ancient and towering, with deep cracks and old scars, runes carved deep and glowing blue, wings like standing stones joined by worn membrane, long white wizard whiskers, and wise, piercing eyes under a heavy brow with only a faint, knowing smile. Make him clearly old, huge and wise, not a chubby baby. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain dark slate background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/stonewing.png",
+  "takes": [
+    "../../../../../tmp/review/stonewing/20261204-212024-take1.png",
+    "../../../../../tmp/review/stonewing/20261204-212024-take2.png"
+  ]
+}

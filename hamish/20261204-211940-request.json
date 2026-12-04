@@ -1,0 +1,16 @@
+{
+  "id": "hamish",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this character in the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (scales, hide, cloth, metal, stone), rich dramatic lighting and believable weight. Proportions first: a big, broad grown man with realistic adult proportions (head about one seventh of his height), not a chubby toy. Make it warm, friendly and heroic, clearly one of the good guys, not scary. Keep the bushy ginger beard and hair, the red-and-green tartan kilt, the moss-green (#3f7d4e) cloak with its round brass brooch, chunky boots, the caber log on one shoulder and the round wooden shield on his back. Real tartan weave, worn leather and wood grain, strong arms, a weathered kind face and twinkly eyes; a gentle giant you would trust to protect you. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/hamish.png",
+  "takes": [
+    "../../../../../tmp/review/hamish/20261204-211940-take1.png",
+    "../../../../../tmp/review/hamish/20261204-211940-take2.png"
+  ]
+}

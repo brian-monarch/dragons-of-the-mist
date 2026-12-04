@@ -1,0 +1,14 @@
+{
+  "id": "bennevis-day",
+  "kind": "backdrop",
+  "mode": "restyle",
+  "change": "Edit this picture: make a broad, flat snowy shelf at the top in the upper middle, wide enough for a giant to lie on. Move the cairn onto a separate small rocky knob to the right. Make the zig-zag path wider where it meets the shelf, with a flat snowy bend about two thirds of the way down. Keep everything else about this picture the same: the same painted style, colours, lighting, time of day and camera angle. Keep it a tall 9:16 portrait picture. Keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [],
+  "source": "art-source/story/bennevis-day.png",
+  "takes": [
+    "../../../../../tmp/review/bennevis-day/20261204-212107-take1.png",
+    "../../../../../tmp/review/bennevis-day/20261204-212107-take2.png"
+  ]
+}
