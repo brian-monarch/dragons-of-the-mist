@@ -23,7 +23,7 @@ export function artIdFor(kind, x = {}) {
   if (kind === 'hero') id = x.id;
   else if (kind === 'foe') id = x.type;
   else if (kind === 'ember') id = x.stage === 'big' ? 'ember_big' : x.stage === 'small' ? 'ember_small' : 'ember';
-  else if (kind === 'object') id = x.type === 'sleepdragon' ? x.dragon : x.type === 'trollfriend' ? 'grumbleguts' : x.type === 'gormfriend' ? 'gorm' : x.type === 'lost' ? 'villager' : x.type;
+  else if (kind === 'object') id = x.type === 'sleepdragon' ? x.dragon : x.type === 'trollfriend' ? 'grumbleguts' : x.type === 'gormfriend' ? 'gorm' : x.type === 'baby' ? 'ember' : x.type === 'lost' ? 'villager' : x.type;
   if (hasArt(id)) return id;
   if (kind === 'ember' && hasArt('ember')) return 'ember'; // a younger Ember stands in until the grown-up art lands
   return null;

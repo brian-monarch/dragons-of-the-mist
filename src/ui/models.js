@@ -557,6 +557,106 @@ export function makePoolStone(symbol) {
   return root;
 }
 
+// ---------------------------------------------------------------- Act 2 finale and Act 3 objects
+
+// The Clan Banner on a tall pole. userData.tug shakes it when a foe is pulling at it.
+export function makeBanner() {
+  const root = new THREE.Group();
+  root.add(blobShadow());
+  root.add(mesh(CYL(), mat('#6b5a48'), [0, 0.75, 0], [0.035, 1.5, 0.035]));
+  root.add(mesh(SPHERE_LO(), mat('#e8b64a', { metalness: 0.5, roughness: 0.3 }), [0, 1.52, 0], 0.06));
+  const flag = new THREE.Group(); flag.position.set(0.02, 1.3, 0); root.add(flag);
+  const c = document.createElement('canvas'); c.width = 64; c.height = 40;
+  const g = c.getContext('2d');
+  g.fillStyle = '#2f6b3f'; g.fillRect(0, 0, 64, 40);
+  g.fillStyle = '#9c3b3b'; for (let i = 0; i < 64; i += 16) g.fillRect(i, 0, 6, 40);
+  for (let j = 0; j < 40; j += 14) g.fillRect(0, j, 64, 5);
+  g.fillStyle = 'rgba(232,182,74,0.8)'; for (let i = 8; i < 64; i += 16) g.fillRect(i, 0, 2, 40);
+  const cloth = mesh(new THREE.PlaneGeometry(0.62, 0.38, 6, 1), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(c), side: THREE.DoubleSide, roughness: 0.9 }), [0.31, 0, 0]);
+  flag.add(cloth);
+  const pos = cloth.geometry.attributes.position, base = pos.array.slice();
+  root.userData.update = (t) => {
+    const tug = root.userData.tug ? 1 : 0;
+    for (let i = 0; i < pos.count; i++) { const x = base[i * 3]; pos.array[i * 3 + 2] = Math.sin(t * 5 + x * 9) * 0.06 * (x + 0.31); }
+    pos.needsUpdate = true;
+    flag.position.y = 1.3 - tug * 0.35 + Math.sin(t * 20) * 0.02 * tug;
+    root.rotation.z = Math.sin(t * 18) * 0.04 * tug;
+  };
+  return root;
+}
+
+export function makeLever() {
+  const root = new THREE.Group();
+  root.add(mesh(BOX(), mat('#8e877a', { roughness: 0.95 }), [0, 0.18, 0], [0.42, 0.36, 0.3]));
+  const arm = new THREE.Group(); arm.position.set(0, 0.36, 0); root.add(arm);
+  arm.add(mesh(CYL(), mat('#6b5a48'), [0, 0.25, 0], [0.04, 0.5, 0.04]));
+  arm.add(mesh(SPHERE(), mat('#9c3b3b', { roughness: 0.4 }), [0, 0.52, 0], 0.08));
+  const glow = mesh(geo('ring', () => new THREE.RingGeometry(0.3, 0.4, 24)), new THREE.MeshBasicMaterial({ color: '#e8b64a', transparent: true, opacity: 0.7, depthWrite: false }), [0, 0.03, 0], 1, [-Math.PI / 2, 0, 0]);
+  root.add(glow);
+  root.userData.update = (t) => {
+    const down = !!root.userData.down;
+    arm.rotation.z += ((down ? -0.9 : 0.6) - arm.rotation.z) * 0.15;
+    glow.visible = !!root.userData.ready;
+    glow.material.opacity = 0.4 + Math.sin(t * 4) * 0.3;
+  };
+  return root;
+}
+
+// The castle gate: an iron grille that slides down when the lever is pulled.
+export function makePortcullis() {
+  const root = new THREE.Group();
+  for (const sx of [-1, 1]) root.add(mesh(BOX(), mat('#a8a194', { roughness: 0.95 }), [sx * 0.42, 0.55, 0], [0.16, 1.1, 0.5]));
+  root.add(mesh(BOX(), mat('#a8a194', { roughness: 0.95 }), [0, 1.15, 0], [1, 0.2, 0.5]));
+  const grille = new THREE.Group(); root.add(grille);
+  const iron = mat('#3a3a42', { metalness: 0.5, roughness: 0.5 });
+  for (let i = -2; i <= 2; i++) grille.add(mesh(BOX(), iron, [i * 0.14, 0.5, 0], [0.04, 1.0, 0.04]));
+  for (let j = 0; j < 4; j++) grille.add(mesh(BOX(), iron, [0, 0.15 + j * 0.25, 0], [0.7, 0.04, 0.04]));
+  for (let i = -2; i <= 2; i++) grille.add(mesh(CONE(), iron, [i * 0.14, -0.04, 0], [0.03, 0.08, 0.03], [Math.PI, 0, 0]));
+  root.userData.update = () => {
+    const goal = root.userData.closed ? 0 : 0.95;
+    grille.position.y += (goal - grille.position.y) * 0.18;
+  };
+  return root;
+}
+
+// A tall standing stone of the ring. userData.lit = dragon fire on top; userData.next = the one to light.
+export function makeRingStone() {
+  const root = new THREE.Group();
+  root.add(blobShadow());
+  const stone = mesh(BOX(), mat('#7f8a84', { roughness: 0.95, flatShading: true }), [0, 0.55, 0], [0.36, 1.1, 0.26], [0, 0.2, 0.04]);
+  root.add(stone);
+  root.add(mesh(SPHERE_LO(), mat('#6f8f5f', { roughness: 1 }), [0.08, 0.2, 0.12], [0.14, 0.08, 0.06]));
+  const flame = new THREE.Group(); flame.position.y = 1.18; root.add(flame);
+  flame.add(mesh(CONE(), mat('#e0703a', { emissive: '#e0703a', emissiveIntensity: 1.2 }), [0, 0.12, 0], [0.12, 0.3, 0.12]));
+  flame.add(mesh(CONE(), mat('#ffc35a', { emissive: '#ffc35a', emissiveIntensity: 1.4 }), [0, 0.1, 0], [0.07, 0.2, 0.07]));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: fogTexture(), color: '#ffb070', transparent: true, opacity: 0, depthWrite: false }));
+  halo.position.set(0, 1.0, 0); halo.scale.setScalar(1.3); root.add(halo);
+  const ring = mesh(geo('ring', () => new THREE.RingGeometry(0.3, 0.4, 24)), new THREE.MeshBasicMaterial({ color: '#e8b64a', transparent: true, opacity: 0.7, depthWrite: false }), [0, 0.03, 0], 1, [-Math.PI / 2, 0, 0]);
+  root.add(ring);
+  root.userData.update = (t) => {
+    const lit = !!root.userData.lit;
+    flame.visible = lit;
+    flame.scale.set(1, 1 + Math.sin(t * 9) * 0.15, 1);
+    halo.material.opacity = lit ? 0.7 + Math.sin(t * 5) * 0.15 : 0;
+    stone.material = lit ? mat('#a39a86', { roughness: 0.9, flatShading: true, emissive: '#e0703a', emissiveIntensity: 0.12 }) : mat('#7f8a84', { roughness: 0.95, flatShading: true });
+    ring.visible = !!root.userData.next;
+    ring.material.opacity = 0.4 + Math.sin(t * 4) * 0.3;
+  };
+  return root;
+}
+
+// The centre stone with someone asleep inside it: a faint glow and floating z's.
+export function makeSpellStone() {
+  const root = new THREE.Group();
+  root.add(blobShadow());
+  root.add(mesh(BOX(), mat('#6c7b70', { roughness: 0.95, flatShading: true }), [0, 0.42, 0], [0.62, 0.84, 0.44]));
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: fogTexture(), color: '#c8b4ff', transparent: true, opacity: 0.5, depthWrite: false }));
+  glow.position.set(0, 0.5, 0); glow.scale.setScalar(1.2); root.add(glow);
+  const zz = textBadge('z'); zz.position.set(0.25, 1.0, 0.2); root.add(zz);
+  root.userData.update = (t) => { glow.material.opacity = 0.35 + Math.sin(t * 2) * 0.15; zz.position.y = 0.95 + (t % 2) * 0.2; zz.material.opacity = 1 - (t % 2) / 2; };
+  return root;
+}
+
 // ---------------------------------------------------------------- terrain
 
 export const TERRAIN_COLORS = {

@@ -1,0 +1,183 @@
+// Scenario 10 · The Ring of Standing Stones (Clava Cairns). Target 66%. Act 3 (paired with 9).
+// Five cold standing stones in a ring. Light them in order (the next one glows): stand next to it and tap Light,
+// or puff dragon fire at it. A Mistwalker next to the newest flame at the end of a round blows it out,
+// unless as many heroes stand guard beside it. Old Fergus sleeps inside the centre stone under a spell.
+// Twist: the lit stones shine the Living Map into the sky and Fergus wakes up with the clue for the finale.
+// Captain Rattlebones makes his last stand. Choice: chase the fleeing Mistwalkers (free more villagers,
+// sticker, and a spring in your step) or keep the stones lit (the flames burning now can't be blown out,
+// and the Pearl needs 1 fewer hit in the finale).
+import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
+import { dist, cheb, ROWS } from '../grid.js';
+
+export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 6, double: [2, 4, 5, 6, 7], reach: 2 };
+
+const STONES = [[1, 2], [1, 5], [3, 7], [5, 5], [5, 2]]; // B3, B6, D8, F6, F3: once round the ring
+const CENTRE = [3, 4];                                    // D5, Fergus asleep in the centre stone
+const STONEWING = [3, 8];                                 // D9
+const EDGES = [[0, 8], [6, 8], [0, 0], [6, 0], [0, 4], [6, 4]];
+
+export default {
+  id: 10,
+  key: 'clava',
+  name: 'The Ring of Standing Stones',
+  place: 'Clava Cairns',
+  act: 3,
+  target: 0.66,
+  weather: 'clear',
+  dragon: 'stonewing',
+  twistAt: 4,
+  map: [
+    't.....t',
+    '.......',
+    '.h.....',
+    '.......',
+    'h.....h',
+    '.......',
+    '.....h.',
+    '.......',
+    't.....t',
+  ],
+  arrive: 'Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark.',
+  goalIcon: 'fire',
+
+  setup(state) {
+    placeHero(state, 0, 2, 0);
+    placeHero(state, 1, 4, 0);
+    STONES.forEach(([x, y], i) => addObject(state, { type: 'ringstone', x, y, n: i, block: true, lit: false, use: i === 0, useLabel: 'Light', useRange: TUNE.reach }));
+    addObject(state, { type: 'fergusstone', x: CENTRE[0], y: CENTRE[1], block: true });
+    addObject(state, { type: 'sleepdragon', dragon: 'stonewing', x: STONEWING[0], y: STONEWING[1], color: '#6c7b70', block: true });
+    addFoe(state, 'mistwalker', 0, 7);
+    addFoe(state, 'mistwalker', 6, 6);
+    state.flags.lit = 0;
+    state.flags.safe = 0;
+    state.quest = {
+      prompts: [
+        'Grid squares! The stones must be lit in order, all the way round the ring. The first stone is at B3. Tap B3!',
+        'The second stone is at B6. Tap B6!',
+        'The third is at the top: D8. Tap D8!',
+        'The fourth is at F6. Tap F6!',
+        'And the last one is at F3. Tap F3!',
+      ],
+      answer: STONES,
+      hint: 'Find the letter along the bottom first, then count up the side to the number.',
+      progress: 0,
+    };
+  },
+
+  onQuestSolved(state, ev) {
+    say(ev, 'The first stone glows a little, waiting for fire. Stand next to it and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!');
+  },
+
+  onChoice(state, id, opt, ev) {
+    if (id !== 'stones') return;
+    if (opt === 'keep') {
+      state.flags.keep = true;
+      state.flags.safe = state.flags.lit;
+      ev.push({ e: 'stonesafe', n: state.flags.safe });
+      say(ev, state.flags.lit ? 'You cup your hands around the flames. The lit stones burn bright and strong now: no Mistwalker can blow them out!' : 'You guard the ring. The Pearl will be a little weaker in the finale!');
+    } else {
+      state.flags.chase = true;
+      state.flags.moveBonus = 1;
+      state.stickers.push('s10.villagers');
+      say(ev, 'After them! Running after the Mistwalkers puts a spring in your step: both heroes walk 1 extra square. And look, you freed some villagers they had muddled!');
+    }
+  },
+
+  onUse(state, hero, obj, ev) {
+    if (obj.type === 'ringstone') lightStone(state, obj, ev);
+  },
+
+  onFire(state, hero, tiles, ev) {
+    const next = nextStone(state);
+    if (next && tiles.some(([x, y]) => x === next.x && y === next.y)) lightStone(state, next, ev);
+  },
+
+  onRoundEnd(state, ev) {
+    // a Mistwalker next to the newest flame blows it out, unless a hero is standing guard beside it too
+    const newest = newestFlame(state);
+    if (newest) {
+      const blowers = state.foes.filter(f => f.hp > 0 && dist(newest.x, newest.y, f.x, f.y) === 1);
+      const guards = state.heroes.filter(h => dist(newest.x, newest.y, h.x, h.y) === 1);
+      if (blowers.length > guards.length) {
+        newest.lit = false;
+        state.flags.lit--;
+        ev.push({ e: 'stoneout', id: newest.id, uid: blowers[0].uid });
+        say(ev, `Whoooo! ${blowers[0].type === 'rattlebones' ? 'A kazoo blast' : 'A Mistwalker'} blows out the newest flame! Light it again, and stand guard next to it.`, blowers[0].type);
+      }
+    }
+    updateUse(state);
+    // Mistwalkers head for the flames; with none lit, they come for you
+    const nf = newestFlame(state);
+    for (const f of state.foes) if (f.hp > 0 && f.type !== 'rattlebones') f.goal = nf ? around(nf.x, nf.y) : null;
+    if (state.round >= TUNE.walkersFrom && state.round % TUNE.every === 0) {
+      const e = EDGES[state.round % EDGES.length];
+      addFoe(state, 'mistwalker', e[0], e[1], {}, ev);
+      if (TUNE.double.includes(state.round)) { const e2 = EDGES[(state.round + 3) % EDGES.length]; addFoe(state, 'mistwalker', e2[0], e2[1], {}, ev); }
+      say(ev, 'Mmmisty... a Mistwalker creeps out of the trees!', 'mistwalker');
+    }
+  },
+
+  onTwist(state, ev) {
+    const isla = state.heroes.find(h => h.id === 'isla');
+    const fs = state.objects.find(o => o.type === 'fergusstone');
+    if (fs) { fs.gone = true; addObject(state, { type: 'fergus', x: fs.x, y: fs.y, block: true }); }
+    ev.push({ e: 'fergus', x: CENTRE[0], y: CENTRE[1] });
+    say(ev, `The lit stones shine the Living Map up into the sky! The centre stone cracks open, and out steps ${isla ? `Old Fergus, ${isla.name}'s grandpa!` : 'Old Fergus the mapmaker!'}`);
+    say(ev, '"Thank you, heroes! Listen: the Gloom Pearl falls only when two heroes strike it together."', 'fergus');
+    const r = addFoe(state, 'rattlebones', 3, 0, { hp: TUNE.rattleHp }, ev);
+    if (r) { r.maxHp = TUNE.rattleHp; say(ev, 'Rattle rattle, TOOOT! Captain Rattlebones marches in for his last stand. "Blow out those candles, lads!"', 'rattlebones'); }
+    setChoice(state, {
+      id: 'stones',
+      prompt: 'Some Mistwalkers are running away. Chase them, or guard the stones?',
+      options: [
+        { id: 'chase', label: 'Chase them', help: 'Free the villagers they muddled (a sticker!), and both heroes walk 1 extra square.' },
+        { id: 'keep', label: 'Keep the stones lit', help: 'The flames burning now can never be blown out. And in the finale, the Pearl needs 1 fewer hit!' },
+      ],
+    });
+  },
+
+  onFoeDefeated(state, foe, ev) {
+    if (foe.type === 'rattlebones') say(ev, 'Captain Rattlebones drops his kazoo. "Fine, fine! I\'m retiring to the seaside!" He rattles off into the night.', 'rattlebones');
+  },
+
+  checkWin(state) { return state.flags.lit >= TUNE.stones; },
+
+  goal(state) {
+    const f = state.flags;
+    const next = nextStone(state);
+    const out = [{ icon: 'fire', text: `Stones lit ${f.lit}/${TUNE.stones}`, done: f.lit >= TUNE.stones, meter: f.lit / TUNE.stones }];
+    if (next) out.push({ icon: 'star', text: `Next: the glowing stone at ${'ABCDEFG'[next.x]}${next.y + 1}`, done: false });
+    if (f.lit > f.safe) out.push({ icon: 'mist', text: 'Guard the newest flame', done: false });
+    return out;
+  },
+
+  aiTargets(state, hero) {
+    const next = nextStone(state);
+    const p = state.heroes[1 - hero.slot];
+    const nf = newestFlame(state);
+    const threats = nf ? state.foes.filter(f => f.hp > 0 && dist(nf.x, nf.y, f.x, f.y) <= 2) : [];
+    const nearer = next && dist(hero.x, hero.y, next.x, next.y) <= dist(p.x, p.y, next.x, next.y);
+    if (threats.length && (!nearer || p.stage === 'done')) return threats.flatMap(f => around(f.x, f.y));
+    if (next) return around(next.x, next.y);
+    return null;
+  },
+
+  aiChoice(state, c, r) { return c.id === 'stones' ? (r < 0.5 ? 'chase' : 'keep') : null; },
+};
+
+function around(x, y) { return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]; }
+function nextStone(state) { return state.objects.filter(o => o.type === 'ringstone' && !o.lit).sort((a, b) => a.n - b.n)[0] || null; }
+function newestFlame(state) { return state.objects.filter(o => o.type === 'ringstone' && o.lit && o.n >= state.flags.safe).sort((a, b) => b.n - a.n)[0] || null; }
+function updateUse(state) { const next = nextStone(state); for (const s of state.objects.filter(o => o.type === 'ringstone')) s.use = s === next; }
+
+function lightStone(state, stone, ev) {
+  if (stone.lit || stone !== nextStone(state)) return;
+  stone.lit = true;
+  state.flags.lit++;
+  updateUse(state);
+  ev.push({ e: 'stonelit', id: stone.id, n: state.flags.lit, of: TUNE.stones, x: stone.x, y: stone.y });
+  const left = TUNE.stones - state.flags.lit;
+  say(ev, left ? `WHOOSH! The stone glows with dragon fire! ${left} more to go. The next one is glowing.` : 'All five stones blaze! The ring of fire lights up the whole sky!');
+}
+
+export { ROWS, cheb };

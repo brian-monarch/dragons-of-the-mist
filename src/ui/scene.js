@@ -1,7 +1,8 @@
 // Three.js diorama: board, characters, highlights, effects. Knows nothing about rules beyond reading state.
 import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones, makeVillager, makeGuard, makeEgg,
   makeLivingMap, makeTile, fogTexture, makeBrute, makeSleepDragon, makeUnicorn, makeKnot, makeBoat, makeHoof, makeDecoy, makeExit,
-  makeFogPuff, makeHeatherPatch, makeCoal, makeLamp, makeChest, makePebble, makePoolStone } from './models.js';
+  makeFogPuff, makeHeatherPatch, makeCoal, makeLamp, makeChest, makePebble, makePoolStone,
+  makeBanner, makeLever, makePortcullis, makeRingStone, makeSpellStone } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
 import { artIdFor, makeStandee, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
@@ -222,6 +223,18 @@ export class BoardScene {
       if (ob.type === 'lamp') { o.userData.lit = !!ob.lit; o.userData.ready = !!ob.use; }
       if (ob.type === 'coal') o.userData.ready = !!ob.use;
       if (ob.type === 'poolstone') { o.userData.flipped = !!ob.flipped; o.userData.ready = !!ob.use; }
+      if (ob.type === 'banner') {
+        const near = (u) => Math.abs(u.x - ob.x) + Math.abs(u.y - ob.y) === 1;
+        o.userData.tug = state.foes.filter(f => f.hp > 0 && near(f)).length > state.heroes.filter(near).length;
+      }
+      if (ob.type === 'lever') { o.userData.ready = !!ob.use; o.userData.down = !!(state.objects.find(x => x.type === 'portcullis') || {}).closed; }
+      if (ob.type === 'portcullis') o.userData.closed = !!ob.closed;
+      if (ob.type === 'ringstone') { o.userData.lit = !!ob.lit; o.userData.next = !!ob.use; }
+      if (ob.type === 'egg' && state.scenarioId === 9) {
+        // a carried egg rides in the hero's arms
+        const carried = state.heroes.some(h => h.carrying === ob.id);
+        if (!o.userData.moving) { o.position.y = carried ? 0.75 : 0; o.scale.setScalar(carried ? 0.5 : 0.75); }
+      }
       o.visible = vis;
     }
     for (const [id, o] of this.objObjs) if (!live.has(id) && !o.userData.dying) { this.ents.remove(o); this.objObjs.delete(id); }
@@ -519,7 +532,7 @@ function makeFoe(type) {
 function makeObject(ob) {
   const art = artIdFor('object', ob);
   if (art) {
-    const o = makeStandee(art, { kind: 'friend', base: BASE_FRIEND, scale: ob.type === 'trollfriend' ? 1.15 : 1 });
+    const o = makeStandee(art, { kind: 'friend', base: BASE_FRIEND, scale: ob.type === 'trollfriend' ? 1.15 : ob.type === 'baby' ? 0.55 : 1 });
     if (ob.type === 'sleepdragon') o.userData.isDragon = true;
     return o;
   }
@@ -540,6 +553,12 @@ function makeObject(ob) {
     case 'chest': return makeChest();
     case 'pebble': return makePebble();
     case 'poolstone': return makePoolStone(ob.symbol);
+    case 'banner': return makeBanner();
+    case 'lever': return makeLever();
+    case 'portcullis': return makePortcullis();
+    case 'ringstone': return makeRingStone();
+    case 'fergusstone': return makeSpellStone();
+    case 'baby': { const e = makeEmber('hatchling'); e.scale.setScalar(0.7); return e; }
     case 'trollfriend': { const t = makeBrute('grumbleguts'); t.scale.setScalar(1.3); return t; }
     case 'lost': {
       const v = makeVillager(ob.seed || 0);

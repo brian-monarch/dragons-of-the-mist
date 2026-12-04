@@ -321,7 +321,7 @@ function stepIndex(h) {
   return 2;
 }
 
-const USE_ICON = { coal: 'fire', lamp: 'star', poolstone: 'dragon', pillowspot: 'rest' };
+const USE_ICON = { coal: 'fire', lamp: 'star', poolstone: 'dragon', pillowspot: 'rest', lever: 'shield', ringstone: 'fire' };
 function renderActions() {
   const st = app.state;
   const bar = $('actions'), chip = $('turn-chip');
@@ -1005,6 +1005,56 @@ async function playEvents(evs) {
         await banner('A vision in the pool...', 'Nessie needs help!', '#4f86a8', 1600, 'twist');
         break;
       }
+      // ---- Act 2 finale and Act 3
+      case 'bannerfly': {
+        sfx.good(); renderHUD();
+        const ob = st.objects.find(o => o.type === 'banner');
+        if (ob) sc.floatText(ob.x, ob.y, e.bonus ? `+${e.bonus}` : '+1', '#2f6b3f', 1.7);
+        await sc.wait(0.3);
+        break;
+      }
+      case 'bannertug': { sfx.groan(); app.scene.sync(st); await sc.wait(0.3); break; }
+      case 'gate': {
+        app.scene.sync(st);
+        if (e.closed) { sfx.boom(); sc.shakeCam(0.2); sc.puff(e.x, e.y, ['#a8a194', '#ffffff']); }
+        else if (e.smashed) { sfx.boom(); sc.shakeCam(0.5); sc.puff(e.x, e.y, ['#a8a194', '#6b5a48', '#ffffff']); }
+        else sfx.tap();
+        await sc.wait(0.5);
+        break;
+      }
+      case 'eggpick': { sfx.good(); app.scene.sync(st); const h = st.heroes[e.hero]; sc.floatText(h.x, h.y, 'Egg!', '#e0703a', 1.6); await sc.hop(sc.heroObjs[e.hero], 1, 0.3); break; }
+      case 'eggnest': {
+        sfx.heal(); confetti(30); renderHUD();
+        const o = sc.objObjs.get(e.id);
+        if (o) { o.userData.dying = true; await sc.tween(0.4, k => { o.position.y = k * 1.2; o.scale.setScalar(Math.max(0.01, (1 - k) * 0.7)); }); sc.ents.remove(o); sc.objObjs.delete(e.id); }
+        break;
+      }
+      case 'hatchbaby': {
+        sfx.hatch();
+        const o = sc.objObjs.get(e.egg);
+        if (o) { sc.ents.remove(o); sc.objObjs.delete(e.egg); }
+        app.scene.sync(st);
+        sc.puff(e.x, e.y, ['#e0703a', '#ffc35a', '#ffffff']);
+        const b = sc.objObjs.get(e.id);
+        if (b) await sc.hop(b, 2, 0.4);
+        break;
+      }
+      case 'babyfollow': { sfx.tap(); const o = sc.objObjs.get(e.id); if (o) await sc.hop(o, 1, 0.3); break; }
+      case 'stonelit': {
+        sfx.fire(); app.scene.sync(st); renderHUD();
+        sc.puff(e.x, e.y, ['#e0703a', '#ffc35a', '#ffffff']);
+        if (e.n >= e.of) confetti(50);
+        await sc.wait(0.4);
+        break;
+      }
+      case 'stoneout': { sfx.mist(); app.scene.sync(st); renderHUD(); const ob = st.objects.find(o => o.id === e.id); if (ob) sc.puff(ob.x, ob.y, ['#cfd6da', '#ffffff']); await sc.wait(0.4); break; }
+      case 'stonesafe': { sfx.heal(); break; }
+      case 'fergus': {
+        sfx.hatch(); flash(); app.scene.sync(st);
+        sc.puff(e.x, e.y, ['#c8b4ff', '#ffffff', '#e8b64a']);
+        await banner('Old Fergus is free!', 'The lost mapmaker wakes up', '#8a6bb8', 1500, 'twist');
+        break;
+      }
       default: break;
     }
   }
@@ -1140,7 +1190,7 @@ async function showOutcome() {
   const bits = [];
   for (const sid of res.stickers) { const d = stickerDef(sid); bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON[STICKER_ICON[d.icon] || d.icon] || ICON.star}</div>${d.name}</div>`); }
   if (res.dragon && DRAGON_CARDS[res.dragon.id]) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>${DRAGON_CARDS[res.dragon.id].name}</div>`);
-  if (res.unlocks.includes('ember-small')) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.dragon}</div>Ember grew!</div>`);
+  if (res.unlocks.includes('ember-small') || res.unlocks.includes('ember-big')) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.dragon}</div>Ember grew!</div>`);
   if (res.token) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON[res.token.id === 'shinycoin' ? 'coin' : res.token.id === 'whistle' ? 'whistle' : 'pebble']}</div>${res.token.name}</div>`);
   $('outcome-stickers').innerHTML = bits.join('');
   $('btn-outcome-replay').hidden = false;

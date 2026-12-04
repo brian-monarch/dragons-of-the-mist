@@ -28,8 +28,8 @@ export const PAIR_TOKENS = {
   3: { id: 'shinycoin', name: 'Shiny Coin', forId: 2, help: 'Grumbleguts will take it as his toll, for free!' },
   6: { id: 'whistle', name: 'Train Whistle', forId: 7, help: 'At the Fairy Pools, the whistle scares a Bog Mistwalker away every other round.' },
   7: { id: 'starpebble', name: 'Star Pebble', forId: 6, help: 'On the Dragon Express, the Mist Clock starts one step lower.' },
-  9: { id: 'eggwarmth', name: 'Dragon Egg Warmth', forId: 10, help: 'An extra Dragon Spark card in your luck deck.' },
-  10: { id: 'stoneshard', name: 'Lit Stone Shard', forId: 9, help: "Morag's rune is always charged." },
+  9: { id: 'eggwarmth', name: 'Dragon Egg Warmth', forId: 10, help: 'At Clava Cairns, a Dragon Spark lets you roll a miss again.' },
+  10: { id: 'stoneshard', name: 'Lit Stone Shard', forId: 9, help: "In the Cairngorms, Morag's rune never needs to rest." },
 };
 
 export const DRAGONS = {
@@ -110,6 +110,11 @@ const STICKER_DEFS = {
   's6.treasure': { name: 'Treasure Keeper', icon: 'coin' },
   's7': { name: 'Fairy Pools', icon: 'pebble' },
   's7.gift': { name: 'A Gift for Nessie', icon: 'hug' },
+  's8': { name: 'Castle Defender', icon: 'shield' },
+  's9': { name: 'Dragon Mother', icon: 'egg' },
+  's9.eggs': { name: 'Every Egg Home', icon: 'heart' },
+  's10': { name: 'Ring of Fire', icon: 'fire' },
+  's10.villagers': { name: 'Villagers Freed', icon: 'villager' },
 };
 export function stickerDef(id) { return STICKER_DEFS[id] || { name: id, icon: 'star' }; }
 

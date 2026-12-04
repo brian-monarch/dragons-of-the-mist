@@ -137,31 +137,41 @@ const INTRO = {
     say: 'Your quest: gather three Star Pebbles. The first one shows a secret picture. Find the pool stone with the same picture, and wake Selkie!' },
   8: { bg: 'donan', time: 'dusk',
     beats: [
+      { cast: [{ art: 'selkie', x: 50, y: 70, h: 22, anim: 'bob' }], fx: ['sparkle'],
+        text: 'Selkie gives you a ride across the sea loch, all the way to Eilean Donan, the castle on a tiny island at the end of a long stone bridge.' },
       { cast: [{ art: 'bogroot', x: 30, y: 88, h: 38, anim: 'walk-r' }, { art: 'ogre', x: 68, y: 90, h: 26, anim: 'walk-r', delay: 0.4 }],
-        text: "Hamish's family castle sits on a tiny island at the end of a stone bridge. Ogre King Bogroot's army is marching across it!" },
+        text: (ctx) => ctx.ids.includes('hamish')
+          ? `This is ${ctx.names[ctx.ids.indexOf('hamish')]}'s family castle, and Ogre King Bogroot's army is marching across the bridge to take it!`
+          : "The clan who lives here needs help: Ogre King Bogroot's army is marching across the bridge to take the castle!" },
       { cast: [{ art: 'granite', x: 50, y: 60, h: 18, anim: 'sleep' }], fx: ['zzz'],
         text: 'Above the gate, a stone dragon called Granite is carved into the wall, fast asleep.' },
     ],
-    quest: { title: 'Hold the castle', steps: [{ icon: 'shield', text: 'Keep foes off the banner' }, { icon: 'star', text: 'Let it fly for 6 rounds' }] },
-    say: 'Your quest: protect the Clan Banner until it has flown for six rounds!' },
+    quest: { title: 'Hold the castle', steps: [{ icon: 'shield', text: 'Keep foes off the Clan Banner' }, { icon: 'star', text: 'Let it fly for 6 rounds' }, { icon: 'hand', text: 'Pull the lever to drop the gate' }] },
+    say: 'Your quest: protect the Clan Banner until it has flown for six rounds. Stand guard next to it, and pull the lever to drop the big gate on the army!' },
   9: { bg: 'cairngorms', time: 'day',
     beats: [
+      { cast: [{ art: 'bogroot', x: 50, y: 90, h: 36, anim: 'walk-r' }], mist: 0.4,
+        text: 'Bogroot ran away east with a big sack. Inside were dragon eggs, stolen from the highest mountains of all: the Cairngorms.' },
       { cast: [{ art: 'ailsa', x: 50, y: 78, h: 44, anim: 'sleep' }], fx: ['zzz'],
-        text: 'High in the snowy Cairngorms sleeps Ailsa, the great Dragon Mother. Her nest is empty.' },
-      { cast: [{ art: 'bogroot', x: 50, y: 90, h: 36, anim: 'walk-l', flip: true }, { art: 'snowtroll', x: 20, y: 92, h: 26, anim: 'walk-r' }],
-        text: 'Ogre King Bogroot stole her eggs and hid them in his snowy camps!' },
+        text: 'Up here sleeps Ailsa, the great Dragon Mother, by her empty nest. She is the kindest dragon in all of Alba.' },
+      { cast: [{ art: (ctx) => emberArt(ctx.progress), x: 50, y: 50, h: 20, anim: 'fly' }], fx: ['hearts'],
+        text: (ctx) => `Ember sniffs the air and does a happy loop. This smells like home! ${ctx.ids[0] === 'rory' ? `${ctx.names[0]} grins: a Dragon Rider always helps a dragon find its family.` : 'Ember was born from one of these eggs, long ago.'}` },
     ],
-    quest: { title: "Save Ailsa's eggs", steps: [{ icon: 'egg', text: 'Take back 3 eggs' }, { icon: 'dragon', text: 'Carry them to the nest' }] },
-    say: 'Your quest: take back the three eggs and carry them home to the nest.' },
+    quest: { title: "Save Ailsa's eggs", steps: [{ icon: 'egg', text: 'Pick up the 3 eggs' }, { icon: 'dragon', text: 'Carry them next to the nest' }, { icon: 'boot', text: 'Eggs are heavy: 1 square slower' }] },
+    say: 'Your quest: take back the three eggs from the ogre camps and carry them home to the nest.' },
   10: { bg: 'clava', time: 'night',
     beats: [
       { cast: [{ art: 'stonewing', x: 50, y: 70, h: 20, anim: 'sleep' }], fx: ['zzz'],
-        text: 'Long ago, dragons lit these stone circles like candles to keep the mist away. Now every stone is cold and dark.' },
+        text: 'Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark.' },
+      { cast: [{ art: 'fergus', x: 50, y: 86, h: 30, anim: 'sleep' }], mist: 0.5,
+        text: (ctx) => ctx.ids.includes('isla')
+          ? `${ctx.names[ctx.ids.indexOf('isla')]} gasps. The Living Map is pointing at the centre stone, the same way Grandpa Fergus always drew his maps. Could he be here?`
+          : 'The Living Map is pointing at the centre stone. Somebody old and wise is fast asleep in there.' },
       { cast: [{ art: 'rattlebones', x: 50, y: 90, h: 36, anim: 'walk-l', flip: true }],
-        text: "Captain Rattlebones is here for his last stand, kazoo and all." },
+        text: 'And Captain Rattlebones is here for his last stand, kazoo and all.' },
     ],
-    quest: { title: 'Light the stones', steps: [{ icon: 'fire', text: 'Light all 5 stones, in order' }, { icon: 'mist', text: 'Keep Mistwalkers away from them' }] },
-    say: 'Your quest: light all five standing stones, in order, and keep them glowing!' },
+    quest: { title: 'Light the stones', steps: [{ icon: 'fire', text: 'Light the 5 stones, in order' }, { icon: 'star', text: 'The next one glows' }, { icon: 'mist', text: 'Guard the newest flame' }] },
+    say: 'Your quest: light all five standing stones, in order round the ring, and guard the newest flame from the Mistwalkers!' },
   11: { bg: 'lochness', time: 'dusk',
     beats: [
       { cast: [{ art: 'tentacle', x: 76, y: 86, h: 34, anim: 'rise' }], mist: 0.6,
@@ -197,14 +207,16 @@ export function scenarioReel(sc, ctx) {
     panels.push({ bg: 'alba', time: 'gold', cam: 'right', cast, fx: ['sparkle'], kicker: 'The story so far',
       text: `${woke.length === 1 ? 'One dragon is' : `${woke.length} dragons are`} awake: ${list}! The Living Map glows a little brighter.` });
   }
-  d.beats.forEach((b, i) => panels.push({ bg: d.bg, time: d.time, cam: ['in', 'left', 'right'][i % 3], kicker: `${sc.place}`, ...b }));
+  d.beats.forEach((b, i) => panels.push({ bg: d.bg, time: d.time, cam: ['in', 'left', 'right'][i % 3], kicker: `${sc.place}`, ...b,
+    text: typeof b.text === 'function' ? b.text(ctx) : b.text,
+    cast: b.cast && b.cast.map(c => typeof c.art === 'function' ? { ...c, art: c.art(ctx) } : c) }));
   for (const t of ctx.extra || []) panels.push({ bg: 'alba', time: 'gold', cam: 'in', cast: heroCast(ctx, { anim: 'bob' }, { anim: 'bob' }), fx: ['sparkle'], text: t });
   panels.push({ bg: 'map', cam: 'in', quest: d.quest, final: 'Start the quest!', kicker: `Scenario ${sc.id}`,
     cast: heroCast(ctx, { h: 22, y: 96, x: 18 }, { h: 26, y: 96, x: 82 }), text: d.say });
   return panels;
 }
 
-const emberArt = (p) => p?.ember === 'big' ? 'ember_big' : p?.ember === 'small' ? 'ember_small' : 'ember';
+function emberArt(p) { return p?.ember === 'big' ? 'ember_big' : p?.ember === 'small' ? 'ember_small' : 'ember'; }
 
 // End-of-act reveal, also as a reel
 export const ACT_REELS = {
@@ -215,5 +227,15 @@ export const ACT_REELS = {
       text: '"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey mist has crept out of the loch."' },
     { bg: 'highlands', time: 'gold', cam: 'up', cast: [{ art: emberArt(ctx.progress), x: 50, y: 60, h: 20, anim: 'fly' }], fx: ['sparkle'], final: 'Onward!',
       text: 'Ember puffs a brave little smoke ring. Four dragons are awake! A new road climbs north into the Highlands...' },
+  ],
+  2: (ctx) => [
+    { bg: 'donan', time: 'night', cam: 'in', cast: [{ art: 'granite', x: 50, y: 56, h: 20, anim: 'bob' }], fx: ['fire'], kicker: 'End of Act 2',
+      text: (ctx.ids.includes('hamish') ? `That night, ${ctx.names[ctx.ids.indexOf('hamish')]}'s whole clan` : 'That night, the whole clan') + ' lights bonfires along the castle walls. Granite the stone dragon keeps watch over the bridge.' },
+    { bg: 'highlands', time: 'night', cam: 'left', cast: [{ art: 'bogroot', x: 50, y: 90, h: 38, anim: 'walk-r' }], mist: 0.6,
+      text: 'But far away, Ogre King Bogroot is stomping east through the dark with a big lumpy sack. Inside, something is glowing: stolen dragon eggs!' },
+    { bg: 'deep', time: 'deep', cam: 'in', cast: [{ art: 'nessie', x: 50, y: 86, h: 44, anim: 'bob' }], fx: ['pearl'],
+      text: 'Deep in Loch Ness, Nessie hums her sad song. The Gloom Pearl glows a little greyer. The Mist is getting stronger.' },
+    { bg: 'highlands', time: 'gold', cam: 'up', cast: [{ art: emberArt(ctx.progress), x: 50, y: 60, h: 22, anim: 'fly' }], fx: ['sparkle'], final: 'Onward!',
+      text: 'Eight dragons are awake! The Living Map glows toward the snowy Cairngorms and a ring of old standing stones. Into the Dragon Lands!' },
   ],
 };
