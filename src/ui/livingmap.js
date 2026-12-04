@@ -36,6 +36,17 @@ const SEA = [
   [318, 300, '<g><path d="M-10 -3h20l-4 6h-12z" fill="#3a6b9a"/><rect x="-5" y="-9" width="9" height="6" fill="#f3efe4"/><circle cx="-2" cy="-13" r="2.2" fill="#fff" opacity=".8"/></g>'],
 ];
 
+// Painted decorations (assets/icons/painted/map-*.webp) replace the drawn ones as they arrive.
+// w: drawn width in map units; the picture stands on the point, like the drawn one did.
+const painted = (id, w, flip = false) => {
+  const url = paintedIconURL(id);
+  return url ? `<image href="${url}" x="${-w / 2}" y="${-w * 0.92}" width="${w}" height="${w}" preserveAspectRatio="xMidYMid meet"${flip ? ' transform="scale(-1 1)"' : ''}/>` : null;
+};
+[['map-lighthouse', 24], ['map-city', 32], ['map-wheel', 26], ['map-viaduct', 38], ['map-stones', 26], ['map-cow', 20], ['map-cow', 20, true]]
+  .forEach(([id, w, f], i) => { const g = painted(id, w, f); if (g) LANDMARKS[i][2] = g; });
+[['map-whale', 34], ['map-whale', 28, true], ['map-puffins', 30], ['map-fishboat', 24], ['map-fishboat', 22, true]]
+  .forEach(([id, w, f], i) => { const g = painted(id, w, f); if (g) SEA[i][2] = g; });
+
 // Towns and cities: [name, lon, lat, tier, 'l' to put the name on the left]. Tier 1 shows from a little zoom, tier 2 when zoomed in close.
 const TOWNS = [
   ['Glasgow', -4.25, 55.86, 1], ['Aberdeen', -2.10, 57.15, 1], ['Dundee', -2.97, 56.46, 1], ['Inverness', -4.22, 57.48, 1, 'l'],
@@ -185,13 +196,13 @@ export function mapSVG(progress, { highlight = null } = {}) {
   <path d="${land}" fill="none" stroke="#9fd6ea" stroke-width="7" stroke-linejoin="round" opacity=".8"/>
   <path d="${land}" fill="url(#lm-landg)" stroke="#3f6b35" stroke-width="1.1" stroke-linejoin="round"/>
   <g clip-path="url(#lm-land)">`;
-  for (const [lo, la] of HILLS) { const [x, y] = proj(lo, la); s += hill(x, y); }
+  for (const [lo, la] of HILLS) { const [x, y] = proj(lo, la); const ph = painted('map-hill', 26); s += ph ? `<g transform="translate(${x.toFixed(1)} ${(y + 3).toFixed(1)})">${ph}</g>` : hill(x, y); }
   // lochs and rivers
   s += `<path d="M${P(-4.8, 57.1)}L${P(-4.25, 57.45)}" stroke="#5aa6cf" stroke-width="5" stroke-linecap="round"/>`;
   s += `<ellipse cx="${proj(-4.62, 56.12)[0]}" cy="${proj(-4.62, 56.12)[1]}" rx="3.5" ry="11" fill="#5aa6cf"/>`;
   s += `<path d="M${P(-3.9, 56.95)}Q${P(-3.3, 56.75)} ${P(-3.45, 56.45)}T${P(-3.1, 56.38)}" stroke="#6bb2d6" stroke-width="1.6" fill="none"/>`;
   s += `<path d="M${P(-3.7, 57.1)}Q${P(-3.1, 57.4)} ${P(-2.1, 57.15)}" stroke="#6bb2d6" stroke-width="1.6" fill="none"/>`;
-  for (const [lo, la] of TREES) { const [x, y] = proj(lo, la); s += tree(x - 4, y) + tree(x + 4, y + 2) + tree(x, y + 5); }
+  for (const [lo, la] of TREES) { const [x, y] = proj(lo, la); const pp = painted('map-pines', 20); s += pp ? `<g transform="translate(${x.toFixed(1)} ${(y + 6).toFixed(1)})">${pp}</g>` : tree(x - 4, y) + tree(x + 4, y + 2) + tree(x, y + 5); }
   s += `</g>`;
   s += roadsSVG();
   // the Mist: a grey veil and clouds that clear around every saved place
