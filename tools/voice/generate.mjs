@@ -58,16 +58,26 @@ async function call(path, body, json) {
 }
 
 let timestamps = true;
+const LATE_MS = 650; // the first word should start almost at once
+const late = c => c?.w?.[0]?.[1] ?? 0;
 async function record(u) {
   const dtext = directed(u);
   const body = { text: dtext, model_id: voice.model_id, voice_settings: voice.voice_settings, language_code: 'en' };
   const q = `?output_format=${voice.output_format}`;
   if (timestamps) {
     try {
-      const r = await call(`/v1/text-to-speech/${voice.voice_id}/with-timestamps${q}`, body, true);
-      const al = r.alignment;
-      const d = al?.character_end_times_seconds?.length ? Math.round(al.character_end_times_seconds.at(-1) * 1000) : null;
-      return { audio: Buffer.from(r.audio_base64, 'base64'), d, w: wordTimes(u.text, dtext, al) };
+      // short lines sometimes come back with a stray extra phrase before the real words: retake those
+      let best = null;
+      for (let take = 0; take < 4; take++) {
+        const r = await call(`/v1/text-to-speech/${voice.voice_id}/with-timestamps${q}`, body, true);
+        const al = r.alignment;
+        const d = al?.character_end_times_seconds?.length ? Math.round(al.character_end_times_seconds.at(-1) * 1000) : null;
+        const got = { audio: Buffer.from(r.audio_base64, 'base64'), d, w: wordTimes(u.text, dtext, al) };
+        if (!best || late(got) < late(best)) best = got;
+        if (late(best) <= LATE_MS) break;
+      }
+      if (late(best) > LATE_MS) console.warn(`  still a late start (${late(best)} ms): ${u.text.slice(0, 60)}`);
+      return best;
     } catch (e) {
       if (e.status === 401 || e.status === 402 || e.status === 403 || e.status === 429) throw e;
       console.warn(`  timestamps not available (${e.message.slice(0, 80)}); recording without word timings`);
@@ -82,7 +92,7 @@ async function record(u) {
 // ---------------------------------------------------------------- plan
 const want = new Map(lines.map(u => [u.key, u]));
 for (const u of lines) if (u.key !== voiceKey(u.text) || u.text !== spokenText(u.text)) throw new Error(`lines.json is stale; run collect.mjs (${u.text})`);
-const todo = lines.filter(u => man.clips[u.key]?.v !== versionOf(u));
+const todo = lines.filter(u => man.clips[u.key]?.v !== versionOf(u) || late(man.clips[u.key]) > LATE_MS);
 let budget = MAX, queue = [];
 for (const u of todo) { if (u.text.length > budget) break; budget -= u.text.length; queue.push(u); }
 const chars = queue.reduce((s, u) => s + u.text.length, 0);
@@ -120,6 +130,6 @@ if (PRUNE) {
   for (const f of readdirSync(dir)) if (f.endsWith('.mp3') && !keep.has(f)) unlinkSync(new URL(f, dir));
 }
 save();
-const left = lines.filter(u => man.clips[u.key]?.v !== versionOf(u)).length;
+const left = lines.filter(u => man.clips[u.key]?.v !== versionOf(u)).length; // late starts are retried next run
 console.log(`recorded ${done}, failed ${failed}. ${Object.keys(man.clips).length}/${lines.length} lines have a clip${left ? `; ${left} left for the next run` : ''}.`);
 if (failed && !done) process.exit(1);
