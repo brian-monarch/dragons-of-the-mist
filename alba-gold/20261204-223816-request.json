@@ -1,0 +1,14 @@
+{
+  "id": "alba-gold",
+  "kind": "backdrop",
+  "mode": "restyle",
+  "change": "Edit this picture: add three small shaggy ginger Highland cows with long curved horns grazing on the far grassy shore across the loch, on the left, near the trees below the castle, small and far away in the distance. Keep everything else about this picture exactly the same: the same painted style, colours, lighting, time of day, camera angle and layout. Keep the whole near meadow in the lower half of the picture empty, with no animals on it. Keep it a tall 9:16 portrait picture. Do not add people, dragons, text or signs.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [],
+  "source": "art-source/story/alba-gold.png",
+  "takes": [
+    "../../../../../tmp/review/alba-gold/20261204-223816-take1.png",
+    "../../../../../tmp/review/alba-gold/20261204-223816-take2.png"
+  ]
+}
