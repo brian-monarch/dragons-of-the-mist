@@ -1,0 +1,120 @@
+// Edit one painted picture (character or story backdrop) with Gemini's image model, with no chat history.
+// Every run is a single fresh call: the picture to change, a short change request, the picture's original
+// brief from characters.mjs / backdrops.mjs, and 1-2 finished pictures as style anchors. Nothing builds up,
+// so there is no conversation limit to hit, and every edit is held to the same style text.
+//
+//   GEMINI_API_KEY=... node tools/art/edit.mjs --id=hamish --change="make his beard bushier" [--refs=rory]
+//        [--takes=2] [--model=gemini-3.1-flash-image] [--source=/path/to/picture.png] [--out=art-review]
+//
+// Writes <out>/<id>/<stamp>-take<n>.png and prints the paths. It never touches the game's art:
+// once Brian picks a take, Claude imports it with tools/art/import.py or import_backdrop.py.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as chars from './characters.mjs';
+import * as backs from './backdrops.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const args = Object.fromEntries(process.argv.slice(2).map(a => {
+  const m = a.match(/^--([^=]+)=?(.*)$/s);
+  return m ? [m[1], m[2]] : [a, ''];
+}));
+
+const id = (args.id || '').trim();
+const change = (args.change || '').trim();
+const takes = Math.min(4, Math.max(1, parseInt(args.takes || '2', 10) || 2));
+const model = (args.model || 'gemini-3.1-flash-image').trim();
+const outDir = path.resolve(ROOT, args.out || 'art-review');
+const key = process.env.GEMINI_API_KEY;
+
+function fail(msg) { console.error(msg); process.exit(1); }
+if (!id) fail('Missing --id (a character or backdrop id, e.g. hamish or glencoe-day).');
+if (!change) fail('Missing --change (what to change, in plain words).');
+if (!key && args['dry-run'] === undefined) fail('Missing GEMINI_API_KEY.');
+
+const ch = chars.CHARACTERS.find(c => c.id === id);
+const bd = backs.BACKDROPS.find(b => b.id === id);
+if (!ch && !bd) fail(`Unknown id "${id}". Characters: ${chars.CHARACTERS.map(c => c.id).join(', ')}. Backdrops: ${backs.BACKDROPS.map(b => b.id).join(', ')}.`);
+
+const kind = ch ? 'character' : 'backdrop';
+const brief = ch
+  ? `${ch.desc} ${chars.STYLE} ${chars.BACKGROUNDS[ch.bg]}`
+  : `${bd.desc} ${backs.STYLE} ${backs.FRAMING}`;
+const aspect = ch ? '1:1' : '9:16';
+
+const srcPath = args.source ? path.resolve(args.source)
+  : path.join(ROOT, 'art-source', ch ? '' : 'story', `${id}.png`);
+if (!fs.existsSync(srcPath)) fail(`No picture to edit at ${srcPath}.`);
+
+// Style anchors: finished character pictures. Rory is the house style; skip the picture being edited.
+const refIds = (args.refs ?? 'rory').split(',').map(s => s.trim()).filter(Boolean).filter(r => r !== id).slice(0, 2);
+const refs = refIds.map(r => {
+  const p = path.join(ROOT, 'art-source', `${r}.png`);
+  if (!fs.existsSync(p)) fail(`Style anchor "${r}" has no picture at ${p}.`);
+  return p;
+});
+
+const mime = p => (/\.jpe?g$/i.test(p) ? 'image/jpeg' : /\.webp$/i.test(p) ? 'image/webp' : 'image/png');
+const img = p => ({ inlineData: { mimeType: mime(p), data: fs.readFileSync(p).toString('base64') } });
+
+const keep = kind === 'character'
+  ? 'Keep everything else exactly the same: the same character, face, proportions, pose, colours, outfit, lighting, camera angle, framing and plain flat background.'
+  : 'Keep everything else exactly the same: the same place, layout, colours, lighting, time of day, 9:16 framing, open middle ground and darker bottom quarter. Do not add any characters, creatures or text.';
+
+const prompt = [
+  'Edit the FIRST attached picture. Return the edited picture only.',
+  `Change only this: ${change}`,
+  keep,
+  refs.length ? 'The other attached pictures are style references only: match their finish, but do not copy them or their characters into this picture.' : '',
+  `For reference, the original brief for this picture was: ${brief}`,
+].filter(Boolean).join('\n\n');
+
+if (args['dry-run'] !== undefined) {
+  console.log(JSON.stringify({ id, kind, model, aspect, source: srcPath, refs, takes, prompt }, null, 2));
+  process.exit(0);
+}
+
+const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').replace('T', '-');
+fs.mkdirSync(path.join(outDir, id), { recursive: true });
+
+const body = {
+  contents: [{ role: 'user', parts: [{ text: prompt }, img(srcPath), ...refs.map(img)] }],
+  generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: aspect } },
+};
+
+async function oneTake(n) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify(body),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = json.error?.message || res.statusText;
+      if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+        console.log(`take ${n}: ${res.status} ${msg} — retrying`);
+        await new Promise(r => setTimeout(r, 8000 * attempt));
+        continue;
+      }
+      throw new Error(`take ${n}: Gemini said ${res.status}: ${msg}`);
+    }
+    const part = json.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+    if (!part) {
+      const why = json.candidates?.[0]?.finishReason || json.promptFeedback?.blockReason || 'no picture returned';
+      if (attempt < 3) { console.log(`take ${n}: ${why} — retrying`); continue; }
+      throw new Error(`take ${n}: ${why}`);
+    }
+    const file = path.join(outDir, id, `${stamp}-take${n}.png`);
+    fs.writeFileSync(file, Buffer.from(part.inlineData.data, 'base64'));
+    return path.relative(ROOT, file);
+  }
+}
+
+const results = await Promise.allSettled(Array.from({ length: takes }, (_, i) => oneTake(i + 1)));
+const made = results.filter(r => r.status === 'fulfilled').map(r => r.value);
+results.filter(r => r.status === 'rejected').forEach(r => console.error(r.reason.message));
+fs.writeFileSync(path.join(outDir, id, `${stamp}-request.json`),
+  JSON.stringify({ id, kind, change, model, refs: refIds, source: path.relative(ROOT, srcPath), takes: made }, null, 2));
+made.forEach(f => console.log(f));
+if (!made.length) process.exit(1);

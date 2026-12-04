@@ -22,6 +22,14 @@ Brian's reference pictures are for style only. Several are paid or watermarked s
 3. **Import** (Claude): `python3 tools/art/import.py <id>=<image> ...` cuts out the background, trims, writes `assets/art/<id>.webp` plus a card portrait, and updates `src/ui/art-manifest.js`.
 4. The game picks the art up automatically. Any character without art keeps its old toy model, so batches can land one at a time.
 
+## Editing a picture (no Gemini chat needed)
+
+Long Gemini chats run out of room once a few pictures pile up. To change a finished picture, use the **Edit art** workflow instead (Actions → Edit art → Run workflow, or ask Claude to run it). Each run is one fresh call to Gemini's image model with the picture, the change you typed, its original brief from this guide and Rory as the style anchor, so it never hits a limit and always keeps the house style. It works for story backdrops too.
+
+- Takes land on the `art-review` branch, never in the game. Pick one and Claude imports it.
+- Keep each change to one thing ("make his beard bushier"). To build on a take, run again with **source** set to that take's path.
+- Needs the repo secret `GEMINI_API_KEY` (a free key from Google AI Studio).
+
 ## Shared style text (already inside every prompt)
 
 > Style: a stylized 3D render of a premium soft-vinyl collectible toy figure, like a character from a Pixar short. Chunky, rounded, huggable proportions: big head, short sturdy limbs, large glossy friendly eyes with a bright catchlight. Soft matte clay-like surfaces with a fine subtle texture and smooth rounded edges. Nothing sharp, gory or scary. Soft studio lighting: big key light from the upper left, gentle fill, thin warm rim light. Full body, standing on the ground, facing the viewer and turned slightly to the viewer's right (three-quarter view). The whole character is centered with empty space all around it; nothing is cropped. Square 1:1 image.
