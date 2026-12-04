@@ -1,0 +1,56 @@
+[
+ {
+  "id": "alba-gold",
+  "change": "Edit this picture: add three shaggy ginger Highland cows with long curved horns and fringes over their eyes, grazing peacefully together in the middle distance on the meadow, small in the picture, off to one side so the centre stays open. Keep everything else about this picture exactly the same: the same painted style, colours, lighting, time of day, camera angle, layout and every place where characters stand. Keep it a tall 9:16 portrait picture and keep the bottom quarter simple. Do not add people, dragons, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "glencoe-day",
+  "change": "Edit this picture: add two shaggy ginger Highland cows with long curved horns grazing on a grassy slope in the middle distance on the right, small in the picture, half in the mist. Keep everything else about this picture exactly the same: the same painted style, colours, lighting, time of day, camera angle, layout and every place where characters stand. Keep it a tall 9:16 portrait picture and keep the bottom quarter simple. Do not add people, dragons, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "lomond-day",
+  "change": "Edit this picture: add two shaggy ginger Highland cows with long curved horns standing at the far edge of the loch shore in the distance, one dipping its nose to drink, small in the picture. Keep everything else about this picture exactly the same: the same painted style, colours, lighting, time of day, camera angle, layout and every place where characters stand. Keep it a tall 9:16 portrait picture and keep the bottom quarter simple. Do not add people, dragons, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "cairngorms-day",
+  "change": "Edit this picture: add a small family of Highland cows (two shaggy ginger adults with long curved horns and one fluffy calf) on a distant hillside, small in the picture, away from the centre. Keep everything else about this picture exactly the same: the same painted style, colours, lighting, time of day, camera angle, layout and every place where characters stand. Keep it a tall 9:16 portrait picture and keep the bottom quarter simple. Do not add people, dragons, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "highlands-dusk",
+  "change": "Edit this picture: add two shaggy Highland cows with long curved horns standing on a distant hillside, glowing in the warm dusk light, small in the picture. Keep everything else about this picture exactly the same: the same painted style, colours, lighting, time of day, camera angle, layout and every place where characters stand. Keep it a tall 9:16 portrait picture and keep the bottom quarter simple. Do not add people, dragons, text or signs.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "vehicle-cart",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/icons/vehicle-train.png,art-source/icons/map-cow.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ }
+]

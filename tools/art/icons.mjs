@@ -47,7 +47,7 @@ export const ICONS = [
   ['campfire', 'a cozy little campfire of crossed logs'],
 ].map(([k, desc]) => ({ id: `icon-${k}`, key: k, desc }))
   .concat([
-    ['vehicle-cart', 'a little wooden pony cart pulled by a shaggy Highland pony, seen from the side facing right'],
+    ['vehicle-cart', 'a little wooden farm cart pulled by a shaggy ginger Highland cow with long curved horns and a fringe over its eyes, seen from the side facing right'],
     ['vehicle-train', 'a small red steam engine with one green carriage, puffing steam, seen from the side facing right'],
     ['vehicle-plane', 'a little red biplane with an orange baby dragon wearing goggles riding on top, seen from the side facing right'],
     ['vehicle-boat', 'a small wooden sailing boat with a white sail, seen from the side facing right'],
