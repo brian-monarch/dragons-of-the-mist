@@ -372,6 +372,16 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 /* the frame where characters stand: portrait-shaped, above the caption */
 .rp-frame { position: absolute; left: 50%; top: 0; bottom: 30%; width: min(100%, 62vh); transform: translateX(-50%); }
 .rc { position: absolute; transform: translate(-50%, -100%); opacity: 0; animation: castPop .7s cubic-bezier(.3,1.5,.5,1) var(--d) forwards; }
+.rc.shine img { filter: drop-shadow(0 0 4px #fff3c4) drop-shadow(0 0 12px #ffd76a) drop-shadow(0 0 26px rgba(255,184,74,.8)); }
+.rc-shine { position: absolute; left: 50%; top: 50%; width: 420%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,240,190,.95), rgba(255,214,110,.55) 30%, rgba(255,190,80,.18) 60%, transparent);
+  animation: shinePulse 1.8s ease-in-out infinite; }
+.rc-shine::after { content: ''; position: absolute; inset: 18%; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,236,170,.55) 0 6deg, transparent 6deg 30deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 100%); mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+  animation: shineSpin 14s linear infinite; }
+@keyframes shinePulse { 0%,100% { opacity: .75; transform: translate(-50%, -50%) scale(.92); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
+@keyframes shineSpin { to { transform: rotate(360deg); } }
 .rc img { position: relative; height: 100%; width: auto; display: block; filter: var(--lit, brightness(1)) drop-shadow(0 2px 3px rgba(0,0,0,.28)); }
 /* contact shadow where the feet touch the ground, so characters stand in the scene instead of hovering */
 .rc-sh { position: absolute; left: 50%; bottom: 0; width: 78%; height: 10%; transform: translate(-50%, 45%); border-radius: 50%; background: radial-gradient(closest-side, rgba(20,24,30,.55), rgba(20,24,30,.25) 55%, transparent); pointer-events: none; }
