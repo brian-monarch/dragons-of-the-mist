@@ -40,8 +40,7 @@ export function prologueReel(ctx) {
       fx: ['hearts'],
       text: 'The people of Alba loved their dragons. An old mapmaker called Fergus drew a magic Living Map. It glowed in every place where a dragon was awake.' },
     { bg: 'deep', time: 'deep', cam: 'in',
-      cast: [{ art: 'nessie', x: 50, y: 63, h: 39, anim: 'bob' }],
-      fx: ['pearl'],
+      cast: [{ art: 'nessie', x: 33, y: 66, h: 37, anim: 'bob' }], // the Gloom Pearl glows on her crown in the picture
       text: 'Deep at the bottom of Loch Ness lived shy, gentle Nessie. One day she found a pearl that glowed a strange grey. It whispered to her: keep all the magic for yourself.' },
     { bg: 'lochness', time: 'dusk', cam: 'out', mist: 1, roll: true, grey: 0.3,
       text: 'Nessie held the Gloom Pearl tight. And out of Loch Ness rolled a thick, sleepy, grey mist.' },
@@ -187,7 +186,7 @@ const INTRO = {
     beats: [
       { cast: [{ art: 'ember_big', x: 50, y: 44, h: 20, anim: 'fly' }], fx: ['sparkle'],
         text: 'The water of Loch Ness is dark and deep. All your dragons are with you. Dive!' },
-      { cast: [{ art: 'nessie', x: 50, y: 63, h: 39, anim: 'bob' }], fx: ['pearl'],
+      { cast: [{ art: 'nessie', x: 33, y: 66, h: 37, anim: 'bob' }],
         text: "Somewhere below, the Gloom Pearl is glowing on Nessie's crown. She is not bad. She is trapped, and she needs friends." },
     ],
     quest: { title: 'Free Nessie', steps: [{ icon: 'compass', text: 'Find Nessie' }, { icon: 'fire', text: 'Clear the Gloom Tentacles' }, { icon: 'hug', text: 'Crack the Pearl together' }] },
@@ -228,7 +227,7 @@ export const ACT_REELS = {
   1: (ctx) => [
     { bg: 'glencoe', time: 'night', cam: 'in', cast: [{ art: 'villager2', x: 27, y: 63, h: 21, anim: 'bob' }, { art: 'villager', x: 73, y: 62, h: 19, anim: 'bob', delay: 0.4, flip: true }, { art: 'villager3', x: 60, y: 70, h: 13, anim: 'bob', delay: 0.7 }], fx: ['fire'], glow: [50, 55], kicker: 'End of Act 1',
       text: 'That night, the villagers of Glencoe light a big campfire. "We know where the mist comes from," whispers an old shepherd.' },
-    { bg: 'deep', time: 'deep', cam: 'in', cast: [{ art: 'nessie', x: 50, y: 63, h: 39, anim: 'bob' }], fx: ['pearl'],
+    { bg: 'deep', time: 'deep', cam: 'in', cast: [{ art: 'nessie', x: 33, y: 66, h: 37, anim: 'bob' }],
       text: '"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey mist has crept out of the loch."' },
     { bg: 'highlands', time: 'gold', cam: 'up', cast: [{ art: emberArt(ctx.progress), x: 32, y: 46, h: 15, anim: 'fly' }], fx: ['sparkle'], final: 'Onward!',
       text: 'Ember puffs a brave little smoke ring. Four dragons are awake! A new road climbs north into the Highlands...' },
@@ -238,7 +237,7 @@ export const ACT_REELS = {
       text: (ctx.ids.includes('hamish') ? `That night, ${ctx.names[ctx.ids.indexOf('hamish')]}'s whole clan` : 'That night, the whole clan') + ' lights bonfires along the castle walls. Granite the stone dragon keeps watch over the bridge.' },
     { bg: 'highlands', time: 'night', cam: 'left', cast: [{ art: 'bogroot', x: 46, y: 64, h: 28, anim: 'walk-r' }], mist: 0.6,
       text: 'But far away, Ogre King Bogroot is stomping east through the dark with a big lumpy sack. Inside, something is glowing: stolen dragon eggs!' },
-    { bg: 'deep', time: 'deep', cam: 'in', cast: [{ art: 'nessie', x: 50, y: 63, h: 38, anim: 'bob' }], fx: ['pearl'],
+    { bg: 'deep', time: 'deep', cam: 'in', cast: [{ art: 'nessie', x: 33, y: 66, h: 36, anim: 'bob' }],
       text: 'Deep in Loch Ness, Nessie hums her sad song. The Gloom Pearl glows a little greyer. The Mist is getting stronger.' },
     { bg: 'highlands', time: 'gold', cam: 'up', cast: [{ art: emberArt(ctx.progress), x: 32, y: 46, h: 16, anim: 'fly' }], fx: ['sparkle'], final: 'Onward!',
       text: 'Eight dragons are awake! The Living Map glows toward the snowy Cairngorms and a ring of old standing stones. Into the Dragon Lands!' },
