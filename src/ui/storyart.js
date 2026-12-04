@@ -2,7 +2,18 @@
 // Portrait 400×760 so a phone screen is filled; wide screens crop the sides (slice).
 // backdropSVG(kind, time) → '<svg>...</svg>'. Kinds are the places of the story.
 
+import { BACKDROP_MANIFEST } from './backdrop-manifest.js';
+
 const W = 400, H = 760;
+
+// Painted backdrops from Gemini (assets/story/<id>.webp) win over the drawn SVG when they exist.
+// id = kind-time; near matches share one picture.
+const ALIASES = { 'alba-day': 'alba-gold', 'highlands-gold': 'highlands-day', 'edinburgh-dusk': 'edinburgh-night', 'deep-deep': 'deep-loch', 'deep-day': 'deep-loch', 'map-day': 'living-map', 'map-undefined': 'living-map' };
+export function paintedBackdrop(kind, time) {
+  const id = ALIASES[`${kind}-${time}`] || `${kind}-${time}`;
+  const m = BACKDROP_MANIFEST[id];
+  return m ? new URL(`../../assets/story/${id}.webp?v=${m.v}`, import.meta.url).href : null;
+}
 
 // tiny seeded random so every backdrop looks the same each time it is drawn
 function rnd(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
@@ -160,6 +171,8 @@ const KINDS = {
 
 // grey: 0..1 how much the Mist has drained the colour (done with a CSS filter on the stage)
 export function backdropSVG(kind = 'alba', time = 'day') {
+  const img = paintedBackdrop(kind, time);
+  if (img) return `<img class="rp-img" src="${img}" alt="" draggable="false">`;
   const paint = KINDS[kind] || KINDS.alba;
   const skyTime = kind === 'deep' ? 'deep' : time;
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs(skyTime)}${kind === 'map' ? '' : sky()}${paint(time)}</svg>`;

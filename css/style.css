@@ -355,6 +355,7 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 @keyframes greyIn { to { --grey: var(--grey-to); } }
 .rp-bg { position: absolute; inset: -6%; }
 .rp-bg svg { width: 100%; height: 100%; display: block; }
+.rp-bg .rp-img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 40%; }
 .rp.in .rp-bg { animation: camIn var(--dur) ease-out forwards; }
 .rp.in.cam-out .rp-bg { animation-name: camOut; }
 .rp.in.cam-left .rp-bg { animation-name: camLeft; }
