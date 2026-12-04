@@ -51,8 +51,11 @@ if (!fs.existsSync(srcPath)) fail(`No picture to edit at ${srcPath}.`);
 
 // Style anchors: finished character pictures. Rory is the house style; skip the picture being edited.
 const refIds = (args.refs ?? (mode === 'restyle' ? '' : 'rory')).split(',').map(s => s.trim()).filter(Boolean).filter(r => r !== id).slice(0, 2);
+// A ref is a character id (art-source/<id>.png) or a picture path such as anchors/ogre.png, read from
+// --ref-root (the art-review branch in the workflow) so new-style anchors never have to live on main.
+const refRoot = path.resolve(ROOT, args['ref-root'] || '.');
 const refs = refIds.map(r => {
-  const p = path.join(ROOT, 'art-source', `${r}.png`);
+  const p = /[/.]/.test(r) ? path.resolve(refRoot, r) : path.join(ROOT, 'art-source', `${r}.png`);
   if (!fs.existsSync(p)) fail(`Style anchor "${r}" has no picture at ${p}.`);
   return p;
 });

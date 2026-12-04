@@ -20,7 +20,7 @@ on:
         default: tweak
         options: [tweak, restyle]
       refs:
-        description: 'Style anchors: up to 2 character ids, comma separated (tweak defaults to rory; restyle uses none unless set)'
+        description: 'Style anchors: up to 2 character ids or art-review paths like anchors/ogre.png (tweak defaults to rory; restyle uses none unless set)'
         default: ''
       takes:
         description: 'How many versions to make (1-4)'
@@ -67,7 +67,7 @@ jobs:
           REFS=""
           if [ -n "$IN_REFS" ]; then REFS="--refs=$IN_REFS"; fi
           node tools/art/edit.mjs --id="$IN_ID" --mode="$IN_MODE" --change="$IN_CHANGE" $REFS \
-            --takes="$IN_TAKES" --model="$IN_MODEL" --out=/tmp/review $SRC | tee /tmp/made.txt
+            --takes="$IN_TAKES" --model="$IN_MODEL" --out=/tmp/review --ref-root=/tmp/review $SRC | tee /tmp/made.txt
       - name: Save the takes to the art-review branch
         working-directory: /tmp/review
         env:
