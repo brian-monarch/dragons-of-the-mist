@@ -1,0 +1,16 @@
+{
+  "id": "guard",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw the Castle guard from the first attached picture as a grown-up soldier in a new art style. He is a character in a children's adventure board game set in mythical Scotland.\n\nMOST IMPORTANT, PROPORTIONS: he is an adult soldier, not a child or a toddler. Natural adult proportions, about 6 heads tall: a normal-sized head, a longer torso, long arms and legs, broad shoulders, normal-sized eyes. Do NOT keep the big-head, short-limbed toy body of the attached picture.\n\nKeep from the attached picture only: who he is (the tall black bearskin hat, navy coat with gold buttons, white cross belt, long pike) and the pose and expression (standing, holding the pike, mid-yawn with one eye closed and a hand near his mouth). Sleepy and friendly, a little comical.\n\nArt style: match the second attached picture (the Ogre Grunt) exactly: a stylized 3D animated-feature character like How to Train Your Dragon or Trollhunters, not a toy and not realistic. Hand-sculpted forms with a painterly finish and tactile surfaces: coarse matted fur on the bearskin, real wool on the coat, scuffed leather, worn brass buttons, a dented metal pike head. Dramatic lighting on the character only: a cool key light from the upper left, deeper shadows under the brow and jaw, a strong cold rim light around the silhouette. Slightly deeper, richer colours. It must be a 3D render with sculpted volume, like a frame from an animated film, not a flat painting or drawing.\n\nKeep it right for a 6-year-old: warm and friendly, no blood, gore, wounds or horror faces.\n\nFraming: full body, standing, three-quarter view turned slightly to the viewer's right, centred with empty space all around, nothing cropped. Square 1:1 image. Background: plain solid flat pure white, with no floor, no shadow, no props, no text and no border.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/guard.png",
+  "takes": [
+    "../../../../../tmp/review/guard/20261204-194234-take1.png",
+    "../../../../../tmp/review/guard/20261204-194234-take2.png"
+  ]
+}
