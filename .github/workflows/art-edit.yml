@@ -51,6 +51,7 @@ jobs:
                  printf '{ "git": { "deploymentEnabled": false } }\n' > /tmp/review/vercel.json; \
                  printf '# Art review\n\nTakes from the "Edit art" workflow. Nothing here is in the game until it is imported on main.\n' > /tmp/review/README.md; }
       - name: Ask Gemini for the edit
+        shell: bash
         env:
           GEMINI_API_KEY: ${{ secrets.DRAGONS_IMAGE_GEMINI_API_KEY }}
           IN_ID: ${{ inputs.id }}
