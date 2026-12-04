@@ -3,6 +3,9 @@ let ctx = null, master = null, enabled = true, drone = null;
 
 export function setSound(on) { enabled = on; if (master) master.gain.value = on ? 0.55 : 0; if (!on) stopDrone(); }
 export function unlockAudio() {
+  // iPhones mute Web Audio when the ring/silent switch is on silent (the narrator, music and sounds all go
+  // through it). Saying this is "playback", like a video, makes it play anyway (Safari 17+).
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch {}
   if (!ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;

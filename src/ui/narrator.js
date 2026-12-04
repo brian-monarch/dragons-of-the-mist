@@ -103,7 +103,15 @@ export function speak(text, { rate = 0.98, pitch = 1.05, interrupt = true, onWor
   if (!enabled || !t) return new Promise(r => setTimeout(r, Math.max(minMs, Math.min(est, 3500))));
   if (interrupt) stop();
   const my = token, t0 = Date.now();
+  // the first tap only asks the audio to wake up; give it a moment so the first line is Adam too
+  const c = audioCtx();
+  if (clips && c && c.state !== 'running') return Promise.race([c.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))])
+    .then(() => my === token ? speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) : undefined);
+  return speakNow(t, { rate, pitch, onWord, minMs, my, t0 });
+}
 
+function speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) {
+  const est = 600 + t.length * 55;
   // recorded clips: the whole line, or sentence by sentence (null = not recorded)
   let parts = null;
   if (clips && ctxReady()) {
