@@ -25,6 +25,9 @@ const change = (args.change || '').trim();
 const takes = Math.min(4, Math.max(1, parseInt(args.takes || '2', 10) || 2));
 const model = (args.model || 'gemini-3.1-flash-image').trim();
 const outDir = path.resolve(ROOT, args.out || 'art-review');
+// tweak (default): change one thing, keep the house style. restyle: the change text is the whole brief
+// (new art direction), so the house-style text is left out and no style anchor is sent unless asked for.
+const mode = (args.mode || 'tweak').trim();
 const key = process.env.GEMINI_API_KEY;
 
 function fail(msg) { console.error(msg); process.exit(1); }
@@ -47,7 +50,7 @@ const srcPath = args.source ? path.resolve(args.source)
 if (!fs.existsSync(srcPath)) fail(`No picture to edit at ${srcPath}.`);
 
 // Style anchors: finished character pictures. Rory is the house style; skip the picture being edited.
-const refIds = (args.refs ?? 'rory').split(',').map(s => s.trim()).filter(Boolean).filter(r => r !== id).slice(0, 2);
+const refIds = (args.refs ?? (mode === 'restyle' ? '' : 'rory')).split(',').map(s => s.trim()).filter(Boolean).filter(r => r !== id).slice(0, 2);
 const refs = refIds.map(r => {
   const p = path.join(ROOT, 'art-source', `${r}.png`);
   if (!fs.existsSync(p)) fail(`Style anchor "${r}" has no picture at ${p}.`);
@@ -61,7 +64,12 @@ const keep = kind === 'character'
   ? 'Keep everything else exactly the same: the same character, face, proportions, pose, colours, outfit, lighting, camera angle, framing and plain flat background.'
   : 'Keep everything else exactly the same: the same place, layout, colours, lighting, time of day, 9:16 framing, open middle ground and darker bottom quarter. Do not add any characters, creatures or text.';
 
-const prompt = [
+const prompt = mode === 'restyle' ? [
+  'Edit the FIRST attached picture. Return the edited picture only.',
+  change,
+  refs.length ? 'The other attached pictures are the target art style: match their 3D style, lighting and finish exactly, but do not copy their characters into this picture.' : '',
+  `For reference, this is who is in the picture: ${ch ? ch.desc : bd.desc}`,
+].filter(Boolean).join('\n\n') : [
   'Edit the FIRST attached picture. Return the edited picture only.',
   `Change only this: ${change}`,
   keep,
@@ -70,7 +78,7 @@ const prompt = [
 ].filter(Boolean).join('\n\n');
 
 if (args['dry-run'] !== undefined) {
-  console.log(JSON.stringify({ id, kind, model, aspect, source: srcPath, refs, takes, prompt }, null, 2));
+  console.log(JSON.stringify({ id, kind, mode, model, aspect, source: srcPath, refs, takes, prompt }, null, 2));
   process.exit(0);
 }
 
@@ -115,6 +123,6 @@ const results = await Promise.allSettled(Array.from({ length: takes }, (_, i) =>
 const made = results.filter(r => r.status === 'fulfilled').map(r => r.value);
 results.filter(r => r.status === 'rejected').forEach(r => console.error(r.reason.message));
 fs.writeFileSync(path.join(outDir, id, `${stamp}-request.json`),
-  JSON.stringify({ id, kind, change, model, refs: refIds, source: path.relative(ROOT, srcPath), takes: made }, null, 2));
+  JSON.stringify({ id, kind, mode, change, model, refs: refIds, source: path.relative(ROOT, srcPath), takes: made }, null, 2));
 made.forEach(f => console.log(f));
 if (!made.length) process.exit(1);

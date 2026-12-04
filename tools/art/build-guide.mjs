@@ -30,11 +30,11 @@ Brian's reference pictures are for style only. Several are paid or watermarked s
 
 ## Editing a picture (no Gemini chat needed)
 
-Long Gemini chats run out of room once a few pictures pile up. To change a finished picture, use the **Edit art** workflow instead (Actions → Edit art → Run workflow, or ask Claude to run it). Each run is one fresh call to Gemini's image model with the picture, the change you typed, its original brief from this guide and Rory as the style anchor, so it never hits a limit and always keeps the house style. It works for story backdrops too.
+Long Gemini chats run out of room once a few pictures pile up. To change a finished picture, use the **Edit art** workflow instead (Actions → Edit art → Run workflow, or ask Claude to run it). Each run is one fresh call to Gemini's image model with the picture, the change you typed, its original brief from this guide and Rory as the style anchor, so it never hits a limit and always keeps the house style. It works for story backdrops too. Set **mode** to *restyle* when the change text is a whole new art direction rather than one fix.
 
 - Takes land on the \`art-review\` branch, never in the game. Pick one and Claude imports it.
 - Keep each change to one thing ("make his beard bushier"). To build on a take, run again with **source** set to that take's path.
-- Needs the repo secret \`GEMINI_API_KEY\` (a free key from Google AI Studio).
+- Needs the repo secret \`DRAGONS_IMAGE_GEMINI_API_KEY\` (a free key from Google AI Studio).
 
 ## Shared style text (already inside every prompt)
 

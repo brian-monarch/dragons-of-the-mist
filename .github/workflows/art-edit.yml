@@ -1,7 +1,7 @@
 # Edits one painted picture with Gemini's image model and saves the takes for review.
 # Each run is a single fresh Gemini call (no chat history), so it never hits a conversation limit.
 # Run it from GitHub (Actions → "Edit art" → Run workflow) or ask Claude to run it.
-# Needs the repo secret GEMINI_API_KEY (Settings → Secrets and variables → Actions).
+# Needs the repo secret DRAGONS_IMAGE_GEMINI_API_KEY (Settings → Secrets and variables → Actions).
 # Takes land on the `art-review` branch, never on main, so nothing goes live until a take is imported.
 name: Edit art
 run-name: "Edit art: ${{ inputs.id }} — ${{ inputs.change }}"
@@ -14,9 +14,14 @@ on:
       change:
         description: 'What to change, in plain words'
         required: true
+      mode:
+        description: 'tweak = change one thing in the house style; restyle = the change text is the whole new brief'
+        type: choice
+        default: tweak
+        options: [tweak, restyle]
       refs:
-        description: 'Style anchors: up to 2 character ids, comma separated'
-        default: 'rory'
+        description: 'Style anchors: up to 2 character ids, comma separated (tweak defaults to rory; restyle uses none unless set)'
+        default: ''
       takes:
         description: 'How many versions to make (1-4)'
         default: '2'
@@ -47,17 +52,20 @@ jobs:
                  printf '# Art review\n\nTakes from the "Edit art" workflow. Nothing here is in the game until it is imported on main.\n' > /tmp/review/README.md; }
       - name: Ask Gemini for the edit
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.DRAGONS_IMAGE_GEMINI_API_KEY }}
           IN_ID: ${{ inputs.id }}
           IN_CHANGE: ${{ inputs.change }}
           IN_REFS: ${{ inputs.refs }}
+          IN_MODE: ${{ inputs.mode }}
           IN_TAKES: ${{ inputs.takes }}
           IN_MODEL: ${{ inputs.model }}
           IN_SOURCE: ${{ inputs.source }}
         run: |
           SRC=""
           if [ -n "$IN_SOURCE" ]; then SRC="--source=/tmp/review/$IN_SOURCE"; fi
-          node tools/art/edit.mjs --id="$IN_ID" --change="$IN_CHANGE" --refs="$IN_REFS" \
+          REFS=""
+          if [ -n "$IN_REFS" ]; then REFS="--refs=$IN_REFS"; fi
+          node tools/art/edit.mjs --id="$IN_ID" --mode="$IN_MODE" --change="$IN_CHANGE" $REFS \
             --takes="$IN_TAKES" --model="$IN_MODEL" --out=/tmp/review $SRC | tee /tmp/made.txt
       - name: Save the takes to the art-review branch
         working-directory: /tmp/review
