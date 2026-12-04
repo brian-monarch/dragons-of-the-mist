@@ -69,7 +69,7 @@ export const CHARACTERS = [
     desc: 'Bramble, a gentle mossy river dragon. Soft green (#5d8f57) body with patches of moss, smooth river pebbles along its back, little lily-pad-shaped wings, webbed feet, a sleepy sweet smile.' },
   { id: 'thistle', batch: 3, name: 'Thistle, the heather dragon', size: 1.2, maxW: 1.4, bg: 'white',
     desc: 'Thistle, a small purple (#8a6bb8) dragon with soft spikes that look like Scottish thistle flowers along its head and back, leaf-green wings shaped like thistle leaves, a cheeky grin.' },
-  { id: 'corrie', batch: 3, name: 'Corrie, the cloud dragon', size: 1.2, maxW: 1.4, bg: 'dark',
+  { id: 'corrie', batch: 3, name: 'Corrie, the cloud dragon', size: 1.2, maxW: 1.4, bg: 'dark', wisps: true,
     desc: 'Corrie, a fluffy cloud dragon. A puffy white body made of soft clouds, pale sky-blue horns and claws, wispy cloud wings, a tiny rainbow arching over its tail, dreamy happy eyes.' },
   { id: 'frost', batch: 3, name: 'Frost, the ice dragon', size: 1.2, maxW: 1.4, bg: 'dark',
     desc: 'Frost, an ice dragon. Glossy pale icy-blue body with sparkly frost crystals, small icicle spikes down its back, translucent ice-crystal wings, a frosty breath puff, bright friendly blue eyes.' },

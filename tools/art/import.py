@@ -136,6 +136,15 @@ def write_manifest(chars):
     return entries
 
 
+def clear_dark_wisps(img):
+    """Pale see-through mist on a dark background keeps some of the background colour in it.
+    Fade out the dark parts so the wisps don't show as grey-black smudges on the light board."""
+    a = np.asarray(img).astype(np.float32)
+    lum = a[..., :3] @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+    a[..., 3] *= np.clip((lum - 40) / 50, 0, 1)
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
+
+
 def main(args):
     os.makedirs(OUT, exist_ok=True)
     chars = characters()
@@ -146,6 +155,8 @@ def main(args):
         if cid not in chars:
             raise SystemExit(f'unknown character id {cid!r}; see tools/art/characters.mjs')
         img = cut_out(path)
+        if chars[cid].get('wisps'):
+            img = clear_dark_wisps(img)
         board = img.copy()
         board.thumbnail((BOARD_MAX, BOARD_MAX), Image.LANCZOS)
         save_webp(board, os.path.join(OUT, cid + '.webp'))

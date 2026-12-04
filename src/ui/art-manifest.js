@@ -4,8 +4,8 @@ export const ART_MANIFEST = {
   "ailsa": {"w": 666, "h": 768, "size": 2, "v": "e9cf20b1", "maxW": 1.8, "face": true},
   "bogroot": {"w": 566, "h": 768, "size": 1.9, "v": "2bd71ecd", "maxW": 1.6, "face": true},
   "bogwalker": {"w": 662, "h": 768, "size": 1.15, "v": "e61597ca", "face": true},
-  "bramble": {"w": 583, "h": 768, "size": 1.2, "v": "6893ddee", "maxW": 1.4, "face": true},
-  "corrie": {"w": 702, "h": 768, "size": 1.2, "v": "ada560fd", "maxW": 1.4, "face": true},
+  "bramble": {"w": 768, "h": 725, "size": 1.2, "v": "8d6d3ee2", "maxW": 1.4, "face": true},
+  "corrie": {"w": 768, "h": 677, "size": 1.2, "v": "2d569813", "maxW": 1.4, "face": true},
   "egg": {"w": 768, "h": 748, "size": 0.75, "v": "4fb0f1c2", "face": true},
   "ember": {"w": 685, "h": 768, "size": 0.6, "v": "a1caf26d", "face": true},
   "ember_big": {"w": 768, "h": 735, "size": 1.6, "v": "2386febc", "maxW": 1.7, "face": true},
@@ -33,6 +33,6 @@ export const ART_MANIFEST = {
   "sorcha": {"w": 555, "h": 768, "size": 1.45, "v": "d4f53158", "face": true},
   "stonewing": {"w": 747, "h": 768, "size": 1.5, "v": "78f44116", "maxW": 1.6, "face": true},
   "tentacle": {"w": 477, "h": 768, "size": 1.4, "v": "2e338b83", "face": true},
-  "thistle": {"w": 626, "h": 768, "size": 1.2, "v": "7dc07ae6", "maxW": 1.4, "face": true},
+  "thistle": {"w": 731, "h": 768, "size": 1.2, "v": "23e307f2", "maxW": 1.4, "face": true},
   "villager": {"w": 548, "h": 768, "size": 1, "v": "a1803d0e", "face": true},
 };
