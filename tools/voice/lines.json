@@ -18,6 +18,36 @@
   "from": "act 1 reel"
  },
  {
+  "key": "1ymawukeito",
+  "text": "But far away, Ogre King Bogroot is stomping east through the dark with a big lumpy sack. Inside, something is glowing: stolen dragon eggs!",
+  "kind": "story",
+  "from": "act 2 reel"
+ },
+ {
+  "key": "1pimodext5q",
+  "text": "Deep in Loch Ness, Nessie hums her sad song. The Gloom Pearl glows a little greyer. The Mist is getting stronger.",
+  "kind": "story",
+  "from": "act 2 reel"
+ },
+ {
+  "key": "16zq8hjfe9u",
+  "text": "Eight dragons are awake! The Living Map glows toward the snowy Cairngorms and a ring of old standing stones. Into the Dragon Lands!",
+  "kind": "story",
+  "from": "act 2 reel"
+ },
+ {
+  "key": "1ctg3cmw3cd",
+  "text": "That night, Hamish's whole clan lights bonfires along the castle walls. Granite the stone dragon keeps watch over the bridge.",
+  "kind": "story",
+  "from": "act 2 reel"
+ },
+ {
+  "key": "mmgkw1pjtt",
+  "text": "That night, the whole clan lights bonfires along the castle walls. Granite the stone dragon keeps watch over the bridge.",
+  "kind": "story",
+  "from": "act 2 reel"
+ },
+ {
   "key": "239y5nvtdmr",
   "text": "\"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey Mist has crept out of the loch.\"",
   "kind": "story",
@@ -834,8 +864,14 @@
   "from": "outcome"
  },
  {
-  "key": "xkcf24t6xm",
-  "text": "An extra Dragon Spark card in your luck deck.",
+  "key": "co574uwmm5",
+  "text": "Ailsa, the great Dragon Mother, opens her golden eyes and curls around her babies.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "3txxphclov",
+  "text": "All five stones blaze with dragon fire, and Stonewing, the oldest dragon of all, lifts off from the ring.",
   "kind": "story",
   "from": "outcome"
  },
@@ -848,6 +884,12 @@
  {
   "key": "126tt874ci4",
   "text": "Another dragon is awake!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "29z7z3k4hbl",
+  "text": "At Clava Cairns, a Dragon Spark lets you roll a miss again.",
   "kind": "story",
   "from": "outcome"
  },
@@ -872,6 +914,12 @@
  {
   "key": "1lqk4vnoaoc",
   "text": "Ember is safe, the Living Map is found, and colour is coming back to Edinburgh.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "20p3b2v6pcd",
+  "text": "Ember snuggles in too: Ember is home, and grows into a big, strong dragon!",
   "kind": "story",
   "from": "outcome"
  },
@@ -912,6 +960,12 @@
   "from": "outcome"
  },
  {
+  "key": "zz0kuxw538",
+  "text": "In the Cairngorms, Morag's rune never needs to rest.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "2fr930prqhi",
   "text": "Isla and Hamish did it together!",
   "kind": "story",
@@ -938,12 +992,6 @@
  {
   "key": "188disdhqfq",
   "text": "Misty Victory!",
-  "kind": "story",
-  "from": "outcome"
- },
- {
-  "key": "13bebkder1k",
-  "text": "Morag's rune is always charged.",
   "kind": "story",
   "from": "outcome"
  },
@@ -998,6 +1046,18 @@
  {
   "key": "2a8sghb41if",
   "text": "Sorcha is free!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "fj6wkh7u1b",
+  "text": "The Clan Banner flies high over the castle, and Granite the stone dragon stretches awake above the gate with a rumbly yawn!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1d3pkak1fh7",
+  "text": "The Living Map shows the way to Loch Ness!",
   "kind": "story",
   "from": "outcome"
  },
@@ -1178,6 +1238,12 @@
  {
   "key": "2dr1byxvboy",
   "text": "Tap Done!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "ryi62277ui",
+  "text": "Tap Drop gate!",
   "kind": "hint",
   "from": "owl"
  },
@@ -1902,6 +1968,30 @@
   "from": "s1 reel"
  },
  {
+  "key": "2clmkc7mzx0",
+  "text": "7 dragons are awake: Bramble, Thistle, Corrie, Frost, Puffer, Selkie and Granite! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "1c0vgp8pbpk",
+  "text": "8 dragons are awake: Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "cq594lrqw8",
+  "text": "8 dragons are awake: Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "1d9xp7gsvhk",
+  "text": "9 dragons are awake: Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
   "key": "1vjdk0f1e9v",
   "text": "Edinburgh Castle sits on a giant rock. Tonight its dragons are snoring on the walls, and Mistwalkers are climbing up the Castle Rock!",
   "kind": "story",
@@ -2022,6 +2112,258 @@
   "from": "s1 say"
  },
  {
+  "key": "17iea5c7ea0",
+  "text": "Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark.",
+  "kind": "story",
+  "from": "s10 arrive"
+ },
+ {
+  "key": "8ilgbjqjh",
+  "text": "Some Mistwalkers are running away. Chase them, or guard the stones?",
+  "kind": "prompt",
+  "from": "s10 choice"
+ },
+ {
+  "key": "xoquabrwv0",
+  "text": "Guard the newest flame",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "hlj5beh2qo",
+  "text": "Next: the glowing stone at B3",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "k9hw1v3w3b",
+  "text": "Next: the glowing stone at B6",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "107k9gp893g",
+  "text": "Next: the glowing stone at B6.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "k44wbkiwqo",
+  "text": "Next: the glowing stone at D8",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "13vvnjc4i7r",
+  "text": "Next: the glowing stone at D8.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "1gpibr8lecj",
+  "text": "Next: the glowing stone at F3.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "1tqhd18ygr5",
+  "text": "Next: the glowing stone at F6",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "26o5v2p5iic",
+  "text": "Next: the glowing stone at F6.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "jdslrbue25",
+  "text": "Your goal: Stones lit 0 of 5.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "eajksccw0n",
+  "text": "Your goal: Stones lit 1 of 5.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "22h17dkpnv3",
+  "text": "Your goal: Stones lit 2 of 5.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "2xi06xgn85",
+  "text": "Your goal: Stones lit 3 of 5.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "s42hfioj0b",
+  "text": "Your goal: Stones lit 4 of 5.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "1570tqmp4g9",
+  "text": "And the last one is at F3. Tap F3!",
+  "kind": "prompt",
+  "from": "s10 quest"
+ },
+ {
+  "key": "1hv3pvni0xk",
+  "text": "Grid squares! The stones must be lit in order, all the way round the ring. The first stone is at B3. Tap B3!",
+  "kind": "prompt",
+  "from": "s10 quest"
+ },
+ {
+  "key": "2x1wf3odvj",
+  "text": "The fourth is at F6. Tap F6!",
+  "kind": "prompt",
+  "from": "s10 quest"
+ },
+ {
+  "key": "17o7ev2vsou",
+  "text": "The second stone is at B6. Tap B6!",
+  "kind": "prompt",
+  "from": "s10 quest"
+ },
+ {
+  "key": "bz29plm30o",
+  "text": "The third is at the top: D8. Tap D8!",
+  "kind": "prompt",
+  "from": "s10 quest"
+ },
+ {
+  "key": "ei1qaf5mlh",
+  "text": "9 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s10 reel"
+ },
+ {
+  "key": "u6r31qtdfa",
+  "text": "And Captain Rattlebones is here for his last stand, kazoo and all.",
+  "kind": "story",
+  "from": "s10 reel"
+ },
+ {
+  "key": "12rcz3fdoro",
+  "text": "Isla gasps. The Living Map is pointing at the centre stone, the same way Grandpa Fergus always drew his maps. Could he be here?",
+  "kind": "story",
+  "from": "s10 reel"
+ },
+ {
+  "key": "2ajus7j26n4",
+  "text": "The Living Map is pointing at the centre stone. Somebody old and wise is fast asleep in there.",
+  "kind": "story",
+  "from": "s10 reel"
+ },
+ {
+  "key": "1he2e0vixss",
+  "text": "Your quest: light all five standing stones, in order round the ring, and guard the newest flame from the Mistwalkers!",
+  "kind": "story",
+  "from": "s10 reel"
+ },
+ {
+  "key": "298n9vtqlqn",
+  "text": "\"Thank you, heroes! Listen: the Gloom Pearl falls only when two heroes strike it together.\"",
+  "kind": "foe",
+  "from": "s10 say"
+ },
+ {
+  "key": "1wa135wqff1",
+  "text": "After them! Running after the Mistwalkers puts a spring in your step: both heroes walk 1 extra square. And look, you freed some villagers they had muddled!",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "5woag1i45g",
+  "text": "All five stones blaze! The ring of fire lights up the whole sky!",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "76hktuh47n",
+  "text": "Captain Rattlebones drops his kazoo. \"Fine, fine! I'm retiring to the seaside!\" He rattles off into the night.",
+  "kind": "foe",
+  "from": "s10 say"
+ },
+ {
+  "key": "12wvau0s4ie",
+  "text": "Mmmisty... a Mistwalker creeps out of the trees!",
+  "kind": "foe",
+  "from": "s10 say"
+ },
+ {
+  "key": "1ynbcb0sspa",
+  "text": "Rattle rattle, TOOOT! Captain Rattlebones marches in for his last stand. \"Blow out those candles, lads!\"",
+  "kind": "foe",
+  "from": "s10 say"
+ },
+ {
+  "key": "2c5cmk4de4x",
+  "text": "The first stone glows a little, waiting for fire. Stand next to it and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "vdvcrxdeup",
+  "text": "The lit stones shine the Living Map up into the sky! The centre stone cracks open, and out steps Old Fergus the mapmaker!",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "5acytr0qxp",
+  "text": "The lit stones shine the Living Map up into the sky! The centre stone cracks open, and out steps Old Fergus, Isla's grandpa!",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "2cmyj96qox5",
+  "text": "Whoooo! A kazoo blast blows out the newest flame! Light it again, and stand guard next to it.",
+  "kind": "foe",
+  "from": "s10 say"
+ },
+ {
+  "key": "z1tzj327ka",
+  "text": "Whoooo! A Mistwalker blows out the newest flame! Light it again, and stand guard next to it.",
+  "kind": "foe",
+  "from": "s10 say"
+ },
+ {
+  "key": "1cebshd8k6p",
+  "text": "WHOOSH! The stone glows with dragon fire! 1 more to go. The next one is glowing.",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "qgsca6w873",
+  "text": "WHOOSH! The stone glows with dragon fire! 2 more to go. The next one is glowing.",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "1zyub1ifqom",
+  "text": "WHOOSH! The stone glows with dragon fire! 3 more to go. The next one is glowing.",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "203c2immvbm",
+  "text": "WHOOSH! The stone glows with dragon fire! 4 more to go. The next one is glowing.",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "1ib8z9zwvi",
+  "text": "You cup your hands around the flames. The lit stones burn bright and strong now: no Mistwalker can blow them out!",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
   "key": "1jtbtnju1eu",
   "text": "Nobody crosses Stirling Bridge without paying Grumbleguts the Troll. Today he wants something shiny, and he is very stubborn.",
   "kind": "story",
@@ -2138,6 +2480,30 @@
  {
   "key": "14fewtqz9bl",
   "text": "6 dragons are awake: Ember, Thistle, Corrie, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "1hyjo77riqf",
+  "text": "7 dragons are awake: Ember, Thistle, Corrie, Frost, Puffer, Selkie and Granite! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "eiatvwn1tv",
+  "text": "8 dragons are awake: Ember, Thistle, Corrie, Frost, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "lhf0d2wlzj",
+  "text": "8 dragons are awake: Ember, Thistle, Corrie, Frost, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s2 reel"
+ },
+ {
+  "key": "qblcjkic0l",
+  "text": "9 dragons are awake: Ember, Thistle, Corrie, Frost, Puffer, Selkie, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s2 reel"
  },
@@ -2366,6 +2732,30 @@
  {
   "key": "2gtk867eg1",
   "text": "6 dragons are awake: Ember, Bramble, Corrie, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "1fw35ynhkmc",
+  "text": "7 dragons are awake: Ember, Bramble, Corrie, Frost, Puffer, Selkie and Granite! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "5uhkaq9855",
+  "text": "8 dragons are awake: Ember, Bramble, Corrie, Frost, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "19jmbp9io5b",
+  "text": "8 dragons are awake: Ember, Bramble, Corrie, Frost, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "144kd7ubo0h",
+  "text": "9 dragons are awake: Ember, Bramble, Corrie, Frost, Puffer, Selkie, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s3 reel"
  },
@@ -2600,6 +2990,30 @@
  {
   "key": "cifq3p0cw8",
   "text": "6 dragons are awake: Ember, Bramble, Thistle, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "1vppln9ee6l",
+  "text": "7 dragons are awake: Ember, Bramble, Thistle, Frost, Puffer, Selkie and Granite! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "1n4r7hixkz5",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Frost, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "2czgop1igh5",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Frost, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s4 reel"
+ },
+ {
+  "key": "6kw2zrckz0",
+  "text": "9 dragons are awake: Ember, Bramble, Thistle, Frost, Puffer, Selkie, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s4 reel"
  },
@@ -3042,6 +3456,30 @@
   "from": "s5 reel"
  },
  {
+  "key": "2fp1lzre1oc",
+  "text": "7 dragons are awake: Ember, Bramble, Thistle, Corrie, Puffer, Selkie and Granite! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "1kujod30qcc",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "1evo2hkeyor",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "izzwmjmuua",
+  "text": "9 dragons are awake: Ember, Bramble, Thistle, Corrie, Puffer, Selkie, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
   "key": "edc6m5ren9",
   "text": "After Glencoe, Ogre King Bogroot stomped away north, grumbling. Now the Living Map glows on the tallest mountain in all of Britain: Ben Nevis!",
   "kind": "story",
@@ -3254,6 +3692,30 @@
  {
   "key": "1ahzn8q6m27",
   "text": "6 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost and Selkie! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "nds87gkjyw",
+  "text": "7 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Selkie and Granite! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "994c642yqd",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "15aftjv52eb",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "119jw7l8j3",
+  "text": "9 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Selkie, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s6 reel"
  },
@@ -3546,6 +4008,30 @@
   "from": "s7 reel"
  },
  {
+  "key": "10fgbluky4m",
+  "text": "7 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer and Granite! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
+  "key": "4aohhjjazk",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Granite and Ailsa! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
+  "key": "2alycaawu2n",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Granite and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
+  "key": "1p3jc1fzc7w",
+  "text": "9 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
   "key": "200ruzqt675",
   "text": "Ember puts on aviator goggles and flies the little red biplane over the sea to the Isle of Skye, where the Fairy Pools sparkle bright blue.",
   "kind": "story",
@@ -3786,20 +4272,590 @@
   "from": "s7 say"
  },
  {
+  "key": "3hpqheku08",
+  "text": "The castle sits on a tiny island at the end of a stone bridge. Ogre King Bogroot's army is marching across it!",
+  "kind": "story",
+  "from": "s8 arrive"
+ },
+ {
+  "key": "28k3l7vkb8x",
+  "text": "Where should the clan help most?",
+  "kind": "prompt",
+  "from": "s8 choice"
+ },
+ {
+  "key": "3ag8cmm42m",
+  "text": "A foe is at the banner!",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "1ansgmybivg",
+  "text": "Pull the lever at E5 to drop the gate",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "1bdyj8b091s",
+  "text": "The gate is going back up",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "10k7zv7jlew",
+  "text": "Your goal: Banner flying 0 of 6",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "e7p3ic449k",
+  "text": "Your goal: Banner flying 0 of 6.",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "261irbzjb5e",
+  "text": "Your goal: Banner flying 1 of 6",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "j55o93mgex",
+  "text": "Your goal: Banner flying 1 of 6.",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "25up6ihdc00",
+  "text": "Your goal: Banner flying 2 of 6",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "mn2dv34akd",
+  "text": "Your goal: Banner flying 2 of 6.",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "290bdgoy1e6",
+  "text": "Your goal: Banner flying 3 of 6",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "gr0iyxq52y",
+  "text": "Your goal: Banner flying 3 of 6.",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "5tmwlpn20t",
+  "text": "Your goal: Banner flying 4 of 6",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "64xobdb8ti",
+  "text": "Your goal: Banner flying 4 of 6.",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "i3tn23ixpr",
+  "text": "Your goal: Banner flying 5 of 6",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "10stica9stu",
+  "text": "Your goal: Banner flying 5 of 6.",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "1zwcnorljwh",
+  "text": "And the gate itself is at D4. Tap D4!",
+  "kind": "prompt",
+  "from": "s8 quest"
+ },
+ {
+  "key": "2d1gbm8rh12",
+  "text": "Grid squares! The Clan Banner flies at D7. Find D along the bottom, then go up to 7. Tap D7!",
+  "kind": "prompt",
+  "from": "s8 quest"
+ },
+ {
+  "key": "44wu518qnu",
+  "text": "The lever that drops the big gate is at E5. Tap E5!",
+  "kind": "prompt",
+  "from": "s8 quest"
+ },
+ {
+  "key": "2bo6bti74e0",
+  "text": "7 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
+  "key": "1zn9om4rikw",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Selkie and Ailsa! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
+  "key": "22annesxdhf",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Selkie and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
+  "key": "xktcnifsjv",
+  "text": "9 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Ailsa and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
+  "key": "1xg4ciox51o",
+  "text": "Above the gate, a stone dragon called Granite is carved into the wall, fast asleep.",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
+  "key": "212csjmwj2q",
+  "text": "Selkie gives you a ride across the sea loch, all the way to Eilean Donan, the castle on a tiny island at the end of a long stone bridge.",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
+  "key": "rvfbhsfob9",
+  "text": "The clan who lives here needs help: Ogre King Bogroot's army is marching across the bridge to take the castle!",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
+  "key": "28otfbtxif0",
+  "text": "This is Hamish's family castle, and Ogre King Bogroot's army is marching across the bridge to take it!",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
+  "key": "24clhniezf7",
+  "text": "Your quest: protect the Clan Banner until it has flown for six rounds. Stand guard next to it, and pull the lever to drop the big gate on the army!",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
+  "key": "1q47ld57u5m",
+  "text": "\"I want that castle, and I want those dragon eggs!\" Ogre King Bogroot stomps onto the bridge!",
+  "kind": "foe",
+  "from": "s8 say"
+ },
+ {
+  "key": "4dpi7yzsy9",
+  "text": "\"Ow! My army! My lovely army!\" The clan bonks Bogroot on the nose. He is getting bruised and grumpy.",
+  "kind": "foe",
+  "from": "s8 say"
+ },
+ {
+  "key": "zzo0rl4p5z",
+  "text": "A Mistwalker is tugging at the banner! It can't fly this round. Stand guard next to it, or bonk the foe away!",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "1polex2fgy3",
+  "text": "An ogre is tugging at the banner! It can't fly this round. Stand guard next to it, or bonk the foe away!",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "2b06h30u2bf",
+  "text": "Bogroot tumbles into the loch with a SPLOSH! \"This isn't over! I still have my sack of eggs!\" He swims away east.",
+  "kind": "foe",
+  "from": "s8 say"
+ },
+ {
+  "key": "17rhs33hka7",
+  "text": "CLANG! Down comes the gate! Foes on the bridge are stuck outside for 2 rounds.",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "1jklzodjf7y",
+  "text": "CLANG! The gate slams down again!",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "m28q8edoqx",
+  "text": "Creak... the gate rises up again. Pull the lever when it is ready!",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "1z0c5o8zmcq",
+  "text": "Defend the castle! Keep foes away from the Clan Banner. Every round it flies free, it counts. Pull the lever to drop the gate and keep the bridge army outside!",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "59tcli7vwg",
+  "text": "Hold the bridge! The clan charges out and everyone on the bridge goes SPLASH into the loch. No more ogres will cross from the shore today!",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "1cscjkrfspn",
+  "text": "Splash! Bog Mistwalkers are wading in through the water gate at the back of the castle. Two fronts!",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "1fdk779ww3l",
+  "text": "Stomp, stomp! More of Bogroot's army marches onto the bridge!",
+  "kind": "foe",
+  "from": "s8 say"
+ },
+ {
+  "key": "5dg2gxautc",
+  "text": "The Clan Banner flies! 1 more round to go.",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "2aov9gonxci",
+  "text": "The Clan Banner flies! 2 more rounds to go.",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "233ktsjx4cn",
+  "text": "The Clan Banner flies! 3 more rounds to go.",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "cz6j3pciiz",
+  "text": "The Clan Banner flies! 4 more rounds to go.",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "t7ziq03ij9",
+  "text": "The Clan Banner flies! 5 more rounds to go.",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "azffrqn5rp",
+  "text": "Up to the tower! The clan raises a second banner up high: 1 rounds of flying, just like that!",
+  "kind": "story",
+  "from": "s8 say"
+ },
+ {
+  "key": "17o8ga69orp",
+  "text": "High in the snowy Cairngorms sleeps Ailsa, the great Dragon Mother. Her nest is empty. The ogres stole her eggs.",
+  "kind": "story",
+  "from": "s9 arrive"
+ },
+ {
+  "key": "23yr2qpfez6",
+  "text": "Bogroot is here! Chase him, or save every egg?",
+  "kind": "prompt",
+  "from": "s9 choice"
+ },
+ {
+  "key": "1r1s6h3tpwa",
+  "text": "Bonk Bogroot: 2 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "t47w26hmz8",
+  "text": "Bonk Bogroot: 3 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "2fykmeaaaat",
+  "text": "Bonk Bogroot: 4 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "d0o02sh5zv",
+  "text": "Bonk Bogroot: 5 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "eegrsb0ds1",
+  "text": "Bonk Bogroot: 6 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "r1vaqcpiio",
+  "text": "Carrying an egg: 1 square slower",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "24ndbk3chkr",
+  "text": "Your goal: Babies home 1 of 2.",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "xfzub1pdwe",
+  "text": "Your goal: Babies home 1 of 3",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "hectuxaflv",
+  "text": "Your goal: Babies home 2 of 3",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "2gf7n4vc505",
+  "text": "Your goal: Bonk Bogroot: 1 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "21z86fegst8",
+  "text": "Your goal: Bonk Bogroot: 2 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1xy0gm206el",
+  "text": "Your goal: Bonk Bogroot: 3 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "18yrv2a2y0d",
+  "text": "Your goal: Bonk Bogroot: 4 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "zqrpuozz52",
+  "text": "Your goal: Bonk Bogroot: 5 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "ywcdwvhppa",
+  "text": "Your goal: Bonk Bogroot: 6 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "kias2xm4uz",
+  "text": "Your goal: Eggs home 0 of 3",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "ewbdqqwhwn",
+  "text": "Your goal: Eggs home 0 of 3.",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "263ypg6a2p1",
+  "text": "Your goal: Eggs home 1 of 3",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "22bvek13x3t",
+  "text": "Your goal: Eggs home 1 of 3.",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1hb848xwtoq",
+  "text": "Your goal: Eggs home 2 of 3",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "14m6yphf3g9",
+  "text": "Your goal: Eggs home 2 of 3.",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1h72xz3enmj",
+  "text": "And the last camp is at A6. Tap A6!",
+  "kind": "prompt",
+  "from": "s9 quest"
+ },
+ {
+  "key": "1fawrxzatkm",
+  "text": "Grid squares! Bogroot's ogres hid Ailsa's eggs in three snowy camps. The first camp is at B2. Tap B2!",
+  "kind": "prompt",
+  "from": "s9 quest"
+ },
+ {
+  "key": "y82f9tb49m",
+  "text": "The next camp is at F4. Tap F4!",
+  "kind": "prompt",
+  "from": "s9 quest"
+ },
+ {
+  "key": "1d4ii3putv7",
+  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Selkie and Granite! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s9 reel"
+ },
+ {
+  "key": "gq1fkohzlu",
+  "text": "9 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s9 reel"
+ },
+ {
+  "key": "5qwrmep8lk",
+  "text": "Bogroot ran away east with a big sack. Inside were dragon eggs, stolen from the highest mountains of all: the Cairngorms.",
+  "kind": "story",
+  "from": "s9 reel"
+ },
+ {
+  "key": "d5i5rl7c57",
+  "text": "Ember sniffs the air and does a happy loop. This smells like home! Ember was born from one of these eggs, long ago.",
+  "kind": "story",
+  "from": "s9 reel"
+ },
+ {
+  "key": "2hz3p87ht6",
+  "text": "Ember sniffs the air and does a happy loop. This smells like home! Rory grins: a Dragon Rider always helps a dragon find its family.",
+  "kind": "story",
+  "from": "s9 reel"
+ },
+ {
+  "key": "fyoad9qvbc",
+  "text": "Up here sleeps Ailsa, the great Dragon Mother, by her empty nest. She is the kindest dragon in all of Alba.",
+  "kind": "story",
+  "from": "s9 reel"
+ },
+ {
+  "key": "2bdl4xk80l2",
+  "text": "Your quest: take back the three eggs from the ogre camps and carry them home to the nest.",
+  "kind": "story",
+  "from": "s9 reel"
+ },
+ {
+  "key": "2eqtbiky5sn",
+  "text": "\"Fine! Keep your eggs! I'll be waiting at Loch Ness!\" Bogroot stomps off down the mountain. Now bring every egg home!",
+  "kind": "foe",
+  "from": "s9 say"
+ },
+ {
+  "key": "106fyrznw68",
+  "text": "\"OOF! All right, you win! No more eggs for me!\" Bogroot rolls all the way down the mountain like a big green snowball.",
+  "kind": "foe",
+  "from": "s9 say"
+ },
+ {
+  "key": "nf4342r9os",
+  "text": "A baby dragon snuggles into the nest! 1 more to go.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "ju7u7kiolw",
+  "text": "After him! While you chase Bogroot, one little egg rolls away into a soft snowdrift. Don't worry: Ailsa will find it later. Bonk Bogroot and bring the others home!",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "f7ccrt8s2c",
+  "text": "An egg is safe in the nest! Ailsa smiles in her sleep. 1 more to go.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "6ddp1o3n6v",
+  "text": "An egg is safe in the nest! Ailsa smiles in her sleep. 2 more to go.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "1w80eflfm8g",
+  "text": "Crack! Crack! The eggs are hatching! Baby dragons can walk by themselves now. Walk next to one, and it will follow you home like a duckling.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "f1mdkzcz07",
+  "text": "Grrr-brrr! A Snow Troll stomps out of the snow!",
+  "kind": "foe",
+  "from": "s9 say"
+ },
+ {
+  "key": "2e8b83yy8u9",
+  "text": "Peep peep! A baby dragon toddles after you.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "ao8l8enbk5",
+  "text": "STOMP! Ogre King Bogroot climbs up the mountain. \"Those babies are MINE!\"",
+  "kind": "foe",
+  "from": "s9 say"
+ },
+ {
+  "key": "1mlo1s2bj21",
+  "text": "The last baby dragon snuggles into the nest!",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "290ig3hhzfa",
+  "text": "The last egg is home! The nest is full and warm.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "171j5ls8hsv",
+  "text": "Walk next to an egg to pick it up, then carry it back next to the nest at D8. Eggs are heavy: you walk 1 square slower while you carry one.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "qy5lbg3zf6",
+  "text": "You grab the egg right from under Mudge's nose! Now carry it to the nest.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "zdvj3gwvfl",
+  "text": "You pick up a warm dragon egg! Carry it back to the nest at D8.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
   "key": "1l70nrq5yp1",
   "text": "You brought the Bramble's River Pebble! At Loch Lomond, the loch rises more slowly.",
   "kind": "story",
   "from": "token reel"
  },
  {
-  "key": "2mk9fr4gwx",
-  "text": "You brought the Dragon Egg Warmth! An extra Dragon Spark card in your luck deck.",
+  "key": "uj0n3hx4yl",
+  "text": "You brought the Dragon Egg Warmth! At Clava Cairns, a Dragon Spark lets you roll a miss again.",
   "kind": "story",
   "from": "token reel"
  },
  {
-  "key": "pe9m6yejfq",
-  "text": "You brought the Lit Stone Shard! Morag's rune is always charged.",
+  "key": "123xdmaknew",
+  "text": "You brought the Lit Stone Shard! In the Cairngorms, Morag's rune never needs to rest.",
   "kind": "story",
   "from": "token reel"
  },
@@ -4022,6 +5078,12 @@
  {
   "key": "1wnjmxoubjm",
   "text": "Too far!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1v6bh5dktoi",
+  "text": "Walk next to it first, then tap Drop gate!",
   "kind": "hint",
   "from": "ui"
  },

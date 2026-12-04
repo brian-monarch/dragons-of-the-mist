@@ -623,7 +623,7 @@ export function makePortcullis() {
 export function makeRingStone() {
   const root = new THREE.Group();
   root.add(blobShadow());
-  const stone = mesh(BOX(), mat('#7f8a84', { roughness: 0.95, flatShading: true }), [0, 0.55, 0], [0.36, 1.1, 0.26], [0, 0.2, 0.04]);
+  const stone = mesh(BOX(), mat('#a3aca5', { roughness: 0.95, flatShading: true }), [0, 0.55, 0], [0.4, 1.1, 0.3], [0, 0.2, 0.04]);
   root.add(stone);
   root.add(mesh(SPHERE_LO(), mat('#6f8f5f', { roughness: 1 }), [0.08, 0.2, 0.12], [0.14, 0.08, 0.06]));
   const flame = new THREE.Group(); flame.position.y = 1.18; root.add(flame);
@@ -638,7 +638,7 @@ export function makeRingStone() {
     flame.visible = lit;
     flame.scale.set(1, 1 + Math.sin(t * 9) * 0.15, 1);
     halo.material.opacity = lit ? 0.7 + Math.sin(t * 5) * 0.15 : 0;
-    stone.material = lit ? mat('#a39a86', { roughness: 0.9, flatShading: true, emissive: '#e0703a', emissiveIntensity: 0.12 }) : mat('#7f8a84', { roughness: 0.95, flatShading: true });
+    stone.material = lit ? mat('#e8c27a', { roughness: 0.8, flatShading: true, emissive: '#e0703a', emissiveIntensity: 0.45 }) : mat('#a3aca5', { roughness: 0.95, flatShading: true });
     ring.visible = !!root.userData.next;
     ring.material.opacity = 0.4 + Math.sin(t * 4) * 0.3;
   };

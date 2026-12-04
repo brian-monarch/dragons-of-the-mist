@@ -553,10 +553,10 @@ function makeObject(ob) {
     case 'chest': return makeChest();
     case 'pebble': return makePebble();
     case 'poolstone': return makePoolStone(ob.symbol);
-    case 'banner': return makeBanner();
+    case 'banner': { const b = makeBanner(); b.scale.setScalar(1.5); return b; }
     case 'lever': return makeLever();
     case 'portcullis': return makePortcullis();
-    case 'ringstone': return makeRingStone();
+    case 'ringstone': { const r = makeRingStone(); r.scale.setScalar(1.35); return r; }
     case 'fergusstone': return makeSpellStone();
     case 'baby': { const e = makeEmber('hatchling'); e.scale.setScalar(0.7); return e; }
     case 'trollfriend': { const t = makeBrute('grumbleguts'); t.scale.setScalar(1.3); return t; }

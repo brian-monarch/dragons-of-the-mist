@@ -187,7 +187,7 @@ The Living Map is the spine of the game: a real map of Scotland that starts grey
 | 6 Treasure carriage | Keep it | +1 sticker and a Dragon Spark for Scenario 8. |
 | 7 Star Pebble | Gift one to Nessie | **Finale:** −1 Gloom Tentacle (kindness). |
 | 8 Defend | Tower (banner safe) | Hamish's clan joins the epilogue. Bridge: Bogroot loses 3 HP for Scenario 9. |
-| 9 Bogroot | Chase him | Bogroot is gone from Scenario 11; one egg is lost (sticker missing). Save eggs: all eggs safe, Bogroot returns in 11. |
+| 9 Bogroot | Chase him | Bogroot is gone from Scenario 11; one egg rolls into a snowdrift (no Every Egg Home sticker). Save eggs: all eggs safe, Bogroot returns in 11. |
 | 10 Stones | Keep them lit | **Finale:** Nessie's Pearl phase needs 1 fewer hit. Chase: more villagers freed (sticker). |
 | 11 Rest or press on | Press on | **Finale:** −1 Gloom Tentacle. Rest: start the finale with full Courage. |
 
@@ -278,36 +278,38 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Reward:** Shard 7, sea travel (boat). Selkie: "Nessie is not bad. The Gloom Pearl has trapped her. And Bogroot's army is marching to Eilean Donan!"
 - **Spotlight:** Isla.
 
-#### 8 · Siege of the Island Castle — Eilean Donan · travel East (boat) · target 72%
-- **Arrive:** "Hamish's family castle sits on a tiny island at the end of a stone bridge. Ogre King Bogroot's army is marching across it!"
-- **Map Quest:** Place 3 defence tokens at the squares Hamish calls out: C3, D5, F2. (Each token blocks one square.)
-- **Goal:** Hold the castle until the Clan Banner has flown for 6 rounds (the banner falls only if a foe stands on it).
-- **Foes:** Waves of Ogre Grunts and Mistwalkers across the bridge; Bogroot at round 3.
-- **Twist:** Mistwalkers wade in through the water gate at the back. Two fronts.
-- **Choice (at the twist):** **Defend the bridge** (stop the front waves; Bogroot loses 3 HP for Scenario 9) or **Defend the tower** (banner safe: +2 banner rounds).
-- **Dragon woken:** **Granite**, a stone dragon carved over the gate. **Card — Granite's Wall:** raise a 3-square stone wall anywhere for 2 rounds.
-- **Reward:** Shard 8. **Act 2 reveal:** Bogroot flees east with stolen dragon eggs. Hamish's hook pays off. Clan Badges.
+#### 8 · Siege of the Island Castle — Eilean Donan · travel East (boat) · target 72% (built: 74%)
+- **Arrive:** "The castle sits on a tiny island at the end of a stone bridge. Ogre King Bogroot's army is marching across it!" Selkie gives the heroes a ride there. If Hamish is playing, it is his family's castle.
+- **Map Quest:** Grid squares: the Clan Banner D7, the gate lever E5, the gate D4.
+- **Board:** Castle courtyard at the top, the gatehouse at D4, a one-lane stone bridge down to the shore, the loch all round.
+- **Goal:** The Clan Banner flies 6 rounds. A round counts when no foe is next to it, or when as many heroes stand guard beside it as foes are tugging it.
+- **The lever:** Pull it (an action) and the portcullis drops: foes can't get through for 2 rounds (heroes can). It rests 2 rounds before it can drop again. Bogroot smashes it open if he reaches it.
+- **Foes:** A Mistwalker and an Ogre Grunt march up from the shore every round. Bogroot arrives on round 3 (10 hearts, calls more grunts).
+- **Twist:** Bog Mistwalkers wade in through the water gate at the back, one every round. Two fronts.
+- **Choice (at the twist):** **Defend the bridge** (the clan splashes everyone on the bridge into the loch, no more shore waves, Bogroot loses 3 hearts now and is bruised for Scenario 9) or **Defend the tower** (+1 banner round now). About 76% vs 71%.
+- **Dragon woken:** **Granite**, carved beside the gate. **Card — Granite's Wall:** foes next to you are stuck for a round.
+- **Reward:** Shard 8. **Act 2 reel:** bonfires on the walls; Bogroot stomps east with a glowing sack of stolen eggs; Nessie's song; the map points to the Dragon Lands. Clan Badges.
 
 ### Act 3: The Dragon Lands
 
-#### 9 · The Dragon Mother of the Cairngorms — Cairngorms · fly East · target 70%
-- **Arrive:** "High in the snowy Cairngorms sleeps Ailsa, the great Dragon Mother. Her nest is empty. The ogres stole her eggs."
-- **Map Quest (first diagonals):** "From the nest, go North-East 2, then South-East 1" to find the first ogre camp.
-- **Goal:** Take back 3 eggs from ogre camps and carry them to the nest (a hero carrying an egg moves 1 slower).
-- **Foes:** Bogroot (unless beaten earlier), Ogre Grunts, Snow Trolls. Snow tiles slide.
-- **Twist:** The eggs start hatching on the way! Baby dragons wander 1 square a round; herd them to the nest (step next to one to make it follow).
-- **Choice:** **Chase Bogroot** (beat him now; he's gone from Scenario 11, but one egg is lost) or **Save every egg** (he escapes to Urquhart).
-- **Dragon woken:** **Ailsa, the Dragon Mother.** Ember is home. **Card — Mother's Wing:** heal 4 Courage and push the Mist Clock back 1.
-- **Reward:** Shard 9, the **Dragon Mother's Flame** (finale), **Ember grows to Big Dragon.** Rory's hook pays off.
+#### 9 · The Dragon Mother of the Cairngorms — Cairngorms · fly East · target 70% (built: 73%)
+- **Arrive:** "High in the snowy Cairngorms sleeps Ailsa, the great Dragon Mother. Her nest is empty. The ogres stole her eggs." Ember knows it is home (Rory's hook: a Dragon Rider helps a dragon find its family).
+- **Map Quest:** Grid squares: the three ogre camps B2, F4, A6.
+- **Goal:** Walk next to an egg to pick it up (you move 1 slower while carrying), and bring it next to the nest at D8. Three eggs.
+- **Foes:** A guard at each camp (Ogre Grunt, Mudge, Fudge); a guard chases you once its egg is taken. Snow Trolls on Mist 2, 3 and 5. **Campaign memory:** if you left lunch for Mudge & Fudge in Scenario 3, they won't fight.
+- **Twist:** The eggs hatch! Babies can't be carried but follow the hero who walks next to them (up to 3 squares a turn). Bogroot climbs up (6 hearts, 2 fewer if you defended the bridge in 8).
+- **Choice (at the twist):** **Chase Bogroot** (bonk him now; he's gone from Scenario 11; the egg furthest from the nest rolls into a snowdrift for Ailsa to find, so you need 2) or **Save every egg** (he stomps off to Urquhart; bring all 3; sticker). About 65% vs 80%.
+- **Dragon woken:** **Ailsa, the Dragon Mother.** **Card — Mother's Wing:** both heroes heal 3 and the Mist goes back 1.
+- **Reward:** Shard 9, the **Dragon Mother's Flame** (finale), **Ember grows to Big Dragon.**
 
-#### 10 · The Ring of Standing Stones — Clava Cairns · travel North-West · target 66%
+#### 10 · The Ring of Standing Stones — Clava Cairns · travel North-West · target 66% (built: 68%)
 - **Arrive:** "Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark."
-- **Map Quest:** Light the 5 stones in order using compass clues ("the first stone is the most North...").
-- **Goal:** Light all 5 stones (Use while next to a stone, in order). Mistwalkers blow lit stones out if they stand next to one at round end.
-- **Foes:** **Captain Rattlebones' last stand**, waves of Mistwalkers.
-- **Twist:** The lit stones project the map into the sky. In the centre stone, **Old Fergus** wakes from a spell: "The Pearl falls only when two heroes strike together." Isla's hook pays off.
-- **Choice:** **Chase the fleeing Mistwalkers** (free more villagers: sticker) or **Keep the stones lit** (finale: the Pearl needs 1 fewer hit).
-- **Dragon woken:** **Stonewing**, the oldest dragon of all. **Card — Stonewing's Glow:** relight a stone or recharge every power.
+- **Map Quest:** Grid squares, in lighting order round the ring: B3, B6, D8, F6, F3.
+- **Goal:** Light all 5 stones in order (the next one glows). Tap Light from up to 2 squares away, or puff dragon fire at it. A Mistwalker next to the **newest** flame at round end blows it out, unless as many heroes stand guard beside it.
+- **Foes:** A Mistwalker creeps out of the trees every round (two on rounds 2, 4, 5, 6 and 7). They head for the newest flame. **Captain Rattlebones' last stand** at the twist.
+- **Twist:** The lit stones shine the Living Map into the sky; the centre stone cracks open and **Old Fergus** steps out ("Grandpa!" if Isla plays: Isla's hook): "The Gloom Pearl falls only when two heroes strike it together."
+- **Choice:** **Chase the fleeing Mistwalkers** (free villagers: sticker; both heroes move +1) or **Keep the stones lit** (the flames lit now can't be blown out; finale: the Pearl needs 1 fewer hit). About 74% vs 65%.
+- **Dragon woken:** **Stonewing**, the oldest dragon of all. **Card — Stonewing's Glow:** recharge every power.
 - **Reward:** Shard 10.
 
 #### 11 · The Battle of Urquhart Castle — Loch Ness shore · travel West · target 62%
