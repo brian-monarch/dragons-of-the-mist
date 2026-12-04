@@ -51,4 +51,16 @@ export const ICONS = [
     ['vehicle-train', 'a small red steam engine with one green carriage, puffing steam, seen from the side facing right'],
     ['vehicle-plane', 'a little red biplane with an orange baby dragon wearing goggles riding on top, seen from the side facing right'],
     ['vehicle-boat', 'a small wooden sailing boat with a white sail, seen from the side facing right'],
+    // little painted decorations on the Living Map
+    ['map-lighthouse', 'a tall white Scottish lighthouse with red stripes and a glowing lamp on a little rock'],
+    ['map-city', 'a tiny cluster of Glasgow sandstone tenement buildings with a church spire'],
+    ['map-wheel', 'a tiny old curved stone arch bridge over a canal'],
+    ['map-viaduct', 'a tiny curved stone railway viaduct with many arches'],
+    ['map-stones', 'three tiny ancient standing stones on a grassy mound'],
+    ['map-cow', 'a tiny shaggy ginger Highland cow with long horns, side view facing right'],
+    ['map-whale', 'a friendly blue whale breaching from the water with a little spout, side view'],
+    ['map-puffins', 'two tiny puffins sitting on a grey sea rock'],
+    ['map-fishboat', 'a tiny red fishing boat with a white wheelhouse on the water, side view'],
+    ['map-pines', 'a tiny clump of three Scots pine trees'],
+    ['map-hill', 'a tiny rounded green Highland hill with a little purple heather'],
   ].map(([id, desc]) => ({ id, key: id, desc })));

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "map-lighthouse",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-city",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-wheel",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-viaduct",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-stones",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-cow",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-whale",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-puffins",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-fishboat",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-pines",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "map-hill",
+  "change": "This is a small decoration for an illustrated storybook map of Scotland.",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/icons/vehicle-boat.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ }
+]
