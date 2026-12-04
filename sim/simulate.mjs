@@ -23,9 +23,9 @@ export function playOne(sc, pair, seed, campaign = null, mistake = MISTAKE) {
     const a = chooseAction(state, { bot, mistake });
     if (!a) throw new Error('bot had no action in phase ' + state.phase);
     const before = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved, h.stage, h.hearts])]);
-    apply(state, a);
+    const evs = apply(state, a);
     const after = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved, h.stage, h.hearts])]);
-    if (before === after && a.t !== 'highfive' && a.t !== 'card' && a.t !== 'quest' && a.t !== 'choose') {
+    if (before === after && !evs.length && a.t !== 'highfive' && a.t !== 'card' && a.t !== 'quest' && a.t !== 'choose') {
       // illegal or no-op move from the bot: end the turn so the sim can't stall
       apply(state, { t: 'end' });
     }

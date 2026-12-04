@@ -87,6 +87,8 @@ function scoreTile(state, h, p, x, y, targets, distGoal) {
   let threat = 0;
   for (const f of foes) if (!f.asleep && !f.lurk && dist(f.x, f.y, x, y) <= (f.move || 0) + 1) threat += (f.dice || 2) * 0.5;
   s -= threat * (h.hearts <= 3 ? 0.7 : 0.35);
+  // something is about to land here (a snowball, a tail sweep): step off it
+  if (state.danger && state.danger.some(([dx, dy]) => dx === x && dy === y)) s -= 4;
   // stay near partner (Isla alone gets hit harder, Ember gets sleepy)
   const pd = dist(p.x, p.y, x, y);
   if (pd === 1) s += 0.8;

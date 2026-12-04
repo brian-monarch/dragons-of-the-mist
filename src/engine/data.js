@@ -47,7 +47,7 @@ export const HEROES = {
     cloaks: ['#3f7d4e', '#9c3b3b', '#36598f'],
     power: 'caber',
     blurb: 'Big, strong and hard to knock down. His shield blocks 1 star of every bump.',
-    weakness: 'Slow (moves 2, goes last) and wind wears down earth: wind foes hit harder.',
+    weakness: 'Goes last, and wind wears down earth: wind foes hit harder.',
   },
   morag: {
     id: 'morag', role: 'Frost Rune-Weaver', slot: 1, move: 3, speed: 2, hearts: 8, main: 'ice',

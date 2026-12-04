@@ -30,7 +30,7 @@ export function createGame(cfg) {
     scenarioId: sc.id,
     rng: (cfg.seed >>> 0) || 1,
     round: 1,
-    mist: Math.max(0, camp.mistStart + (camp.helper ? -1 : 0)),
+    mist: Math.max(-1, camp.mistStart + (camp.helper ? -1 : 0)), // a helper or Star Pebble starts the clock one step back
     phase: 'quest',
     resume: 'hero',
     active: 0,
@@ -55,6 +55,8 @@ export function createGame(cfg) {
     nextUid: 1,
     stickers: [],
     friendsMade: [],
+    sparks: (camp.sparks || 0) + (camp.helper ? 1 : 0), // Dragon Sparks: a roll with no stars is rolled again
+    danger: [],       // squares where something lands next foe phase (shown on the board; dodge them)
     stats: { attacks: 0, stars: 0, misses: 0, strong: 0, weak: 0, popped: 0, highfives: 0, tired: 0, questMisses: 0, hurt: 0, rests: 0, powers: 0 },
   };
   state.order = turnOrder(state);
@@ -310,10 +312,20 @@ function knockback(state, foe, fromX, fromY, n, ev) {
   const dx = Math.sign(foe.x - fromX), dy = Math.sign(foe.y - fromY);
   for (let i = 0; i < n; i++) {
     const nx = foe.x + dx, ny = foe.y + dy;
+    if (inBounds(nx, ny) && terrainAt(state, nx, ny) === 'gap' && !foe.heavy) { knockOff(state, foe, ev); break; }
     if (!inBounds(nx, ny) || !canEnterTerrain(state, nx, ny, foe) || foeAt(state, nx, ny) || heroAt(state, nx, ny)) break;
     foe.x = nx; foe.y = ny;
     ev.push({ e: 'shove', uid: foe.uid, x: nx, y: ny });
   }
+}
+
+// pushed over the edge (off the train): gone with a "wheee"
+export function knockOff(state, foe, ev) {
+  foe.hp = 0;
+  if (/walker/.test(foe.type)) state.stats.popped++;
+  ev.push({ e: 'floataway', uid: foe.uid, off: true });
+  const sc = scenarioOf(state);
+  if (sc.onFoeDefeated) sc.onFoeDefeated(state, foe, ev);
 }
 
 // ---------------------------------------------------------------- foes
@@ -355,9 +367,9 @@ function foePhase(state, ev) {
   state.foes = state.foes.filter(f => f.hp > 0);
 }
 
-function foeMove(state, f, ev) {
+export function foeMove(state, f, ev, goalTiles = null) {
   const goals = [];
-  const targets = f.targets ? f.targets(state) : null;
+  const targets = goalTiles || f.goal || null; // f.goal: squares this foe walks to instead of chasing heroes
   const heroes = state.heroes;
   if (targets) goals.push(...targets);
   else for (const h of heroes) goals.push([h.x, h.y]);
@@ -634,7 +646,13 @@ export function wakeUncovered(state, ev) {
 function resolveRoll(state, h, ev) {
   const p = h.pending; h.pending = null;
   const sc = scenarioOf(state);
-  const faces = rollDice(state, p.dice);
+  let faces = rollDice(state, p.dice);
+  if (!faces.some(Boolean) && state.sparks > 0) {
+    // a Dragon Spark: no stars, so roll again
+    state.sparks--;
+    ev.push({ e: 'spark', hero: h.slot, faces, left: state.sparks });
+    faces = rollDice(state, p.dice);
+  }
   const stars = faces.reduce((s, x) => s + x, 0);
   state.stats.attacks++;
   state.stats.stars += stars;

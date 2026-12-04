@@ -42,7 +42,7 @@ test('stirling: stepping-stone quest turns the stones to ford', () => {
   assert.equal(s.tiles[key(4, 5)], 'ford');
 });
 
-for (const id of [2, 3, 4]) {
+for (const id of [2, 3, 4, 5, 6, 7]) {
   test(`scenario ${id} stays near its target win rate`, () => {
     const sc = SCENARIOS[id];
     const r = runScenario(sc, 400);

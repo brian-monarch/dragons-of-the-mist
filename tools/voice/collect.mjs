@@ -61,9 +61,9 @@ for (const sc of SCENARIO_LIST) {
         const a = chooseAction(state, { bot, mistake });
         if (!a) break;
         const before = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved, h.stage, h.hearts])]);
-        seen(apply(state, a));
+        const evs = apply(state, a); seen(evs);
         const after = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved, h.stage, h.hearts])]);
-        if (before === after && !['highfive', 'card', 'quest', 'choose'].includes(a.t)) seen(apply(state, { t: 'end' }));
+        if (before === after && !evs.length && !['highfive', 'card', 'quest', 'choose'].includes(a.t)) seen(apply(state, { t: 'end' }));
       }
     }
   }

@@ -4,7 +4,10 @@ import s01 from './s01.js';
 import s02 from './s02.js';
 import s03 from './s03.js';
 import s04 from './s04.js';
+import s05 from './s05.js';
+import s06 from './s06.js';
+import s07 from './s07.js';
 
-export const SCENARIO_LIST = [s01, s02, s03, s04];
+export const SCENARIO_LIST = [s01, s02, s03, s04, s05, s06, s07];
 export const SCENARIOS = Object.fromEntries(SCENARIO_LIST.map(s => [s.id, s]));
 registerScenarios(SCENARIOS);

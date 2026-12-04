@@ -26,8 +26,8 @@ export const ACT_END = { 4: 1, 8: 2, 11: 3 };
 export const PAIR_TOKENS = {
   2: { id: 'riverpebble', name: "Bramble's River Pebble", forId: 3, help: 'At Loch Lomond, the loch rises more slowly.' },
   3: { id: 'shinycoin', name: 'Shiny Coin', forId: 2, help: 'Grumbleguts will take it as his toll, for free!' },
-  6: { id: 'whistle', name: 'Train Whistle', forId: 7, help: 'The train whistle scares away one Mistwalker each round.' },
-  7: { id: 'starpebble', name: 'Star Pebble', forId: 6, help: 'The Mist starts one step lower on the train.' },
+  6: { id: 'whistle', name: 'Train Whistle', forId: 7, help: 'At the Fairy Pools, the whistle scares a Bog Mistwalker away every other round.' },
+  7: { id: 'starpebble', name: 'Star Pebble', forId: 6, help: 'On the Dragon Express, the Mist Clock starts one step lower.' },
   9: { id: 'eggwarmth', name: 'Dragon Egg Warmth', forId: 10, help: 'An extra Dragon Spark card in your luck deck.' },
   10: { id: 'stoneshard', name: 'Lit Stone Shard', forId: 9, help: "Morag's rune is always charged." },
 };
@@ -104,6 +104,12 @@ const STICKER_DEFS = {
   's3.lunch': { name: 'Kind to Ogres', icon: 'heart' },
   's4': { name: 'Through the Fog', icon: 'mist' },
   's4.together': { name: 'Stronger Together', icon: 'hug' },
+  's5': { name: 'Up Ben Nevis', icon: 'boot' },
+  's5.gorm': { name: "Gorm's Pillow Pal", icon: 'heart' },
+  's6': { name: 'Dragon Express', icon: 'fire' },
+  's6.treasure': { name: 'Treasure Keeper', icon: 'coin' },
+  's7': { name: 'Fairy Pools', icon: 'pebble' },
+  's7.gift': { name: 'A Gift for Nessie', icon: 'hug' },
 };
 export function stickerDef(id) { return STICKER_DEFS[id] || { name: id, icon: 'star' }; }
 

@@ -79,13 +79,13 @@ function playOne(sc, pair, seed, style) {
     const hpBefore = state.foes.reduce((s, f) => s + Math.max(0, f.hp), 0);
     const slot = state.active;
     const before = snap(state);
-    apply(state, a);
+    const evs = apply(state, a);
     const hpAfter = state.foes.reduce((s, f) => s + Math.max(0, f.hp), 0);
     const dmg = Math.max(0, hpBefore - hpAfter);
     if (state.phase !== 'quest' && ['attack', 'roll', 'power', 'use', 'card'].includes(a.t)) {
       if (slot === 0) { kid.dmg += dmg; if (a.t !== 'roll') curTurnDid = true; } else adultDmg += dmg;
     }
-    if (before === snap(state) && !['highfive', 'card', 'quest', 'choose'].includes(a.t)) apply(state, { t: 'end' });
+    if (before === snap(state) && !evs.length && !['highfive', 'card', 'quest', 'choose'].includes(a.t)) apply(state, { t: 'end' });
   }
   if (state.phase !== 'over') throw new Error('stalled');
   if (process.env.DBG) console.error(JSON.stringify({ r: state.outcome.result, round: state.round, mist: state.mist, f: { noise: state.flags.noise, knots: state.flags.knots, lunch: state.flags.lunch }, ogresAwake: state.foes.filter(f => (f.type === 'mudge' || f.type === 'fudge') && !f.asleep && f.hp > 0).length, heroes: state.heroes.map(h => [h.id, h.x, h.y, h.hearts]) }));

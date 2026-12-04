@@ -27,9 +27,12 @@ export const TERRAIN = {
   't': 'tree',
   'o': 'ford',    // stepping stones: walkable, sits in the water
   'f': 'falls',   // waterfall: blocks until opened
+  'n': 'snow',    // deep snow on the mountain: walkable
+  'r': 'roof',    // train roof: walkable
+  'g': 'gap',     // the drop beside the train: nobody can stand there; a foe pushed in falls off
 };
 
-export const BLOCKING = new Set(['wall', 'stone', 'crag', 'tree', 'falls']);
+export const BLOCKING = new Set(['wall', 'stone', 'crag', 'tree', 'falls', 'gap']);
 
 export function inBounds(x, y) { return x >= 0 && y >= 0 && x < COLS && y < ROWS; }
 export function key(x, y) { return y * COLS + x; }
