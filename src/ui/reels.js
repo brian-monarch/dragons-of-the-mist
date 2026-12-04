@@ -85,7 +85,7 @@ const INTRO = {
     beats: [
       { cast: [{ art: 'grumbleguts', x: 50, y: 43, h: 20, anim: 'bob' }], fx: ['sparkle'],
         text: 'The Living Map shows a road to Stirling Bridge. But nobody crosses this bridge without paying Grumbleguts the Troll.' },
-      { cast: [{ art: 'bramble', x: 62, y: 61, h: 14, anim: 'sleep', wade: 0.3 }], fx: ['zzz'], mist: 0.5,
+      { cast: [{ art: 'bramble', x: 47, y: 66, h: 14, anim: 'sleep', wade: 0.3 }], fx: ['zzz'], mist: 0.5,
         text: 'Under the bridge, a mossy river dragon called Bramble is snoring in the reeds. Grumbleguts wants something shiny, and he is VERY stubborn.' },
     ],
     quest: { title: 'Cross the bridge', steps: [{ icon: 'troll', text: 'Get past Grumbleguts' }, { icon: 'bridge', text: 'Both heroes reach the far bank' }] },
@@ -112,9 +112,9 @@ const INTRO = {
     beats: [
       { cast: [{ art: 'bogroot', x: 48, y: 66, h: 30, anim: 'walk-r', wade: 0.06 }], mist: 0.5,
         text: 'After Glencoe, Ogre King Bogroot stomped away north, grumbling. Now the Living Map glows on the tallest mountain in all of Britain: Ben Nevis!' },
-      { cast: [{ art: 'gorm', x: 46, y: 42, h: 21, anim: 'sleep', wade: 0.06 }], fx: ['zzz'],
+      { cast: [{ art: 'gorm', x: 44, y: 30, h: 21, anim: 'sleep', wade: 0.06 }], fx: ['zzz'],
         text: 'Snoring on the very top is Gorm the Giant. When he rolls over in his sleep, he throws GIANT snowballs!' },
-      { cast: [{ art: 'frost', x: 62, y: 34, h: 11, anim: 'sleep' }, { art: 'snowwalker', x: 34, y: 62, h: 22, anim: 'walk-r', wade: 0.08 }], fx: ['zzz'],
+      { cast: [{ art: 'frost', x: 76, y: 31, h: 11, anim: 'sleep' }, { art: 'snowwalker', x: 34, y: 62, h: 22, anim: 'walk-r', wade: 0.08 }], fx: ['zzz'],
         text: 'Frost the ice dragon is fast asleep in a pile of stones by the giant. Snowy Mistwalkers are sliding down the path.' },
     ],
     quest: { title: 'Climb Ben Nevis', steps: [{ icon: 'boot', text: 'Climb to the giant' }, { icon: 'rest', text: 'Pick 3 heather for a pillow, or be brave' }, { icon: 'mist', text: 'Dodge the blue snowball squares' }] },
