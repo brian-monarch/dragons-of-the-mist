@@ -18,6 +18,7 @@ function root() {
   r = document.createElement('section');
   r.id = 'reel'; r.className = 'reel'; r.hidden = true;
   r.innerHTML = `
+    <div class="reel-fill" id="reel-fill" aria-hidden="true"></div>
     <div class="reel-stage" id="reel-stage"></div>
     <div class="reel-top">
       <div class="reel-bars" id="reel-bars"></div>
@@ -157,6 +158,9 @@ export function playReel(panels, { mood = 'warm', calm = false } = {}) {
       stage.insertAdjacentHTML('beforeend', panelHTML(p));
       const el = stage.lastElementChild;
       layoutWorld(el);
+      // wide screens show the tall story page in the middle; the sides get a soft, blurred copy of the same picture
+      const img = el.querySelector('.rp-img');
+      $('reel-fill').style.backgroundImage = img ? `url("${img.src}")` : 'none';
       el.style.setProperty('--dur', `${estMs(p.text) + 1500}ms`);
       requestAnimationFrame(() => el.classList.add('in'));
       if (old) { old.classList.add('leaving'); setTimeout(() => old.remove(), 700); }

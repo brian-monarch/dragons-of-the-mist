@@ -346,6 +346,16 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 .reel { position: fixed; inset: 0; z-index: 80; background: #10182b; overflow: hidden; color: #fff; animation: fadeIn .4s ease; }
 .reel.out { opacity: 0; transition: opacity .35s; }
 .reel-stage { position: absolute; inset: 0; }
+.reel-fill { display: none; }
+/* Wide screens (desktop, tablet sideways): the story pages are painted tall, like a picture book page.
+   Show the whole page in a centred column instead of stretching it to the width and cutting off the top and bottom. */
+@media (min-aspect-ratio: 3/4) {
+  .reel { --col: min(100vw, calc(100vh * 0.6)); }
+  .reel-fill { display: block; position: absolute; inset: -40px; background: #10182b center / cover no-repeat;
+    filter: blur(26px) brightness(.5) saturate(.9); transition: background-image .6s ease; }
+  .reel .reel-stage, .reel .reel-top, .reel .reel-cap { left: calc(50% - var(--col) / 2); right: auto; width: var(--col); }
+  .reel .reel-stage { box-shadow: 0 0 60px rgba(0,0,0,.55); overflow: hidden; }
+}
 .rp { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
 .rp.in { opacity: 1; }
 .rp.leaving { opacity: 0; }
