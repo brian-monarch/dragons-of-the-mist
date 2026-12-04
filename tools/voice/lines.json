@@ -36,6 +36,12 @@
   "from": "act 2 reel"
  },
  {
+  "key": "2032sbbejne",
+  "text": "That night, Chris's whole clan lights bonfires along the castle walls. Granite the stone dragon keeps watch over the bridge.",
+  "kind": "story",
+  "from": "act 2 reel"
+ },
+ {
   "key": "1ctg3cmw3cd",
   "text": "That night, Hamish's whole clan lights bonfires along the castle walls. Granite the stone dragon keeps watch over the bridge.",
   "kind": "story",
@@ -72,6 +78,12 @@
   "from": "badge"
  },
  {
+  "key": "19ek5g3090u",
+  "text": "Chris, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "15tyskk0oow",
   "text": "Clan Badge!",
   "kind": "prompt",
@@ -96,6 +108,12 @@
   "from": "badge"
  },
  {
+  "key": "1obncax2gbi",
+  "text": "Nolan, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "17qljq6dw0r",
   "text": "Rory, pick your upgrade.",
   "kind": "prompt",
@@ -116,6 +134,18 @@
  {
   "key": "wc5blyzc1w",
   "text": "+2 hearts",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "19cp65absic",
+  "text": "Chris is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1n2jl9pl0jk",
+  "text": "Chris rests.",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -152,6 +182,18 @@
  {
   "key": "12vxjl7a2a",
   "text": "Morag rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1vatntjg6oa",
+  "text": "Nolan is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "r0ruvionsj",
+  "text": "Nolan rests.",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -996,6 +1038,18 @@
   "from": "outcome"
  },
  {
+  "key": "29kqdky5lyz",
+  "text": "Nolan and Chris did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1oylc8elmxq",
+  "text": "Nolan and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "1k4uuhbhbtj",
   "text": "On the Dragon Express, the Mist Clock starts one step lower.",
   "kind": "story",
@@ -1152,6 +1206,12 @@
   "from": "owl"
  },
  {
+  "key": "1val8plqb9x",
+  "text": "Nothing more to do, Chris.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "2au016erlpc",
   "text": "Nothing more to do, Hamish.",
   "kind": "hint",
@@ -1166,6 +1226,12 @@
  {
   "key": "2eclzllslnd",
   "text": "Nothing more to do, Morag.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "73unsh2ave",
+  "text": "Nothing more to do, Nolan.",
   "kind": "hint",
   "from": "owl"
  },
@@ -1236,6 +1302,12 @@
   "from": "owl"
  },
  {
+  "key": "1jq3u5rqw4q",
+  "text": "Tap Chris to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "2dr1byxvboy",
   "text": "Tap Done!",
   "kind": "hint",
@@ -1274,6 +1346,12 @@
  {
   "key": "2ghrdzk929h",
   "text": "Tap Morag to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "vnkjp5520f",
+  "text": "Tap Nolan to start the turn.",
   "kind": "hint",
   "from": "owl"
  },
@@ -1826,6 +1904,12 @@
  {
   "key": "1vmzu7w50rt",
   "text": "That is you! Isla and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "3b4pyhecs3",
+  "text": "That is you! Nolan and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
   "kind": "story",
   "from": "prologue"
  },
@@ -4434,6 +4518,12 @@
   "from": "s8 reel"
  },
  {
+  "key": "k9vlngmwla",
+  "text": "This is Chris's family castle, and Ogre King Bogroot's army is marching across the bridge to take it!",
+  "kind": "story",
+  "from": "s8 reel"
+ },
+ {
   "key": "28otfbtxif0",
   "text": "This is Hamish's family castle, and Ogre King Bogroot's army is marching across the bridge to take it!",
   "kind": "story",
@@ -4734,6 +4824,12 @@
   "from": "s9 reel"
  },
  {
+  "key": "1lpvduhif9c",
+  "text": "Ember sniffs the air and does a happy loop. This smells like home! Nolan grins: a Dragon Rider always helps a dragon find its family.",
+  "kind": "story",
+  "from": "s9 reel"
+ },
+ {
   "key": "2hz3p87ht6",
   "text": "Ember sniffs the air and does a happy loop. This smells like home! Rory grins: a Dragon Rider always helps a dragon find its family.",
   "kind": "story",
@@ -4878,6 +4974,12 @@
   "from": "token reel"
  },
  {
+  "key": "13jja2metky",
+  "text": "It's Chris's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
   "key": "d6apej2rjf",
   "text": "It's Hamish's turn!",
   "kind": "hint",
@@ -4896,8 +4998,26 @@
   "from": "turn hint"
  },
  {
+  "key": "29nrba14jns",
+  "text": "It's Nolan's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
   "key": "mn5qfolxvc",
   "text": "It's Rory's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "rjoi48odat",
+  "text": "Tap Chris (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "kenxt9zlfz",
+  "text": "Tap Chris to start.",
   "kind": "hint",
   "from": "turn hint"
  },
@@ -4934,6 +5054,18 @@
  {
   "key": "24xhlyh5ieg",
   "text": "Tap Morag to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "1nzgc21vka3",
+  "text": "Tap Nolan (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "f2sfff6fmb",
+  "text": "Tap Nolan to start.",
   "kind": "hint",
   "from": "turn hint"
  },
