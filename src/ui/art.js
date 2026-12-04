@@ -17,13 +17,16 @@ export function cardArtHTML(id, label = '') {
 }
 export const artURL = (id, face = false) => new URL(`${id}${face ? '-face' : ''}.webp?v=${ART_MANIFEST[id].v}`, BASE).href;
 
+// The three lost villagers of Glencoe are three different people (falls back to the first one).
+const lostVillager = (seed = 0) => { const id = ['villager', 'villager2', 'villager3'][seed % 3]; return hasArt(id) ? id : 'villager'; };
+
 // Which art to use for a game piece, or null to keep the toy model.
 export function artIdFor(kind, x = {}) {
   let id = null;
   if (kind === 'hero') id = x.id;
   else if (kind === 'foe') id = x.type;
   else if (kind === 'ember') id = x.stage === 'big' ? 'ember_big' : x.stage === 'small' ? 'ember_small' : 'ember';
-  else if (kind === 'object') id = x.type === 'sleepdragon' ? x.dragon : x.type === 'trollfriend' ? 'grumbleguts' : x.type === 'gormfriend' ? 'gorm' : x.type === 'baby' ? 'ember' : x.type === 'lost' ? 'villager' : x.type;
+  else if (kind === 'object') id = x.type === 'sleepdragon' ? x.dragon : x.type === 'trollfriend' ? 'grumbleguts' : x.type === 'gormfriend' ? 'gorm' : x.type === 'baby' ? 'ember' : x.type === 'lost' ? lostVillager(x.seed) : x.type;
   if (hasArt(id)) return id;
   if (kind === 'ember' && hasArt('ember')) return 'ember'; // a younger Ember stands in until the grown-up art lands
   return null;
@@ -91,7 +94,7 @@ function maskedRaycast(entry) {
 
 // root (moved and turned by the scene) → base + shadow, face (always turned to the camera)
 //   → tilt → body (squash target) → breath (idle) → flip (mirrors when walking left) → picture
-export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1 } = {}) {
+export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1, bare = false, flat = false } = {}) {
   const m = ART_MANIFEST[id];
   const entry = texture(id);
   let H = m.size * scale * SCALE, W = H * m.w / m.h;
@@ -108,10 +111,13 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1 } = 
   disc.position.y = 0.035;
   const rim = new THREE.Mesh(new THREE.TorusGeometry(baseR * 1.02, 0.012, 6, 40), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.7 }));
   rim.rotation.x = -Math.PI / 2; rim.position.y = 0.072;
-  root.add(disc, rim);
+  if (!bare) root.add(disc, rim);
+  else shadow.scale.multiplyScalar(0.85);
 
   const face = new THREE.Group(); root.add(face);
-  const tilt = new THREE.Group(); tilt.position.y = 0.07; tilt.rotation.x = -TILT; face.add(tilt);
+  const tilt = new THREE.Group(); tilt.position.y = bare ? 0.02 : 0.07; tilt.rotation.x = -TILT; face.add(tilt);
+  // flat pieces (a hoofprint) lie on the ground instead of standing up
+  if (flat) { tilt.rotation.x = -Math.PI / 2; tilt.position.set(0, 0.03, H / 2); shadow.visible = false; }
   const body = new THREE.Group(); tilt.add(body);
   const breath = new THREE.Group(); body.add(breath);
   const flip = new THREE.Group(); breath.add(flip);
@@ -157,6 +163,8 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1 } = 
       zz.position.y = H * 0.9 + (t % 2) * 0.2; zz.material.opacity = 1 - (t % 2) / 2;
     } else if (root.userData.isDragon || root.userData.free) {
       breath.position.y = Math.abs(Math.sin(t * 5)) * 0.14; breath.rotation.z = Math.sin(t * 5) * 0.05; breath.scale.set(1, 1, 1);
+    } else if (kind === 'prop') {
+      breath.scale.set(1, 1, 1); breath.rotation.z = root.userData.tug ? -0.18 + Math.sin(t * 8) * 0.04 : 0; breath.position.y = 0;
     } else {
       // idle: a gentle breathe and sway; foes sway a little more, like they are shuffling
       const sway = kind === 'foe' ? 0.05 : 0.025;
@@ -187,3 +195,46 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1 } = 
 
 // Base colours: heroes stand on their cloak colour, foes on misty slate, friends on sage, bosses on gold.
 export const BASE_FOE = '#5e6b72', BASE_BOSS = '#c99a3a', BASE_FRIEND = '#8fb08a';
+
+// ---------------------------------------------------------------- painted props
+
+// Which painted prop stands in for a board object or a square's decoration, if its picture exists.
+const PROP_OF = { livingmap: 'prop_map', knot: 'prop_knot', boat: 'prop_boat', hoof: 'prop_hoof', decoy: 'prop_boulder',
+  exit: 'prop_signpost', heatherpatch: 'prop_heather', coal: 'prop_coal', lamp: 'prop_lamp', chest: 'prop_chest',
+  pebble: 'prop_pebble', banner: 'prop_banner', lever: 'prop_lever', portcullis: 'prop_portcullis', ringstone: 'prop_ringstone',
+  fergusstone: 'prop_spellstone', tree: 'prop_tree', stone: 'prop_standingstone', crag: 'prop_boulder' };
+// second looks: shown while the flag on userData is true
+const PROP_ALT = { prop_lamp: ['lit', 'prop_lamp_lit'], prop_lever: ['down', 'prop_lever_down'], prop_ringstone: ['lit', 'prop_ringstone_lit'] };
+export const propIdFor = (type) => (hasArt(PROP_OF[type]) ? PROP_OF[type] : null);
+
+// A painted prop on the board: a bare standee (no base disc) that does not breathe. It can swap to a second look
+// (a lamp that is lit), pulse a gold ring when it is the thing to use next, wobble (the fake stepping stone),
+// or lift and fade (an open portcullis).
+export function makeProp(id, { scale = 1 } = {}) {
+  const o = makeStandee(id, { kind: 'prop', bare: true, scale, flat: id === 'prop_hoof' });
+  const pic = o.userData.body.children[0].children[0].children[0];
+  const ud = o.userData;
+  const alt = PROP_ALT[id] && hasArt(PROP_ALT[id][1]) ? PROP_ALT[id] : null;
+  const ready = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.46, 40), new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }));
+  ready.rotation.x = -Math.PI / 2; ready.position.y = 0.05; ready.visible = false; o.add(ready);
+  const base = ud.update;
+  let shown = null;
+  ud.update = (t) => {
+    base(t);
+    if (alt) {
+      const want = ud[alt[0]] ? alt[1] : id;
+      if (want !== shown) { pic.material.map = texture(want).tex; pic.material.needsUpdate = true; shown = want; }
+    }
+    const on = !!(ud.ready || ud.next);
+    ready.visible = on;
+    if (on) { const k = Math.sin(t * 4); ready.scale.setScalar(1 + k * 0.1); ready.material.opacity = 0.55 + k * 0.3; }
+    if (id === 'prop_boulder' && ud.decoy) ud.body.rotation.z = Math.sin(t * 2 + o.id) * 0.06;
+    if (id === 'prop_portcullis') {
+      const up = ud.closed === false ? 1 : 0;
+      ud.lift = (ud.lift || 0) + (up - (ud.lift || 0)) * 0.12;
+      ud.body.position.y = ud.lift * ud.height * 0.75;
+      ud.dim = ud.lift > 0.5;
+    }
+  };
+  return o;
+}

@@ -1,3 +1,4 @@
+import { ICON_MANIFEST } from './icon-manifest.js';
 // Inline SVG icons. Chunky, rounded, friendly.
 const s = (body, vb = '0 0 48 48') => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
 
@@ -52,4 +53,12 @@ export const ICON = {
 
 export function heroFace(color, accent = '#ffd2b0') {
   return s(`<circle cx="24" cy="28" r="17" fill="${color}"/><circle cx="24" cy="21" r="13" fill="${accent}"/><circle cx="19" cy="21" r="3.4" fill="#fff"/><circle cx="29" cy="21" r="3.4" fill="#fff"/><circle cx="19.6" cy="21.5" r="2" fill="#2c3a30"/><circle cx="29.6" cy="21.5" r="2" fill="#2c3a30"/><path d="M20 27c2 2 6 2 8 0" stroke="#2c3a30" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+}
+
+// Painted icons (assets/icons/painted, made with tools/art/icons.mjs) replace the drawn ones as they arrive.
+// They stay inside the same 48×48 <svg>, so every place that sizes an icon sizes the painted one too.
+export const paintedIconURL = (id) => ICON_MANIFEST[id] ? new URL(`../../assets/icons/painted/${id}.webp?v=${ICON_MANIFEST[id]}`, import.meta.url).href : null;
+for (const k of Object.keys(ICON)) {
+  const url = paintedIconURL(`icon-${k}`);
+  if (url) ICON[k] = s(`<image href="${url}" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>`);
 }

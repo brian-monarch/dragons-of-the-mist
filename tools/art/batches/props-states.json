@@ -1,0 +1,32 @@
+[
+ {
+  "id": "prop_lamp_lit",
+  "source": "art-source/prop_lamp.png",
+  "change": "Edit this picture: light the lantern. Its glass now glows with a bright warm golden flame inside and soft golden light spilling around it. Keep everything else exactly the same: the same lantern, post, angle, painted style and plain white background.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_lever_down",
+  "source": "art-source/prop_lever.png",
+  "change": "Edit this picture: the lever handles are now pulled all the way down to the other side. Keep everything else exactly the same: the same lever, frame, angle, painted style and plain white background.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_ringstone_lit",
+  "source": "art-source/prop_ringstone.png",
+  "change": "Edit this picture: bright orange and gold dragon fire now burns in the dip on top of the stone, with a warm glow lighting the stone. Keep everything else exactly the same: the same stone, angle, painted style and plain white background.",
+  "mode": "restyle",
+  "refs": "",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ }
+]

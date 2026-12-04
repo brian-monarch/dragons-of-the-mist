@@ -5,7 +5,7 @@ import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones,
   makeBanner, makeLever, makePortcullis, makeRingStone, makeSpellStone, boardTex } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
-import { artIdFor, makeStandee, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
+import { artIdFor, makeStandee, makeProp, propIdFor, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
 
 export class BoardScene {
   constructor(canvas) {
@@ -124,7 +124,7 @@ export class BoardScene {
     }
     // drifting mist puffs around the edges
     this.mistPuffs = [];
-    const fm = new THREE.SpriteMaterial({ map: fogTexture(), transparent: true, opacity: 0.5, depthWrite: false });
+    const fm = new THREE.SpriteMaterial({ map: fogTexture(), transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false });
     for (let i = 0; i < 14; i++) {
       const s = new THREE.Sprite(fm.clone());
       const a = Math.random() * Math.PI * 2, r = 5 + Math.random() * 3;
@@ -190,7 +190,7 @@ export class BoardScene {
   build(state) {
     this.clear();
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-      const t = makeTile(state.tiles[key(x, y)], x, y);
+      const t = this._tile(state.tiles[key(x, y)], x, y);
       t.position.copy(this.w(x, y));
       t.userData.gx = x; t.userData.gy = y;
       this.tiles.add(t);
@@ -211,8 +211,9 @@ export class BoardScene {
   }
 
   _labels() {
-    const mk = (txt, x, z, size = 0.5, color = '#34503a') => {
-      const sp = textSprite(txt, color, 64);
+    // cream letters with a dark outline: readable on grass, snow, water and stone alike
+    const mk = (txt, x, z, size = 0.58, color = '#fff6dc') => {
+      const sp = textSprite(txt, color, 64, '#2a3328');
       sp.position.set(x, 0.05, z); sp.scale.setScalar(size);
       this.tiles.add(sp);
     };
@@ -301,10 +302,23 @@ export class BoardScene {
     this.tween(0.6, k2 => { mm.opacity = 0.95 * (1 - k2); f.position.y = k2 * 0.6; }).then(() => { this.fx.remove(f); if (this.fogObjs.get(k) === f) this.fogObjs.delete(k); });
   }
 
+  // A square of ground, with a painted tree, standing stone or boulder on it when there is one.
+  _tile(terrain, x, y) {
+    const prop = propIdFor(terrain);
+    const t = makeTile(terrain, x, y, { bare: !!prop });
+    if (prop) {
+      const p = makeProp(prop, { scale: terrain === 'crag' ? 1.2 : 1 });
+      p.position.set(((x * 7 + y * 3) % 5 - 2) * 0.03, 0, 0);
+      p.userData.update(0); // props on squares never move, so face the camera once
+      t.add(p);
+    }
+    return t;
+  }
+
   setTile(x, y, terrain) {
     const old = this.tiles.children.find(t => t.userData.gx === x && t.userData.gy === y);
     if (old) this.tiles.remove(old);
-    const t = makeTile(terrain, x, y);
+    const t = this._tile(terrain, x, y);
     t.position.copy(this.w(x, y)); t.userData.gx = x; t.userData.gy = y;
     t.scale.setScalar(0.01);
     this.tiles.add(t);
@@ -583,6 +597,12 @@ function makeObject(ob) {
     if (ob.type === 'sleepdragon') o.userData.isDragon = true;
     return o;
   }
+  const prop = propIdFor(ob.type);
+  if (prop) {
+    const o = makeProp(prop, { scale: ob.type === 'banner' ? 1.1 : ob.type === 'decoy' ? 0.72 : 1 });
+    if (ob.type === 'decoy') o.userData.decoy = true;
+    return o;
+  }
   switch (ob.type) {
     case 'egg': return makeEgg();
     case 'livingmap': return makeLivingMap();
@@ -632,7 +652,7 @@ export function textSprite(text, color = '#2c3a30', px = 64, outline = false) {
     c.width = Math.max(w, px + 24); c.height = px + 24;
     g.font = `900 ${px}px ui-rounded, "Nunito", "Trebuchet MS", sans-serif`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    if (outline) { g.lineWidth = px / 7; g.strokeStyle = '#ffffff'; g.strokeText(text, c.width / 2, c.height / 2); }
+    if (outline) { g.lineJoin = 'round'; g.lineWidth = px / (outline === true ? 7 : 4.5); g.strokeStyle = outline === true ? '#ffffff' : outline; g.strokeText(text, c.width / 2, c.height / 2); }
     g.fillStyle = color; g.fillText(text, c.width / 2, c.height / 2);
     tex = new THREE.CanvasTexture(c); tex.userData = { aspect: c.width / c.height };
     texCache.set(k, tex);

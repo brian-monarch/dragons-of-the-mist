@@ -3,6 +3,7 @@ import { PLACES, ACT_OF, available } from '../engine/campaign.js';
 
 import { SCOTLAND, NEIGHBOURS } from './mapdata.js';
 import { hasArt, artURL } from './art.js';
+import { paintedIconURL } from './icons.js';
 
 // Painted storybook Scotland. Coastline from Natural Earth (tools/map/build-map.py); same projection here.
 const W = 360, H = 480;
@@ -145,6 +146,11 @@ const VEHICLE = {
   3: { name: 'little red biplane', svg: '<g><ellipse cx="0" cy="-6" rx="13" ry="4" fill="#e2506b"/><rect x="-4" y="-16" width="5" height="20" rx="2" fill="#c4542a"/><rect x="-3" y="-15" width="16" height="3" rx="1.5" fill="#c4542a" transform="rotate(90 -1 -6)" opacity="0"/><path d="M-13 -6l-5-5v10z" fill="#c4542a"/><circle cx="14" cy="-6" r="2.5" fill="#e8b64a"/></g>' },
   4: { name: 'boat', svg: '<g><path d="M-13 -4h26l-5 7h-16z" fill="#a86b3c"/><rect x="-1" y="-20" width="2" height="16" fill="#7a5230"/><path d="M1 -19l10 13h-10z" fill="#fffaf0"/></g>' },
 };
+// painted vehicles replace the drawn ones when they exist (the picture faces right, like the drawn ones)
+for (const [n, id] of [[1, 'vehicle-cart'], [2, 'vehicle-train'], [3, 'vehicle-plane'], [4, 'vehicle-boat']]) {
+  const url = paintedIconURL(id);
+  if (url) VEHICLE[n].svg = `<image href="${url}" x="-24" y="-38" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>`;
+}
 export function vehicleFor(toId) { return toId === 7 ? VEHICLE[3] : toId === 12 ? VEHICLE[4] : VEHICLE[ACT_OF[toId]] || VEHICLE[1]; }
 
 // Under Loch Ness sits right next to Urquhart, so nudge its marker down the loch to keep both tappable.

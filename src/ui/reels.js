@@ -56,7 +56,7 @@ export function prologueReel(ctx) {
       cast: [{ art: 'fergus', x: 50, y: 64, h: 27, anim: 'vanish' }],
       text: 'Even the Living Map went blank. And old Fergus vanished into the mist.' },
     { bg: 'edinburgh', time: 'night', cam: 'up', mist: 0.4,
-      cast: [{ art: 'egg', x: 50, y: 33, h: 8, anim: 'wobble' }],
+      cast: [{ art: 'egg', x: 44.5, y: 19.6, h: 4.6, anim: 'wobble', shine: true }], // sits in the nest on the castle tower
       fx: ['sparkle'],
       text: 'But high on Edinburgh Castle, one dragon egg was still warm. It wobbled. It glowed. A tiny dragon inside was waiting for heroes.' },
     { bg: 'edinburgh', time: 'dusk', cam: 'in',
@@ -101,7 +101,7 @@ const INTRO = {
     say: 'Your quest: untie the three knots of the net, then get a hero to the boat. Tiptoe!' },
   4: { bg: 'glencoe', time: 'day',
     beats: [
-      { mist: 0.9, cast: [{ art: 'villager', x: 34, y: 63, h: 19, anim: 'wobble' }, { art: 'villager', x: 66, y: 57, h: 14, anim: 'wobble', delay: 0.4, flip: true }],
+      { mist: 0.9, cast: [{ art: 'villager', x: 28, y: 64, h: 19, anim: 'wobble' }, { art: 'villager2', x: 72, y: 60, h: 17, anim: 'wobble', delay: 0.4, flip: true }, { art: 'villager3', x: 52, y: 54, h: 11, anim: 'wobble', delay: 0.8 }],
         text: 'In Glencoe the mountains are so tall that the fog gets stuck. Three villagers are lost in it, and they are very scared.' },
       { cast: [{ art: 'ogre', x: 62, y: 65, h: 22, anim: 'walk-r' }, { art: 'corrie', x: 30, y: 46, h: 12, anim: 'sleep', wade: 0.15 }], fx: ['zzz'], mist: 0.6,
         text: 'Ogre Grunts in saucepan helmets patrol the valley. And behind the waterfall, a cloud dragon called Corrie is dreaming.' },
@@ -226,7 +226,7 @@ function emberArt(p) { return p?.ember === 'big' ? 'ember_big' : p?.ember === 's
 // End-of-act reveal, also as a reel
 export const ACT_REELS = {
   1: (ctx) => [
-    { bg: 'glencoe', time: 'night', cam: 'in', cast: [{ art: 'villager', x: 28, y: 62, h: 19, anim: 'bob' }, { art: 'villager', x: 72, y: 62, h: 19, anim: 'bob', delay: 0.4, flip: true }], fx: ['fire'], glow: [50, 55], kicker: 'End of Act 1',
+    { bg: 'glencoe', time: 'night', cam: 'in', cast: [{ art: 'villager2', x: 27, y: 63, h: 21, anim: 'bob' }, { art: 'villager', x: 73, y: 62, h: 19, anim: 'bob', delay: 0.4, flip: true }, { art: 'villager3', x: 60, y: 70, h: 13, anim: 'bob', delay: 0.7 }], fx: ['fire'], glow: [50, 55], kicker: 'End of Act 1',
       text: 'That night, the villagers of Glencoe light a big campfire. "We know where the mist comes from," whispers an old shepherd.' },
     { bg: 'deep', time: 'deep', cam: 'in', cast: [{ art: 'nessie', x: 50, y: 63, h: 39, anim: 'bob' }], fx: ['pearl'],
       text: '"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey mist has crept out of the loch."' },

@@ -458,7 +458,7 @@ export function makeExit() {
 
 export function makeFogPuff() {
   const g = new THREE.Group();
-  const m = new THREE.SpriteMaterial({ map: fogTexture(), transparent: true, opacity: 0.95, depthWrite: false, color: '#f4f7f5' });
+  const m = new THREE.SpriteMaterial({ map: fogTexture(), transparent: true, opacity: 0.95, depthWrite: false, color: '#f4f7f5', toneMapped: false });
   for (let i = 0; i < 2; i++) {
     const s = new THREE.Sprite(m);
     s.position.set((i - 0.5) * 0.3, 0.35 + i * 0.2, (i - 0.5) * 0.2);
@@ -716,7 +716,7 @@ function topMat(terrain, x, y, o = {}) {
   return texMat(`${id}|${turn}`, '#ffffff', boardTex(id, { turn }), o);
 }
 
-export function makeTile(terrain, x, y) {
+export function makeTile(terrain, x, y, { bare = false } = {}) {
   const g = new THREE.Group();
   const cols = TERRAIN_COLORS[terrain] || TERRAIN_COLORS.grass;
   const c = cols[(x * 7 + y * 13) % cols.length];
@@ -739,7 +739,7 @@ export function makeTile(terrain, x, y) {
     g.add(mesh(BOX(), wallTex ? texMat('wall', '#e8e2d6', wallTex, { roughness: 0.95 }) : mat('#b3ab9a', { roughness: 0.95 }), [0, 0.32, 0], [0.92, 0.64, 0.92]));
     for (const [dx, dz] of [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]]) g.add(mesh(BOX(), mat('#c2baa8'), [dx, 0.72, dz], [0.24, 0.18, 0.24]));
   }
-  if (terrain === 'tree') {
+  if (!bare && terrain === 'tree') {
     g.add(mesh(CYL(), mat('#7a5230'), [0, 0.2, 0], [0.08, 0.4, 0.08]));
     g.add(mesh(CONE(), mat('#4f7d4a'), [0, 0.62, 0], [0.34, 0.6, 0.34]));
     g.add(mesh(CONE(), mat('#5d8f57'), [0, 0.92, 0], [0.26, 0.45, 0.26]));
@@ -750,7 +750,7 @@ export function makeTile(terrain, x, y) {
       g.add(mesh(SPHERE_LO(), mat(i % 2 ? '#9b6fc9' : '#b98ad9', { roughness: 1 }), [Math.cos(a) * r, 0.06, Math.sin(a) * r], [0.13, 0.1, 0.13]));
     }
   }
-  if (terrain === 'stone') {
+  if (!bare && terrain === 'stone') {
     g.add(mesh(BOX(), mat('#8e9a94', { roughness: 0.9 }), [0, 0.5, 0], [0.34, 1.0, 0.22], [0, 0.3, 0.05]));
   }
   if (terrain === 'ford') {
@@ -767,7 +767,7 @@ export function makeTile(terrain, x, y) {
   }
   if (terrain === 'bridge' && !topM) for (let i = -1; i <= 1; i++) g.add(mesh(BOX(), mat('#9c7648'), [0, 0.02, i * 0.3], [0.94, 0.04, 0.22]));
   if (terrain === 'bog' && !topM) g.add(mesh(SPHERE_LO(), mat('#6d5a3e', { roughness: 0.3 }), [0.1, 0.01, 0.1], [0.25, 0.02, 0.2]));
-  if (terrain === 'crag') { const ct = boardTex('tex-crag', { repeat: [1, 1] }); g.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), ct ? texMat('crag', '#d8d4cc', ct, { flatShading: true }) : mat('#8d887d', { flatShading: true }), [0, 0.25, 0], [1, 0.8, 1])); }
+  if (!bare && terrain === 'crag') { const ct = boardTex('tex-crag', { repeat: [1, 1] }); g.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), ct ? texMat('crag', '#d8d4cc', ct, { flatShading: true }) : mat('#8d887d', { flatShading: true }), [0, 0.25, 0], [1, 0.8, 1])); }
   if (terrain === 'cobble' && !topM && (x + y) % 3 === 0) g.add(mesh(SPHERE_LO(), mat('#c9c2b2'), [0.25, 0.01, -0.2], [0.12, 0.03, 0.1]));
   if (terrain === 'grass' && !topM && (x * 3 + y) % 4 === 0) {
     for (let i = 0; i < 3; i++) g.add(mesh(CONE(), mat('#7faa6e'), [-0.25 + i * 0.12, 0.06, 0.25], [0.03, 0.14, 0.03]));
@@ -800,6 +800,7 @@ export function fogTexture() {
     g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
   }
   _fogTex = new THREE.CanvasTexture(c);
+  _fogTex.colorSpace = THREE.SRGBColorSpace;
   return _fogTex;
 }
 

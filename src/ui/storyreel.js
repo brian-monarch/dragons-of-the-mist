@@ -44,9 +44,9 @@ function castHTML(c, i) {
   const air = c.anim === 'fly';
   const style = `left:${c.x}%;top:${c.y}%;height:${c.h}%;--d:${(c.delay || 0) + 0.2}s;--i:${i}${c.wade ? `;--wade:${c.wade}` : ''}`;
   const z = c.anim === 'sleep' ? `<span class="zzz" style="--d:${(c.delay || 0) + 0.8}s">z<b>z</b><i>z</i></span>` : '';
-  const cls = `rc a-${c.anim || 'pop'}${c.wade ? ' wade' : ''}${air ? ' air' : ''}`;
+  const cls = `rc a-${c.anim || 'pop'}${c.wade ? ' wade' : ''}${air ? ' air' : ''}${c.shine ? ' shine' : ''}`;
   const m = ART_MANIFEST[c.art];
-  return `<div class="${cls}" style="${style}" data-x="${c.x}" data-h="${c.h}" data-ar="${(m.w / m.h).toFixed(3)}">${air ? '' : '<i class="rc-sh"></i>'}<img src="${artURL(c.art)}" alt="" class="${c.flip ? 'flip' : ''}" draggable="false">${z}</div>`;
+  return `<div class="${cls}" style="${style}" data-x="${c.x}" data-h="${c.h}" data-ar="${(m.w / m.h).toFixed(3)}">${air || c.shine ? '' : '<i class="rc-sh"></i>'}${c.shine ? '<i class="rc-shine"></i>' : ''}<img src="${artURL(c.art)}" alt="" class="${c.flip ? 'flip' : ''}" draggable="false">${z}</div>`;
 }
 
 function fxHTML(fx = [], glow = [50, 60]) {
