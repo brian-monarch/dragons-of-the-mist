@@ -16,6 +16,8 @@ export const BACKDROPS = [
   // ---- prologue
   { id: 'alba-gold', group: 1, name: 'Alba, golden age', used: 'Prologue opening, "the story so far", the final "be brave together" picture',
     desc: 'A sunny Scottish glen at golden hour, long ago when the land was happy. A small grey stone castle on a rocky hill beside a sparkling blue loch. Rolling green hills dotted with purple heather in the foreground, snow-capped mountains far behind, soft golden clouds in a warm sky. Everything glows with warm colour and life.' },
+  { id: 'alba-day', group: 1, name: 'Alba, a happy day', used: 'Prologue: the people loved their dragons',
+    desc: 'A bright sunny day in the Scottish Highlands: a grey stone castle on a sea cliff, purple heather and green meadows in the foreground, snowy mountains far behind, round fluffy clouds in a blue sky.' },
   { id: 'highlands-day', group: 1, name: 'The dragon lands', used: 'Prologue: every dragon looks after its corner of the land',
     desc: 'A wide, bright Highland valley on a clear day that shows many kinds of land at once: snowy mountain peaks on one side, a sea inlet with gentle waves on the other, a hillside thick with purple heather, and a far-off castle gate on a crag. Blue sky with a few round fluffy clouds.' },
   { id: 'highlands-dusk', group: 1, name: 'Dragon fire at dusk', used: 'Prologue: Ailsa and the dragon fire; the dragons fall asleep',

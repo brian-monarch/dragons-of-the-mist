@@ -8,7 +8,7 @@ const W = 400, H = 760;
 
 // Painted backdrops from Gemini (assets/story/<id>.webp) win over the drawn SVG when they exist.
 // id = kind-time; near matches share one picture.
-const ALIASES = { 'alba-day': 'alba-gold', 'highlands-gold': 'highlands-day', 'edinburgh-dusk': 'edinburgh-night', 'deep-deep': 'deep-loch', 'deep-day': 'deep-loch', 'map-day': 'living-map', 'map-undefined': 'living-map' };
+const ALIASES = { 'highlands-gold': 'highlands-day', 'edinburgh-dusk': 'edinburgh-night', 'deep-deep': 'deep-loch', 'deep-day': 'deep-loch', 'map-day': 'living-map', 'map-undefined': 'living-map' };
 export function paintedBackdrop(kind, time) {
   const id = ALIASES[`${kind}-${time}`] || `${kind}-${time}`;
   const m = BACKDROP_MANIFEST[id];
