@@ -28,7 +28,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.DRAGONS_IMAGE_GEMINI_API_KEY }}
           IN_JOBS: ${{ inputs.jobs }}
-        run: node tools/art/batch.mjs --jobs="$IN_JOBS" --out=/tmp/review --ref-root=. | tee /tmp/made.txt
+        run: node tools/art/batch.mjs --jobs="$IN_JOBS" --out=/tmp/review --ref-root=. --parallel=5 | tee /tmp/made.txt
       - name: Save the takes to the art-review branch
         if: always()
         working-directory: /tmp/review

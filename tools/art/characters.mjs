@@ -101,6 +101,34 @@ export const CHARACTERS = [
     desc: 'Nessie, the Loch Ness monster as a gentle queen. Soft teal (#3f8f8a) body with a long graceful neck, small flippers, big sad watery eyes, a little silver crown with a glowing grey-purple Gloom Pearl set in it. She looks lonely and sad, not evil.' },
   { id: 'fergus', batch: 4, name: 'Old Fergus the mapmaker', size: 1.3, bg: 'white',
     desc: 'Old Fergus, Isla\'s grandfather and the first mapmaker. A small, round, cheerful old man with a long white beard, round spectacles, a green tweed jacket and a tartan cap, holding a quill pen and an unrolled old map.' },
+  // ---- villagers of Glencoe: three different people, one village (same knitted tartan scarves)
+  { id: 'villager2', batch: 'villagers', name: 'Old shepherd', size: 1.1, bg: 'white',
+    desc: 'A kind old Highland shepherd freed from the mist: a grown man of about 70 with realistic adult proportions, white bushy eyebrows and whiskers, a tweed flat cap, a knitted red-and-green tartan scarf, a woolly brown jumper and patched trousers, leaning on a long wooden shepherd\'s crook, with a warm twinkly smile.' },
+  { id: 'villager3', batch: 'villagers', name: 'Village boy', size: 0.85, bg: 'white',
+    desc: 'A cheerful village boy of about 10 freed from the mist: straight sandy-blond hair, freckles, a gap-toothed grin, a knitted red-and-green tartan scarf, a green knitted jumper, short brown trousers and muddy boots, holding a small tin lantern, waving with his free hand.' },
+  // ---- board props: painted pieces that stand on the board (no base disc)
+  { id: 'prop_tree', batch: 'props', name: 'Scots pine', size: 1.25, bg: 'white', desc: 'A small sturdy Scots pine tree with a reddish trunk and soft clumps of dark-green needles, a little heather at its roots.' },
+  { id: 'prop_standingstone', batch: 'props', name: 'Standing stone', size: 1.05, bg: 'white', desc: 'A single tall ancient standing stone of rough grey granite with yellow-green lichen and a faint carved spiral, a few grass tufts at its foot.' },
+  { id: 'prop_boulder', batch: 'props', name: 'Mossy boulder', size: 0.6, bg: 'white', desc: 'A big rounded grey Highland boulder with moss on top and a few lichen spots.' },
+  { id: 'prop_chest', batch: 'props', name: 'Treasure chest', size: 0.6, bg: 'white', desc: 'An old closed wooden treasure chest with curved lid, iron bands and a brass lock, a little golden glow escaping from the seam.' },
+  { id: 'prop_map', batch: 'props', name: 'The Living Map', size: 0.6, bg: 'white', desc: 'The magical Living Map: a curling old parchment map of Scotland, half unrolled and floating slightly, glowing with soft golden magic light and tiny sparkles.' },
+  { id: 'prop_knot', batch: 'props', name: 'Ogre knot', size: 0.5, bg: 'white', desc: 'A big messy tangled knot of thick hairy brown rope, part of an ogre net.' },
+  { id: 'prop_signpost', batch: 'props', name: 'Way-out signpost', size: 1.0, bg: 'white', desc: 'A wooden Highland signpost with one arrow-shaped sign pointing right, the arrow glowing warm gold, a clump of heather at its base. No writing on the sign.' },
+  { id: 'prop_heather', batch: 'props', name: 'Heather clump', size: 0.5, bg: 'white', desc: 'A round soft clump of blooming purple heather, like a little pillow.' },
+  { id: 'prop_hoof', batch: 'props', name: 'Hoofprint', size: 0.45, bg: 'white', desc: 'A single glowing lilac unicorn hoofprint pressed into soft ground, seen from directly above, with a few sparkles.' },
+  { id: 'prop_pebble', batch: 'props', name: 'Star Pebble', size: 0.35, bg: 'white', desc: 'A smooth round grey river pebble with a glowing golden star shape on top, softly shining.' },
+  { id: 'prop_boat', batch: 'props', name: 'Rowing boat', size: 0.75, bg: 'white', desc: 'A small wooden rowing boat with two oars resting inside, painted blue and white, seen from the side and a little above.' },
+  { id: 'prop_coal', batch: 'props', name: 'Coal bucket', size: 0.6, bg: 'white', desc: 'An iron coal scuttle full of shiny black coal with a little shovel stuck in it.' },
+  { id: 'prop_spellstone', batch: 'props', name: 'Spell stone', size: 1.0, bg: 'white', desc: 'A rounded mossy standing stone with old carved runes glowing soft magical blue.' },
+  { id: 'prop_lamp', batch: 'props', name: 'Railway lamp (unlit)', size: 1.05, bg: 'white', desc: 'An old black iron railway lantern on a short post, its glass dark and unlit.' },
+  { id: 'prop_lever', batch: 'props', name: 'Gate lever (up)', size: 0.8, bg: 'white', desc: 'A big wooden castle gate lever with an iron frame and a round handle, pushed all the way up.' },
+  { id: 'prop_portcullis', batch: 'props', name: 'Portcullis', size: 1.1, bg: 'white', desc: 'A heavy iron portcullis gate with a pointed bottom row of spikes, between two short stone posts, seen from the front.' },
+  { id: 'prop_ringstone', batch: 'props', name: 'Ring stone (dark)', size: 1.3, bg: 'white', desc: 'A tall rugged grey standing stone from the Clava Cairns stone circle, with a little flat dip on top, cold and dark.' },
+  { id: 'prop_banner', batch: 'props', name: 'Clan banner', size: 1.6, bg: 'white', desc: 'A clan banner on a tall wooden pole: a square flag of green-and-red tartan with a gold stag head, fluttering in the wind. No writing.' },
+  // second looks for props that change during play (made by editing the first look)
+  { id: 'prop_lamp_lit', batch: 'props', name: 'Railway lamp (lit)', size: 1.05, bg: 'white', desc: 'The same old black iron railway lantern on a short post, now lit with a bright warm golden flame and a soft glow.' },
+  { id: 'prop_lever_down', batch: 'props', name: 'Gate lever (down)', size: 0.8, bg: 'white', desc: 'The same big wooden castle gate lever, now pulled all the way down.' },
+  { id: 'prop_ringstone_lit', batch: 'props', name: 'Ring stone (lit)', size: 1.3, bg: 'white', desc: 'The same tall grey Clava standing stone, now with bright orange dragon fire burning in the dip on top and a warm glow on the stone.' },
 ];
 
 // The full prompt Brian pastes into Gemini for one character.

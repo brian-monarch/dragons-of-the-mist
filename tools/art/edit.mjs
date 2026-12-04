@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import * as chars from './characters.mjs';
 import * as backs from './backdrops.mjs';
 import * as texs from './textures.mjs';
+import * as icons from './icons.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = Object.fromEntries(process.argv.slice(2).map(a => {
@@ -39,13 +40,14 @@ if (!key && args['dry-run'] === undefined) fail('Missing GEMINI_API_KEY.');
 
 const ch = chars.CHARACTERS.find(c => c.id === id);
 const bd = backs.BACKDROPS.find(b => b.id === id);
-const tx = texs.TEXTURES.find(t => t.id === id);
+const tx = texs.TEXTURES.find(t => t.id === id) || icons.ICONS.find(t => t.id === id);
+const isIcon = !!icons.ICONS.find(t => t.id === id);
 if (!ch && !bd && !tx) fail(`Unknown id "${id}". Characters: ${chars.CHARACTERS.map(c => c.id).join(', ')}. Backdrops: ${backs.BACKDROPS.map(b => b.id).join(', ')}.`);
 
-const kind = ch ? 'character' : bd ? 'backdrop' : 'texture';
+const kind = ch ? 'character' : bd ? 'backdrop' : isIcon ? 'icon' : 'texture';
 const brief = ch
   ? `${ch.desc} ${chars.STYLE} ${chars.BACKGROUNDS[ch.bg]}`
-  : bd ? `${bd.desc} ${backs.STYLE} ${backs.FRAMING}` : `${tx.desc} ${texs.STYLE}`;
+  : bd ? `${bd.desc} ${backs.STYLE} ${backs.FRAMING}` : isIcon ? `${tx.desc}. ${icons.STYLE}` : `${tx.desc} ${texs.STYLE}`;
 const aspect = bd ? '9:16' : '1:1';
 
 // make: a brand-new picture from the brief, with no picture to edit (textures, or redrawing from scratch).
@@ -72,10 +74,11 @@ const keep = kind === 'character'
   ? 'Keep everything else exactly the same: the same character, face, proportions, pose, colours, outfit, lighting, camera angle, framing and plain flat background.'
   : 'Keep everything else exactly the same: the same place, layout, colours, lighting, time of day, 9:16 framing, open middle ground and darker bottom quarter. Do not add any characters, creatures or text.';
 
+const makeBrief = ch ? `${ch.desc} ${chars.BACKGROUNDS[ch.bg]}` : brief;
 const prompt = making ? [
   'Make a new picture. Return the picture only.',
   change && change !== '-' ? change : '',
-  brief,
+  makeBrief,
   refs.length ? 'The attached pictures are the target art style only: match their painted style, colours and finish, but do not copy what is in them.' : '',
 ].filter(Boolean).join('\n\n') : mode === 'restyle' ? [
   'Edit the FIRST attached picture. Return the edited picture only.',

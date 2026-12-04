@@ -1,0 +1,578 @@
+[
+ {
+  "id": "villager2",
+  "change": "Draw a new villager in exactly the same painted style, proportions and finish as the attached villager and Fergus, so all three clearly come from the same Highland village (same knitted red-and-green tartan scarf). Full body, three-quarter view, standing, facing the viewer, centred with empty space all round, nothing cropped. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "art-source/villager.png,art-source/fergus.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "villager3",
+  "change": "Draw a new villager in exactly the same painted style, proportions and finish as the attached villager and Fergus, so all three clearly come from the same Highland village (same knitted red-and-green tartan scarf). Full body, three-quarter view, standing, facing the viewer, centred with empty space all round, nothing cropped. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "art-source/villager.png,art-source/fergus.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_tree",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_standingstone",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_boulder",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_chest",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_map",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_knot",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_signpost",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_heather",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_hoof",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Seen from directly above, flat, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_pebble",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_boat",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_coal",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_spellstone",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_lamp",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_lever",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_portcullis",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_ringstone",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "prop_banner",
+  "change": "A single painted game piece (a prop) for a cozy children's fantasy board game set in Scotland, in the same style, colours and finish as the attached pictures: stylised animated-feature fantasy look with real textures (wood, stone, iron, cloth), rich warm lighting, chunky readable shapes. Three-quarter view from slightly above, centred with empty space all round, nothing cropped. No people or creatures. Square 1:1 picture.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/egg.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-heart",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-fire",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-compass",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-map",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-caber",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-rune",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-unicorn",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-sword",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-star",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-hand",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-hug",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-owl",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-egg",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-dragon",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-mist",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-shield",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-medalGold",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-medalSilver",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-medalBronze",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-villager",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-knot",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-boat",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-noise",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-bridge",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-troll",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-coin",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-card",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-pebble",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-whistle",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-badge",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-el_fire",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-el_water",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-el_earth",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-el_wind",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-el_ice",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-boot",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-bonk",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-rest",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-wind",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-campfire",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "vehicle-cart",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "vehicle-train",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "vehicle-plane",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "vehicle-boat",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ }
+]
