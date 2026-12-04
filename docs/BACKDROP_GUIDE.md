@@ -79,7 +79,7 @@ Create one background picture for a cozy children's storybook game set in Scotla
 
 ### 2. Act 1 places
 
-_Edinburgh, Stirling, Loch Lomond and Glencoe: the scenarios you can play now._
+_Edinburgh, Stirling, Loch Lomond and Glencoe: scenarios 1 to 4 and the end of Act 1._
 
 **Edinburgh Castle at night** (`edinburgh-night`) · used in: Prologue: the last warm egg; Scenario 1 intro
 
@@ -113,7 +113,7 @@ Create one background picture for a cozy children's storybook game set in Scotla
 
 ### 3. Act 2 and 3 places
 
-_For the scenarios still being built. No rush on these._
+_Ben Nevis to the standing stones: scenarios 5 to 10 and the end of Act 2._
 
 **Ben Nevis** (`bennevis-day`) · used in: Scenario 5 intro: The Giant of Ben Nevis
 
@@ -137,6 +137,12 @@ Create one background picture for a cozy children's storybook game set in Scotla
 
 ```text
 Create one background picture for a cozy children's storybook game set in Scotland. Match the look and finish of the attached picture. Eilean Donan castle on its tiny rocky island at dusk, joined to the shore by a long arched stone footbridge, sea loch water all around, mountains behind under a pink and gold sky. Style: a background plate from a Pixar-style animated short, set in the same world as the attached character picture: a stylized 3D environment with soft, rounded, chunky shapes, matte clay-like surfaces with a fine subtle texture, and gentle depth with soft atmospheric haze in the distance. Warm, cozy and storybook-like, never gloomy or scary. Soft cinematic lighting. The attached character is only a style reference: do not put them, or any character, in this picture. Framing: tall portrait image, 9:16 (like a phone screen). Put the main landmark in the upper half, centred. Keep the middle of the picture open, with fairly flat ground or calm water where small characters could stand. Keep the bottom quarter simple and a little darker, because story captions sit there. Nothing important near the left and right edges. No people, no animals, no dragons, no creatures, no text, no signs, no border, no frame.
+```
+
+**Bonfires at Eilean Donan** (`donan-night`) · used in: End of Act 2: the clan lights bonfires along the castle walls
+
+```text
+Create one background picture for a cozy children's storybook game set in Scotland. Match the look and finish of the attached picture. Eilean Donan castle on its tiny rocky island at night, joined to the shore by a long arched stone footbridge. Cozy bonfires glow along the top of the castle walls, and their warm orange light shimmers on the calm sea loch. Dark rounded mountains behind under a deep blue starry sky. Warm and safe, a night of celebration. Style: a background plate from a Pixar-style animated short, set in the same world as the attached character picture: a stylized 3D environment with soft, rounded, chunky shapes, matte clay-like surfaces with a fine subtle texture, and gentle depth with soft atmospheric haze in the distance. Warm, cozy and storybook-like, never gloomy or scary. Soft cinematic lighting. The attached character is only a style reference: do not put them, or any character, in this picture. Framing: tall portrait image, 9:16 (like a phone screen). Put the main landmark in the upper half, centred. Keep the middle of the picture open, with fairly flat ground or calm water where small characters could stand. Keep the bottom quarter simple and a little darker, because story captions sit there. Nothing important near the left and right edges. No people, no animals, no dragons, no creatures, no text, no signs, no border, no frame.
 ```
 
 **The Cairngorms nest** (`cairngorms-day`) · used in: Scenario 9 intro: The Dragon Mother

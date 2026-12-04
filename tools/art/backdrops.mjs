@@ -8,8 +8,8 @@ export const FRAMING = 'Framing: tall portrait image, 9:16 (like a phone screen)
 
 export const GROUPS = [
   { n: 1, title: 'The prologue', note: 'These seven tell the history of the dragons and the mist. Do Alba, golden age first: it sets the look for the rest.' },
-  { n: 2, title: 'Act 1 places', note: 'Edinburgh, Stirling, Loch Lomond and Glencoe: the scenarios you can play now.' },
-  { n: 3, title: 'Act 2 and 3 places', note: 'For the scenarios still being built. No rush on these.' },
+  { n: 2, title: 'Act 1 places', note: 'Edinburgh, Stirling, Loch Lomond and Glencoe: scenarios 1 to 4 and the end of Act 1.' },
+  { n: 3, title: 'Act 2 and 3 places', note: 'Ben Nevis to the standing stones: scenarios 5 to 10 and the end of Act 2.' },
 ];
 
 export const BACKDROPS = [
@@ -50,6 +50,8 @@ export const BACKDROPS = [
     desc: 'The Fairy Pools on the Isle of Skye: a chain of clear turquoise pools and little waterfalls tumbling down grey rocks, with the jagged dark Cuillin mountains behind. Bright and magical.' },
   { id: 'donan-dusk', group: 3, name: 'Eilean Donan', used: 'Scenario 8 intro: Siege of the Island Castle',
     desc: 'Eilean Donan castle on its tiny rocky island at dusk, joined to the shore by a long arched stone footbridge, sea loch water all around, mountains behind under a pink and gold sky.' },
+  { id: 'donan-night', group: 3, name: 'Bonfires at Eilean Donan', used: 'End of Act 2: the clan lights bonfires along the castle walls',
+    desc: 'Eilean Donan castle on its tiny rocky island at night, joined to the shore by a long arched stone footbridge. Cozy bonfires glow along the top of the castle walls, and their warm orange light shimmers on the calm sea loch. Dark rounded mountains behind under a deep blue starry sky. Warm and safe, a night of celebration.' },
   { id: 'cairngorms-day', group: 3, name: 'The Cairngorms nest', used: 'Scenario 9 intro: The Dragon Mother',
     desc: 'A snowy mountain plateau in the Cairngorms on a bright day, with a huge cozy nest of branches and heather sitting empty in the middle. Soft snowdrifts and a few pine trees around the edge.' },
   { id: 'clava-night', group: 3, name: 'Clava Cairns at night', used: 'Scenario 10 intro: The Ring of Standing Stones',

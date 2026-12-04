@@ -2,6 +2,10 @@
 // Run: node tools/art/build-backdrop-guide.mjs [--html out.html]
 import { writeFileSync } from 'node:fs';
 import { STYLE, FRAMING, GROUPS, BACKDROPS, promptFor } from './backdrops.mjs';
+import { BACKDROP_MANIFEST } from '../../src/ui/backdrop-manifest.js';
+// --todo: the copy page lists only the scenes that have no painted picture yet
+const TODO = process.argv.includes('--todo');
+const pageList = TODO ? BACKDROPS.filter(b => !BACKDROP_MANIFEST[b.id]) : BACKDROPS;
 
 const md = [];
 md.push(`# Story Backdrop Guide
@@ -48,8 +52,8 @@ function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 function html() {
   const tint = id => /night/.test(id) ? '#36598f' : /dusk/.test(id) ? '#b9709a' : /deep/.test(id) ? '#1b6680' : /map/.test(id) ? '#b79b62' : /gold/.test(id) ? '#e8b64a' : '#5d8159';
   let n = 0;
-  const groups = GROUPS.map(g => {
-    const items = BACKDROPS.filter(b => b.group === g.n).map(b => {
+  const groups = GROUPS.filter(g => pageList.some(b => b.group === g.n)).map(g => {
+    const items = pageList.filter(b => b.group === g.n).map(b => {
       n++;
       return `<li class="char" id="c-${b.id}">
   <div class="head"><span class="num" style="--c:${tint(b.id)}">${n}</span><div class="who"><b>${esc(b.name)}</b><small>${esc(b.used)}</small></div>
@@ -106,14 +110,14 @@ textarea{width:100%;height:86px;resize:vertical;border:1px solid var(--line);bor
 footer{color:var(--muted);font-size:14px}
 </style>
 <header class="top"><div class="band">
-<h1>Story backdrop prompts</h1>
+<h1>${TODO ? 'Story backdrops still to make' : 'Story backdrop prompts'}</h1>
 <p class="lede">One prompt per story scene for Gemini. These are the scenery behind the narrated story; the characters you already made stand on top, so the pictures have no characters in them.</p>
 <div class="tokens"><span class="tok" style="--c:#e8b64a"><i></i>Golden</span><span class="tok" style="--c:#5d8159"><i></i>Day</span><span class="tok" style="--c:#b9709a"><i></i>Dusk</span><span class="tok" style="--c:#36598f"><i></i>Night</span><span class="tok" style="--c:#1b6680"><i></i>Underwater</span></div>
 </div></header>
 <div class="band">
 <ol class="steps">
 <li><b>Attach Rory</b><p>Attach Rory's picture to every prompt. It sets the look; each prompt tells Gemini to leave him out.</p></li>
-<li><b>Golden age first</b><p>Do scene 1, Alba, golden age. Regenerate until it feels right, then do the rest.</p></li>
+${TODO ? `<li><b>Match the first batch</b><p>Also attach your Alba, golden age picture, so the new scenes match the prologue ones already in the game.</p></li>` : `<li><b>Golden age first</b><p>Do scene 1, Alba, golden age. Regenerate until it feels right, then do the rest.</p></li>`}
 <li><b>Tall pictures</b><p>Each prompt asks for 9:16 portrait. If Gemini makes a square, ask it to make it tall like a phone screen.</p></li>
 <li><b>Send them back</b><p>Download each one full size and upload to the thread, saying which scene. Claude does the rest.</p></li>
 </ol>
@@ -124,7 +128,7 @@ ${groups}
 <li>No characters, animals, dragons or text: the game adds the characters on top.</li>
 <li>Tall 9:16. Landmark up top, open ground in the middle, a simple bottom quarter for the captions.</li>
 </ul></div></div>
-<footer class="band">${BACKDROPS.length} scenes. The same prompts live in the game repo under docs/BACKDROP_GUIDE.md.</footer>
+<footer class="band">${TODO ? `${pageList.length} scenes left; ${BACKDROPS.length - pageList.length} are already painted and in the game.` : `${BACKDROPS.length} scenes.`} The same prompts live in the game repo under docs/BACKDROP_GUIDE.md.</footer>
 <script>{
 const copy = async (id, btn) => {
   const t = document.getElementById('p-' + id);
