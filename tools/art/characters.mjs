@@ -95,7 +95,7 @@ export const CHARACTERS = [
     desc: 'Gorm, a huge, sleepy mountain giant. Pale icy-blue skin, a long striped nightcap with a pom-pom, cosy pyjamas, a bushy white beard, eyes closed, mid-yawn and sleepwalking. He holds a big snowball in one hand.' },
   { id: 'snowtroll', batch: 4, name: 'Snow Troll', size: 1.2, bg: 'dark',
     desc: 'A Snow Troll: a fluffy, round white troll with long shaggy fur, an icicle beard, a blue nose, little horns and grumpy but cute eyes. Arms up as if about to throw a snowball.' },
-  { id: 'tentacle', batch: 4, name: 'Gloom Tentacle', size: 1.4, bg: 'white',
+  { id: 'tentacle', batch: 4, name: 'Gloom Tentacle', size: 1.4, bg: 'white', face: [0.5, 0.5, 0.4],
     desc: 'A Gloom Tentacle rising straight up out of a small swirl of dark loch water: a soft, wiggly tentacle in deep purple-teal with a faint gloomy glow, curling at the tip, with a pair of sulky droopy eyes. Glum, not scary.' },
   { id: 'nessie', batch: 4, name: 'Nessie, Queen of the Loch', size: 2.2, maxW: 1.8, bg: 'white',
     desc: 'Nessie, the Loch Ness monster as a gentle queen. Soft teal (#3f8f8a) body with a long graceful neck, small flippers, big sad watery eyes, a little silver crown with a glowing grey-purple Gloom Pearl set in it. She looks lonely and sad, not evil.' },
