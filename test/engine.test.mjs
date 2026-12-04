@@ -11,14 +11,13 @@ test('map quest accepts the right squares and hints on wrong ones', () => {
   assert.equal(s.phase, 'quest');
   const miss = apply(s, { t: 'quest', x: 0, y: 0 });
   assert.equal(miss[0].e, 'questmiss');
-  apply(s, { t: 'quest', x: 2, y: 3 });
   apply(s, { t: 'quest', x: 4, y: 3 });
   assert.equal(s.phase, 'choice');
 });
 
 test('guards choice skips the grown-up hero first turn', () => {
   const s = mk();
-  apply(s, { t: 'quest', x: 2, y: 3 }); apply(s, { t: 'quest', x: 4, y: 3 });
+  apply(s, { t: 'quest', x: 4, y: 3 });
   apply(s, { t: 'choose', option: 'wake' });
   assert.equal(s.active, 0);
   apply(s, { t: 'end' });
@@ -27,7 +26,7 @@ test('guards choice skips the grown-up hero first turn', () => {
 
 test('hamish moves 2, rory moves 3', () => {
   const s = mk();
-  apply(s, { t: 'quest', x: 2, y: 3 }); apply(s, { t: 'quest', x: 4, y: 3 }); apply(s, { t: 'choose', option: 'run' });
+  apply(s, { t: 'quest', x: 4, y: 3 }); apply(s, { t: 'choose', option: 'run' });
   const r = [...reachable(s, s.heroes[0], 3).values()];
   assert.ok(r.some(n => n.cost === 3));
   assert.ok([...reachable(s, s.heroes[1], 2).values()].every(n => n.cost <= 2));
@@ -49,7 +48,7 @@ test('scenario 1 is a gentle tutorial (>=95% wins)', () => {
 
 test('turn flow: fastest hero first, move once, then action, then roll', async () => {
   const s = createGame({ scenario: SCENARIOS[1], heroes: [{ id: 'rory' }, { id: 'hamish' }], seed: 5 });
-  apply(s, { t: 'quest', x: 2, y: 3 }); apply(s, { t: 'quest', x: 4, y: 3 }); apply(s, { t: 'choose', option: 'run' });
+  apply(s, { t: 'quest', x: 4, y: 3 }); apply(s, { t: 'choose', option: 'run' });
   assert.equal(s.active, 0, 'Rory (speed 3) goes before Hamish (speed 1)');
   const h = s.heroes[0];
   assert.equal(h.stage, 'move');

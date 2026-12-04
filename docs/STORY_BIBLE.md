@@ -140,7 +140,7 @@ The Living Map is the spine of the game: a real map of Scotland that starts grey
 
 **Route:** Edinburgh → (Stirling ⇄ Loch Lomond) → Glencoe → Ben Nevis → (Glenfinnan ⇄ Skye) → Eilean Donan → (Cairngorms ⇄ Clava Cairns) → Urquhart Castle → under Loch Ness.
 
-**Travel scene (between scenarios):** the kid traces the route with a finger and taps the compass direction ("Stirling is **West** of Edinburgh"). The game works out the real direction from real coordinates, so the either-order pairs always teach the right answer. Vehicles:
+**Travel scene (between scenarios):** the kid taps the glowing place on the Living Map and the vehicle drives there. No compass question (Brian, 2026-12-03: directions added little and confused play). The map can be pinched/zoomed to explore real towns, roads and landmarks. Vehicles:
 
 | Leg | Vehicle |
 |---|---|
@@ -151,6 +151,8 @@ The Living Map is the spine of the game: a real map of Scotland that starts grey
 | Into Loch Ness | A dragon dive |
 
 **Map skills climb by act:** Act 1 N/S/E/W and counting; Act 2 grid squares (B4); Act 3 diagonals (NE, SW); Finale grid coordinates.
+
+**No compass directions** in puzzles or travel (Brian, 2026-12-03). Later Map Quests should use glowing squares, map-key symbols or grid letters/numbers instead of North/East.
 
 **Board coordinates:** every scenario board is a grid with columns **A–G** (west → east) and rows **1–9** (south → north), drawn along the edges.
 
@@ -199,7 +201,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 
 #### 1 · The Sleeping Castle — Edinburgh Castle (tutorial) · target 95%+
 - **Arrive:** "The castle dragons are snoring on the walls, and Mistwalkers are climbing the Castle Rock! Somewhere inside, the last dragon egg is wobbling."
-- **Map Quest (N/S/E/W):** "From the Castle Gate, go 3 squares North and 2 squares East to find the egg." The kid taps the square. The egg glows there.
+- **Map Quest:** "Something is wiggling inside the castle!" The kid taps the glowing square and finds the egg.
 - **Board:** Castle Gate at C1, Great Hall around E4, castle walls, the half-moon battery on the east.
 - **Goal:** Reach the egg, then keep a hero next to it for 3 rounds while it hatches.
 - **Foes:** 3 Mistwalkers to start; 1 more climbs the rock at Mist steps 2, 3 and 5 (6 in all). Captain Rattlebones arrives at the twist.
@@ -212,7 +214,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 
 #### 2 · The Troll's Toll — Stirling Bridge · travel West · target 90%
 - **Arrive:** "Nobody crosses Stirling Bridge without paying Grumbleguts the Troll. Today he wants something shiny, and he is very stubborn."
-- **Map Quest:** "Only some stepping stones are safe: West, West, North, West." Kid taps the path stone by stone.
+- **Map Quest:** "Only some stepping stones are safe!" Kid taps each glowing stone in turn.
 - **Goal:** Get both heroes to the far bank (north side).
 - **Foes:** Grumbleguts on the bridge middle; 4 Mistwalkers on the riverbank; 1 more at step 3.
 - **Twist:** Half the bridge crumbles into the river. The stepping stones from the Map Quest are now the only way.

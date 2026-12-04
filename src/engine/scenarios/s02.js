@@ -47,15 +47,15 @@ export default {
     addObject(state, { type: 'sleepdragon', dragon: 'bramble', x: 1, y: 4, color: '#5d8f57' });
     state.quest = {
       prompts: [
-        'Only some stepping stones are safe! From the old willow at G3, hop 1 square North.',
-        'Now hop 1 square West.',
-        'Now 1 square North.',
-        'Now 1 square West.',
-        'Last one! 1 square North.',
+        'Only some stepping stones are safe! Tap the glowing stone to wake it.',
+        'Splash! Tap the next glowing stone.',
+        'And the next one!',
+        'Keep going!',
+        'Last one! Tap the final stone.',
       ],
       answer: STONES,
-      from: [6, 2],
-      hint: 'Start at G3 (find G along the bottom and 3 up the side). North is up!',
+      guide: true,
+      hint: 'Look for the glowing purple circle in the river, and tap it!',
       progress: 0,
     };
   },
@@ -63,7 +63,7 @@ export default {
   onQuestSolved(state, ev) {
     for (const [x, y] of STONES) state.tiles[key(x, y)] = 'ford';
     ev.push({ e: 'terrain', tiles: STONES, to: 'ford' });
-    say(ev, 'The safe stones rise out of the river! Now cross to the north bank, both of you!');
+    say(ev, 'The safe stones rise out of the river! Now cross to the far bank, both of you!');
   },
 
   onEnter(state, hero, ev) {

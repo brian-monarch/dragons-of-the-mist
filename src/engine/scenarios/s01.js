@@ -44,12 +44,11 @@ export default {
     state.flags.eggFound = false;
     state.quest = {
       prompts: [
-        'Where is the egg hidden? Start at the gate (purple ring) and count 3 squares North. Tap that square!',
-        'Now count 2 squares East from there. Tap it to find the egg!',
+        'Something is wiggling inside the castle! Tap the glowing purple square to look.',
       ],
-      answer: [[2, 3], [4, 3]],
-      from: GATE,
-      hint: 'North is up the board. Count the squares from the gate!',
+      answer: [EGG],
+      guide: true,
+      hint: 'Look for the glowing purple circle on the board, and tap it!',
       progress: 0,
     };
   },
@@ -61,7 +60,7 @@ export default {
       id: 'guards',
       prompt: 'Wake the sleepy castle guards first? They will hold the gate, but it takes a turn.',
       options: [
-        { id: 'wake', label: 'Wake the guards', help: 'The grown-up hero spends a turn. No Mistwalkers climb up from the south.' },
+        { id: 'wake', label: 'Wake the guards', help: 'The grown-up hero spends a turn. No Mistwalkers sneak in by the gate.' },
         { id: 'run', label: 'Run for the egg!', help: 'No waiting. Go go go!' },
       ],
     });

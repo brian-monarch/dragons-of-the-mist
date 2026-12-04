@@ -170,11 +170,6 @@ export class BoardScene {
     };
     for (let x = 0; x < COLS; x++) { const p = this.w(x, 0); mk(LETTERS[x], p.x, p.z + 0.72); }
     for (let y = 0; y < ROWS; y++) { const p = this.w(0, y); mk(String(y + 1), p.x - 0.7, p.z); }
-    // compass "N" marker at the top edge
-    const n = this.w(3, ROWS - 1);
-    const sp = textSprite('N', '#8a6bb8', 80, true);
-    sp.position.set(n.x, 0.3, n.z - 0.95); sp.scale.setScalar(0.6);
-    this.tiles.add(sp);
   }
 
   sync(state) {

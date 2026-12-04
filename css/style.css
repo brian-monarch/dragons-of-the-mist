@@ -209,7 +209,22 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 
 /* ---------- Living Map ---------- */
 .map-screen { background: #4592bb; flex-direction: column; justify-content: flex-start; padding: calc(8px + var(--safe-top)) 8px calc(10px + var(--safe-bottom)); z-index: 30; }
-.map-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.map-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+.living-map { touch-action: none; --k: 1; --km: 1; }
+.lm-k { transform: scale(var(--k)); }
+.lm-km { transform: scale(var(--km)); }
+.lm-road-case { stroke: #a08a62; stroke-width: 3px; vector-effect: non-scaling-stroke; opacity: .55; }
+.lm-road { stroke: #f7efd9; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+.living-map.z1 .lm-road-case { stroke-width: 4px; } .living-map.z1 .lm-road { stroke-width: 2.4px; }
+.lm-town, .lm-sight { pointer-events: none; display: none; }
+.living-map.z1 .lm-town.t1, .living-map.z2 .lm-town, .living-map.z2 .lm-sight { display: inline; }
+.lm-dot { fill: #fffaf0; stroke: #34503a; stroke-width: 1.2; }
+.lm-town-label { font: 800 8.5px var(--font); fill: #34503a; paint-order: stroke; stroke: #fffaf0; stroke-width: 2.6px; }
+.lm-town.t1 .lm-town-label { font-size: 10px; font-weight: 900; }
+.lm-sight-label { font: 800 7px var(--font); fill: #6b4d26; paint-order: stroke; stroke: #fff6e0; stroke-width: 2.2px; font-style: italic; }
+.map-zoom { position: absolute; right: 6px; top: 6px; display: flex; flex-direction: column; gap: 6px; }
+.map-zoom button { width: 48px; height: 48px; border-radius: 14px; border: 2px solid #a8844e; background: #f3e2bd; color: #5a4636; font: 900 24px var(--font); box-shadow: 0 2px 6px rgba(0,0,0,.2); cursor: pointer; }
+.map-zoom button:disabled { opacity: .45; }
 .living-map { width: 100%; height: 100%; max-width: 520px; }
 .lm-place { cursor: pointer; }
 .lm-place.locked { opacity: .8; pointer-events: none; }
@@ -218,7 +233,6 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 .lm-num { font: 900 9px var(--font); fill: #fffaf0; pointer-events: none; }
 .lm-num.locked { fill: #5f6b62; }
 .lm-label { font: 900 11px var(--font); fill: var(--sage-800); paint-order: stroke; stroke: #fffaf0; stroke-width: 3.5px; }
-.lm-n { font: 900 12px var(--font); fill: #f6e3b0; paint-order: stroke; stroke: #6b4d26; stroke-width: 2.5px; }
 .lm-pulse { fill: none; stroke: var(--gold); stroke-width: 3; transform-origin: center; transform-box: fill-box; animation: lmPulse 1.4s ease-in-out infinite; }
 @keyframes lmPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .4; } }
 .lm-route { fill: none; stroke: #e2506b; stroke-width: 2.5; stroke-dasharray: 5 5; stroke-linecap: round; }

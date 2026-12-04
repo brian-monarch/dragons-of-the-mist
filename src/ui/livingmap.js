@@ -35,6 +35,75 @@ const SEA = [
   [318, 300, '<g><path d="M-10 -3h20l-4 6h-12z" fill="#3a6b9a"/><rect x="-5" y="-9" width="9" height="6" fill="#f3efe4"/><circle cx="-2" cy="-13" r="2.2" fill="#fff" opacity=".8"/></g>'],
 ];
 
+// Towns and cities: [name, lon, lat, tier, 'l' to put the name on the left]. Tier 1 shows from a little zoom, tier 2 when zoomed in close.
+const TOWNS = [
+  ['Glasgow', -4.25, 55.86, 1], ['Aberdeen', -2.10, 57.15, 1], ['Dundee', -2.97, 56.46, 1], ['Inverness', -4.22, 57.48, 1, 'l'],
+  ['Perth', -3.43, 56.40, 1], ['Fort William', -5.11, 56.82, 1, 'l'], ['Oban', -5.47, 56.41, 2], ['Ullapool', -5.16, 57.90, 2], ['Thurso', -3.52, 58.59, 2],
+  ['Wick', -3.09, 58.44, 2], ['Portree', -6.19, 57.41, 2], ['Ayr', -4.63, 55.46, 2], ['Dumfries', -3.61, 55.07, 2], ['Stornoway', -6.39, 58.21, 2],
+  ['Kirkwall', -2.96, 58.98, 2], ['Aviemore', -3.83, 57.19, 2], ['Pitlochry', -3.73, 56.70, 2], ['Elgin', -3.32, 57.65, 2], ['Mallaig', -5.83, 57.00, 2],
+  ['Peterhead', -1.78, 57.50, 2], ['St Andrews', -2.80, 56.34, 2], ['Galashiels', -2.81, 55.62, 2], ['Stranraer', -5.03, 54.90, 2],
+  ['Campbeltown', -5.61, 55.43, 2], ['Fort Augustus', -4.68, 57.14, 2, 'l'], ['Braemar', -3.40, 57.01, 2], ['Dingwall', -4.43, 57.60, 2],
+];
+// Main roads (no names), as lon/lat waypoints.
+const ROADS = [
+  [[-4.25, 55.86], [-3.95, 55.90], [-3.55, 55.92], [-3.19, 55.95]],
+  [[-4.25, 55.86], [-4.05, 55.98], [-3.94, 56.12]],
+  [[-3.19, 55.95], [-3.55, 55.98], [-3.94, 56.12], [-3.62, 56.30], [-3.43, 56.40], [-3.55, 56.58], [-3.73, 56.70], [-4.05, 56.85], [-4.20, 56.98], [-3.83, 57.19], [-3.95, 57.35], [-4.22, 57.48], [-4.43, 57.60], [-4.05, 57.81], [-3.66, 58.12], [-3.37, 58.28], [-3.52, 58.59]],
+  [[-3.37, 58.28], [-3.09, 58.44]],
+  [[-3.19, 55.95], [-3.40, 56.00], [-3.40, 56.20], [-3.43, 56.40]],
+  [[-3.43, 56.40], [-3.20, 56.43], [-2.97, 56.46], [-2.55, 56.60], [-2.30, 56.85], [-2.10, 57.15], [-1.95, 57.35], [-1.78, 57.50]],
+  [[-2.10, 57.15], [-2.45, 57.30], [-2.80, 57.48], [-3.32, 57.65], [-3.80, 57.58], [-4.22, 57.48]],
+  [[-4.25, 55.86], [-4.55, 55.95], [-4.65, 56.05], [-4.70, 56.20], [-4.62, 56.39], [-4.75, 56.55], [-5.10, 56.68], [-5.11, 56.82], [-4.95, 56.95], [-4.79, 57.06], [-4.68, 57.14], [-4.48, 57.33], [-4.22, 57.48]],
+  [[-4.62, 56.39], [-5.05, 56.42], [-5.47, 56.41]],
+  [[-5.11, 56.82], [-5.43, 56.87], [-5.83, 57.00]],
+  [[-4.79, 57.06], [-5.15, 57.15], [-5.52, 57.27], [-5.71, 57.28], [-5.90, 57.24], [-6.05, 57.32], [-6.19, 57.41]],
+  [[-4.43, 57.60], [-4.69, 57.62], [-5.00, 57.75], [-5.16, 57.90]],
+  [[-4.25, 55.86], [-3.90, 55.60], [-3.60, 55.35], [-3.35, 55.12], [-3.06, 54.99]],
+  [[-3.19, 55.95], [-2.95, 55.80], [-2.81, 55.62], [-2.79, 55.42], [-2.93, 54.95]],
+  [[-3.19, 55.95], [-2.52, 56.00], [-2.00, 55.77]],
+  [[-4.25, 55.86], [-4.45, 55.65], [-4.63, 55.46], [-4.85, 55.20], [-5.03, 54.90]],
+  [[-5.03, 54.90], [-4.40, 54.90], [-3.61, 55.07], [-3.06, 54.99]],
+  [[-4.70, 56.20], [-5.07, 56.23], [-5.43, 56.04], [-5.55, 55.70], [-5.61, 55.43]],
+  [[-3.43, 56.40], [-3.34, 56.59], [-3.40, 57.01], [-3.05, 57.05], [-2.60, 57.10], [-2.10, 57.15]],
+];
+// Named sights, shown with a small icon and label when zoomed in: [name, lon, lat, icon]
+const SIGHTS = [
+  ['Forth Bridge', -3.39, 56.00, 'bridge'], ['Old Man of Hoy', -3.44, 58.88, 'stack'], ['Dunnottar Castle', -2.20, 56.95, 'castle'],
+  ['Balmoral', -3.23, 57.04, 'castle'], ['The Kelpies', -3.75, 56.02, 'horse'], ['Neist Point', -6.79, 57.42, 'light'],
+  ['Callanish Stones', -6.75, 58.20, 'stones'], ["John o' Groats", -3.07, 58.64, 'light'], ['Falls of Foyers', -4.49, 57.25, 'falls'],
+  ['Loch Ness', -4.62, 57.22, 'loch'], ['Fairy Pools', -6.25, 57.25, 'falls'], ['Culzean Castle', -4.79, 55.35, 'castle'],
+];
+const SIGHT_ICON = {
+  bridge: '<path d="M-6 1q3 -6 6 0q3 -6 6 0" fill="none" stroke="#c4543a" stroke-width="1.6"/>',
+  castle: '<path d="M-4 1v-5h1.5v1h1v-1h3v1h1v-1h1.5v5z" fill="#b9a688" stroke="#6b5a42" stroke-width=".5"/>',
+  stack: '<path d="M-1.5 1l.5 -7h2l.5 7z" fill="#b0693a" stroke="#6b3f22" stroke-width=".5"/>',
+  light: '<path d="M-1.4 1l.5 -6h1.8l.5 6z" fill="#fff" stroke="#d9483b" stroke-width=".7"/><circle cy="-5.6" r="1" fill="#ffe27a"/>',
+  horse: '<path d="M-3 1l1 -5l2 -2l2 1l-1 1l-1 0l0 5z" fill="#8d9aa6" stroke="#4d5a66" stroke-width=".5"/>',
+  stones: '<path d="M-4 1v-4h1.5v4zM-.8 1v-5.5h1.6v5.5zM2.5 1v-3.5h1.5v3.5z" fill="#9aa097" stroke="#6f756c" stroke-width=".4"/>',
+  falls: '<path d="M-2 -5v6M0 -5v6M2 -5v6" stroke="#5aa6cf" stroke-width="1.1"/>',
+  loch: '<path d="M-4 0q2 -2 4 0t4 0" fill="none" stroke="#2f78a8" stroke-width="1.1"/>',
+  peak: '<path d="M-4.5 1l4.5 -7l4.5 7z" fill="#7d8f74" stroke="#4d5f45" stroke-width=".5"/><path d="M-1.6 -3.5l1.6 -2.5l1.6 2.5l-1.6 -.6z" fill="#fff"/>',
+};
+
+function roadsSVG() {
+  const d = ROADS.map(r => 'M' + r.map(([lo, la]) => P(lo, la)).join('L')).join('');
+  return `<g class="lm-roads" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${d}" class="lm-road-case"/><path d="${d}" class="lm-road"/></g>`;
+}
+// Cities and sights stay the same size on screen while the map zooms (the .lm-k group is scaled by 1/zoom).
+function townsSVG() {
+  let s = '';
+  for (const [name, lo, la, tier, side] of TOWNS) {
+    const [x, y] = proj(lo, la);
+    const lab = side === 'l' ? 'x="-4" text-anchor="end"' : 'x="4"';
+    s += `<g class="lm-town t${tier}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="lm-k"><circle r="${tier === 1 ? 2.8 : 2}" class="lm-dot"/><text ${lab} y="3" class="lm-town-label">${name}</text></g></g>`;
+  }
+  for (const [name, lo, la, ic] of SIGHTS) {
+    const [x, y] = proj(lo, la);
+    s += `<g class="lm-sight" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="lm-k">${SIGHT_ICON[ic]}<text y="9" text-anchor="middle" class="lm-sight-label">${name}</text></g></g>`;
+  }
+  return s;
+}
+
 function waves() {
   let s = '', seed = 7;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -43,16 +112,6 @@ function waves() {
     s += `<path d="M${x.toFixed(0)} ${y.toFixed(0)}q3 -3 6 0t6 0t6 0"/>`;
   }
   return `<g fill="none" stroke="#cfe9f4" stroke-width="1.2" stroke-linecap="round" opacity=".55" clip-path="url(#lm-sea)">${s}</g>`;
-}
-
-function compassRose(x, y) {
-  let pts = '';
-  for (let i = 0; i < 8; i++) {
-    const a = i * Math.PI / 4 - Math.PI / 2, r = i % 2 ? 15 : 25, b = a + Math.PI / 8, c = a - Math.PI / 8;
-    pts += `<path d="M0 0L${(Math.cos(c) * 6).toFixed(1)} ${(Math.sin(c) * 6).toFixed(1)}L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}L${(Math.cos(b) * 6).toFixed(1)} ${(Math.sin(b) * 6).toFixed(1)}Z" fill="${i % 2 ? '#d9a441' : (i === 0 ? '#e2506b' : '#f0c25e')}" stroke="#8a6326" stroke-width=".8"/>`;
-  }
-  return `<g transform="translate(${x} ${y})"><circle r="19" fill="#f6e3b0" stroke="#8a6326" stroke-width="1.4"/><circle r="15" fill="none" stroke="#c99a3a" stroke-width="1"/>${pts}<circle r="3.4" fill="#8a6326"/>
-    <text y="-29" text-anchor="middle" class="lm-n">N</text><text x="31" y="4" text-anchor="middle" class="lm-n">E</text><text y="37" text-anchor="middle" class="lm-n">S</text><text x="-31" y="4" text-anchor="middle" class="lm-n">W</text></g>`;
 }
 
 function banner() {
@@ -75,7 +134,7 @@ function trail(a, b, lit, k0) {
     if (t <= 0.12 || t >= 0.88) continue;
     const x = (1 - t) * (1 - t) * ax + 2 * (1 - t) * t * mx + t * t * bx, y = (1 - t) * (1 - t) * ay + 2 * (1 - t) * t * my + t * t * by;
     const c = lit ? STONES[(k0 + i) % STONES.length] : '#eef0ea';
-    s += `<rect x="${(x - 4.5).toFixed(1)}" y="${(y - 3.6).toFixed(1)}" width="9" height="7.2" rx="2.4" fill="${c}" stroke="${lit ? '#6b4d3a' : '#8f998f'}" stroke-width=".7" transform="rotate(${((i * 37) % 24) - 12} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((i * 37) % 24) - 12})"><rect class="lm-km" x="-4.5" y="-3.6" width="9" height="7.2" rx="2.4" fill="${c}" stroke="${lit ? '#6b4d3a' : '#8f998f'}" stroke-width=".7"/></g>`;
   }
   return s;
 }
@@ -87,8 +146,6 @@ const VEHICLE = {
   4: { name: 'boat', svg: '<g><path d="M-13 -4h26l-5 7h-16z" fill="#a86b3c"/><rect x="-1" y="-20" width="2" height="16" fill="#7a5230"/><path d="M1 -19l10 13h-10z" fill="#fffaf0"/></g>' },
 };
 export function vehicleFor(toId) { return toId === 7 ? VEHICLE[3] : toId === 12 ? VEHICLE[4] : VEHICLE[ACT_OF[toId]] || VEHICLE[1]; }
-
-export const DIR_LONG = { N: 'North', S: 'South', E: 'East', W: 'West', NE: 'North-East', NW: 'North-West', SE: 'South-East', SW: 'South-West' };
 
 // Under Loch Ness sits right next to Urquhart, so nudge its marker down the loch to keep both tappable.
 // Some places are only a few pixels apart, so markers are nudged apart a little (directions between them still hold).
@@ -130,14 +187,16 @@ export function mapSVG(progress, { highlight = null } = {}) {
   s += `<path d="M${P(-3.7, 57.1)}Q${P(-3.1, 57.4)} ${P(-2.1, 57.15)}" stroke="#6bb2d6" stroke-width="1.6" fill="none"/>`;
   for (const [lo, la] of TREES) { const [x, y] = proj(lo, la); s += tree(x - 4, y) + tree(x + 4, y + 2) + tree(x, y + 5); }
   s += `</g>`;
+  s += roadsSVG();
   // the Mist: a grey veil and clouds that clear around every saved place
   s += `<g mask="url(#lm-clear)"><path d="${land}" fill="#dfe5e1" opacity="${0.32 + mist * 0.06}"/><g opacity="${0.35 + mist * 0.08}" filter="url(#lm-soft)">`;
   for (let i = 0; i < 10; i++) s += `<ellipse cx="${40 + (i * 79) % 300}" cy="${90 + (i * 53) % 360}" rx="${36 + (i % 3) * 12}" ry="15" fill="#ffffff"/>`;
   s += `</g></g>`;
-  for (const [lo, la, g] of LANDMARKS) { const [x, y] = proj(lo, la); s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${g}</g>`; }
+  for (const [lo, la, g] of LANDMARKS) { const [x, y] = proj(lo, la); s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="lm-km">${g}</g></g>`; }
   // Nessie peeking out of Loch Ness
   { const [x, y] = proj(-4.62, 57.24); s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(.55)"><path d="M-10 0q4 -9 8 0M2 0q4 -8 8 0" fill="#3f8f8a"/><path d="M12 0q0 -14 6 -16q5 -1 6 3l-3 1q-2 -2 -4 0q-2 3 -1 12z" fill="#3f8f8a"/><circle cx="20" cy="-14" r="1" fill="#1f2a24"/></g>`; }
-  for (const [x, y, g] of SEA) s += `<g transform="translate(${x} ${y})">${g}</g>`;
+  for (const [x, y, g] of SEA) s += `<g transform="translate(${x} ${y})"><g class="lm-km">${g}</g></g>`;
+  s += `<g class="lm-towns">${townsSVG()}</g>`;
   // the stepping-stone trail
   s += `<g class="lm-trail">`;
   for (let i = 0; i < TRAIL.length - 1; i++) {
@@ -148,7 +207,7 @@ export function mapSVG(progress, { highlight = null } = {}) {
   s += `</g>`;
   const order = progress.order || [];
   if (order.length > 1) s += `<path d="M${order.map(id => placeXY(id).join(' ')).join('L')}" class="lm-route"/>`;
-  s += compassRose(44, 428) + banner();
+  s += banner();
   // places: locked first, open last so an open place is always on top for a finger
   const rank = id => done[id] ? 1 : open.includes(id) ? 2 : 0;
   const ids = TRAIL.slice().sort((a, b) => rank(a) - rank(b));
@@ -158,10 +217,10 @@ export function mapSVG(progress, { highlight = null } = {}) {
     const medal = progress.medals?.[id];
     const ring = state === 'done' ? (medal === 'gold' ? '#e8b64a' : medal === 'silver' ? '#cfd6dc' : '#d9a066') : state === 'open' ? '#fffaf0' : '#b8c0ba';
     const dragon = DRAGON[id];
-    s += `<g class="lm-place ${state}" data-place="${id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`;
+    s += `<g class="lm-place ${state}" data-place="${id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="lm-km">`;
     if (state === 'locked') {
       // a small sleeping stone until the path reaches it, so the busy Highlands stay readable
-      s += `<circle r="7.5" fill="#e9ece6" stroke="#7d887f" stroke-width="1.3"/><text y="3" text-anchor="middle" class="lm-num locked">${id}</text></g>`;
+      s += `<circle r="7.5" fill="#e9ece6" stroke="#7d887f" stroke-width="1.3"/><text y="3" text-anchor="middle" class="lm-num locked">${id}</text></g></g>`;
       continue;
     }
     s += `<circle r="20" fill="transparent"/>`; // big tap target
@@ -172,7 +231,7 @@ export function mapSVG(progress, { highlight = null } = {}) {
     s += `<g transform="translate(11 10)"><circle r="6.5" fill="#34503a" stroke="#fffaf0" stroke-width="1.4"/><text y="3" text-anchor="middle" class="lm-num">${id}</text></g>`;
     // name only the places you can go next and the last place you saved, so labels never pile up
     if (state === 'open' || id === order[order.length - 1]) s += `<text y="${labelDy(id)}" x="${labelDx(id)}" text-anchor="${labelAnchor(id)}" class="lm-label">${PLACES[id].name}</text>`;
-    s += `</g>`;
+    s += `</g></g>`;
   }
   s += `<g id="lm-vehicle"></g></svg>`;
   return s;
@@ -206,4 +265,78 @@ export function driveVehicle(root, fromId, toId, ms = 2400) {
     };
     requestAnimationFrame(step);
   });
+}
+
+// Pinch, drag, mouse-wheel and +/- buttons zoom the map. A drag never counts as a tap on a place.
+const ZMAX = 5;
+export function wireMapZoom(wrap) {
+  const svg = wrap.querySelector('svg.living-map');
+  if (!svg) return;
+  let vb = { x: 0, y: 0, w: W, h: H };
+  const set = () => {
+    vb.w = Math.min(W, Math.max(W / ZMAX, vb.w)); vb.h = vb.w * H / W;
+    vb.x = Math.min(W - vb.w, Math.max(0, vb.x)); vb.y = Math.min(H - vb.h, Math.max(0, vb.y));
+    svg.setAttribute('viewBox', `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`);
+    const z = W / vb.w;
+    svg.style.setProperty('--k', (1 / z).toFixed(4));
+    svg.style.setProperty('--km', Math.pow(z, -0.65).toFixed(4));
+    svg.classList.toggle('z1', z >= 1.5); svg.classList.toggle('z2', z >= 2.4);
+    zoomOut.disabled = z <= 1.01; zoomIn.disabled = z >= ZMAX - 0.01;
+  };
+  // the drawn map box inside the svg element (the viewBox keeps its shape, so this never changes with zoom)
+  const box = () => {
+    const r = svg.getBoundingClientRect(), s = Math.min(r.width / W, r.height / H);
+    return { left: r.left + (r.width - W * s) / 2, top: r.top + (r.height - H * s) / 2, w: W * s, h: H * s };
+  };
+  const toMap = (cx, cy) => { const b = box(); return { fx: (cx - b.left) / b.w, fy: (cy - b.top) / b.h }; };
+  const zoomAt = (fx, fy, factor) => {
+    const mx = vb.x + fx * vb.w, my = vb.y + fy * vb.h;
+    vb.w /= factor; vb.h = vb.w * H / W;
+    vb.w = Math.min(W, Math.max(W / ZMAX, vb.w)); vb.h = vb.w * H / W;
+    vb.x = mx - fx * vb.w; vb.y = my - fy * vb.h; set();
+  };
+  const ctrls = document.createElement('div');
+  ctrls.className = 'map-zoom';
+  ctrls.innerHTML = '<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="all" aria-label="Show all of Scotland">⤢</button>';
+  wrap.appendChild(ctrls);
+  const [zoomIn, zoomOut] = ctrls.querySelectorAll('button');
+  ctrls.addEventListener('click', e => {
+    e.stopPropagation();
+    const b = e.target.closest('[data-z]'); if (!b) return;
+    if (b.dataset.z === 'in') zoomAt(0.5, 0.5, 1.6);
+    else if (b.dataset.z === 'out') zoomAt(0.5, 0.5, 1 / 1.6);
+    else { vb = { x: 0, y: 0, w: W, h: H }; set(); }
+  });
+  wrap.resetZoom = () => { vb = { x: 0, y: 0, w: W, h: H }; set(); };
+
+  const pts = new Map();
+  let start = null, dragged = false;
+  const snap = () => {
+    const list = [...pts.values()];
+    const c = list.reduce((a, p) => ({ x: a.x + p.x / list.length, y: a.y + p.y / list.length }), { x: 0, y: 0 });
+    const d = list.length > 1 ? Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y) : 0;
+    const f = toMap(c.x, c.y);
+    start = { vb: { ...vb }, c, d, mx: vb.x + f.fx * vb.w, my: vb.y + f.fy * vb.h };
+  };
+  svg.addEventListener('pointerdown', e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 1) dragged = false; snap(); });
+  window.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId) || !start) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const list = [...pts.values()];
+    const c = list.reduce((a, p) => ({ x: a.x + p.x / list.length, y: a.y + p.y / list.length }), { x: 0, y: 0 });
+    if (Math.hypot(c.x - start.c.x, c.y - start.c.y) > 8 || list.length > 1) dragged = true;
+    if (!dragged) return;
+    let w = start.vb.w;
+    if (list.length > 1 && start.d > 0) w = start.vb.w * start.d / Math.max(1, Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y));
+    vb.w = Math.min(W, Math.max(W / ZMAX, w)); vb.h = vb.w * H / W;
+    const f = toMap(c.x, c.y);
+    vb.x = start.mx - f.fx * vb.w; vb.y = start.my - f.fy * vb.h;
+    set();
+  });
+  const up = e => { if (pts.delete(e.pointerId)) { if (pts.size) snap(); else start = null; } };
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  // a drag or pinch is not a tap
+  svg.addEventListener('click', e => { if (dragged) { e.stopImmediatePropagation(); e.preventDefault(); dragged = false; } }, true);
+  svg.addEventListener('wheel', e => { e.preventDefault(); const f = toMap(e.clientX, e.clientY); zoomAt(f.fx, f.fy, e.deltaY < 0 ? 1.25 : 0.8); }, { passive: false });
+  set();
 }

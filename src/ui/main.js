@@ -11,9 +11,9 @@ import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
 import { speak, setVoice, stop as stopVoice } from './narrator.js';
 import { loadSave, writeSave } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
-import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, travelDirection, lastPlace,
+import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
   ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS } from '../engine/index.js';
-import { mapSVG, driveVehicle, vehicleFor, DIR_LONG } from './livingmap.js';
+import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 
 export const VERSION = '0.3.0 · Board-game rules';
 const $ = id => document.getElementById(id);
@@ -232,8 +232,8 @@ function renderHUD() {
   if (st.phase === 'quest') {
     // the puzzle prompt pops up when it changes, then folds into the Map puzzle chip (tap it to read again)
     const key = `${st.quest.prompts.join('|')}#${st.quest.progress || 0}`;
-    $('quest-text').innerHTML = `<span class="quest-tag">MAP PUZZLE</span>${st.quest.prompts[st.quest.progress || 0]}`;
-    $('quest').querySelector('.compass-rose').innerHTML = ICON.compass;
+    $('quest-text').innerHTML = `<span class="quest-tag">PUZZLE</span>${st.quest.prompts[st.quest.progress || 0]}`;
+    $('quest').querySelector('.compass-rose').innerHTML = ICON.star;
     if (app.questKey !== key) { app.questKey = key; showQuest(true); }
   } else { $('quest').hidden = true; app.questKey = null; }
   renderActions();
@@ -248,7 +248,7 @@ function renderChips() {
   let h = `<button class="chip goal-chip ${alert ? 'alert' : ''}" id="chip-goal" aria-label="Goals">${ICON[first.icon] || ICON.star}<span class="t">${first.text}</span>` +
     (first.meter != null ? `<span class="meter"><i style="width:${Math.round(first.meter * 100)}%"></i></span>` : '') +
     `<span class="n">${goals.length - left.length}/${goals.length}</span></button>`;
-  if (st.phase === 'quest') h += `<button class="chip quest-chip" id="chip-quest" aria-label="Read the map puzzle">${ICON.compass}<span>Puzzle</span></button>`;
+  if (st.phase === 'quest') h += `<button class="chip quest-chip" id="chip-quest" aria-label="Read the puzzle">${ICON.star}<span>Puzzle</span></button>`;
   $('chips').innerHTML = h;
 }
 
@@ -313,10 +313,11 @@ function renderActions() {
     app.scene.setFocus(st.phase === 'hero' ? st.active : -1, false);
     bar.innerHTML = '';
     renderSteps(-1);
-    chip.innerHTML = st.phase === 'quest' ? '<span class="say">Map puzzle! The young hero taps the right square. Tap Puzzle to read it again.</span>' : '';
+    chip.innerHTML = st.phase === 'quest' ? '<span class="say">Puzzle time! The young hero taps the glowing square. Tap Puzzle to hear it again.</span>' : '';
     if (st.phase === 'quest' && !app.busy) {
       const q = st.quest;
-      if ((q.progress || 0) === 0 && q.from) app.scene.markTiles([q.from], 'quest');
+      if (q.guide) app.scene.markTiles([q.answer[q.progress || 0]], 'quest');
+      else if ((q.progress || 0) === 0 && q.from) app.scene.markTiles([q.from], 'quest');
       if (app.questAnswer) app.scene.markTiles([app.questAnswer], 'hint');
     }
     return;
@@ -597,7 +598,7 @@ function doHint() {
     move: () => { app.scene.clearMarks(); app.scene.markTiles([[a.x, a.y]], 'hint'); return `Hoo hoo! Try walking to ${coordName(a.x, a.y)}.`; },
     stay: () => 'Hoo! Stay where you are this time.',
     attack: () => `Hoo! Attack with ${ELEMENT_INFO[a.el].name}!`,
-    power: () => `Hoo! Try ${POWERS[a.power].name}${a.dir ? ' to the ' + DIR_WORDS[a.dir] : ''}!`,
+    power: () => `Hoo! Try ${POWERS[a.power].name}!`,
     rest: () => 'Hoo... Rest to get 2 hearts back.',
     highfive: () => 'Hoo! High Five your friend!',
     use: () => { const ob = st.objects.find(x => x.id === a.id); return `Hoo! Tap ${ob?.useLabel || 'Use'}!`; },
@@ -1139,6 +1140,7 @@ function showMap() {
   $('hud').hidden = true;
   const open = available(p).filter(id => SCENARIOS[id]);
   $('map-wrap').innerHTML = mapSVG(p, { highlight: open });
+  wireMapZoom($('map-wrap'));
   $('map-choices').innerHTML = '';
   $('map-kicker').textContent = `The Living Map · World Mist ${p.worldMist}/5`;
   if (!Object.keys(p.done).length) {
@@ -1169,47 +1171,19 @@ function showMap() {
   };
 }
 
-function travelTo(id) {
+async function travelTo(id) {
   const p = app.save.progress;
   const from = lastPlace(p);
   if (!from) return startScenario(id);
-  const dir = travelDirection(from, id);
-  const diag = dir.length === 2;
-  // In 4-way acts, a trip that is really north-west accepts North or West (the kid is right either way).
-  const okDirs = [dir];
-  if (!diag) {
-    const a = PLACES[from], c = PLACES[id];
-    const dx = (c.lon - a.lon) * Math.cos(((a.lat + c.lat) / 2) * Math.PI / 180), dy = c.lat - a.lat;
-    if (Math.min(Math.abs(dx), Math.abs(dy)) / Math.max(Math.abs(dx), Math.abs(dy)) > 0.6) okDirs.push(dir === 'N' || dir === 'S' ? (dx > 0 ? 'E' : 'W') : (dy > 0 ? 'N' : 'S'));
-  }
   const v = vehicleFor(id);
+  $('map-wrap').onclick = null;
+  $('map-wrap').resetZoom?.();
   $('map-title').textContent = `To ${PLACES[id].name}!`;
-  const q = `Which way is ${PLACES[id].name} from ${PLACES[from].name}? Look at the map, then tap the compass!`;
-  $('map-text').textContent = q;
-  const cell = d => d ? `<button class="dir-btn" data-dir="${d}">${d}</button>` : '<span></span>';
-  const grid = diag ? ['NW', 'N', 'NE', 'W', null, 'E', 'SW', 'S', 'SE'] : [null, 'N', null, 'W', null, 'E', null, 'S', null];
-  $('map-choices').innerHTML = `<div class="compass-grid">${grid.map((d, i) => i === 4 ? `<span class="mid">${ICON.compass}</span>` : cell(d)).join('')}</div>`;
-  speak(q);
-  let tries = 0;
-  $('map-choices').onclick = async e => {
-    const b = e.target.closest('[data-dir]'); if (!b) return;
-    if (!okDirs.includes(b.dataset.dir)) {
-      tries++;
-      sfx.nope(); b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
-      const hint = tries >= 2 ? `Hint: try ${DIR_LONG[dir]}! North is up, like the N on the compass.` : `Hmm, not that way. Find ${PLACES[from].name} on the map, then look where ${PLACES[id].name} is. North is up!`;
-      $('map-text').textContent = hint; speak(hint);
-      return;
-    }
-    b.classList.add('right'); sfx.good();
-    $('map-choices').onclick = null; $('map-wrap').onclick = null;
-    const both = okDirs.length > 1 ? (okDirs.includes('N') ? 'North' : 'South') + '-' + (okDirs.includes('E') ? 'East' : 'West') : null;
-    const msg = both ? `Yes! ${PLACES[id].name} is ${both} of ${PLACES[from].name}, so ${DIR_LONG[okDirs[0]]} and ${DIR_LONG[okDirs[1]]} both work! All aboard the ${v.name}!`
-      : `Yes! ${PLACES[id].name} is ${DIR_LONG[dir]} of ${PLACES[from].name}. All aboard the ${v.name}!`;
-    $('map-text').textContent = msg; speak(msg);
-    if (v.name.includes('train')) sfx.choo(); else sfx.travel();
-    await driveVehicle($('map-wrap'), from, id, 2600);
-    startScenario(id);
-  };
+  const msg = `All aboard the ${v.name}! Next stop, ${PLACES[id].name}!`;
+  $('map-text').textContent = msg; speak(msg);
+  if (v.name.includes('train')) sfx.choo(); else sfx.travel();
+  await driveVehicle($('map-wrap'), from, id, 2600);
+  startScenario(id);
 }
 
 boot();
