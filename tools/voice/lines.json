@@ -666,6 +666,96 @@
   "from": "foes"
  },
  {
+  "key": "237t4dzlg00",
+  "text": "Every wee haggis is found!",
+  "kind": "story",
+  "from": "haggis"
+ },
+ {
+  "key": "1ltfjmp9h9n",
+  "text": "That's 1 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "54h5wgy44",
+  "text": "That's 10 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "1gra03h0r62",
+  "text": "That's 11 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "1fy7pljlfpt",
+  "text": "That's 12 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "1xmwhdz7rb2",
+  "text": "That's 2 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "1y8pdhk0jsd",
+  "text": "That's 3 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "280peff9iqi",
+  "text": "That's 4 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "10v86skm1e2",
+  "text": "That's 5 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "2707xj2haft",
+  "text": "That's 6 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "17p172v6zjw",
+  "text": "That's 7 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "17262ypijvs",
+  "text": "That's 8 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "1mkvugvzp8y",
+  "text": "That's 9 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "1opievu0mu3",
+  "text": "You earned the Haggis Hunter sticker.",
+  "kind": "story",
+  "from": "haggis"
+ },
+ {
+  "key": "2a8t7bscw4",
+  "text": "You found the wee haggis!",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
   "key": "1utop8hsq1m",
   "text": "The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!",
   "kind": "story",

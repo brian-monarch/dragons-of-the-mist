@@ -162,6 +162,11 @@ for (const l of ['Ember, wings out!', 'Dragon flap!', 'Rawr! That means hello.',
 for (const g of GROUPS) if (g.length === 2) for (const [x, y] of [g, [...g].reverse()]) S(`Tap ${PLACES[x].name} or ${PLACES[y].name}.`, 'prompt', 'map');
 for (const u of UPGRADES) S(u.help, 'prompt', 'badge');
 
+// ---------------------------------------------------------------- easter eggs (src/ui/eggs.js haggisLine)
+S('You found the wee haggis!', 'chatter', 'haggis');
+for (let n = 1; n <= 12; n++) S(`That's ${n} of 12.`, 'chatter', 'haggis');
+S('Every wee haggis is found! You earned the Haggis Hunter sticker.', 'story', 'haggis');
+
 // ---------------------------------------------------------------- write
 const list = [...units.values()].sort((a, b) => a.from.localeCompare(b.from) || a.text.localeCompare(b.text));
 writeFileSync(new URL('lines.json', here), JSON.stringify(list, null, 1) + '\n');

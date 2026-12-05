@@ -176,6 +176,7 @@ const STICKER_DEFS = {
   's9.eggs': { name: 'Every Egg Home', icon: 'heart' },
   's10': { name: 'Ring of Fire', icon: 'fire' },
   's10.villagers': { name: 'Villagers Freed', icon: 'villager' },
+  'haggis': { name: 'Haggis Hunter', icon: 'haggis' }, // found the wee haggis on every board (an easter egg)
 };
 export function stickerDef(id) {
   if (STICKER_DEFS[id]) return STICKER_DEFS[id];

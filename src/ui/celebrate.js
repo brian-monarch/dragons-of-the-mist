@@ -65,6 +65,15 @@ function tick() {
   if (P.length) requestAnimationFrame(tick); else { ticking = false; for (let i = 0; i < MAXP; i++) al[i] = 0; geo.attributes.alpha.needsUpdate = true; }
 }
 
+// a puff of sparks from a point (used by the easter eggs): forward = towards the camera
+export function burst(sc, p, colors, n, { up = 1, forward = 0, size = 0.22 } = {}) {
+  sparkSystem(sc);
+  for (let i = 0; i < n; i++) {
+    const a = (Math.random() - 0.5) * 1.6;
+    emit(p.x, p.y, p.z, Math.sin(a) * 1.6 + (Math.random() - 0.5), up * (0.5 + Math.random() * 1.5), forward * (0.6 + Math.random() * 0.6) + (Math.random() - 0.5), colors[i % colors.length], { life: 0.9, size, g: 0.8, drag: 2.2 });
+  }
+}
+
 // ---------------------------------------------------------------- synth stings (Web Audio, like every sound in the game)
 let muted = false;
 function out() { const c = audioCtx(); return !muted && c && c.state === 'running' ? c : null; }

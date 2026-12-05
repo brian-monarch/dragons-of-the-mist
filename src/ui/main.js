@@ -7,6 +7,7 @@ import { castGalleryHTML, castCardHTML, castName, castMet, castIntroSay, castLoc
 import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
 import { victoryShow, animateVictoryCard } from './celebrate.js';
+import { maybePokeEmber, maybeFindHaggis, placeHaggis, haggisLine, isChristmas, startSnow, putSantaHat, HAGGIS_TOTAL } from './eggs.js';
 import { ICON, heroFace as plainFace, dragonDie, SPARK_ICON } from './icons.js';
 import { faceSVG, hasArt, artURL } from './art.js';
 const artURLFor = id => (hasArt(id) ? artURL(id) : null);
@@ -58,6 +59,10 @@ async function boot() {
     return;
   }
   app.scene.calm = app.save.settings.calm;
+  if (isChristmas()) {
+    startSnow(); app.scene.onEmber = putSantaHat;
+    const tg = document.querySelector('#scr-title .tagline'); if (tg) tg.textContent = 'Merry Christmas from the dragons!';
+  }
   titleBoard();
   $('btn-menu').innerHTML = ICON.menu;
   $('version-line').textContent = 'Version ' + VERSION;
@@ -217,6 +222,7 @@ function buildGame(id, helper, pack) {
   app.state = createGame({ scenario: sc, heroes: app.save.heroes, seed: app.seed, campaign });
   app.scene.setMargins(158, 176);
   app.scene.build(app.state);
+  placeHaggis(app.scene, app.state, app.save.progress && app.save.progress.haggis);
   return campaign;
 }
 function startScenario(id, { helper = false } = {}) {
@@ -708,6 +714,11 @@ function onBoardTap(e) {
   unlockAudio();
   if (app.boardDragged) return; // that was a drag or a pinch, not a tap (cleared when the next touch starts)
   const st = app.state;
+  // easter eggs first: poking Ember never uses up the tap; finding the haggis does
+  if (st && !$('hud').hidden) {
+    maybePokeEmber(app.scene, e.clientX, e.clientY);
+    if (maybeFindHaggis(app.scene, e.clientX, e.clientY, foundHaggis)) return;
+  }
   if (!st || app.busy || $('hud').hidden) return;
   const pk = app.scene.pick(e.clientX, e.clientY);
   if (!pk) return;
@@ -717,6 +728,22 @@ function onBoardTap(e) {
   const cands = [pk.ground, ...pk.alts].filter(Boolean);
   const p = cands.find(c => tapMeans(c) !== 'nothing') || cands[0];
   boardTapAt(p);
+}
+
+// the wee haggis: found once per board, all 12 earn the Haggis Hunter sticker
+function foundHaggis() {
+  const p = app.save.progress; if (!p) return;
+  p.haggis = p.haggis || {};
+  p.haggis[app.scenarioId] = true;
+  const n = Object.keys(p.haggis).length;
+  const all = n >= HAGGIS_TOTAL && !(p.stickers || []).includes('haggis');
+  if (all) (p.stickers = p.stickers || []).push('haggis');
+  persist();
+  const t = document.createElement('div');
+  t.className = 'egg-toast';
+  t.innerHTML = `<div class="egg-pic">${ICON.haggis}</div><b>You found the wee haggis!</b><span>${all ? 'All 12! Haggis Hunter sticker!' : `${n} of ${HAGGIS_TOTAL}`}</span>`;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3600);
+  speak(haggisLine(n));
 }
 
 function tapMeans(p) {
