@@ -42,3 +42,15 @@ test('the gold finish square only shows once the other goals are done', () => {
     assert.deepEqual(finishSquares(st), [], `scenario ${sc.id} starts with a gold square`);
   }
 });
+
+test('characters stay a "?" until you reach their adventure', async () => {
+  const { castMet } = await import('../src/ui/extras.js');
+  const p = { done: { 1: 'full' }, retreats: { 2: 1 } };
+  const by = id => CAST.find(c => c.id === id);
+  assert.ok(castMet(by('rory'), p));
+  assert.ok(castMet(by('rattlebones'), p));
+  assert.ok(castMet(by('grumbleguts'), p));
+  assert.ok(!castMet(by('gorm'), p));
+  assert.ok(castMet(by('gorm'), p, 5));
+  assert.ok(!castMet(by('nessie'), p));
+});

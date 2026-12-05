@@ -27,11 +27,42 @@ function nums(c) {
   return c.in.map(n => `<span class="cast-n">${n === 12 ? 'Finale' : n}</span>`).join('');
 }
 
-export function castGalleryHTML() {
+// Has the family met this character yet? Heroes and Ember always; anyone else once you have played
+// (won, or tried) one of their adventures, or are playing it now.
+export function castMet(c, progress, playing = null) {
+  if (c.in === 'all') return true;
+  return c.in.some(n => n === playing || progress?.done?.[n] || progress?.retreats?.[n]);
+}
+// Where you first meet a character, for the "?" tiles.
+export function castIntro(c) {
+  const n = Math.min(...c.in);
+  return n === 12 ? 'Finale' : `Scenario ${n}`;
+}
+export function castIntroSay(c) {
+  const n = Math.min(...c.in);
+  return n === 12 ? 'You will meet them in the Finale!' : `You will meet them in Scenario ${n}, ${SCENARIOS[n]?.name || ''}!`;
+}
+
+// The card for someone you haven't met: just their glowing silhouette and where they turn up.
+export function castLockedHTML(id) {
+  const c = CAST.find(x => x.id === id);
+  const sil = hasArt(c.id) ? `<img src="${artURL(c.id)}" alt="">` : '';
+  return `<div class="fcard locked-card" style="--el:#8a6bb8">
+    <div class="hcard-top"><div class="hcard-title"><b>???</b><small>Not met yet</small></div></div>
+    <div class="locked-sil">${sil}<span class="cast-q">?</span></div>
+    <p class="cast-blurb">${castIntroSay(c)}</p>
+  </div>`;
+}
+
+export function castGalleryHTML(met = () => true) {
   return CAST_GROUPS.map(g => {
     const list = CAST.filter(c => c.kind === g.id);
     if (!list.length) return '';
     return `<h3>${g.name}</h3><div class="cast-grid">${list.map(c => {
+      if (!met(c)) {
+        const sil = hasArt(c.id) ? `<img src="${artURL(c.id)}" alt="" loading="lazy" decoding="async">` : '';
+        return `<button class="cast-tile locked" data-cast="${c.id}" data-locked="1"><span class="cast-pic">${sil}<span class="cast-q">?</span></span><b>???</b><span class="cast-ns"><span class="cast-n meet">${castIntro(c)}</span></span></button>`;
+      }
       const pic = hasArt(c.id) ? `<img src="${artURL(c.id)}" alt="" loading="lazy" decoding="async">` : `<span class="cast-noart">${ICON.mist}</span>`;
       return `<button class="cast-tile" data-cast="${c.id}" style="--el:${ELEMENT_INFO[castEl(c)].color}"><span class="cast-pic">${pic}</span><b>${castName(c)}</b><span class="cast-ns">${nums(c)}</span></button>`;
     }).join('')}</div>`;

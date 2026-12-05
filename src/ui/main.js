@@ -3,7 +3,7 @@ import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, 
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist,
   attackDice, bestElement, finishSquares, glideTiles, lineTiles, EMBER, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
-import { castGalleryHTML, castCardHTML, castName, HOWTO_PAGES, demoThrow } from './extras.js';
+import { castGalleryHTML, castCardHTML, castName, castMet, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
 import { ICON, heroFace as plainFace, dragonDie, SPARK_ICON } from './icons.js';
@@ -537,6 +537,7 @@ function wireTitleMenu() {
     const t = e.target.closest('[data-cast]'); if (!t) return;
     sfx.tap();
     const c = CAST.find(x => x.id === t.dataset.cast);
+    if (t.dataset.locked) { showCard(castLockedHTML(c.id)); return speak(castIntroSay(c)); }
     showCard(castCardHTML(c.id));
     speak(castName(c) + '.');
   });
@@ -554,7 +555,9 @@ function wireTitleMenu() {
   });
 }
 function openCharacters() {
-  if (!$('chars-body').innerHTML) $('chars-body').innerHTML = castGalleryHTML();
+  // characters you haven't met yet stay a glowing "?" silhouette, like the Next time... preview
+  const playing = app.state && app.state.phase !== 'over' ? app.scenarioId : null;
+  $('chars-body').innerHTML = castGalleryHTML(c => castMet(c, app.save.progress, playing));
   $('chars-body').closest('.sheet').scrollTop = 0;
   overlay('scr-chars', true);
 }
