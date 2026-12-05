@@ -107,10 +107,11 @@ function applySettings() {
 const createState = { step: 0, picks: [null, null] };
 function startCreate() {
   createState.step = 0; createState.shownStep = -1;
+  // every hero wears their own cloak colour (no colour picker), matching their painted picture
   createState.picks = [
-    app.save.heroes?.[0] || { id: 'rory', name: 'Rory', cloak: HEROES.rory.cloaks[0] },
-    app.save.heroes?.[1] || { id: 'hamish', name: 'Hamish', cloak: HEROES.hamish.cloaks[0] },
-  ];
+    app.save.heroes?.[0] || { id: 'rory', name: 'Rory' },
+    app.save.heroes?.[1] || { id: 'hamish', name: 'Hamish' },
+  ].map(p => ({ ...p, cloak: HEROES[p.id].cloaks[0] }));
   renderCreate();
   show('scr-create');
 }
@@ -129,7 +130,6 @@ function renderCreate() {
   $('role-blurb').textContent = d.blurb;
   $('name-pick').hidden = d.names.length < 2;
   $('name-row').innerHTML = d.names.map(n => `<button class="chip ${pick.name === n ? 'sel' : ''}" data-name="${esc(n)}">${esc(n)}</button>`).join('');
-  $('cloak-row').innerHTML = d.cloaks.map(c => `<button class="swatch ${pick.cloak === c ? 'sel' : ''}" data-cloak="${c}" style="background:${c}" aria-label="cloak colour"></button>`).join('');
   $('btn-create-next').textContent = step === 0 ? 'Next' : 'Begin!';
   if (createState.shownStep !== step) { // new step: start at the top, not halfway down the last card
     createState.shownStep = step;
@@ -156,10 +156,6 @@ function wireCreate() {
     // one name everywhere: the tile, the card and the game all read pick.name
     const b = e.target.closest('[data-name]'); if (!b) return;
     sfx.tap(); createState.picks[createState.step].name = b.dataset.name; renderCreate();
-  });
-  $('cloak-row').addEventListener('click', e => {
-    const b = e.target.closest('[data-cloak]'); if (!b) return;
-    sfx.tap(); createState.picks[createState.step].cloak = b.dataset.cloak; renderCreate();
   });
   $('btn-create-next').addEventListener('click', () => {
     sfx.good();

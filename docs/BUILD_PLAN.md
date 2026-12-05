@@ -29,7 +29,7 @@ The podcast's loop drives the plan: **build → test → tweak → put it in fro
 - Scenario 1 data and scripts: Map Quest, guard choice, egg hatching, One O'Clock Gun twist, Rattlebones.
 - Three.js diorama board, procedural toy heroes, Ember egg, Mistwalkers with pop-to-villager.
 - Touch UI: tap hero → glowing squares → tap to move → action buttons; pass-and-play banner; undo move.
-- Narrator voice and text; hero creation (role, 5 names + custom, cloak colour).
+- Narrator voice and text; hero creation (role and name; each hero keeps their own cloak colour).
 - Headless simulator v1 for Scenario 1.
 - **Milestone:** Scenario 1 fully playable on a phone, sim shows ≥95% wins.
 
