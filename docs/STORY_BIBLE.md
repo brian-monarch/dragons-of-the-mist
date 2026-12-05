@@ -232,7 +232,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Dragon woken:** **Thistle**, a purple, prickly dragon hidden in the heather. **Card — Thistle's Prickles:** for one round, any foe that hits a hero takes 1 back.
 - **Reward:** Shard 3, Sorcha joins: **Unicorn Call unlocks** for Morag (and Sorcha appears to help any team in Act 2+ once per scenario).
 
-#### 4 · Ogre Fog in Glencoe — Glencoe · travel North · target 82%
+#### 4 · Ogre Fog in Glencoe — Glencoe · travel North · target 88%
 - **Arrive:** "In Glencoe the mountains are so tall the fog gets stuck. Three paths lead through the valley. Only one is safe."
 - **Map Quest (first grid puzzle):** "The safe path starts at A1 and ends at F6." Fog covers the board until Isla reads the map (or heroes walk next to fog).
 - **Goal:** Lead 3 lost villagers (they follow the nearest hero) to the exit at F9.

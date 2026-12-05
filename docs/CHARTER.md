@@ -77,7 +77,7 @@ Win rates are measured by the headless simulator using a "reasonable family" pla
 | 1 | The Sleeping Castle | 95%+ |
 | 2 | The Troll's Toll | 90% |
 | 3 | Rescue the Unicorn | 86% |
-| 4 | Ogre Fog in Glencoe | 82% |
+| 4 | Ogre Fog in Glencoe | 88% |
 | 5 | The Giant of Ben Nevis | 80% |
 | 6 | The Dragon Express | 77% |
 | 7 | The Fairy Pools of Skye | 75% |
