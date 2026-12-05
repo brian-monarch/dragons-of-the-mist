@@ -1369,9 +1369,9 @@ async function showOutcome() {
   speak(say);
 }
 
-// "Next time...": the next creature as a glowing silhouette and one story question (one per path you can pick)
+// "Next time...": the next creature as a glowing silhouette and one story question
 function teaseHTML(progress) {
-  const next = available(progress).filter(id => !progress.done[id] && TEASE[id] && SCENARIOS[id]).slice(0, 2);
+  const next = available(progress).filter(id => !progress.done[id] && TEASE[id] && SCENARIOS[id]).slice(0, 1);
   if (!next.length) return '';
   return `<div class="tz-title">Next time...</div><div class="tz-row">${next.map(id => `<div class="tz"><div class="tz-sil">${cardArt(TEASE[id].art)}<span class="tz-mark">?</span></div><p class="tz-q">${TEASE[id].q}</p></div>`).join('')}</div>`;
 }

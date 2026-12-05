@@ -46,7 +46,7 @@ A two-player co-op mobile board game that lets a D&D- and Gloomhaven-loving dad 
 
 ## 5. Core game loop
 
-**Campaign loop:** Living Map → pick next scenario (choose-your-path pairs in each act) → Travel scene (kid says the direction) → Scenario → Outcome → Map shard, dragon, stickers → back to the Map.
+**Campaign loop:** Living Map → the next scenario in number order (one glowing place) → Travel scene (kid says the direction) → Scenario → Outcome → Map shard, dragon, stickers → back to the Map.
 
 **Scenario loop (the same 7 beats every time):** Map Quest → Arrive → Goal → (rounds of play) → Twist at Mist step 4 → Choice → Showdown → Outcome.
 

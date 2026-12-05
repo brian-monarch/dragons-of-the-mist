@@ -161,7 +161,7 @@ Every outcome screen ends with **Next time...**: the next scenario's creature as
 
 The Living Map is the spine of the game: a real map of Scotland that starts grey and colours in one region per shard, with a dragon icon at each place.
 
-**Route:** Edinburgh → (Stirling ⇄ Loch Lomond) → Glencoe → Ben Nevis → (Glenfinnan ⇄ Skye) → Eilean Donan → (Cairngorms ⇄ Clava Cairns) → Urquhart Castle → under Loch Ness.
+**Route (always in this order, 1 to 12):** Edinburgh → Stirling → Loch Lomond → Glencoe → Ben Nevis → Glenfinnan → Skye → Eilean Donan → Cairngorms → Clava Cairns → Urquhart Castle → under Loch Ness.
 
 **Travel scene (between scenarios):** the kid taps the glowing place on the Living Map and the vehicle drives there. No compass question (Brian, 2026-12-03: directions added little and confused play). The map can be pinched/zoomed to explore real towns, roads and landmarks. Vehicles:
 
@@ -185,18 +185,18 @@ The Living Map is the spine of the game: a real map of Scotland that starts grey
 
 | Act | Scenarios | Region | Story beat | Unlocks |
 |---|---|---|---|---|
-| **Act 1: The Gloom Rises** | 1, then 2 ⇄ 3, then 4 | Lowlands to Glencoe | Ember hatches, the team forms, the villain is named. | Living Map, Sorcha, first Clan Badges |
-| **Act 2: Into the Highlands** | 5, then 6 ⇄ 7, then 8 | Ben Nevis, west coast, Skye | Giants and sea dragons; a vision shows Nessie is trapped, not evil. | Ember grows Small, Gorm, sea travel |
-| **Act 3: The Dragon Lands** | 9 ⇄ 10, then 11 | Cairngorms to Loch Ness | Dragon Mother wakes, stones relit, the shore stormed. | Ember grows Big, Mother's Flame, final clue |
+| **Act 1: The Gloom Rises** | 1, 2, 3, 4 | Lowlands to Glencoe | Ember hatches, the team forms, the villain is named. | Living Map, Sorcha, first Clan Badges |
+| **Act 2: Into the Highlands** | 5, 6, 7, 8 | Ben Nevis, west coast, Skye | Giants and sea dragons; a vision shows Nessie is trapped, not evil. | Ember grows Small, Gorm, sea travel |
+| **Act 3: The Dragon Lands** | 9, 10, 11 | Cairngorms to Loch Ness | Dragon Mother wakes, stones relit, the shore stormed. | Ember grows Big, Mother's Flame, final clue |
 | **Finale** | 12 | Under Loch Ness | Free Nessie from the Gloom Pearl. | Epilogue, full-colour map |
 
-**Choose your path.** In each ⇄ pair, the scenario played first gives a **helper token** for the second:
+**One path, in order.** Scenarios are always played 1 to 12, so the map shows one glowing place and "Next time..." asks one question. Three scenarios hand a **helper token** to the one after:
 
-| Pair | Played first gives |
+| From → to | Helper token |
 |---|---|
-| Stirling ⇄ Loch Lomond | Stirling first gives **Bramble's River Pebble** (the loch at Loch Lomond floods more slowly) / Loch Lomond first gives a **Shiny Coin** (pay Grumbleguts' toll for free) |
-| Glenfinnan ⇄ Skye | **Train Whistle** (on Skye, scares a Bog Mistwalker back into the pools every other round) / **Star Pebble** (Mist starts at −1 on the train) |
-| Cairngorms ⇄ Clava | **Dragon Egg Warmth** (+1 Spark card at Clava) / **Lit Stone Shard** (Morag's rune is always charged in the Cairngorms) |
+| Stirling → Loch Lomond | **Bramble's River Pebble** (the loch at Loch Lomond floods more slowly) |
+| Glenfinnan → Skye | **Train Whistle** (on Skye, scares a Bog Mistwalker back into the pools every third round) |
+| Cairngorms → Clava | **Dragon Egg Warmth** (+1 Spark card at Clava) |
 
 ### Choices that matter later (the "campaign memory")
 

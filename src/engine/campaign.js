@@ -1,4 +1,4 @@
-// Campaign rules: scenario order, either-order pairs, helper tokens, choices that carry forward, rewards. Pure.
+// Campaign rules: scenario order (always 1 to 12), helper tokens, choices that carry forward, rewards. Pure.
 import { compassBetween } from './grid.js';
 import { TREASURE_OF } from './data.js';
 
@@ -18,16 +18,17 @@ export const PLACES = {
   12: { name: 'Under Loch Ness', lat: 57.27, lon: -4.52, region: 'Loch Ness' },
 };
 
-// Groups are played in order; scenarios inside a group can be played in either order.
-export const GROUPS = [[1], [2, 3], [4], [5], [6, 7], [8], [9, 10], [11], [12]];
+// Scenarios are always played in number order, one at a time (Brian's call: simpler, and "Next time..." has one answer).
+export const GROUPS = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12]];
 export const ACT_OF = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 2, 8: 2, 9: 3, 10: 3, 11: 3, 12: 4 };
 export const ACT_END = { 4: 1, 8: 2, 11: 3 };
 
-// Helper token the first scenario of a pair gives to the second.
+// Helper token a scenario gives to the one after it (2 helps 3, 6 helps 7, 9 helps 10).
+// The 3, 7 and 10 entries only matter for saves made back when pairs could be played in either order.
 export const PAIR_TOKENS = {
   2: { id: 'riverpebble', name: "Bramble's River Pebble", forId: 3, help: 'At Loch Lomond, the loch rises more slowly.' },
   3: { id: 'shinycoin', name: 'Shiny Coin', forId: 2, help: 'Grumbleguts will take it as his toll, for free!' },
-  6: { id: 'whistle', name: 'Train Whistle', forId: 7, help: 'At the Fairy Pools, the whistle scares a Bog Mistwalker away every other round.' },
+  6: { id: 'whistle', name: 'Train Whistle', forId: 7, help: 'At the Fairy Pools, the whistle scares a Bog Mistwalker away every third round.' },
   7: { id: 'starpebble', name: 'Star Pebble', forId: 6, help: 'On the Dragon Express, the Mist Clock starts one step lower.' },
   9: { id: 'eggwarmth', name: 'Dragon Egg Warmth', forId: 10, help: 'At Clava Cairns, a Dragon Spark lets you roll a miss again.' },
   10: { id: 'stoneshard', name: 'Lit Stone Shard', forId: 9, help: "In the Cairngorms, Morag's rune never needs to rest." },
@@ -192,6 +193,7 @@ export function typicalCampaign(id) {
     if (sid >= id) continue;
     p.done[sid] = 'full'; p.order.push(sid);
     const d = DRAGONS[sid]; if (d) p.cards.push(d.id);
+    if (PAIR_TOKENS[sid] && PAIR_TOKENS[sid].forId === id) p.tokens.push({ from: sid });
   }
   p.ember = id > 9 ? 'big' : id > 5 ? 'small' : id > 1 ? 'hatchling' : 'egg';
   p.unicorn = id > 3;

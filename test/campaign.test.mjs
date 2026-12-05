@@ -5,13 +5,10 @@ import { key } from '../src/engine/grid.js';
 import { newProgress, available, applyOutcome, campaignFor, travelDirection, typicalCampaign } from '../src/engine/campaign.js';
 import { runScenario } from '../sim/simulate.mjs';
 
-test('either-order pairs: after S1 both Stirling and Loch Lomond are open', () => {
+test('scenarios go in number order, one at a time', () => {
   const p = newProgress();
-  assert.deepEqual(available(p), [1]);
-  p.done[1] = 'full';
-  assert.deepEqual(available(p), [2, 3]);
-  p.done[3] = 'full';
-  assert.deepEqual(available(p), [2]);
+  for (let id = 1; id <= 12; id++) { assert.deepEqual(available(p), [id]); p.done[id] = 'full'; }
+  assert.deepEqual(available(p), []);
 });
 
 test('finishing a pair scenario first hands a helper token to the other', () => {
