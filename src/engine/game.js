@@ -901,5 +901,11 @@ function playCard(state, h, id, ev) {
 }
 
 export function goalOf(state) { return scenarioOf(state).goal(state); }
+// The gold "finish" square(s): only once every other objective is done and reaching this square is all that is left.
+export function finishSquares(state) {
+  const sc = scenarioOf(state);
+  if (!sc.finishSquares || state.phase === 'over') return [];
+  return sc.finishSquares(state) || [];
+}
 export function scenarioDef(state) { return scenarioOf(state); }
 export { coordName };

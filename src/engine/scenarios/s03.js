@@ -136,6 +136,10 @@ export default {
     return state.flags.knots >= 3 && state.heroes.some(h => cheb(h.x, h.y, BOAT[0], BOAT[1]) <= TUNE.boatRange);
   },
 
+  // gold square: the boat, once Sorcha is free
+  finishSay: 'Sorcha is free! The gold square is the boat. One hero there wins!',
+  finishSquares(state) { return state.flags.knots >= 3 ? [BOAT] : null; },
+
   goal(state) {
     const f = state.flags;
     const out = [{ icon: 'knot', text: f.knots >= 3 ? 'Sorcha is free!' : `Untie the knots ${f.knots}/3`, done: f.knots >= 3 }];

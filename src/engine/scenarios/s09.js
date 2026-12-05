@@ -154,6 +154,15 @@ export default {
     return f.saved >= f.need && (!f.chase || f.bogrootBeaten);
   },
 
+  // gold square: the nest, once the last egg (or baby) is on its way home and Bogroot is dealt with
+  finishSay: 'Last one! The gold square is the nest. Bring it home!',
+  finishSquares(state) {
+    const f = state.flags;
+    if (f.saved >= f.need || (f.chase && !f.bogrootBeaten)) return null;
+    const coming = loose(state).filter(o => (o.type === 'egg' && state.heroes.some(h => h.carrying === o.id)) || (o.type === 'baby' && o.leader != null)).length;
+    return f.saved + coming >= f.need ? [NEST] : null;
+  },
+
   goal(state) {
     const f = state.flags;
     const out = [{ icon: 'egg', text: `${state.twisted ? 'Babies' : 'Eggs'} home ${f.saved}/${f.need}`, done: f.saved >= f.need, meter: f.saved / f.need }];

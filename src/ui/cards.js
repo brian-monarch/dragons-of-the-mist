@@ -16,7 +16,7 @@ export function elementRows(elements, main, live = null) {
 }
 
 // Full hero card. h may be a hero definition id or a live hero (hearts etc.).
-export function heroCardHTML(id, { name, cloak, live = null, compact = false, pick = false } = {}) {
+export function heroCardHTML(id, { name, cloak, live = null, compact = false, pick = false, footer = '' } = {}) {
   const d = HEROES[id];
   const main = d.main, info = ELEMENT_INFO[main];
   const hearts = live ? `${live.hearts}/${live.maxHearts}` : d.hearts;
@@ -50,10 +50,11 @@ export function heroCardHTML(id, { name, cloak, live = null, compact = false, pi
     <div class="hcard-sw"><span class="good">Strong vs ${strong}</span><span class="bad">Weak vs ${weak}</span></div>
     ${live && live.items && live.items.length ? `<div class="hcard-items"><b>Treasures</b>${live.items.map(id => `<span class="it">${ICON['item_' + id] || ICON.star}<span><b>${ITEMS[id].name}</b><small>${ITEMS[id].help}</small></span></span>`).join('')}</div>` : ''}
     ${compact ? '' : `<p class="hcard-weak">${d.weakness}</p>`}
+    ${footer}
   </div>`;
 }
 
-export function foeCardHTML(f, { next = null, best = null } = {}) {
+export function foeCardHTML(f, { next = null, best = null, footer = '' } = {}) {
   const d = FOES[f.type];
   const info = ELEMENT_INFO[f.el];
   const weak = ELEMENT_INFO[weakTo(f.el)].name;
@@ -65,6 +66,7 @@ export function foeCardHTML(f, { next = null, best = null } = {}) {
     <div class="hcard-stats"><span>${ICON.heart}<b>${f.hp}/${f.maxHp}</b><small>Hearts</small></span><span>${ICON.heart}<b>${Math.max(1, f.dice - 1)}</b><small>Bump</small></span><span>${ICON.boot}<b>${f.move}</b><small>Move</small></span></div>
     <p class="hcard-weak">Weak to <b>${weak}</b>! ${ELEMENT_INFO[weakTo(f.el)].why}</p>
     ${extra}
+    ${footer}
   </div>`;
 }
 

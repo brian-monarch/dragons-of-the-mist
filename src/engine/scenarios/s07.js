@@ -146,6 +146,13 @@ const SCENARIO = {
 
   checkWin(state) { return !!state.flags.woken; },
 
+  // gold square: Selkie's stone, once the pebbles are found and the right stone is turned over
+  finishSay: 'The gold square is Selkie\'s stone. Go and wake her!',
+  finishSquares(state) {
+    const f = state.flags, stone = rightStone(state);
+    return stone && f.pebbles >= f.need && f.known && stone.flipped && !f.woken ? [[stone.x, stone.y]] : null;
+  },
+
   goal(state) {
     const f = state.flags;
     const out = [{ icon: 'pebble', text: f.pebbles >= f.need ? 'Star Pebbles found!' : `Star Pebbles ${f.pebbles}/${f.need}`, done: f.pebbles >= f.need }];

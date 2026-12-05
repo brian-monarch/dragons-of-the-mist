@@ -29,6 +29,7 @@ export class BoardScene {
     this.ents = new THREE.Group(); this.root.add(this.ents);
     this.fx = new THREE.Group(); this.root.add(this.fx);
     this.marks = new THREE.Group(); this.root.add(this.marks);
+    this.goalG = new THREE.Group(); this.root.add(this.goalG); this.goalKey = '';
     this.heroObjs = []; this.foeObjs = new Map(); this.objObjs = new Map(); this.fogObjs = new Map();
     this.tweens = []; this.updaters = new Set();
     this.margins = { top: 150, bottom: 170 };
@@ -242,7 +243,8 @@ export class BoardScene {
   }
 
   clear() {
-    for (const g of [this.tiles, this.ents, this.fx, this.marks]) while (g.children.length) g.remove(g.children[0]);
+    for (const g of [this.tiles, this.ents, this.fx, this.marks, this.goalG]) while (g.children.length) g.remove(g.children[0]);
+    this.goalKey = '';
     this.heroObjs = []; this.foeObjs.clear(); this.objObjs.clear(); this.fogObjs.clear(); this.ember = null;
   }
 
@@ -411,6 +413,34 @@ export class BoardScene {
       m.userData.gx = x; m.userData.gy = y;
       this.marks.add(m);
     }
+  }
+
+  // The finish square: a gold square with a shining gold frame, shown only when reaching it is all that is left.
+  // Returns true when the squares changed to something new (so the app can say so once).
+  setGoalSquares(list = []) {
+    const k = list.map(p => p.join(',')).join(' ');
+    if (k === this.goalKey) return false;
+    this.goalKey = k;
+    while (this.goalG.children.length) this.goalG.remove(this.goalG.children[0]);
+    if (!MARK_GEO.goldFill) {
+      MARK_GEO.goldFill = new THREE.PlaneGeometry(0.9, 0.9);
+      MARK_GEO.goldFrame = new THREE.RingGeometry(0.5, 0.66, 4, 1, Math.PI / 4); // 4 segments turned 45 degrees: a square frame
+      MARK_GEO.goldGlow = new THREE.RingGeometry(0.66, 0.8, 4, 1, Math.PI / 4);
+      MARK_MAT.goldFill = new THREE.MeshBasicMaterial({ color: '#ffc928', transparent: true, opacity: 0.6, depthWrite: false });
+      MARK_MAT.goldFrame = new THREE.MeshBasicMaterial({ color: '#f2a900', transparent: true, opacity: 0.95, depthWrite: false, depthTest: false });
+      MARK_MAT.goldGlow = new THREE.MeshBasicMaterial({ color: '#ffe27a', transparent: true, opacity: 0.4, depthWrite: false, depthTest: false });
+    }
+    for (const [x, y] of list) {
+      const p = this.w(x, y);
+      const fill = new THREE.Mesh(MARK_GEO.goldFill, MARK_MAT.goldFill);
+      fill.rotation.x = -Math.PI / 2; fill.position.set(p.x, 0.03, p.z); fill.renderOrder = 5;
+      const frame = new THREE.Mesh(MARK_GEO.goldFrame, MARK_MAT.goldFrame);
+      frame.rotation.x = -Math.PI / 2; frame.position.set(p.x, 0.05, p.z); frame.renderOrder = 19;
+      const glow = new THREE.Mesh(MARK_GEO.goldGlow, MARK_MAT.goldGlow);
+      glow.rotation.x = -Math.PI / 2; glow.position.set(p.x, 0.05, p.z); glow.renderOrder = 18;
+      this.goalG.add(fill, frame, glow);
+    }
+    return list.length > 0;
   }
 
   markArrows(hx, hy, dirs) {
@@ -613,6 +643,7 @@ export class BoardScene {
     this.ents.traverse(o => { if (o.userData.update) o.userData.update(t); });
     if (this.ember && this.ember.userData.update) this.ember.userData.update(t);
     for (const m of this.marks.children) if (m.userData.pulse) m.material.opacity = 0.6 + Math.sin(t * 5) * 0.3;
+    if (this.goalG.children.length && !this.calm) { const k = Math.sin(t * 2.4); MARK_MAT.goldFill.opacity = 0.6 + k * 0.15; MARK_MAT.goldGlow.opacity = 0.3 + k * 0.25; }
     for (const s of this.mistPuffs) {
       s.userData.a += s.userData.speed * 0.01;
       s.position.x = Math.cos(s.userData.a) * s.userData.r;

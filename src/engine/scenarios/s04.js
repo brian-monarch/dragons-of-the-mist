@@ -133,6 +133,13 @@ export default {
 
   checkWin(state) { return state.flags.saved >= 3; },
 
+  // gold square: the way out, once all 3 villagers are found and only the walk out is left
+  finishSay: 'All the villagers are found! The gold square is the way out.',
+  finishSquares(state) {
+    const lost = state.objects.filter(o => o.type === 'lost');
+    return lost.length && lost.every(o => o.found) && state.flags.saved < 3 ? [EXITS[0]] : null;
+  },
+
   goal(state) {
     const found = state.objects.filter(o => o.type === 'lost' && o.found).length;
     const scared = state.objects.some(o => o.type === 'lost' && o.scared && !o.saved);

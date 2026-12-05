@@ -31,9 +31,8 @@
       <p class="tagline">Two heroes. One map. Twelve sleeping dragons.</p>
       <button class="btn big primary" id="btn-new">New Adventure</button>
       <button class="btn big" id="btn-continue" hidden>Continue</button>
+      <button class="btn big menu-btn" id="btn-more"><span class="mb-ico" id="more-ico"></span>Menu</button>
       <div class="title-row">
-        <button class="btn small ghost" id="btn-story-title">Watch the story</button>
-        <button class="btn small ghost" id="btn-settings-title">Settings</button>
         <button class="btn small ghost" id="btn-signin" hidden>Sign in with Google</button>
       </div>
       <p class="muted tiny" id="signin-status"></p>
@@ -101,6 +100,44 @@
   <!-- Dice tray -->
   <div id="dice" class="dice-tray" hidden><div class="dice-title" id="dice-title"></div><div class="dice-row" id="dice-row"></div><div class="dice-result" id="dice-result"></div></div>
   <div id="treasure" class="treasure" hidden></div>
+
+  <!-- Title menu: everything that isn't the game itself -->
+  <section id="scr-more" class="screen dim">
+    <div class="sheet more">
+      <h2>Menu</h2>
+      <div class="more-list">
+        <button class="more-btn" id="btn-more-chars"><span class="mb-ico" data-ico="dragon"></span><span><b>Characters</b><small>Everyone in the game and their cards</small></span></button>
+        <button class="more-btn" id="btn-more-howto"><span class="mb-ico" data-ico="die_star"></span><span><b>How to Play</b><small>Turns, dice, sparks and ROAR</small></span></button>
+        <button class="more-btn" id="btn-more-story"><span class="mb-ico" data-ico="map"></span><span><b>Watch the story</b><small>How the Mist began</small></span></button>
+        <button class="more-btn" id="btn-more-settings"><span class="mb-ico" data-ico="sound"></span><span><b>Settings</b><small>Sounds, narrator, calm mode</small></span></button>
+      </div>
+      <div class="sheet-actions"><button class="btn primary" id="btn-more-close">Back</button></div>
+    </div>
+  </section>
+
+  <!-- Characters gallery -->
+  <section id="scr-chars" class="screen dim">
+    <div class="sheet chars">
+      <h2>Characters</h2>
+      <p class="muted small-note">Tap anyone to see their card. The numbers show which adventures they are in.</p>
+      <div id="chars-body"></div>
+      <div class="sheet-actions sticky"><button class="btn primary" id="btn-chars-close">Back</button></div>
+    </div>
+  </section>
+
+  <!-- How to Play guide -->
+  <section id="scr-howto" class="screen dim">
+    <div class="sheet howto">
+      <p class="step-label" id="howto-step"></p>
+      <h2 id="howto-title"></h2>
+      <div id="howto-body" class="howto-body"></div>
+      <div class="howto-dots" id="howto-dots"></div>
+      <div class="sheet-actions">
+        <button class="btn" id="btn-howto-back">Back</button>
+        <button class="btn primary" id="btn-howto-next">Next</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Card viewer (hero / foe / how to play) -->
   <section id="scr-card" class="screen dim">

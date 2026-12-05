@@ -155,6 +155,13 @@ export default {
     return !!(state.flags.hatched && state.flags.mapCaught);
   },
 
+  // gold square: the Living Map, once Ember has hatched and only the catch is left
+  finishSay: 'The gold square is the Living Map! Catch it to win.',
+  finishSquares(state) {
+    const map = state.objects.find(o => o.type === 'livingmap' && !o.gone);
+    return state.flags.hatched && map && !state.flags.mapCaught ? [[map.x, map.y]] : null;
+  },
+
   goal(state) {
     const f = state.flags;
     const steps = [];

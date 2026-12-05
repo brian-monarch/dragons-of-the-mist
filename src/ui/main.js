@@ -1,8 +1,10 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
 import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, goalOf, scenarioDef,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist,
-  attackDice, bestElement, glideTiles, lineTiles, EMBER, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup } from '../engine/index.js';
+  attackDice, bestElement, finishSquares, glideTiles, lineTiles, EMBER, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
+import { castGalleryHTML, castCardHTML, castName, HOWTO_PAGES, demoThrow } from './extras.js';
+import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
 import { ICON, heroFace as plainFace, dragonDie, SPARK_ICON } from './icons.js';
 import { faceSVG, hasArt, artURL } from './art.js';
@@ -209,7 +211,7 @@ function storySequence(kicker, title, paras, done) {
 function startScenario(id, { helper = false } = {}) {
   const sc = SCENARIOS[id];
   const p = app.save.progress;
-  app.scenarioId = id;
+  app.scenarioId = id; app.goldPending = false;
   app.seed = (Date.now() & 0xffffff) ^ 0x5eed;
   const campaign = campaignFor(p, id, { helper });
   app.state = createGame({ scenario: sc, heroes: app.save.heroes, seed: app.seed, campaign });
@@ -373,6 +375,8 @@ function renderActions() {
   const st = app.state;
   const bar = $('actions'), chip = $('turn-chip');
   app.scene.clearMarks();
+  // the gold finish square: only once every other goal is done (the scenario decides)
+  if (app.scene.setGoalSquares(finishSquares(st))) app.goldPending = true;
   if (st.danger && st.danger.length && st.phase !== 'quest') app.scene.markTiles(st.danger, 'danger');
   // always show what the foes will do next (footprints + who they will bump), unless something is mid-animation
   app.scene.showIntents(st.phase === 'hero' && !app.busy && activeHero(st).stage !== 'roll' ? previewFoes(st) : null);
@@ -390,6 +394,7 @@ function renderActions() {
     return;
   }
   const h = activeHero(st), o = options(st);
+  if (app.goldPending) { app.goldPending = false; setTimeout(() => toastHint(scenarioDef(st).finishSay || 'The gold square is the finish! Get there to win.'), 400); }
   const n = stepIndex(h);
   renderSteps(n);
   app.scene.setFocus(st.active, n === 1);
@@ -469,6 +474,7 @@ function howToPlayHTML() {
   <p class="dice-key"><span>${dragonDie(1, 'fire')} 1 heart</span><span>${dragonDie(2, 'fire')} 2 hearts</span><span>${dragonDie(0, 'fire')} a spark for Ember</span></p>
   <p><b>Ember's meter:</b> ${SPARKS_FULL} sparks fill it. Then the young hero can ROAR: ${ROAR_HEARTS} hearts off any foe.</p>
   <p><b>Mist creatures</b> don't throw dice. The number over a foe shows how hard it will bump.</p>
+  <p><b>Gold square:</b> when only one thing is left to do, the finish square turns gold. Get there to win!</p>
   ${elementWheelSVG()}
   <p class="tiny muted">Fire melts Ice · Ice freezes Wind · Wind blows away Earth · Earth soaks up Water · Water puts out Fire</p>`;
 }
@@ -485,8 +491,7 @@ function wireUI() {
   window.addEventListener('resize', () => setTimeout(fitBoard, 50));
   $('btn-new').onclick = () => { unlockAudio(); sfx.good(); startCreate(); };
   $('btn-continue').onclick = () => { unlockAudio(); sfx.good(); continueCampaign(); };
-  $('btn-settings-title').onclick = () => { sfx.tap(); overlay('scr-menu', true); };
-  $('btn-story-title').onclick = () => { unlockAudio(); sfx.tap(); playPrologue().then(() => { titleBoard(); show('scr-title'); }); };
+  wireTitleMenu();
   $('btn-signin').onclick = () => signIn();
   wireCreate();
   $('board').addEventListener('pointerup', onBoardTap);
@@ -498,9 +503,9 @@ function wireUI() {
   });
   $('order').addEventListener('click', e => { const c = e.target.closest('[data-card]'); if (c) openCardFor(c.dataset.card); });
   $('btn-card-close').onclick = () => { sfx.tap(); overlay('scr-card', false); };
-  $('btn-menu').onclick = () => { sfx.tap(); overlay('scr-menu', true); };
-  $('btn-menu-close').onclick = () => { sfx.tap(); overlay('scr-menu', false); };
-  $('btn-menu-help').onclick = () => { sfx.tap(); overlay('scr-menu', false); showCard(howToPlayHTML()); };
+  $('btn-menu').onclick = () => { sfx.tap(); openSettings(false); };
+  $('btn-menu-close').onclick = () => { sfx.tap(); overlay('scr-menu', false); if (app.settingsFromTitle) overlay('scr-more', true); };
+  $('btn-menu-help').onclick = () => { sfx.tap(); overlay('scr-menu', false); openHowTo(); };
   $('btn-menu-restart').onclick = () => { overlay('scr-menu', false); if (app.state) { $('hud').hidden = true; startScenario(app.scenarioId); } };
   $('btn-menu-title').onclick = () => { overlay('scr-menu', false); $('hud').hidden = true; stopDrone(); stopVoice(); titleBoard(); show('scr-title'); updateTitle(); };
   for (const [id, k] of [['set-sound', 'sound'], ['set-voice', 'voice'], ['set-calm', 'calm']]) {
@@ -508,6 +513,65 @@ function wireUI() {
   }
   $('banner').addEventListener('click', () => { if (app.bannerDone) app.bannerDone(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopVoice(); });
+}
+
+// ---------------------------------------------------------------- title menu: characters, how to play, story, settings
+function openSettings(fromTitle) {
+  app.settingsFromTitle = fromTitle;
+  for (const id of ['btn-menu-help', 'btn-menu-restart', 'btn-menu-title']) $(id).hidden = fromTitle;
+  $('btn-menu-close').textContent = fromTitle ? 'Back' : 'Keep playing';
+  overlay('scr-menu', true);
+}
+function wireTitleMenu() {
+  $('more-ico').innerHTML = ICON.menu;
+  for (const el of document.querySelectorAll('#scr-more [data-ico]')) el.innerHTML = ICON[el.dataset.ico] || '';
+  const back = () => overlay('scr-more', true);
+  $('btn-more').onclick = () => { unlockAudio(); sfx.tap(); overlay('scr-more', true); };
+  $('btn-more-close').onclick = () => { sfx.tap(); overlay('scr-more', false); };
+  $('btn-more-settings').onclick = () => { sfx.tap(); overlay('scr-more', false); openSettings(true); };
+  $('btn-more-story').onclick = () => { sfx.tap(); overlay('scr-more', false); playPrologue().then(() => { titleBoard(); show('scr-title'); }); };
+  $('btn-more-chars').onclick = () => { sfx.tap(); overlay('scr-more', false); openCharacters(); };
+  $('btn-more-howto').onclick = () => { sfx.tap(); overlay('scr-more', false); openHowTo(back); };
+  $('btn-chars-close').onclick = () => { sfx.tap(); stopVoice(); overlay('scr-chars', false); back(); };
+  $('chars-body').addEventListener('click', e => {
+    const t = e.target.closest('[data-cast]'); if (!t) return;
+    sfx.tap();
+    const c = CAST.find(x => x.id === t.dataset.cast);
+    showCard(castCardHTML(c.id));
+    speak(castName(c) + '.');
+  });
+  $('btn-howto-back').onclick = () => { sfx.tap(); howto.page > 0 ? howtoGo(howto.page - 1) : closeHowTo(); };
+  $('btn-howto-next').onclick = () => { sfx.tap(); howto.page < HOWTO_PAGES.length - 1 ? howtoGo(howto.page + 1) : closeHowTo(); };
+  $('howto-dots').addEventListener('click', e => { const d = e.target.closest('[data-page]'); if (d) { sfx.tap(); howtoGo(+d.dataset.page); } });
+  $('howto-body').addEventListener('click', e => {
+    if (!e.target.closest('#ht-throw')) return;
+    sfx.hit();
+    const r = demoThrow();
+    const row = $('ht-try-row');
+    row.innerHTML = r.html; row.classList.remove('tumble'); void row.offsetWidth; row.classList.add('tumble');
+    $('ht-try-say').textContent = r.say;
+    speak(r.say);
+  });
+}
+function openCharacters() {
+  if (!$('chars-body').innerHTML) $('chars-body').innerHTML = castGalleryHTML();
+  $('chars-body').closest('.sheet').scrollTop = 0;
+  overlay('scr-chars', true);
+}
+const howto = { page: 0, done: null };
+function openHowTo(done = null) { howto.done = done; howtoGo(0); overlay('scr-howto', true); }
+function closeHowTo() { stopVoice(); overlay('scr-howto', false); const d = howto.done; howto.done = null; if (d) d(); }
+function howtoGo(i) {
+  howto.page = i;
+  const p = HOWTO_PAGES[i], last = i === HOWTO_PAGES.length - 1;
+  $('howto-step').textContent = `How to play · ${i + 1} of ${HOWTO_PAGES.length}`;
+  $('howto-title').textContent = p.title;
+  $('howto-body').innerHTML = p.html();
+  $('howto-dots').innerHTML = HOWTO_PAGES.map((_, k) => `<button class="dot ${k === i ? 'on' : ''}" data-page="${k}" aria-label="Page ${k + 1}"></button>`).join('');
+  $('btn-howto-back').textContent = i === 0 ? 'Close' : 'Back';
+  $('btn-howto-next').textContent = last ? 'Got it!' : 'Next';
+  $('howto-body').closest('.sheet').scrollTop = 0;
+  speak(p.say);
 }
 
 function openCardFor(tag) {

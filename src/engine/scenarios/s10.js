@@ -142,6 +142,13 @@ export default {
 
   checkWin(state) { return state.flags.lit >= TUNE.stones; },
 
+  // gold square: the last standing stone, once the other four are lit
+  finishSay: 'The last stone glows gold! Light it to win!',
+  finishSquares(state) {
+    const next = nextStone(state);
+    return next && state.flags.lit === TUNE.stones - 1 ? [[next.x, next.y]] : null;
+  },
+
   goal(state) {
     const f = state.flags;
     const next = nextStone(state);

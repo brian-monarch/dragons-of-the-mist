@@ -1,0 +1,141 @@
+// Pages off the title menu: the Characters gallery (tap one for its card) and the How to Play guide (all about the dice).
+import { HEROES, FOES, ELEMENT_INFO, DRAGON_CARDS, SCENARIOS, SPARKS_FULL, ROAR_HEARTS, STRONG_BONUS, WEAK_PENALTY, DIE_FACES } from '../engine/index.js';
+import { heroCardHTML, foeCardHTML, elementRows, elementWheelSVG } from './cards.js';
+import { ICON, dragonDie, SPARK_ICON } from './icons.js';
+import { hasArt, artURL, cardArtHTML } from './art.js';
+import { CAST, CAST_GROUPS } from './cast.js';
+
+const KIND_LABEL = { hero: 'Hero', dragon: 'Dragon', friend: 'Friend', foe: 'Mist creature' };
+
+export function castName(c) {
+  if (c.kind === 'hero') return HEROES[c.id].names[0];
+  return c.name || FOES[c.id]?.name || c.id;
+}
+function castEl(c) {
+  if (c.kind === 'hero') return HEROES[c.id].main;
+  return c.el || FOES[c.id]?.el || 'earth';
+}
+function scenarioLabel(n) {
+  if (n === 12) return { n, name: 'The Finale', soon: true };
+  const sc = SCENARIOS[n];
+  return { n, name: sc ? sc.name : 'Coming soon', soon: !sc };
+}
+
+// Small numbers under each picture: which adventures they are in.
+function nums(c) {
+  if (c.in === 'all') return '<span class="cast-n all">All</span>';
+  return c.in.map(n => `<span class="cast-n">${n === 12 ? 'Finale' : n}</span>`).join('');
+}
+
+export function castGalleryHTML() {
+  return CAST_GROUPS.map(g => {
+    const list = CAST.filter(c => c.kind === g.id);
+    if (!list.length) return '';
+    return `<h3>${g.name}</h3><div class="cast-grid">${list.map(c => {
+      const pic = hasArt(c.id) ? `<img src="${artURL(c.id)}" alt="" loading="lazy" decoding="async">` : `<span class="cast-noart">${ICON.mist}</span>`;
+      return `<button class="cast-tile" data-cast="${c.id}" style="--el:${ELEMENT_INFO[castEl(c)].color}"><span class="cast-pic">${pic}</span><b>${castName(c)}</b><span class="cast-ns">${nums(c)}</span></button>`;
+    }).join('')}</div>`;
+  }).join('');
+}
+
+function appearsHTML(c) {
+  const rows = c.in === 'all'
+    ? '<li><b>Every adventure, from start to finish</b></li>'
+    : c.in.map(scenarioLabel).map(s => `<li><span class="ap-n">${s.n === 12 ? '12' : s.n}</span>${s.name}${s.soon ? ' <small>(coming soon)</small>' : ''}</li>`).join('');
+  return `<div class="appears"><b>Adventures</b><ul>${rows}</ul></div>`;
+}
+
+// The card for one character, the same card the game shows during play.
+export function castCardHTML(id) {
+  const c = CAST.find(x => x.id === id);
+  if (!c) return '';
+  const foot = appearsHTML(c);
+  if (c.kind === 'hero') return heroCardHTML(c.id, { footer: foot });
+  if (c.kind === 'foe') {
+    const d = FOES[c.id];
+    const f = { type: c.id, el: d.el, hp: d.hp, maxHp: d.hp, dice: d.dice, move: d.move };
+    return foeCardHTML(f, { footer: (c.blurb ? `<p class="cast-blurb">${c.blurb}</p>` : '') + foot });
+  }
+  const info = ELEMENT_INFO[castEl(c)];
+  const card = DRAGON_CARDS[c.id];
+  return `<div class="fcard" style="--el:${info.color}">
+    <div class="hcard-top"><span class="hcard-el">${ICON['el_' + castEl(c)]}</span><div class="hcard-title"><b>${castName(c)}</b><small>${KIND_LABEL[c.kind]}</small></div></div>
+    ${cardArtHTML(c.id, castName(c))}
+    <p class="cast-blurb">${c.blurb || ''}</p>
+    ${card ? `<div class="fcard-next"><span class="pico">${ICON.card}</span><div><b>Dragon Card: ${card.name}</b><small>${card.help}</small></div></div>` : ''}
+    ${foot}
+  </div>`;
+}
+
+// ---------------------------------------------------------------- How to Play
+const dice = (faces, el = 'fire', plus = 0) => faces.map((f, i) => `<i class="hdie${i >= faces.length - plus ? ' plus' : ''}">${dragonDie(f, el, i >= faces.length - plus)}</i>`).join('');
+
+export const HOWTO_PAGES = [
+  {
+    title: 'Your turn',
+    say: 'On your turn, move, then do one thing. The fastest hero goes first, then the other hero, then the Mist creatures.',
+    html: () => `<div class="ht-steps"><div class="ht-step"><span class="ht-ico">${ICON.boot}</span><b>1. Move</b></div><span class="ht-arrow">→</span><div class="ht-step"><span class="ht-ico">${ICON.star}</span><b>2. Do one thing</b></div></div>
+      <p>On your turn, <b>move</b>, then do <b>one thing</b>: attack, use something, or help your friend.</p>
+      <p>The fastest hero goes first, then the other hero, then the Mist creatures. The Mist Clock goes up 1 every round, so finish before it fills!</p>`,
+  },
+  {
+    title: 'The dragon die',
+    say: 'Every die has six sides. Two stars, one double star, and three sparks. A star takes 1 heart off the foe. A double star takes 2!',
+    html: () => `<div class="ht-faces">${DIE_FACES.map(f => `<i class="hdie">${dragonDie(f, 'fire')}</i>`).join('')}</div>
+      <div class="ht-key">
+        <div><i class="hdie sm">${dragonDie(1, 'fire')}</i><span><b>Star</b> = 1 heart off the foe</span></div>
+        <div><i class="hdie sm">${dragonDie(2, 'fire')}</i><span><b>Double star</b> = 2 hearts off</span></div>
+        <div><i class="hdie sm">${dragonDie(0, 'fire')}</i><span><b>Spark</b> = fills Ember's meter</span></div>
+      </div>
+      <p>Every die has 6 sides: <b>2 stars, 1 double star and 3 sparks</b>.</p>`,
+  },
+  {
+    title: 'How many dice?',
+    say: 'Your hero card shows 1, 2 or 3 dice for each element. Pick the element you want to throw.',
+    html: () => `<div class="ht-card">${elementRows(HEROES.rory.elements, HEROES.rory.main)}</div>
+      <p>Your hero card shows <b>1, 2 or 3 dice</b> for each element. This is Rory's card: Fire is his best, with 3 dice.</p>
+      <p>When you attack, you pick which element to throw.</p>`,
+  },
+  {
+    title: 'Pick the right element',
+    say: `The right element adds ${STRONG_BONUS} gold dice! The wrong one takes ${WEAK_PENALTY} away. Fire melts ice, so Rory throws fire at a snowy foe.`,
+    html: () => `<div class="ht-vs"><span class="ce">${ICON.el_fire}</span><b>VS</b><span class="ce">${ICON.el_ice}</span></div>
+      <div class="ht-row">${dice([1, 1, 1, 1, 1, 1], 'fire', 3)}</div>
+      <p class="ht-cap">Rory's 3 fire dice <b>+ 3 gold dice</b> = 6 dice!</p>
+      <p>The <b>right element adds ${STRONG_BONUS} gold dice</b>. The wrong one takes ${WEAK_PENALTY} away. Each foe's card says what it is weak to.</p>
+      ${elementWheelSVG()}
+      <p class="tiny muted">Fire melts Ice · Ice freezes Wind · Wind blows away Earth · Earth soaks up Water · Water puts out Fire</p>`,
+  },
+  {
+    title: 'Throw!',
+    say: 'Tap Throw, or swipe up, to throw your dice. Count the stars. That is how many hearts the foe loses. Try it!',
+    html: () => `<p>Tap <b>Throw</b>, or <b>swipe up</b>, to throw your dice. Count the stars: that is how many hearts the foe loses.</p>
+      <div class="ht-row" id="ht-try-row">${dice([1, 0, 2, 0, 1, 0], 'fire', 3)}</div>
+      <p class="ht-cap" id="ht-try-say">Try it! Tap Throw.</p>
+      <button class="btn primary ht-throw" id="ht-throw">Throw!</button>`,
+  },
+  {
+    title: "Sparks and Ember's ROAR",
+    say: `Every spark fills Ember's meter. ${SPARKS_FULL} sparks fill it. Then, on the young hero's turn, tap ROAR instead of attacking. ${ROAR_HEARTS} hearts off any foe!`,
+    html: () => `<div class="ht-meter">${Array.from({ length: SPARKS_FULL }, () => `<i>${SPARK_ICON}</i>`).join('')}</div>
+      <p>Every <b>spark</b> you throw fills Ember's meter. <b>${SPARKS_FULL} sparks</b> fill it.</p>
+      <p>Then, on the young hero's turn, tap <b>ROAR</b> instead of attacking: Ember takes <b>${ROAR_HEARTS} hearts</b> off any foe!</p>`,
+  },
+  {
+    title: 'Mist creatures',
+    say: 'Mist creatures never throw dice. The number over a foe shows how many hearts its bump takes. When only one thing is left to do, the finish square turns gold!',
+    html: () => `<div class="ht-bump"><span class="bump-badge">${ICON.heart}<b>2</b></span><span>The number over a foe shows how hard it will bump.</span></div>
+      <p>Mist creatures <b>never throw dice</b>. They bump the hero next to them for that many hearts.</p>
+      <div class="ht-gold"><span class="gold-sq"></span><span>When only one thing is left to do, the <b>finish square turns gold</b>. Get there to win!</span></div>
+      <p class="muted">Out of time? No problem. The heroes go back to camp for cocoa, and the dragons send a helper for the next try.</p>`,
+  },
+];
+
+// A pretend throw for the guide (only the UI rolls here, so plain Math.random is fine).
+export function demoThrow() {
+  const faces = Array.from({ length: 6 }, () => DIE_FACES[Math.floor(Math.random() * 6)]);
+  const hearts = faces.reduce((a, f) => a + (f === 2 ? 2 : f === 1 ? 1 : 0), 0);
+  const sparks = faces.filter(f => f === 0).length;
+  const say = `${hearts} ${hearts === 1 ? 'heart' : 'hearts'} off the foe${sparks ? `, and ${sparks} ${sparks === 1 ? 'spark' : 'sparks'} for Ember` : ''}!`;
+  return { html: dice(faces, 'fire', 3), say };
+}
