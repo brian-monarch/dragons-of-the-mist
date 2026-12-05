@@ -96,7 +96,7 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **See the foes.** Tap any foe to open its card (hearts, element, next move). Footprints on the board show where each foe will walk on the Mist creatures' turn and a red ring shows who it will bump (worked out exactly from the rules, since foes never act randomly). The **Foes** chip lists every foe with hearts, its next move and the best element to use. The board itself stays clear: no heart bars over the foes.
 
-**Treasures.** Scenarios 2–9 each hide one chest in a far corner or edge of the board, somewhere the heroes would not naturally go, so fetching it is a risky detour. Walk onto it to open it (free). Secret chests (3, 5, 7, 9) only show as a faint twinkle until a hero stands next to them. The hero who opens it keeps the treasure for the whole campaign, even after a Retreat:
+**Treasures.** Scenarios 2–9 each hide one chest in a far corner or edge of the board, somewhere the heroes would not naturally go, so fetching it is a risky detour. Walk onto it to open it (free). Secret chests (3, 5, 7, 9) only show as a faint twinkle until a hero stands next to them. The treasure is kept (in the team's bag) only if you open the chest **and win** the scenario. Open it and Retreat, and it hops back in its chest; win without opening it, and the chest is still there next time:
 
 | Scenario | Treasure | Where | Does |
 |---|---|---|---|
@@ -117,13 +117,17 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **Dragon Cards.** Each dragon woken gives one card, usable once per scenario, by either hero, as a free action. (List in §7.)
 
+**Pack your bag.** After a scenario's story and before the board, the team picks up to **3 dragons** (their Dragon Cards) and each hero picks up to **2 items** from the shared treasure bag (2 + 2). The screen is filled in with last time's pack, so one tap on Go! starts; tap a tile to swap. It is skipped when there is nothing to choose. The bot's best packs differ by scenario: crowd control (Puffer, Frost, Corrie, Bramble) and Mist control (Ember, Ailsa) matter most.
+
+**Replays.** Tap a finished place on the Living Map, or Play in the Record Book. A replay brings every dragon and item you have now and Ember at his current size (Scenario 1 keeps the egg). It can raise the best score and medal, earn badges and stickers and keep that chest, but never changes the story: no new choices, World Mist, helper tokens or Act-end upgrades, and a Retreat on a replay costs nothing.
+
 **Outcomes.**
 
 | Outcome | When | What happens |
 |---|---|---|
 | **Full Victory** | Goal done at Mist step 0–5 | Dragon wakes, Map Shard, World Mist −1, bonus sticker. |
 | **Misty Victory** | Goal done at Mist step 6–7 | Dragon wakes, Map Shard, World Mist +1, next scenario starts 1 step mistier. |
-| **Retreat** | Mist Clock reaches 8 | Back to camp, World Mist +1. Replay with a free **helper token**: a sleepy dragon's spark (Ember's meter starts with 2 sparks and the Mist Clock starts at −1). Treasures found are kept, and the first Retreat in a scenario earns a **Brave Try** sticker. |
+| **Retreat** | Mist Clock reaches 8 | Back to camp, World Mist +1. Replay with a free **helper token**: a sleepy dragon's spark (Ember's meter starts with 2 sparks and the Mist Clock starts at −1). Treasures opened go back in their chests, and the first Retreat in a scenario earns a **Brave Try** sticker. |
 
 Every outcome screen ends with **Next time...**: the next scenario's creature as a glowing silhouette and one story question (two when the map offers two paths).
 
@@ -244,7 +248,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Foes:** Grumbleguts on the bridge middle; 5 Mistwalkers on the riverbank; more come from the far bank at Mist steps 3–6 (never from behind, so a fight-happy kid keeps heading forward). Toll costs 3 hearts each.
 - **Twist:** Half the bridge crumbles into the river. The stepping stones from the Map Quest are now the only way.
 - **Choice (when a hero first reaches Grumbleguts):** **Pay the toll** (lose 1 treasure; he steps aside, friend), **Answer his riddle** (the kid answers a picture riddle; he steps aside, friend), or **Fight** (9 HP).
-- **Dragon woken:** **Bramble**, a mossy river dragon under the bridge. **Card — Bramble's Splash:** every foe in the river or next to it is pushed 1 square away.
+- **Dragon woken:** **Bramble**, a mossy river dragon under the bridge. **Card — Bramble's Splash:** every foe next to a hero is pushed 2 squares away.
 - **Reward:** Shard 2, sticker "Riddle Master" or "Troll Toll Paid".
 
 #### 3 · Rescue the Unicorn — Loch Lomond · target 86%
@@ -301,7 +305,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Foes:** A Bog Mistwalker rises from a far pool every round. **Captain Rattlebones** jumps out of a pool at the vision: "No peeking! The Gloom Pearl is a SECRET!"
 - **Twist (campaign midpoint):** At Mist 4 or the second pebble, a pool shows Nessie crying, the Gloom Pearl grey on her crown. Morag hears her sad song. "Is Nessie bad... or trapped?"
 - **Choice:** **Throw one in for Nessie** (sticker; finale: −1 Gloom Tentacle; a new pebble twinkles next to the young hero) or **Keep all the pebbles** (+1 Spark for the rest of Act 2).
-- **Dragon woken:** **Selkie**, a silver sea dragon. **Card — Selkie's Wave:** both heroes heal 2 and may swim this round.
+- **Dragon woken:** **Selkie**, a silver sea dragon. **Card — Selkie's Wave:** both heroes heal 3 and may swim this round.
 - **Reward:** Shard 7, sea travel (boat). Selkie: "Nessie is not bad. The Gloom Pearl has trapped her. And Bogroot's army is marching to Eilean Donan!"
 - **Spotlight:** Isla.
 
@@ -373,7 +377,10 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 ## 9. Joy layer: stickers, medals, dances, Easter eggs
 
 - **Stickers** (sticker book screen): one per scenario win, plus bonus stickers for choices (Riddle Master, Kind to Ogres, Treasure Keeper, Friend of Gorm...). ~40 in total.
-- **Medals:** Full Victory medals per scenario (bronze → silver → gold for winning with Courage left 3+/6+), plus campaign medals: _Dragon Rider_, _Map Master_ (all Map Quests first try), _Stronger Together_ (10 Team-Ups), _Pop Pop Pop_ (100 Mistwalkers freed), _Friend of the Loch_.
+- **Score (Record Book):** a team score for every win: 10 per foe popped, 50 per boss, 50 for a treasure opened, 5 per heart left, 20 per round faster than the scenario's par (rounds, never the clock), +100 Full Victory / +30 Misty. Best score per scenario is kept.
+- **Medals:** any win is bronze; silver and gold need the score in `MEDAL_AT` (src/engine/record.js, set by `node sim/medals.mjs`: silver = the bot's median winning score, gold = its top 15%). Best medal is kept.
+- **Badges (19, Record Book):** Mist Popper, Tough as Granite, Quick as the Wind (gives Bog Boots: +1 move), Triple Double!, Mighty Throw, Element Rainbow (gives Thistle Brooch: +1 die when your element beats the foe), Double Roar, Element Expert, High Five Friends, Dragon Friends, Just Us Two, Never Give Up, Mist Buster, Treasure Hunter (gives Silver Quaich: Rest heals 1 more), Every Chest, Better Than Ever, Act 1 Champion, Act 2 Champion, Gold Rush (gives Golden Acorn: power ready 1 turn sooner). The list and rules live in src/engine/record.js.
+- **Older medal idea (not built):** Full Victory medals per scenario (bronze → silver → gold for winning with Courage left 3+/6+), plus campaign medals: _Dragon Rider_, _Map Master_ (all Map Quests first try), _Stronger Together_ (10 Team-Ups), _Pop Pop Pop_ (100 Mistwalkers freed), _Friend of the Loch_.
 - **Victory dances:** each hero has a dance (Rory's dragon flap, Isla's compass spin, Hamish's Highland fling, Morag's moon twirl). Tap a hero 5 times on the victory screen for a secret dance-off with Ember.
 - **Easter eggs:** a tiny Nessie peeks out of every loch on the Living Map if you tap it 3 times; the One O'Clock Gun can be fired from the map's Edinburgh icon; a sheep says "Baa-gpipes"; Captain Rattlebones' kazoo plays a wrong note if you tap him; Ember sneezes a smoke ring if you tap him on the camp screen.
 - **Hero dance:** tap your own hero again on your turn and they show off a little dance and a line.

@@ -56,12 +56,13 @@ export function createGame(cfg) {
     nextUid: 1,
     stickers: [],
     friendsMade: [],
-    found: [],        // treasures opened this scenario: [{ item, slot }] (kept even after a Retreat)
+    found: [],        // treasures opened this scenario: [{ item, slot }] (kept only if the scenario is won)
     // Ember's meter: every spark face fills it; full (6) lets the young hero call Ember's Roar.
     // Campaign sparks and a helper token start it 2 up each; Lucky White Heather starts it 2 up.
     sparks: 0,
     danger: [],       // squares where something lands next foe phase (shown on the board; dodge them)
-    stats: { attacks: 0, stars: 0, misses: 0, strong: 0, weak: 0, popped: 0, highfives: 0, tired: 0, questMisses: 0, hurt: 0, rests: 0, powers: 0 },
+    stats: { attacks: 0, stars: 0, misses: 0, strong: 0, weak: 0, popped: 0, highfives: 0, tired: 0, questMisses: 0, hurt: 0, rests: 0, powers: 0,
+      defeated: 0, bosses: 0, bestThrow: 0, bestDoubles: 0, cardsUsed: 0, roars: 0, els: {} },
   };
   state.order = turnOrder(state);
   state.sparks = Math.min(SPARKS_FULL, 2 * ((camp.sparks || 0) + (camp.helper ? 1 : 0)) + 2 * state.heroes.reduce((s, h) => s + (h.luck || 0), 0));
@@ -82,14 +83,19 @@ function makeHero(h, slot, camp) {
   // treasures this player has found (campaign.items: { itemId: slot })
   const items = Object.entries(camp.items || {}).filter(([, s]) => s === slot).map(([id]) => id).filter(id => ITEMS[id]);
   const elements = { ...d.elements };
-  let extraHearts = 0, block = 0, luck = 0;
-  for (const id of items) { const it = ITEMS[id]; if (it.el) elements[it.el] = (elements[it.el] || 0) + 1; extraHearts += it.heart || 0; block += it.block || 0; luck += it.luck || 0; }
+  let extraHearts = 0, block = 0, luck = 0, moveUp = 0, strongUp = 0, restUp = 0, coolUp = 0;
+  for (const id of items) {
+    const it = ITEMS[id]; if (it.el) elements[it.el] = (elements[it.el] || 0) + 1;
+    extraHearts += it.heart || 0; block += it.block || 0; luck += it.luck || 0;
+    moveUp += it.move || 0; strongUp += it.strong || 0; restUp += it.rest || 0; coolUp += it.cool || 0;
+  }
   const hearts = d.hearts + (camp.helper ? 1 : 0) + extraHearts;
   return {
     kind: 'hero', id: h.id, slot, name: h.name || d.names[0], cloak: h.cloak || d.cloaks[0],
     x: 0, y: 0, main: d.main, elements, speed: d.speed, items, block, blockUsed: 0, luck, lastEl: null,
     hearts, maxHearts: hearts,
-    move: d.move + (up.move || 0), bonusDice: up.attack || 0, powerUp: up.power || 0,
+    move: d.move + (up.move || 0) + moveUp, bonusDice: up.attack || 0, powerUp: up.power || 0,
+    strongUp, restUp, coolUp,
     steps: 0, stage: 'wait', acted: false, moved: false, pending: null, cd: {}, skip: false, swims: false,
     carrying: null, unicornUsed: false,
   };
@@ -177,7 +183,7 @@ export function registerScenarios(map) { SCENARIOS = map; }
 // A secret chest only shows up when a hero stands next to it. Already found in an earlier try? No chest.
 function placeTreasure(state, camp) {
   const t = TREASURE_OF[state.scenarioId];
-  if (!t || (camp.items && camp.items[t[0]] != null)) return;
+  if (!t || (camp.owned || []).includes(t[0])) return;
   const h0 = state.heroes[0];
   const busy = (x, y) => heroAt(state, x, y) || foeAt(state, x, y) || state.objects.some(o => !o.gone && o.x === x && o.y === y)
     || state.objects.some(o => !o.gone && dist(o.x, o.y, x, y) <= 1 && o.block);
@@ -327,7 +333,7 @@ export function attackDice(state, hero, el, foe, extra = 0) {
   const { base, item } = elementDice(hero, el);
   const m = foe ? matchup(el, foe.el) : 0;
   const own = base + item + hero.bonusDice + extra;
-  const n = Math.max(1, own + (m > 0 ? STRONG_BONUS : m < 0 ? -WEAK_PENALTY : 0));
+  const n = Math.max(1, own + (m > 0 ? STRONG_BONUS + (hero.strongUp || 0) : m < 0 ? -WEAK_PENALTY : 0));
   return { n, m, own, base, item, upgrade: hero.bonusDice + extra };
 }
 
@@ -385,9 +391,15 @@ export function damageFoe(state, foe, dmg, ev, src) {
     foe.hp = 0;
     const walker = /walker/.test(foe.type);
     if (walker) state.stats.popped++;
+    countDefeat(state, foe);
     ev.push({ e: walker ? 'pop' : 'defeat', uid: foe.uid, type: foe.type, x: foe.x, y: foe.y });
     if (sc.onFoeDefeated) sc.onFoeDefeated(state, foe, ev);
   }
+}
+
+// every foe sent packing counts for the score; bosses count extra
+function countDefeat(state, foe) {
+  if (FOES[foe.type] && FOES[foe.type].boss) state.stats.bosses++; else state.stats.defeated++;
 }
 
 function knockback(state, foe, fromX, fromY, n, ev) {
@@ -405,6 +417,7 @@ function knockback(state, foe, fromX, fromY, n, ev) {
 export function knockOff(state, foe, ev) {
   foe.hp = 0;
   if (/walker/.test(foe.type)) state.stats.popped++;
+  countDefeat(state, foe);
   ev.push({ e: 'floataway', uid: foe.uid, off: true });
   const sc = scenarioOf(state);
   if (sc.onFoeDefeated) sc.onFoeDefeated(state, foe, ev);
@@ -661,6 +674,7 @@ export function apply(state, a) {
     const c = state.cards.find(x => x.id === a.id && !x.used);
     if (!c || h.stage === 'roll') return ev;
     c.used = true;
+    state.stats.cardsUsed = (state.stats.cardsUsed || 0) + 1;
     ev.push({ e: 'card', id: c.id });
     playCard(state, h, c.id, ev);
     checkWin(state, ev);
@@ -724,7 +738,7 @@ export function apply(state, a) {
         if (h.acted) return ev;
         state.stats.rests++;
         ev.push({ e: 'rest', hero: h.slot });
-        heal(state, 2, ev, 'rest', h);
+        heal(state, 2 + (h.restUp || 0), ev, 'rest', h);
         h.acted = true;
         break;
       }
@@ -793,6 +807,8 @@ function resolveRoll(state, h, ev) {
   }
   state.stats.attacks++;
   state.stats.stars += stars;
+  state.stats.bestThrow = Math.max(state.stats.bestThrow || 0, stars);
+  state.stats.bestDoubles = Math.max(state.stats.bestDoubles || 0, faces.filter(x => x === 2).length);
   if (!stars) state.stats.misses++;
   if (p.m > 0) state.stats.strong++;
   if (p.m < 0) state.stats.weak++;
@@ -828,7 +844,7 @@ function usePower(state, h, a, ev) {
       const tiles = lineTiles(state, h.x, h.y, a.dir, em.puffLen + h.powerUp);
       const dice = Math.max(1, elementDice(h, 'fire').n - 1 + em.puffDice + h.bonusDice);
       h.pending = { kind: 'firepuff', dir: a.dir, tiles, dice, el: 'fire', m: 0 };
-      h.cd.firepuff = POWERS.firepuff.cooldown + 1;
+      h.cd.firepuff = Math.max(1, POWERS.firepuff.cooldown + 1 - (h.coolUp || 0));
       ev.push({ e: 'aim', hero: h.slot, kind: 'firepuff', dir: a.dir, tiles, el: 'fire', dice, m: 0 });
       return 'roll';
     }
@@ -837,7 +853,7 @@ function usePower(state, h, a, ev) {
       if (!f || dist(f.x, f.y, h.x, h.y) !== 1) return false;
       const { n, m } = attackDice(state, h, 'earth', f, 2 + h.powerUp);
       h.pending = { kind: 'caber', uid: f.uid, el: 'earth', dice: n, m };
-      h.cd.caber = POWERS.caber.cooldown + 1;
+      h.cd.caber = Math.max(1, POWERS.caber.cooldown + 1 - (h.coolUp || 0));
       ev.push({ e: 'aim', hero: h.slot, kind: 'caber', uid: f.uid, el: 'earth', dice: n, m });
       return 'roll';
     }
@@ -845,7 +861,7 @@ function usePower(state, h, a, ev) {
       if (a.x == null || !glideTiles(state, h).some(([x, y]) => x === a.x && y === a.y)) return false;
       ev.push({ e: 'glide', hero: h.slot, from: [h.x, h.y], to: [a.x, a.y] });
       h.x = a.x; h.y = a.y;
-      h.cd.glide = POWERS.glide.cooldown + 1;
+      h.cd.glide = Math.max(1, POWERS.glide.cooldown + 1 - (h.coolUp || 0));
       revealAround(state, h, 1, ev);
       if (sc.onEnter) sc.onEnter(state, h, ev);
       return true;
@@ -853,7 +869,7 @@ function usePower(state, h, a, ev) {
     case 'rune': {
       ev.push({ e: 'rune', hero: h.slot });
       heal(state, 3 + h.powerUp, ev, 'rune');
-      h.cd.rune = POWERS.rune.cooldown + 1;
+      h.cd.rune = Math.max(1, POWERS.rune.cooldown + 1 - (h.coolUp || 0));
       return true;
     }
     case 'mapread': {
@@ -886,14 +902,14 @@ function usePower(state, h, a, ev) {
 function playCard(state, h, id, ev) {
   switch (id) {
     case 'ember': pushMist(state, -1, ev, 'card'); break;
-    case 'bramble': for (const hero of state.heroes) for (const f of adjacentFoes(state, hero)) if (!f.heavy) knockback(state, f, hero.x, hero.y, 1, ev); break;
+    case 'bramble': for (const hero of state.heroes) for (const f of adjacentFoes(state, hero)) if (!f.heavy) knockback(state, f, hero.x, hero.y, 2, ev); break;
     case 'thistle': state.shield.prickles = true; break;
     case 'corrie': state.shield.hidden = true; break;
     case 'frost': state.shield.frozen = true; break;
     case 'puffer':
       for (const hero of state.heroes) for (const f of state.foes) if (f.hp > 0 && !f.heavy && cheb(f.x, f.y, hero.x, hero.y) <= 2) knockback(state, f, hero.x, hero.y, 2, ev);
       break;
-    case 'selkie': heal(state, 2, ev, 'card'); for (const hero of state.heroes) hero.swims = true; break;
+    case 'selkie': heal(state, 3, ev, 'card'); for (const hero of state.heroes) hero.swims = true; break;
     case 'granite': state.shield.frozen = true; break;
     case 'ailsa': heal(state, 3, ev, 'card'); pushMist(state, -1, ev, 'card'); break;
     case 'stonewing': for (const hero of state.heroes) hero.cd = {}; break;

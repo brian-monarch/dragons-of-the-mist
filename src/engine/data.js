@@ -22,7 +22,8 @@ export const ROAR_HEARTS = 3;    // Ember's Roar: hearts off one foe
 // Dice a hero throws in an element, from the 1-5 rating on the hero card: 5 -> 3 dice, 3-4 -> 2, 1-2 -> 1.
 export function diceFor(rating) { return rating >= 5 ? 3 : rating >= 3 ? 2 : rating >= 1 ? 1 : 0; }
 
-// Treasures: found in a chest hidden in each scenario 2-9, kept for the whole campaign by the hero who opened it.
+// Treasures: found in a chest hidden in each scenario 2-9, kept (in the team's bag) once you open it AND win.
+// Before each scenario every hero packs up to 2 of them.
 // el: +1 die in that element, always. block: stops 1 heart of the first bump each round. luck: Ember's meter
 // starts 2 sparks up. heart: +1 heart.
 export const ITEMS = {
@@ -34,7 +35,14 @@ export const ITEMS = {
   pebble:    { id: 'pebble', name: 'Knotwork Pebble', el: 'earth', help: '+1 Earth die on every attack.' },
   shield:    { id: 'shield', name: 'Tartan Shield', block: 1, help: 'Blocks 1 heart of the first bump each round.' },
   bannock:   { id: 'bannock', name: "Grannie's Bannock", heart: 1, help: '+1 heart, always.' },
+  // badge rewards (Record Book): earned, never found in a chest
+  boots:     { id: 'boots', name: 'Bog Boots', move: 1, badge: true, help: 'Walk 1 more square every turn.' },
+  brooch:    { id: 'brooch', name: 'Thistle Brooch', strong: 1, badge: true, help: '+1 die when your element beats the foe.' },
+  quaich:    { id: 'quaich', name: 'Silver Quaich', rest: 1, badge: true, help: 'Resting heals 1 more heart.' },
+  acorn:     { id: 'acorn', name: 'Golden Acorn', cool: 1, badge: true, help: 'Your power is ready 1 turn sooner.' },
 };
+export const PACK_DRAGONS = 3;   // dragons the team brings into a scenario
+export const PACK_ITEMS = 2;     // items each hero brings
 // which treasure each scenario hides, and whether it is a secret (only shows up when a hero is right next to it)
 // optional third value: a hand-picked square (used where the automatic spot fell on the main path)
 // [item, secret, [x, y]]: each chest waits in a far corner or edge, off the heroes' natural path (a risky detour)
@@ -146,12 +154,12 @@ export const WEATHER = {
 // Dragon Cards: once-per-scenario free actions from woken dragons.
 export const DRAGON_CARDS = {
   ember: { name: "Ember's Warm Puff", help: 'Push the Mist Clock back 1.' },
-  bramble: { name: "Bramble's Splash", help: 'Push every foe next to a hero 1 square away.' },
+  bramble: { name: "Bramble's Splash", help: 'Push every foe next to a hero 2 squares away.' },
   thistle: { name: "Thistle's Prickles", help: 'This round, foes that bump you take 1.' },
   corrie: { name: "Corrie's Cloud", help: 'Foes lose track of you for a round.' },
   frost: { name: "Frost's Freeze", help: 'All foes skip their next move.' },
   puffer: { name: "Puffer's Steam", help: 'Blow away every foe within 2 squares.' },
-  selkie: { name: "Selkie's Wave", help: 'Both heroes heal 2 and may swim this round.' },
+  selkie: { name: "Selkie's Wave", help: 'Both heroes heal 3 and may swim this round.' },
   granite: { name: "Granite's Wall", help: 'Foes next to you are stuck for a round.' },
   ailsa: { name: "Mother's Wing", help: 'Both heroes heal 3 and the Mist goes back 1.' },
   stonewing: { name: "Stonewing's Glow", help: 'Recharge every power.' },

@@ -152,14 +152,19 @@ function weakest(state, uids) {
 function pickCard(state, h, o) {
   if (!o.cards.length) return null;
   const foes = aliveFoes(state);
+  const near = r => foes.filter(f => state.heroes.some(x => dist(f.x, f.y, x.x, x.y) <= r)).length;
+  const hurtMost = Math.max(...state.heroes.map(x => x.maxHearts - x.hearts));
+  const low = state.heroes.some(x => x.hearts <= 3);
   for (const id of o.cards) {
     if (id === 'ember' && state.mist >= 5) return id;
-    if (id === 'ailsa' && (state.heroes.some(x => x.hearts <= 3) || state.mist >= 6)) return id;
+    if (id === 'ailsa' && (low || state.mist >= 5 || hurtMost >= 5)) return id;
     if ((id === 'frost' || id === 'granite' || id === 'corrie') && state.heroes.some(x => foes.filter(f => dist(f.x, f.y, x.x, x.y) <= 2).length >= 3)) return id;
-    if (id === 'thistle' && foes.filter(f => state.heroes.some(x => dist(f.x, f.y, x.x, x.y) <= 2)).length >= 3) return id;
-    if (id === 'selkie' && state.heroes.some(x => x.hearts <= 3)) return id;
-    if (id === 'stonewing' && state.mist >= 5) return id;
-    if ((id === 'bramble' || id === 'puffer') && foes.filter(f => state.heroes.some(x => dist(f.x, f.y, x.x, x.y) === 1)).length >= 2) return id;
+    if (id === 'thistle' && near(2) >= 3) return id;
+    if (id === 'selkie' && (low || hurtMost >= 4)) return id;
+    if (id === 'stonewing' && (state.mist >= 5 || state.heroes.every(x => Object.values(x.cd || {}).some(v => v > 1)))) return id;
+    if ((id === 'bramble' || id === 'puffer') && near(1) >= 2) return id;
   }
+  // a family doesn't take cards home unused: when the Mist is close to winning, play whatever is left
+  if (state.mist >= 6) return o.cards[0];
   return null;
 }

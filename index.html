@@ -108,6 +108,7 @@
       <h2>Menu</h2>
       <div class="more-list">
         <button class="more-btn" id="btn-more-chars"><span class="mb-ico" data-ico="dragon"></span><span><b>Characters</b><small>Everyone in the game and their cards</small></span></button>
+        <button class="more-btn" id="btn-more-record"><span class="mb-ico" data-ico="medalGold"></span><span><b>Record Book</b><small>Medals, scores, badges and treasure</small></span></button>
         <button class="more-btn" id="btn-more-howto"><span class="mb-ico" data-ico="die_star"></span><span><b>How to Play</b><small>Turns, dice, sparks and ROAR</small></span></button>
         <button class="more-btn" id="btn-more-story"><span class="mb-ico" data-ico="map"></span><span><b>Watch the story</b><small>How the Mist began</small></span></button>
         <button class="more-btn" id="btn-more-settings"><span class="mb-ico" data-ico="sound"></span><span><b>Settings</b><small>Sounds, narrator, calm mode</small></span></button>
@@ -123,6 +124,26 @@
       <p class="muted small-note">Tap anyone to see their card. The numbers show which adventures they are in. A "?" is someone you haven't met yet!</p>
       <div id="chars-body"></div>
       <div class="sheet-actions sticky"><button class="btn primary" id="btn-chars-close">Back</button></div>
+    </div>
+  </section>
+
+  <!-- Record Book -->
+  <section id="scr-record" class="screen dim">
+    <div class="sheet chars record">
+      <h2>Record Book</h2>
+      <div id="record-body"></div>
+      <div class="sheet-actions sticky"><button class="btn primary" id="btn-record-close">Back</button></div>
+    </div>
+  </section>
+
+  <!-- Pack your bag: after the scenario story, before the board -->
+  <section id="scr-pack" class="screen dim">
+    <div class="sheet pack">
+      <p class="step-label" id="pack-place"></p>
+      <h2>Pack your bag!</h2>
+      <p class="pack-say" id="pack-say" aria-live="polite"></p>
+      <div id="pack-body" class="pack-body"></div>
+      <div class="sheet-actions"><button class="btn primary big" id="btn-pack-go">Go!</button></div>
     </div>
   </section>
 

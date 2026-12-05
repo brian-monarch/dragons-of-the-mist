@@ -9,7 +9,7 @@
 import { addFoe, addObject, placeHero, say, setChoice, freeSpotNear } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, ORTHO, DIRS, ROWS } from '../grid.js';
 
-export const TUNE = { need: 3, slow: 1, guardHp: 7, bogrootHp: 6, bruise: 2, follow: 3, trollSteps: [2, 3, 5] };
+export const TUNE = { need: 3, slow: 1, guardHp: 6, bogrootHp: 6, bruise: 2, follow: 3, trollSteps: [3, 5] };
 
 const NEST = [3, 7];                              // D8
 const CAMPS = [[1, 1], [5, 3], [0, 5]];           // B2, F4, A6

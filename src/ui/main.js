@@ -17,13 +17,14 @@ import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE } from './script.js';
 import { loadSave, writeSave } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
 import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
-  ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS } from '../engine/index.js';
+  ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, isReplay, badgeDef } from '../engine/index.js';
+import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, itemIcon, badgeIcon } from './record.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
-export const VERSION = '0.6.0 · The Dragon Lands';
+export const VERSION = '0.7.0 · Record Book';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -61,7 +62,7 @@ async function boot() {
   $('btn-menu').innerHTML = ICON.menu;
   $('version-line').textContent = 'Version ' + VERSION;
   wireUI();
-  if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, startScenario, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate };
+  if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, startScenario, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate, showOutcome, openPack, openRecord, showMap };
   initSync(app).then(updateSignin).catch(() => {});
   show('scr-title');
   updateTitle();
@@ -209,16 +210,24 @@ function storySequence(kicker, title, paras, done) {
 }
 
 // ---------------------------------------------------------------- scenario lifecycle
+function heroIds() { return (app.save.heroes || []).map(h => h.id); }
+function buildGame(id, helper, pack) {
+  const sc = SCENARIOS[id];
+  const campaign = campaignFor(app.save.progress, id, { helper, pack });
+  app.state = createGame({ scenario: sc, heroes: app.save.heroes, seed: app.seed, campaign });
+  app.scene.setMargins(158, 176);
+  app.scene.build(app.state);
+  return campaign;
+}
 function startScenario(id, { helper = false } = {}) {
   const sc = SCENARIOS[id];
   const p = app.save.progress;
   app.scenarioId = id; app.goldPending = false;
   app.seed = (Date.now() & 0xffffff) ^ 0x5eed;
-  const campaign = campaignFor(p, id, { helper });
-  app.state = createGame({ scenario: sc, heroes: app.save.heroes, seed: app.seed, campaign });
+  // the last pack, topped up with anything new; the "Pack your bag" screen after the story can change it
+  app.pack = autoPack(p, heroIds());
+  const campaign = buildGame(id, helper, app.pack);
   app.helper = helper;
-  app.scene.setMargins(158, 176);
-  app.scene.build(app.state);
   app.scene.resetView(false); $('btn-zoom-reset').hidden = true;
   const place = scenarioPlace(id);
   app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time);
@@ -226,8 +235,55 @@ function startScenario(id, { helper = false } = {}) {
   const toks = campaign.tokens.map(t => Object.values(PAIR_TOKENS).find(x => x.id === t)).filter(Boolean);
   for (const t of toks) extra.push(`You brought the ${t.name}! ${t.help}`);
   if (helper) extra.push("The dragons sent a helper: Ember's meter starts with 2 sparks and the Mist Clock starts one step back. You can do it!");
+  if (campaign.replay) extra.push(`Playing again! Your best score here is ${p.best?.[id] || 0}. Can you beat it?`);
   show(null);
-  playReel(scenarioReel(sc, { ...reelCtx(), extra }), { calm: app.save.settings.calm }).then(() => beginPlay());
+  playReel(scenarioReel(sc, { ...reelCtx(), extra }), { calm: app.save.settings.calm })
+    .then(() => needsPacking(p) ? openPack() : null)
+    .then(pack => {
+      if (pack) {
+        const changed = JSON.stringify(pack) !== JSON.stringify(app.pack);
+        app.pack = pack; p.pack = pack; persist();
+        if (changed) { buildGame(id, helper, pack); app.scene.resetView(false); app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time); }
+      }
+      beginPlay();
+    });
+}
+
+// ---------------------------------------------------------------- Pack your bag (after the story, before the board)
+function openPack() {
+  return new Promise(done => {
+    const prog = app.save.progress, heroes = app.save.heroes;
+    let pack = validPack(prog, app.pack || autoPack(prog, heroIds()));
+    const render = () => { const sh = $('pack-body'); const top = sh.scrollTop; sh.innerHTML = packHTML(prog, heroes, pack); sh.scrollTop = top; };
+    $('pack-place').textContent = PLACES[app.scenarioId]?.name || '';
+    render();
+    overlay('scr-pack', true);
+    $('pack-body').scrollTop = 0;
+    speak(PACK_SAY);
+    $('pack-body').onclick = e => {
+      const t = e.target.closest('.pk-tile'); if (!t) return;
+      const r = packTap(prog, heroes, pack, t);
+      if (r.nope) { sfx.nope(); t.classList.remove('wiggle'); void t.offsetWidth; t.classList.add('wiggle'); }
+      else { sfx.tap(); pack = r.pack; render(); }
+      if (r.say) { $('pack-say').textContent = r.say; speak(r.say); }
+    };
+    $('btn-pack-go').onclick = () => { sfx.good(); stopVoice(); overlay('scr-pack', false); $('pack-say').textContent = ''; done(pack); };
+  });
+}
+
+// ---------------------------------------------------------------- Record Book (title Menu)
+function openRecord() {
+  $('record-body').innerHTML = recordBookHTML(app.save.progress);
+  $('record-body').closest('.sheet').scrollTop = 0;
+  overlay('scr-record', true);
+  speak('Your Record Book! Medals, best scores, badges and treasure. Tap anything to hear about it.');
+}
+function replay(id) {
+  const p = app.save.progress;
+  if (!p || !app.save.heroes || !p.done[id]) return;
+  overlay('scr-record', false); overlay('scr-more', false);
+  stopVoice();
+  startScenario(id);
 }
 
 async function beginPlay() {
@@ -535,6 +591,15 @@ function wireTitleMenu() {
   $('btn-more-settings').onclick = () => { sfx.tap(); overlay('scr-more', false); openSettings(true); };
   $('btn-more-story').onclick = () => { sfx.tap(); overlay('scr-more', false); playPrologue().then(() => { titleBoard(); show('scr-title'); }); };
   $('btn-more-chars').onclick = () => { sfx.tap(); overlay('scr-more', false); openCharacters(); };
+  $('btn-more-record').onclick = () => { sfx.tap(); overlay('scr-more', false); openRecord(); };
+  $('btn-record-close').onclick = () => { sfx.tap(); stopVoice(); overlay('scr-record', false); back(); };
+  $('record-body').addEventListener('click', e => {
+    const r = e.target.closest('[data-replay]');
+    if (r) { sfx.good(); return replay(+r.dataset.replay); }
+    const t = e.target.closest('[data-badge],[data-item]'); if (!t) return;
+    sfx.tap(); speak(recordSay(t, app.save.progress));
+    t.classList.remove('wiggle'); void t.offsetWidth; t.classList.add('wiggle');
+  });
   $('btn-more-howto').onclick = () => { sfx.tap(); overlay('scr-more', false); openHowTo(back); };
   $('btn-chars-close').onclick = () => { sfx.tap(); stopVoice(); overlay('scr-chars', false); back(); };
   $('chars-body').addEventListener('click', e => {
@@ -1482,11 +1547,11 @@ async function showOutcome() {
     $('outcome-badge').innerHTML = ICON.campfire;
     $('outcome-title').textContent = 'Great try!';
     $('outcome-text').textContent = RETREAT_TEXT;
-    // even a Retreat is progress: treasures and a Brave Try sticker are kept
+    // a Brave Try sticker and a helper are kept; a treasure goes back in its chest until you win
     const kept = [`<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>Helper: 2 sparks for Ember</div>`];
     for (const sid of res.stickers) { const d = stickerDef(sid); kept.push(`<div class="sticker-wrap"><div class="sticker">${ICON[d.icon] || ICON.star}</div>${d.name}</div>`); }
-    for (const t of res.items || []) kept.push(`<div class="sticker-wrap"><div class="sticker">${ICON['item_' + t.item] || ICON.star}</div>${ITEMS[t.item].name}</div>`);
     $('outcome-stickers').innerHTML = `<div class="kept-title">You keep</div>` + kept.join('');
+    $('outcome-score').innerHTML = (st.found || []).length ? `<p class="sc-back">The treasure hops back in its chest. Win the adventure to keep it!</p>` : '';
     $('outcome-tease').innerHTML = '';
     $('btn-outcome-replay').hidden = false;
     $('btn-outcome-replay').textContent = 'Living Map';
@@ -1494,7 +1559,7 @@ async function showOutcome() {
     $('btn-outcome-next').textContent = 'Try again!';
     $('btn-outcome-next').onclick = () => { sfx.good(); overlay('scr-outcome', false); startScenario(sc.id, { helper: true }); };
     overlay('scr-outcome', true);
-    speak($('outcome-text').textContent);
+    speak($('outcome-text').textContent + ((st.found || []).length ? ' The treasure hops back in its chest. Win the adventure to keep it!' : ''));
     return;
   }
   // victory (already saved above): the Victory Show on the board, then the card. A tap skips to the card.
@@ -1511,18 +1576,26 @@ async function showOutcome() {
   if (res.dragon && DRAGON_CARDS[res.dragon.id]) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>${DRAGON_CARDS[res.dragon.id].name}</div>`);
   if (res.unlocks.includes('ember-small') || res.unlocks.includes('ember-big')) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.dragon}</div>Ember grew!</div>`);
   if (res.token) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON[res.token.id === 'shinycoin' ? 'coin' : res.token.id === 'whistle' ? 'whistle' : 'pebble']}</div>${res.token.name}</div>`);
-  for (const t of res.items || []) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON['item_' + t.item] || ICON.star}</div>${ITEMS[t.item].name}</div>`);
+  for (const t of res.items || []) bits.push(`<div class="sticker-wrap"><div class="sticker">${itemIcon(t.item)}</div>${ITEMS[t.item].name}</div>`);
+  for (const b of res.badges || []) {
+    const d = badgeDef(b.id);
+    bits.push(`<div class="sticker-wrap badge-won"><div class="sticker">${badgeIcon(d)}</div>${d.name}</div>`);
+    if (b.reward) bits.push(`<div class="sticker-wrap"><div class="sticker">${itemIcon(b.reward)}</div>${ITEMS[b.reward].name}</div>`);
+  }
   $('outcome-stickers').innerHTML = bits.join('');
+  $('outcome-score').innerHTML = scoreHTML(res);
   $('outcome-tease').innerHTML = teaseHTML(p);
   $('btn-outcome-replay').hidden = false;
   $('btn-outcome-replay').textContent = 'Play again';
   $('btn-outcome-replay').onclick = () => { sfx.tap(); overlay('scr-outcome', false); startScenario(sc.id); };
   $('btn-outcome-next').textContent = 'Onward!';
-  $('btn-outcome-next').onclick = () => { sfx.good(); overlay('scr-outcome', false); nextAfter(sc.id, res); };
+  $('btn-outcome-next').onclick = () => { sfx.good(); overlay('scr-outcome', false); res.replay ? showMap() : nextAfter(sc.id, res); };
   overlay('scr-outcome', true);
   animateVictoryCard($('scr-outcome').querySelector('.sheet'), $('outcome-badge'), [...$('outcome-stickers').querySelectorAll('.sticker-wrap')], { calm: app.save.settings.calm });
   let say = `${$('outcome-title').textContent} ${$('outcome-text').textContent}`;
   if (res.token) say += ` You found the ${res.token.name}. ${res.token.help}`;
+  if (res.score && res.score.total) say += ` Your score is ${res.score.total}${res.newBest && res.replay ? ', a new best' : ''}! ${res.medal === 'gold' ? 'A gold medal!' : res.medal === 'silver' ? 'A silver medal!' : ''}`;
+  for (const b of res.badges || []) { const d = badgeDef(b.id); say += ` New badge: ${d.name}!${b.reward ? ` It gives you the ${ITEMS[b.reward].name}.` : ''}`; }
   const tz = $('outcome-tease').querySelector('.tz-q');
   if (tz) say += ` Next time... ${[...$('outcome-tease').querySelectorAll('.tz-q')].map(x => x.textContent).join(' Or... ')}`;
   speak(say);
@@ -1543,7 +1616,7 @@ async function nextAfter(id, res) {
   if (act) {
     for (let slot = 0; slot < 2; slot++) {
       const h = app.save.heroes[slot];
-      const pick = await pickSheet(`Clan Badge! ${h.name}, pick your upgrade.`, UPGRADES.map(u => ({ id: u.id, label: u.name, help: u.help })), { kicker: `End of Act ${act}`, speakIt: true });
+      const pick = await pickSheet(`Hero upgrade! ${h.name}, pick one.`, UPGRADES.map(u => ({ id: u.id, label: u.name, help: u.help })), { kicker: `End of Act ${act}`, speakIt: true });
       applyBadge(app.save.progress, h.id, pick, act);
       sfx.teamup(); confetti(40);
     }
@@ -1599,7 +1672,7 @@ function showMap() {
     $('map-text').textContent = `Two places need you. You can go to either one first! Tap ${PLACES[open[0]].name} or ${PLACES[open[1]].name}.`;
   } else if (open.length === 1) {
     $('map-title').textContent = PLACES[open[0]].name;
-    $('map-text').textContent = `A new path glows on the map. Tap ${PLACES[open[0]].name}!`;
+    $('map-text').textContent = `A new path glows on the map. Tap ${PLACES[open[0]].name}!${Object.keys(p.done).length > 1 ? ' Or tap a place you saved to play it again.' : ''}`;
   } else {
     const nextId = available(p)[0];
     $('map-title').textContent = nextId ? 'Coming soon!' : 'Scotland is saved!';
@@ -1612,11 +1685,22 @@ function showMap() {
     const g = e.target.closest('[data-place]'); if (!g) return;
     const id = +g.dataset.place;
     if (open.includes(id)) { sfx.good(); return travelTo(id); }
+    if (p.done[id] && SCENARIOS[id]) return offerReplay(id);
     sfx.nope();
     g.classList.remove('wiggle'); void g.getBBox; g.classList.add('wiggle');
     const msg = p.done[id] ? `You already woke the dragon at ${PLACES[id].name}!` : open.length ? `Not yet! The glowing circle shows where to go.` : 'That road is still being built!';
     $('map-text').textContent = msg; speak(msg);
   };
+}
+
+async function offerReplay(id) {
+  sfx.tap();
+  const best = app.save.progress.best?.[id];
+  const medal = app.save.progress.medals?.[id];
+  const pick = await pickSheet(`Play ${SCENARIOS[id].name} again?`, [
+    { id: 'go', label: 'Play again!', help: best ? `Best score ${best}${medal ? `, ${medal} medal` : ''}. Beat it, or find treasure you missed!` : 'Beat your score, or find treasure you missed!' },
+  ], { kicker: PLACES[id].name, speakIt: true, cancel: 'Not now' });
+  if (pick === 'go') travelTo(id);
 }
 
 async function travelTo(id) {

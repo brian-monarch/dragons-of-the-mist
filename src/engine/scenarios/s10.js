@@ -9,7 +9,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, ROWS } from '../grid.js';
 
-export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 6, double: [2, 3, 4, 5, 6, 7, 8], reach: 2 };
+export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 6, double: [2, 3, 4, 5, 6, 7, 8], reach: 3 };
 
 const STONES = [[1, 2], [1, 5], [3, 7], [5, 5], [5, 2]]; // B3, B6, D8, F6, F3: once round the ring
 const CENTRE = [3, 4];                                    // D5, Fergus asleep in the centre stone

@@ -1,6 +1,7 @@
 // Campaign rules: scenario order (always 1 to 12), helper tokens, choices that carry forward, rewards. Pure.
 import { compassBetween } from './grid.js';
-import { TREASURE_OF } from './data.js';
+import { TREASURE_OF, ITEMS, PACK_DRAGONS, PACK_ITEMS, HEROES } from './data.js';
+import { scoreFor, medalFor, awardBadges } from './record.js';
 
 // Real places (lat, lon). The Living Map and travel directions use these.
 export const PLACES = {
@@ -51,8 +52,59 @@ export function newProgress() {
   return {
     done: {}, order: [], ember: 'egg', cards: [], worldMist: 0, flags: {}, tokens: [], unicorn: false,
     friends: {}, upgrades: {}, badges: {}, stickers: [], medals: {}, mistyNext: false, retreats: {}, items: {},
+    best: {}, awards: {}, pack: null, plays: {},
   };
 }
+
+// ---------------------------------------------------------------- packing
+// Before each scenario the team brings up to 3 dragons (their Dragon Cards) and each hero up to 2 items.
+// progress.items is the team's bag: { itemId: anything } (older saves stored the finder's slot; any value = owned).
+export function ownedItems(progress) { return Object.keys(progress.items || {}).filter(id => ITEMS[id] && progress.items[id] != null); }
+export function ownedDragons(progress) { return (progress.cards || []).filter(Boolean); }
+export function needsPacking(progress) { return ownedDragons(progress).length > PACK_DRAGONS || ownedItems(progress).length > 0; }
+
+// Item suggestions: survival first, then the hero's own best element, then the rest.
+const ITEM_RANK = ['bannock', 'shield', 'heather', 'boots', 'acorn', 'brooch', 'quaich'];
+function itemRankFor(heroId, id) {
+  const it = ITEMS[id], d = heroId && HEROES[heroId];
+  const r = ITEM_RANK.indexOf(id);
+  if (r >= 0) return r;
+  if (it.el && d) return 10 - (d.elements[it.el] || 0); // boosts the element the hero is already good at
+  return 20;
+}
+// Dragon suggestions for an empty slot (from the simulator: crowd control and Mist control help most everywhere).
+const DRAGON_RANK = ['puffer', 'ember', 'frost', 'corrie', 'granite', 'ailsa', 'stonewing', 'thistle', 'selkie', 'bramble'];
+function dragonRank(progress, id) { const r = DRAGON_RANK.indexOf(id); return r < 0 ? 99 : r; }
+
+// A full, valid pack: keeps what the team brought last time (if still owned) and fills empty slots with suggestions.
+export function autoPack(progress, heroIds = [null, null], last = progress.pack) {
+  const dragons = ownedDragons(progress);
+  const bag = ownedItems(progress);
+  const pack = { dragons: [], items: [[], []] };
+  for (const d of (last && last.dragons) || []) if (dragons.includes(d) && !pack.dragons.includes(d) && pack.dragons.length < PACK_DRAGONS) pack.dragons.push(d);
+  for (const d of [...dragons].sort((a, b) => dragonRank(progress, a) - dragonRank(progress, b))) if (pack.dragons.length < PACK_DRAGONS && !pack.dragons.includes(d)) pack.dragons.push(d);
+  const used = new Set();
+  for (let s = 0; s < 2; s++) for (const i of ((last && last.items && last.items[s]) || [])) {
+    if (bag.includes(i) && !used.has(i) && pack.items[s].length < PACK_ITEMS) { pack.items[s].push(i); used.add(i); }
+  }
+  // fill turn about, so neither hero gets all the good stuff
+  for (let round = 0; round < PACK_ITEMS; round++) for (let s = 0; s < 2; s++) {
+    if (pack.items[s].length > round) continue;
+    const pick = bag.filter(i => !used.has(i)).sort((a, b) => itemRankFor(heroIds[s], a) - itemRankFor(heroIds[s], b))[0];
+    if (pick) { pack.items[s].push(pick); used.add(pick); }
+  }
+  return pack;
+}
+
+// Clean up a pack the player built (drops anything not owned, duplicates, extras).
+export function validPack(progress, pack) {
+  const dragons = ownedDragons(progress), bag = ownedItems(progress), used = new Set();
+  const out = { dragons: [...new Set((pack && pack.dragons) || [])].filter(d => dragons.includes(d)).slice(0, PACK_DRAGONS), items: [[], []] };
+  for (let s = 0; s < 2; s++) for (const i of ((pack && pack.items && pack.items[s]) || [])) if (bag.includes(i) && !used.has(i) && out.items[s].length < PACK_ITEMS) { out.items[s].push(i); used.add(i); }
+  return out;
+}
+
+export function isReplay(progress, id) { return !!(progress.done && progress.done[id]); }
 
 export function available(progress) {
   for (const g of GROUPS) {
@@ -75,7 +127,10 @@ export function travelDirection(fromId, toId) {
 export function lastPlace(progress) { return progress.order.length ? progress.order[progress.order.length - 1] : null; }
 
 // Build the campaign config passed to createGame.
-export function campaignFor(progress, id, { helper = false } = {}) {
+export function campaignFor(progress, id, { helper = false, pack = null } = {}) {
+  pack = validPack(progress, pack || autoPack(progress));
+  const items = {};
+  pack.items.forEach((list, slot) => list.forEach(i => { items[i] = slot; }));
   const tokens = progress.tokens.filter(t => PAIR_TOKENS[t.from] && PAIR_TOKENS[t.from].forId === id).map(t => PAIR_TOKENS[t.from].id);
   let sparks = 0;
   if (tokens.includes('eggwarmth')) sparks++;
@@ -83,8 +138,9 @@ export function campaignFor(progress, id, { helper = false } = {}) {
   if (progress.flags['s6.keptTreasure'] && id === 8) sparks++;
   if (progress.flags['s7.keptPebbles'] && ACT_OF[id] === 2) sparks++;
   return {
-    ember: progress.ember,
-    cards: [...progress.cards],
+    // a replay uses the dragons you have now and Ember at his size now; Scenario 1 is where the egg hatches, so it stays an egg
+    ember: id === 1 ? 'egg' : progress.ember,
+    cards: [...pack.dragons],
     helper,
     sparks,
     mistStart: (progress.mistyNext ? 1 : 0) + (tokens.includes('starpebble') ? -1 : 0),
@@ -94,7 +150,9 @@ export function campaignFor(progress, id, { helper = false } = {}) {
     upgrades: progress.upgrades,
     unicorn: progress.unicorn,
     worldMist: progress.worldMist,
-    items: { ...(progress.items || {}) },
+    items,                         // what each hero packed: { itemId: slot }
+    owned: ownedItems(progress),   // a chest whose treasure is already in the bag stays shut
+    replay: isReplay(progress, id),
   };
 }
 
@@ -126,51 +184,65 @@ export function stickerDef(id) {
 }
 
 // Apply a finished scenario to campaign progress. Returns what changed so the UI can celebrate it.
+// Treasure is kept only when you open the chest AND win. A replay (the scenario was already won) can raise the
+// best score and medal, earn badges and stickers and keep that chest, but never changes the story: no new choices,
+// World Mist, helper tokens or Ember growth, and a Retreat on a replay costs nothing.
 export function applyOutcome(progress, scenario, state) {
   const id = scenario.id, r = state.outcome.result;
-  const res = { result: r, stickers: [], unlocks: [], dragon: null, token: null, actEnd: null, medal: null };
-  // treasures are kept whatever happens: a Retreat is still progress
+  const replay = !!progress.done[id];
+  const res = { result: r, stickers: [], unlocks: [], dragon: null, token: null, actEnd: null, medal: null, replay,
+    items: [], score: null, best: null, newBest: false, badges: [] };
   progress.items = progress.items || {};
-  res.items = [];
-  for (const t of state.found || []) if (progress.items[t.item] == null) { progress.items[t.item] = t.slot; res.items.push(t); }
+  progress.best = progress.best || {};
+  progress.plays = progress.plays || {};
+  progress.plays[id] = (progress.plays[id] || 0) + 1;
+  const add = sid => { if (!progress.stickers.includes(sid)) { progress.stickers.push(sid); res.stickers.push(sid); } };
   if (r === 'retreat') {
+    if (replay) return res;
     progress.worldMist = Math.min(5, progress.worldMist + 1);
     progress.retreats[id] = (progress.retreats[id] || 0) + 1;
     // a Brave Try sticker the first time a scenario sends you home, so trying is never wasted
-    const sid = `s${id}.brave`;
-    if (!progress.stickers.includes(sid)) { progress.stickers.push(sid); res.stickers.push(sid); }
+    add(`s${id}.brave`);
     return res;
   }
-  const first = !progress.done[id];
-  progress.done[id] = r;
-  if (first) progress.order.push(id);
-  progress.worldMist = Math.max(0, Math.min(5, progress.worldMist + (r === 'full' ? -1 : 1)));
-  progress.mistyNext = r === 'misty';
-  // flags from the scenario's choices
-  for (const [k, v] of Object.entries(state.flags || {})) if (typeof v !== 'object') progress.flags[`s${id}.${k}`] = v;
-  // dragon + card
-  const d = DRAGONS[id];
-  if (d && !progress.cards.includes(d.id)) { progress.cards.push(d.id); res.dragon = d; }
-  // friends
-  for (const f of state.friendsMade || []) progress.friends[f] = true;
-  // ember growth
-  if (id === 1 && progress.ember === 'egg') { progress.ember = 'hatchling'; res.unlocks.push('ember'); }
-  if (id === 5 && progress.ember === 'hatchling') { progress.ember = 'small'; res.unlocks.push('ember-small'); }
-  if (id === 9) { progress.ember = 'big'; res.unlocks.push('ember-big'); }
-  if (id === 3 && !progress.unicorn) { progress.unicorn = true; res.unlocks.push('unicorn'); }
-  // pair token
-  const tok = PAIR_TOKENS[id];
-  if (tok && first && !progress.done[tok.forId]) { progress.tokens.push({ from: id }); res.token = tok; }
-  // stickers
-  const add = sid => { if (!progress.stickers.includes(sid)) { progress.stickers.push(sid); res.stickers.push(sid); } };
-  add('s' + id);
-  for (const sid of state.stickers || []) add(sid);
-  // medal
-  const medal = r === 'full' ? (state.outcome.hearts >= state.outcome.maxHearts * 0.5 ? 'gold' : 'silver') : 'bronze';
+  // treasures opened in a win go in the bag
+  for (const t of state.found || []) if (progress.items[t.item] == null) { progress.items[t.item] = 1; res.items.push(t); }
+  // score, best score, medal
+  const sc = scoreFor(state);
+  const before = progress.best[id] || 0;
+  res.score = sc;
+  res.newBest = sc.total > before;
+  if (res.newBest) progress.best[id] = sc.total;
+  res.best = progress.best[id];
+  const medal = medalFor(id, sc.total);
   const rank = { bronze: 1, silver: 2, gold: 3 };
-  if (!progress.medals[id] || rank[medal] > rank[progress.medals[id]]) progress.medals[id] = medal;
+  if (!progress.medals[id] || rank[medal] > (rank[progress.medals[id]] || 0)) progress.medals[id] = medal;
   res.medal = medal;
-  if (ACT_END[id]) res.actEnd = ACT_END[id];
+  for (const sid of state.stickers || []) add(sid);
+  if (!replay) {
+    progress.done[id] = r;
+    progress.order.push(id);
+    progress.worldMist = Math.max(0, Math.min(5, progress.worldMist + (r === 'full' ? -1 : 1)));
+    progress.mistyNext = r === 'misty';
+    // flags from the scenario's choices
+    for (const [k, v] of Object.entries(state.flags || {})) if (typeof v !== 'object') progress.flags[`s${id}.${k}`] = v;
+    // dragon + card
+    const d = DRAGONS[id];
+    if (d && !progress.cards.includes(d.id)) { progress.cards.push(d.id); res.dragon = d; }
+    // ember growth
+    if (id === 1 && progress.ember === 'egg') { progress.ember = 'hatchling'; res.unlocks.push('ember'); }
+    if (id === 5 && progress.ember === 'hatchling') { progress.ember = 'small'; res.unlocks.push('ember-small'); }
+    if (id === 9) { progress.ember = 'big'; res.unlocks.push('ember-big'); }
+    if (id === 3 && !progress.unicorn) { progress.unicorn = true; res.unlocks.push('unicorn'); }
+    // pair token
+    const tok = PAIR_TOKENS[id];
+    if (tok && !progress.done[tok.forId]) { progress.tokens.push({ from: id }); res.token = tok; }
+    add('s' + id);
+    if (ACT_END[id]) res.actEnd = ACT_END[id];
+  } else if (r === 'full' && progress.done[id] === 'misty') progress.done[id] = 'full';
+  // friends made stay friends
+  for (const f of state.friendsMade || []) progress.friends[f] = true;
+  res.badges = awardBadges({ state, progress, id, score: sc, replay, beatBest: replay && sc.total > before && before > 0 });
   return res;
 }
 
@@ -187,7 +259,7 @@ export function applyBadge(progress, heroId, upgradeId, act) {
 }
 
 // A "typical" campaign state on arriving at scenario id (used by the simulator).
-export function typicalCampaign(id) {
+export function typicalCampaign(id, packing = null) {
   const p = newProgress();
   for (const g of GROUPS) for (const sid of g) {
     if (sid >= id) continue;
@@ -197,8 +269,15 @@ export function typicalCampaign(id) {
   }
   p.ember = id > 9 ? 'big' : id > 5 ? 'small' : id > 1 ? 'hatchling' : 'egg';
   p.unicorn = id > 3;
-  // a typical family finds about two thirds of the treasures, shared between the players
+  // a typical family finds about two thirds of the treasures
   let k = 0;
-  for (const [sid, [item]] of Object.entries(TREASURE_OF)) if (+sid < id && k++ % 3 !== 2) p.items[item] = k % 2;
-  return campaignFor(p, id);
+  for (const [sid, [item]] of Object.entries(TREASURE_OF)) if (+sid < id && k++ % 3 !== 2) p.items[item] = 1;
+  return campaignFor(p, id, { pack: packing ? packing(p) : null });
+}
+
+// For the simulator: the progress a family would have at scenario id (same as typicalCampaign, without packing).
+export function typicalProgress(id) {
+  let prog = null;
+  typicalCampaign(id, p => { prog = p; return null; });
+  return prog;
 }

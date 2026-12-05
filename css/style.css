@@ -741,3 +741,75 @@ body.calm .gold-sq, body.calm .ht-row.tumble .hdie { animation: none; }
 .outcome-score:empty { display: none; }
 body.calm .sunrays, body.calm .roar-word { display: none; }
 @media (prefers-reduced-motion: reduce) { .sunrays, .roar-word { display: none; } }
+
+/* ---------------------------------------------------------------- Pack your bag */
+.sheet.pack { display: flex; flex-direction: column; max-height: 100%; padding-bottom: 12px; }
+.sheet.pack h2 { margin: 0 0 2px; }
+.pack-say { min-height: 1.3em; margin: 0 0 6px; font-weight: 700; color: var(--sage-800); font-size: 14px; }
+.pack-body { overflow: auto; min-height: 0; margin: 0 -4px; padding: 0 4px; }
+.pk-sec { margin-bottom: 10px; }
+.pk-sec h3 { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 17px; color: var(--sage-800); }
+.pk-slots { display: inline-flex; gap: 4px; }
+.pk-slot { width: 16px; height: 16px; border-radius: 50%; border: 2px dashed var(--sage-200); }
+.pk-slot.full { background: var(--gold); border: 2px solid #c48d1d; }
+.pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pk-grid.items { grid-template-columns: repeat(3, 1fr); }
+.pk-tile { position: relative; appearance: none; border: 2px solid var(--line); background: #fff; border-radius: 16px; padding: 6px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; color: var(--ink); font: inherit; min-height: 96px; text-align: center; }
+.pk-tile:active { transform: scale(.97); }
+.pk-tile b { font-size: 13px; line-height: 1.15; color: var(--sage-800); }
+.pk-tile small { font-size: 11px; line-height: 1.2; color: var(--muted); }
+.pk-tile.on { border-color: #c48d1d; background: #fff8e2; box-shadow: 0 0 0 3px rgba(232, 182, 74, .55); }
+.pk-item.on { border-color: var(--cloak, #c48d1d); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cloak, #e8b64a) 45%, transparent); background: #fffdf4; }
+.pk-tile.theirs { opacity: .55; }
+.pk-who { font-weight: 800; }
+.pk-tile.wiggle { animation: wiggle .4s ease; }
+.pk-pic { width: 100%; height: 64px; display: flex; align-items: flex-end; justify-content: center; }
+.pk-pic img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.pk-ico { width: 48px; height: 48px; } .pk-ico svg, .rb-noart svg { width: 100%; height: 100%; }
+.rb-noart { width: 48px; height: 48px; opacity: .6; }
+.pk-tick { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; color: #c48d1d; background: #fff; border-radius: 50%; }
+.pk-tick svg { width: 100%; height: 100%; }
+#btn-pack-go { width: 100%; }
+
+/* ---------------------------------------------------------------- Record Book */
+.sheet.record #record-body { overflow: auto; margin: 0 -4px; padding: 0 4px; }
+.sheet.record h3 { margin: 14px 0 6px; color: var(--sage-800); }
+.rb-totals { display: flex; justify-content: space-between; gap: 4px; background: var(--sage-50); border-radius: 14px; padding: 8px 10px; }
+.rb-totals > div { display: flex; flex-direction: column; align-items: center; font-size: 16px; color: var(--sage-800); }
+.rb-ti { width: 34px; height: 34px; } .rb-ti svg { width: 100%; height: 100%; }
+.rb-list { display: flex; flex-direction: column; gap: 6px; }
+.rb-row { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 6px 8px; min-height: 56px; }
+.rb-row.locked { opacity: .55; }
+.rb-n { width: 26px; height: 26px; border-radius: 50%; background: var(--sage-600); color: #fff; font-weight: 900; font-size: 13px; display: grid; place-items: center; flex: none; }
+.rb-medal { width: 34px; height: 34px; flex: none; } .rb-medal svg { width: 100%; height: 100%; }
+.rb-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rb-name b { font-size: 14px; color: var(--sage-800); line-height: 1.15; }
+.rb-name small { font-size: 12px; color: var(--muted); }
+.rb-chest { position: relative; width: 32px; height: 32px; flex: none; opacity: .35; } .rb-chest svg { width: 100%; height: 100%; }
+.rb-chest.got { opacity: 1; }
+.rb-chest i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-weight: 900; color: var(--heather); font-size: 18px; }
+.btn.rb-play { min-height: 48px; padding: 8px 14px; font-size: 15px; flex: none; }
+.rb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rb-badge, .rb-item { appearance: none; border: 2px solid var(--line); background: #f4f2ee; border-radius: 16px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; font: inherit; color: var(--muted); min-height: 96px; cursor: pointer; text-align: center; }
+.rb-badge b, .rb-item b { font-size: 12px; line-height: 1.15; }
+.rb-badge small, .rb-item small { font-size: 10.5px; line-height: 1.2; }
+.rb-badge .rb-bi { filter: grayscale(1); opacity: .45; }
+.rb-badge.got, .rb-item.got { background: #fff8e2; border-color: #e8b64a; color: var(--sage-800); }
+.rb-badge.got .rb-bi { filter: none; opacity: 1; }
+.rb-bi { position: relative; width: 44px; height: 44px; display: grid; place-items: center; } .rb-bi svg { width: 100%; height: 100%; }
+.rb-q { font-size: 30px; font-weight: 900; color: var(--heather); }
+.rb-badge.wiggle, .rb-item.wiggle { animation: wiggle .4s ease; }
+.rb-stickers { justify-content: center; }
+
+/* ---------------------------------------------------------------- score on the victory card */
+.outcome-score { margin: 6px auto 4px; max-width: 320px; }
+.sc-total { display: flex; align-items: baseline; justify-content: center; gap: 10px; color: var(--sage-800); }
+.sc-total span { font-weight: 800; font-size: 15px; }
+.sc-total b { font-size: 34px; font-weight: 900; color: #c48d1d; }
+.sc-best { background: var(--gold); color: #3b2a05; font-weight: 900; font-size: 13px; padding: 2px 10px; border-radius: 999px; }
+.sc-was { color: var(--muted); font-size: 13px; font-weight: 700; }
+.sc-lines { list-style: none; margin: 4px 0 0; padding: 6px 10px; background: var(--sage-50); border-radius: 12px; display: grid; gap: 1px; }
+.sc-lines li { display: flex; justify-content: space-between; font-size: 13px; color: var(--sage-800); }
+.sc-lines b { color: #a0761a; }
+.sc-back { text-align: center; font-weight: 700; color: var(--sage-800); margin: 4px 0; }
+.badge-won .sticker { border-color: var(--gold); border-style: solid; }
