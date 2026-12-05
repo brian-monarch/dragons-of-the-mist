@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Celebration Lab</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* VOICE: a toy-box test bench: the real board on top, a tray of things to try at the bottom.
+   IDEA: the game's own victory moment, with a drawer of alternatives to play side by side.
+   PICTURE: the live 3D board with the real painted heroes, dragon and Mistwalkers.
+   COLOUR and TYPE: the game's own sage, ghost white, gold and heather; its rounded font.
+   LAYOUT: board full screen, place switcher on top, swipeable direction cards at the bottom. */
+html, body { overscroll-behavior: none; touch-action: manipulation; }
+#board { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.lab-top { position: fixed; top: calc(8px + env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; z-index: 30; }
+.lab-title { background: rgba(247,248,244,.92); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 14px; color: var(--sage-800); white-space: nowrap; }
+#places { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+#places button { flex: none; min-height: 40px; border-radius: 999px; border: 1.5px solid var(--line); background: rgba(247,248,244,.92); font: inherit; font-weight: 700; font-size: 14px; padding: 6px 12px; color: var(--ink); }
+#places button.on { background: var(--sage-600); color: #fff; border-color: var(--sage-600); }
+#btn-notes { flex: none; min-height: 40px; min-width: 40px; border-radius: 999px; border: 1.5px solid var(--gold); background: #fff6dc; font: inherit; font-weight: 800; font-size: 14px; color: #7a5200; padding: 6px 12px; }
+.tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 0 0 calc(10px + env(safe-area-inset-bottom)); transition: transform .35s ease, opacity .35s; }
+body.playing .tray { transform: translateY(70%); opacity: .5; }
+body.playing .tray:hover, body.playing .tray:active { transform: none; opacity: 1; }
+#dirs { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 6px; scrollbar-width: none; }
+#dirs::-webkit-scrollbar { display: none; }
+.dir { flex: 0 0 min(78vw, 300px); scroll-snap-align: center; background: var(--ghost); border: 1.5px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.dir.pick { border: 2px solid var(--gold); background: linear-gradient(160deg, #fff6dc, var(--ghost) 70%); }
+.dir-top { display: flex; align-items: center; gap: 8px; }
+.dir-n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--sage-100); color: var(--sage-800); font-weight: 900; font-size: 13px; }
+.dir.pick .dir-n { background: var(--gold); color: #3a2a00; }
+.dir-tag { font-size: 12px; font-weight: 800; color: var(--sage-600); }
+.dir.pick .dir-tag { color: #8a5d00; }
+.dir h3 { margin: 0; font-size: 19px; color: var(--sage-800); }
+.dir p { margin: 0; font-size: 14px; line-height: 1.35; color: var(--muted); flex: 1; }
+.play { margin-top: 6px; align-self: flex-start; min-height: 48px; padding: 10px 22px; border-radius: 999px; border: 0; background: var(--sage-600); color: #fff; font: inherit; font-weight: 800; font-size: 17px; box-shadow: 0 3px 0 var(--sage-800); }
+.dir.pick .play { background: #d99a1e; box-shadow: 0 3px 0 #9a6a0a; }
+.tray-nav { display: flex; justify-content: center; gap: 10px; margin-top: 4px; }
+.tray-nav button { min-width: 48px; min-height: 36px; border-radius: 999px; border: 1.5px solid var(--line); background: rgba(247,248,244,.9); font-size: 16px; font-weight: 800; color: var(--sage-800); }
+.hint { text-align: center; font-size: 12px; color: var(--sage-800); background: rgba(247,248,244,.8); border-radius: 999px; width: max-content; margin: 0 auto 6px; padding: 2px 10px; }
+#placeName { font-weight: 800; }
+
+/* effects layer */
+#fxlayer { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+#fxlayer .conf { position: absolute; left: 0; top: 0; width: 9px; height: 13px; border-radius: 2px; will-change: transform; }
+#fxlayer .conf.long { width: 6px; height: 18px; }
+#rays { position: absolute; inset: -40%; opacity: 0; transition: opacity 1.2s ease;
+  background: repeating-conic-gradient(from 0deg at 22% 18%, rgba(255,226,160,.28) 0deg 6deg, rgba(255,226,160,0) 6deg 16deg);
+  -webkit-mask-image: radial-gradient(circle at 22% 18%, #000 0, transparent 55%); mask-image: radial-gradient(circle at 22% 18%, #000 0, transparent 55%); }
+#rays.on { opacity: 1; animation: raysFade 3.4s ease forwards; }
+@keyframes raysFade { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(6deg); } }
+.roar { position: absolute; left: 50%; top: 30%; transform: translate(-50%,-50%); font-size: 64px; font-weight: 900; color: #ffb347; -webkit-text-stroke: 3px #7a2a0a; letter-spacing: 2px; animation: roar 1.3s cubic-bezier(.2,1.6,.4,1) forwards; }
+@keyframes roar { 0% { transform: translate(-50%,-50%) scale(.2) rotate(-10deg); opacity: 0; } 25% { transform: translate(-50%,-50%) scale(1.15) rotate(3deg); opacity: 1; } 70% { transform: translate(-50%,-50%) scale(1) rotate(0); opacity: 1; } 100% { transform: translate(-50%,-62%) scale(.9); opacity: 0; } }
+.coin { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d8 0 18%, #f2c14e 22% 60%, #c48d1d 64%); box-shadow: 0 0 10px rgba(255,209,102,.8); }
+#bag { position: fixed; top: calc(58px + env(safe-area-inset-top)); right: 12px; z-index: 61; display: none; align-items: center; gap: 6px; background: #fff6dc; border: 2px solid var(--gold); border-radius: 999px; padding: 4px 12px 4px 6px; font-weight: 900; color: #7a5200; }
+#bag.show { display: flex; }
+#bag svg { width: 30px; height: 30px; }
+.toast { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); display: grid; grid-template-columns: 56px auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; background: var(--ghost); border: 2px solid var(--gold); border-radius: 20px; padding: 10px 16px; box-shadow: var(--shadow); animation: toast 3.2s ease forwards; width: max-content; max-width: 90vw; }
+.toast svg { grid-row: span 2; width: 56px; height: 56px; }
+.toast b { font-size: 19px; color: var(--sage-800); } .toast span { font-size: 14px; color: var(--muted); }
+@keyframes toast { 0% { transform: translate(-50%, 20px) scale(.6); opacity: 0; } 12% { transform: translate(-50%, 0) scale(1.05); opacity: 1; } 18% { transform: translate(-50%,0) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -20px); } }
+
+/* victory card (game styles plus the stamp and sticker pop) */
+#card { z-index: 50; }
+#card .sheet { text-align: center; }
+.medal { width: 96px; height: 96px; margin: 0 auto 4px; opacity: 0; }
+.medal svg { width: 100%; height: 100%; }
+#card.stamped .medal { animation: stamp .45s cubic-bezier(.2,1.5,.4,1) forwards; }
+@keyframes stamp { 0% { opacity: 0; transform: scale(3) rotate(-25deg); } 60% { opacity: 1; transform: scale(.9) rotate(4deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+#card h2 { font-size: 28px; }
+#card-text { font-size: 16px; color: var(--ink); margin: 0 0 12px; }
+#card-stickers { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.stk { width: 88px; font-size: 12.5px; font-weight: 700; color: var(--sage-800); opacity: 0; transform: translateY(30px) scale(.4) rotate(-12deg); }
+.stk.in { animation: stick .5s cubic-bezier(.2,1.6,.4,1) forwards; }
+@keyframes stick { 0% { opacity: 0; transform: translateY(30px) scale(.4) rotate(-12deg); } 60% { opacity: 1; transform: translateY(-4px) scale(1.12) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+.stk-pic { position: relative; width: 72px; height: 72px; margin: 0 auto 4px; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(44,58,48,.22), inset 0 0 0 2px var(--sage-100); display: grid; place-items: center; overflow: hidden; }
+.stk-pic svg { width: 46px; height: 46px; } .stk-pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.stk.in .stk-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.85) 48%, transparent 62%); transform: translateX(-120%); animation: shine .8s .25s ease forwards; }
+@keyframes shine { to { transform: translateX(120%); } }
+
+/* notes sheet */
+#notes { z-index: 70; align-items: flex-end; }
+#notes .sheet { max-height: 86vh; text-align: left; }
+#notes h2 { font-size: 22px; }
+#notes h4 { margin: 14px 0 4px; font-size: 16px; color: var(--sage-800); }
+#notes p, #notes li { font-size: 15px; line-height: 1.45; margin: 0 0 6px; }
+#notes ul { padding-left: 18px; margin: 0 0 6px; }
+.verdict { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 1px 8px; margin-left: 4px; vertical-align: 2px; }
+.v-yes { background: #dff0d8; color: #2f6a2a; } .v-alt { background: #fff1cc; color: #7a5200; } .v-no { background: #f6e0dc; color: #8a3a2a; }
+@media (prefers-reduced-motion: reduce) { #rays.on { animation: none; opacity: .6; } }
+</style>
+</head>
+<body>
+<canvas id="board" aria-label="Game board"></canvas>
+
+<div class="lab-top">
+  <span class="lab-title">Celebration Lab</span>
+  <div id="places">
+    <button data-place="2">Stirling</button>
+    <button data-place="3" class="on">Loch Lomond</button>
+    <button data-place="5">Ben Nevis</button>
+  </div>
+  <button id="btn-notes">Notes</button>
+</div>
+
+<div id="bag" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 18c0-4 5-6 12-6s12 2 12 6l4 18c1 5-5 8-16 8S7 41 8 36z" fill="#a86b3c"/><path d="M14 16c3-3 17-3 20 0" stroke="#7a5230" stroke-width="3" fill="none"/><circle cx="24" cy="30" r="6" fill="#e8b64a" stroke="#c48d1d" stroke-width="2"/></svg><span id="bag-n">0</span></div>
+
+<div class="tray">
+  <div class="hint">Swipe for more · each one replays the win at <span id="placeName"></span></div>
+  <div id="dirs"></div>
+  <div class="tray-nav"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+</div>
+
+<div id="fxlayer" aria-hidden="true"></div>
+
+<section id="card" class="screen dim">
+  <div class="sheet">
+    <div class="medal" id="card-medal"></div>
+    <h2 id="card-title"></h2>
+    <p id="card-text"></p>
+    <div id="card-stickers"></div>
+    <div class="sheet-actions"><button class="btn primary" id="card-again">Onward!</button></div>
+  </div>
+</section>
+
+<section id="notes" class="screen dim">
+  <div class="sheet">
+    <h2>What I'd do, next to Gemini's ideas</h2>
+    <p>Everything here runs on the real board, real art and the game's own sound and narrator. Nothing new to download. It only lives on this page, not in the game.</p>
+    <h4>My pick: the ★ "All together" card</h4>
+    <p>The Mist clearing <i>is</i> the story: every win literally brings the colour back. Then the dragon's own fireworks, a dance, Ember's lap and the card. About 9 seconds, and a tap skips to the card. In the game it would play after the save, as today.</p>
+    <h4>Gemini's ideas, one by one</h4>
+    <ul>
+      <li><b>Clearing the Mist / sunrise</b><span class="verdict v-yes">Yes, card 1</span> The best idea in the list. It fits the story perfectly.</li>
+      <li><b>Squash, stretch and spin with GSAP</b><span class="verdict v-alt">Yes, without GSAP</span> The game already has its own animation timer, so it needs no add-on library. That's card 2.</li>
+      <li><b>canvas-confetti cannons</b><span class="verdict v-alt">Yes, built in</span> The game can't pull in outside packages, and the effect is about 30 lines. Card 4 fires from both bottom corners, just like it.</li>
+      <li><b>Loot drop chest</b><span class="verdict v-alt">Maybe</span> Fun, but chests already have their own moment mid-game. Best kept for scenarios where you found treasure. That's card 5.</li>
+      <li><b>Lottie medal and sticker animations</b><span class="verdict v-no">Skip</span> Needs animation files drawn in After Effects, and flat vector cartoons would clash with the painted art. Card 4 stamps the game's own medal and dragon pictures instead.</li>
+      <li><b>Viggle AI dance videos</b><span class="verdict v-no">Not as the main one</span> Viggle puts painted characters onto TikTok dance moves. Faces and hands often smear, every clip comes with its own background, and it stops the board for a full-screen video. Card 6 shows where a clip would sit. One could work as a secret easter egg ("Fergus breakdances") if you like how a test comes out.</li>
+      <li><b>ElevenLabs narrator calling out the hero's name</b><span class="verdict v-yes">Yes</span> The game already has this narrator (over 1,000 recorded lines) and names are buttons, so every cheer can be recorded ahead of time. Card 4 uses lines already in the game.</li>
+    </ul>
+    <h4>Phone smoothness</h4>
+    <p>The sparks are one GPU particle system (up to 1,400 dots, a single draw). The confetti and card only move and fade. No glow or blur filters. Try it on your phone: if anything stutters, that's the thing to cut.</p>
+    <div class="sheet-actions"><button class="btn primary" id="notes-close">Back to the lab</button></div>
+  </div>
+</section>
+
+<script type="module" src="lab/celebrate.js"></script>
+</body>
+</html>
