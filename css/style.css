@@ -59,6 +59,7 @@ button { font-family: inherit; }
 
 .icon-btn { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--ghost); display: grid; place-items: center; padding: 0; color: var(--sage-800); }
 .icon-btn svg { width: 24px; height: 24px; }
+.zoom-reset { position: absolute; right: 10px; width: 52px; height: 52px; background: rgba(255,250,240,.95); box-shadow: var(--shadow); animation: pop .2s ease; }
 
 /* ---------- title ---------- */
 .title-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 18vh; width: 100%; }

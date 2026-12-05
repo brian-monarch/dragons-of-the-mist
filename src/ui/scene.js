@@ -57,6 +57,7 @@ export class BoardScene {
     this.renderer.setSize(W, H, false);
     this.camera.aspect = W / H;
     this.W = W; this.H = H;
+    this.view = { z: 1, x: W / 2, y: H / 2 };
     this._fitBackdrop();
     this._frameCamera();
   }
@@ -95,11 +96,41 @@ export class BoardScene {
     for (const c of corners) { const p = c.clone().project(this.camera); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
     const boardCenterPx = (1 - (minY + maxY) / 2) / 2 * H;
     const wantPx = this.margins.top + usableH / 2;
-    this.camera.setViewOffset(W, H, 0, boardCenterPx - wantPx, W, H);
-    this.camera.updateProjectionMatrix();
+    this._baseDy = boardCenterPx - wantPx;
+    this._applyView();
     this.basePos = this.camera.position.clone();
     this.camDist = d;
     this.setMistLevel(this.mistLevel || 0);
+  }
+
+  // ---------------------------------------------------------------- zoom and pan (pinch, drag, wheel)
+  // A 2D zoom of the picture, like the Living Map: the camera shows a smaller window of the same view.
+  // view.x/y = the point of the full picture (in screen pixels) that sits in the middle of the screen.
+  _applyView() {
+    const { W, H } = this; if (!W) return;
+    const v = this.view || (this.view = { z: 1, x: W / 2, y: H / 2 });
+    const z = v.z, w = W / z, h = H / z;
+    // keep the window inside the picture, so the board can't be lost off the screen
+    v.x = Math.min(W - w / 2, Math.max(w / 2, v.x)); v.y = Math.min(H - h / 2, Math.max(h / 2, v.y));
+    this.camera.setViewOffset(W, H, v.x - w / 2, (this._baseDy || 0) + v.y - h / 2, w, h);
+    this.camera.updateProjectionMatrix();
+  }
+  get zoomed() { return !!this.view && this.view.z > 1.01; }
+  // zoom by factor f, keeping the point under the finger (sx, sy in screen pixels) where it is
+  zoomAt(f, sx, sy) {
+    const v = this.view || (this.view = { z: 1, x: this.W / 2, y: this.H / 2 });
+    const z2 = Math.min(2.6, Math.max(1, v.z * f));
+    const px = v.x + (sx - this.W / 2) / v.z, py = v.y + (sy - this.H / 2) / v.z; // picture point under the finger
+    v.x = px - (sx - this.W / 2) / z2; v.y = py - (sy - this.H / 2) / z2; v.z = z2;
+    if (z2 <= 1.001) { v.x = this.W / 2; v.y = this.H / 2; }
+    this._applyView();
+  }
+  panBy(dx, dy) { if (!this.view) return; this.view.x -= dx / this.view.z; this.view.y -= dy / this.view.z; this._applyView(); }
+  resetView(animate = true) {
+    const v = this.view; if (!v) return;
+    if (!animate) { this.view = { z: 1, x: this.W / 2, y: this.H / 2 }; this._applyView(); return; }
+    const z0 = v.z, x0 = v.x, y0 = v.y;
+    return this.tween(0.3, k => { v.z = z0 + (1 - z0) * k; v.x = x0 + (this.W / 2 - x0) * k; v.y = y0 + (this.H / 2 - y0) * k; this._applyView(); });
   }
 
   _decor() {
@@ -187,38 +218,69 @@ export class BoardScene {
     this.sun.color.set(sunC); this.sun.intensity = sunI;
     this._placeUrl = url; this._placeTime = time;
     if (this.water) this.water.userData.setTime(time);
-    if (!url) { this.scene.background = new THREE.Color('#e3ebe4'); this.scene.fog.color.set('#e3ebe4'); this.decor.forEach(d => { d.visible = true; }); return; }
+    if (!url) { if (this.bg) this.bg.visible = false; this.scene.background = new THREE.Color('#e3ebe4'); this.scene.fog.color.set('#e3ebe4'); this.decor.forEach(d => { d.visible = true; }); return; }
     this.decor.forEach(d => { d.visible = false; }); // no flash of the plain rocks while the painting loads
     const img = new Image();
     img.onload = () => {
       if (this._placeUrl !== url) return;
-      // drawn small, then stretched by the GPU: a soft, cheap blur that works in every phone browser
-      const c = document.createElement('canvas'); c.width = 144; c.height = 256;
-      const g = c.getContext('2d');
-      g.drawImage(img, 0, 0, c.width, c.height);
-      const px = g.getImageData(0, 0, c.width, c.height).data;
-      let r = 0, gg = 0, b = 0, n = 0;
-      for (let i = 0; i < px.length; i += 16) { r += px[i]; gg += px[i + 1]; b += px[i + 2]; n++; }
-      g.fillStyle = time === 'night' ? 'rgba(10,16,34,.18)' : 'rgba(255,255,255,.10)';
-      g.fillRect(0, 0, c.width, c.height);
-      const tex = new THREE.CanvasTexture(c);
+      // The painting itself goes to the GPU and is softened there (a blurry, far-away mip level). It is never
+      // drawn through a canvas: Safari's privacy protection sprinkles coloured speckles into canvas pictures.
+      const tex = new THREE.Texture(img);
       tex.colorSpace = THREE.SRGBColorSpace;
-      if (this.scene.background && this.scene.background.isTexture) this.scene.background.dispose();
-      this.scene.background = tex;
-      this.scene.fog.color.setRGB(r / n / 255, gg / n / 255, b / n / 255, THREE.SRGBColorSpace);
+      tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true;
+      tex.needsUpdate = true;
+      // the overall colour, for the distance haze (a tiny sample; any speckle averages out)
+      try {
+        const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0, 16, 16);
+        const px = g.getImageData(0, 0, 16, 16).data;
+        let r = 0, gg = 0, b = 0, n = 0;
+        for (let i = 0; i < px.length; i += 4) { r += px[i]; gg += px[i + 1]; b += px[i + 2]; n++; }
+        this.scene.fog.color.setRGB(r / n / 255, gg / n / 255, b / n / 255, THREE.SRGBColorSpace);
+      } catch { /* keep the old haze colour */ }
+      this._setBackdrop(tex, time);
+      this.scene.background = null;
       this.decor.forEach(d => { d.visible = false; });
       this._fitBackdrop();
     };
     img.src = url;
   }
 
+  // A full-screen picture drawn behind everything: blurred by sampling small mip levels (several taps, so it is
+  // smooth, not blocky), lightened by day and darkened at night.
+  _setBackdrop(tex, time) {
+    if (!this.bg) {
+      const u = { map: { value: null }, rep: { value: new THREE.Vector2(1, 1) }, off: { value: new THREE.Vector2() }, tint: { value: new THREE.Vector4(1, 1, 1, 0) } };
+      const m = new THREE.ShaderMaterial({
+        uniforms: u, depthTest: false, depthWrite: false, toneMapped: false,
+        vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.999, 1.0); }',
+        fragmentShader: `precision mediump float; uniform sampler2D map; uniform vec2 rep; uniform vec2 off; uniform vec4 tint; varying vec2 vUv;
+          void main() {
+            vec2 uv = vUv * rep + off; vec2 d = vec2(0.012, 0.008);
+            vec4 c = texture2D(map, uv, 3.0) * 0.4 + (texture2D(map, uv + d, 3.0) + texture2D(map, uv - d, 3.0) + texture2D(map, uv + vec2(d.x, -d.y), 3.0) + texture2D(map, uv + vec2(-d.x, d.y), 3.0)) * 0.15;
+            gl_FragColor = vec4(mix(c.rgb, tint.rgb, tint.a), 1.0);
+            #include <colorspace_fragment>
+          }`,
+      });
+      this.bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m);
+      this.bg.frustumCulled = false; this.bg.renderOrder = -1000;
+      this.scene.add(this.bg);
+    }
+    const u = this.bg.material.uniforms;
+    if (u.map.value) u.map.value.dispose();
+    u.map.value = tex;
+    if (time === 'night') u.tint.value.set(10 / 255, 16 / 255, 34 / 255, 0.18); else u.tint.value.set(1, 1, 1, 0.1);
+    this.bg.visible = true;
+  }
+
   // cover the screen with the backdrop (crop, never stretch), like CSS background-size: cover
   _fitBackdrop() {
-    const t = this.scene && this.scene.background;
-    if (!t || !t.isTexture || !this.W) return;
+    const u = this.bg && this.bg.material.uniforms;
+    const t = u && u.map.value;
+    if (!t || !t.image || !this.W) return;
     const a = t.image.width / t.image.height, s = this.W / this.H;
-    if (s < a) { t.repeat.set(s / a, 1); t.offset.set((1 - s / a) / 2, 0); }
-    else { t.repeat.set(1, a / s); t.offset.set(0, (1 - a / s) / 2); }
+    if (s < a) { u.rep.value.set(s / a, 1); u.off.value.set((1 - s / a) / 2, 0); }
+    else { u.rep.value.set(1, a / s); u.off.value.set(0, (1 - a / s) / 2); }
   }
 
   setMistLevel(n) {
@@ -470,7 +532,7 @@ export class BoardScene {
     // geometry and one material per kind are shared, so redrawing the marks every tap allocates nothing on the GPU
     if (!MARK_GEO.disc) { MARK_GEO.disc = new THREE.CircleGeometry(0.33, 28); MARK_GEO.ring = new THREE.RingGeometry(0.28, 0.4, 28); }
     const g = kind === 'move' || kind === 'danger' ? MARK_GEO.disc : MARK_GEO.ring;
-    const mm = MARK_MAT[kind] || (MARK_MAT[kind] = new THREE.MeshBasicMaterial({ color: colors[kind], transparent: true, opacity: kind === 'move' ? 0.5 : 0.9, depthWrite: false, depthTest: false }));
+    const mm = MARK_MAT[kind] || (MARK_MAT[kind] = new THREE.MeshBasicMaterial({ color: colors[kind], transparent: true, opacity: kind === 'move' ? 0.62 : 0.9, depthWrite: false, depthTest: false }));
     for (const [x, y] of list) {
       const m = new THREE.Mesh(g, mm);
       m.renderOrder = 20; // drawn over the standees, so a square behind a tall character still shows its circle
@@ -479,6 +541,15 @@ export class BoardScene {
       m.userData.pulse = kind !== 'move';
       m.userData.gx = x; m.userData.gy = y;
       this.marks.add(m);
+      if (kind === 'move') {
+        // a dark teal rim around every white circle, so it shows on white snow and pale stone as well as grass
+        MARK_GEO.rim ||= new THREE.RingGeometry(0.31, 0.39, 32);
+        MARK_MAT.rim ||= new THREE.MeshBasicMaterial({ color: '#17607d', transparent: true, opacity: 0.92, depthWrite: false, depthTest: false });
+        const r = new THREE.Mesh(MARK_GEO.rim, MARK_MAT.rim);
+        r.renderOrder = 21; r.rotation.x = -Math.PI / 2; r.position.copy(m.position); r.position.y += 0.001;
+        r.userData.gx = x; r.userData.gy = y;
+        this.marks.add(r);
+      }
     }
   }
 

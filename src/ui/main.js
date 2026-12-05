@@ -218,6 +218,7 @@ function startScenario(id, { helper = false } = {}) {
   app.helper = helper;
   app.scene.setMargins(158, 176);
   app.scene.build(app.state);
+  app.scene.resetView(false); $('btn-zoom-reset').hidden = true;
   const place = scenarioPlace(id);
   app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time);
   const extra = [];
@@ -495,6 +496,8 @@ function wireUI() {
   $('btn-signin').onclick = () => signIn();
   wireCreate();
   $('board').addEventListener('pointerup', onBoardTap);
+  wireBoardZoom();
+  $('btn-zoom-reset').addEventListener('click', () => { sfx.tap(); app.scene.resetView(); $('btn-zoom-reset').hidden = true; });
   $('actions').addEventListener('click', onAction);
   $('turn-chip').addEventListener('click', e => {
     if (e.target.closest('#btn-undo')) return doUndo();
@@ -603,8 +606,41 @@ function selectHero() {
   if (h.stage === 'move' && !o.moves.length) act({ t: 'stay' });
 }
 
+// Pinch (or mouse wheel) to zoom the board, drag to move it around, like the Living Map.
+// A drag or pinch never counts as a tap on a square. The corner button shows the whole board again.
+function wireBoardZoom() {
+  const el = $('board'), pts = new Map();
+  let moved = 0, pinch = null, last = null;
+  const sync = () => { $('btn-zoom-reset').hidden = !app.scene.zoomed; $('btn-zoom-reset').style.bottom = (app.scene.margins.bottom + 8) + 'px'; };
+  el.addEventListener('pointerdown', e => {
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { el.setPointerCapture(e.pointerId); } catch { /* fine without */ }
+    if (pts.size === 1) { moved = 0; last = { x: e.clientX, y: e.clientY }; app.boardDragged = false; }
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; app.boardDragged = true; }
+  });
+  el.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size >= 2 && pinch) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch.d > 10) app.scene.zoomAt(d / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      pinch.d = d; sync();
+    } else if (pts.size === 1 && last) {
+      const dx = e.clientX - last.x, dy = e.clientY - last.y;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (moved > 12) { app.boardDragged = true; if (app.scene.zoomed) app.scene.panBy(dx, dy); }
+      last = { x: e.clientX, y: e.clientY };
+    }
+  });
+  const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) last = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', e => { e.preventDefault(); app.scene.zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); sync(); }, { passive: false });
+  app.syncZoomButton = sync;
+}
+
 function onBoardTap(e) {
   unlockAudio();
+  if (app.boardDragged) return; // that was a drag or a pinch, not a tap (cleared when the next touch starts)
   const st = app.state;
   if (!st || app.busy || $('hud').hidden) return;
   const pk = app.scene.pick(e.clientX, e.clientY);

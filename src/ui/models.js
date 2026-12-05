@@ -56,12 +56,8 @@ export function blobShadow() {
 let _shadowTex;
 function shadowTexture() {
   if (_shadowTex) return _shadowTex;
-  const c = document.createElement('canvas'); c.width = c.height = 64;
-  const g = c.getContext('2d');
-  const r = g.createRadialGradient(32, 32, 2, 32, 32, 30);
-  r.addColorStop(0, 'rgba(30,45,35,0.55)'); r.addColorStop(1, 'rgba(30,45,35,0)');
-  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
-  _shadowTex = new THREE.CanvasTexture(c);
+  // made pixel by pixel, not on a canvas: some phone browsers sprinkle noise into canvas pictures
+  _shadowTex = softTexture(64, (d) => { const k = Math.max(0, 1 - Math.max(0, d * 32 - 2) / 28); return [30, 45, 35, 0.55 * k]; });
   return _shadowTex;
 }
 
@@ -791,25 +787,50 @@ export function roundedTileGeo() {
 let _fogTex;
 export function fogTexture() {
   if (_fogTex) return _fogTex;
-  // a soft round cloud: many overlapping puffs, each fading smoothly to nothing (no hard rings or speckles)
-  const c = document.createElement('canvas'); c.width = c.height = 256;
-  const g = c.getContext('2d');
+  // a soft round cloud: overlapping puffs that fade smoothly to nothing. Computed pixel by pixel instead of
+  // painted on a canvas, because some phone browsers (Safari's privacy protection) add coloured speckles
+  // to canvas pictures, which made the mist look grainy.
   let sd = 11; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  const blobs = [];
   for (let i = 0; i < 22; i++) {
     const a = r() * Math.PI * 2, d = r() * 52;
-    const x = 128 + Math.cos(a) * d, y = 132 + Math.sin(a) * d * 0.7, rad = 40 + r() * 46;
-    const rg = g.createRadialGradient(x, y, 0, x, y, rad);
-    rg.addColorStop(0, 'rgba(255,255,255,0.22)'); rg.addColorStop(0.45, 'rgba(255,255,255,0.12)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+    blobs.push([128 + Math.cos(a) * d, 132 + Math.sin(a) * d * 0.7, 40 + r() * 46]);
   }
-  // fade the whole cloud out before the square's edge, so a sprite never shows a cut-off side
-  g.globalCompositeOperation = 'destination-in';
-  const edge = g.createRadialGradient(128, 128, 60, 128, 128, 127);
-  edge.addColorStop(0, 'rgba(0,0,0,1)'); edge.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = edge; g.fillRect(0, 0, 256, 256);
-  _fogTex = new THREE.CanvasTexture(c);
+  const N = 128, sc = 256 / N;
+  const data = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const px = (x + 0.5) * sc, py = (y + 0.5) * sc;
+    let keep = 1; // "over" compositing of each puff
+    for (const [bx, by, br] of blobs) {
+      const t = Math.hypot(px - bx, py - by) / br;
+      if (t >= 1) continue;
+      const a = t < 0.45 ? 0.22 - (0.10 * t / 0.45) : 0.12 * (1 - (t - 0.45) / 0.55);
+      keep *= 1 - a;
+    }
+    const e = Math.hypot(px - 128, py - 128), edge = e <= 60 ? 1 : Math.max(0, 1 - (e - 60) / 67);
+    const i = (y * N + x) * 4;
+    data[i] = data[i + 1] = data[i + 2] = 255;
+    data[i + 3] = Math.round((1 - keep) * edge * 255);
+  }
+  _fogTex = new THREE.DataTexture(data, N, N, THREE.RGBAFormat);
+  _fogTex.magFilter = _fogTex.minFilter = THREE.LinearFilter;
   _fogTex.colorSpace = THREE.SRGBColorSpace;
+  _fogTex.needsUpdate = true;
   return _fogTex;
+}
+
+// A small round texture computed pixel by pixel. fn(distance from centre, 0..1 at the rim) -> [r, g, b, alpha 0..1]
+function softTexture(N, fn) {
+  const data = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const d = Math.hypot(x + 0.5 - N / 2, y + 0.5 - N / 2) / (N / 2);
+    const [cr, cg, cb, ca] = fn(d), i = (y * N + x) * 4;
+    data[i] = cr; data[i + 1] = cg; data[i + 2] = cb; data[i + 3] = Math.round(Math.max(0, Math.min(1, ca)) * 255);
+  }
+  const t = new THREE.DataTexture(data, N, N, THREE.RGBAFormat);
+  t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
 }
 
 export { THREE };
