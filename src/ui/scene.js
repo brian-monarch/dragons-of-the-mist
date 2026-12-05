@@ -6,6 +6,7 @@ import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones,
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
 import { artIdFor, makeStandee, makeProp, propIdFor, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
+import { isTrainBoard, makeTrainTile, buildTrain, makeFireStation } from './train.js';
 
 export class BoardScene {
   constructor(canvas) {
@@ -105,7 +106,7 @@ export class BoardScene {
     // the board stands on an old mossy stone plinth (painted texture when there is one)
     const stoneTex = boardTex('tex-plinth', { repeat: [7, 0.85] });
     const plinthM = stoneTex ? new THREE.MeshStandardMaterial({ color: '#e6e1d6', map: stoneTex, roughness: 1 }) : mat('#9aa391', { roughness: 1 });
-    const plinth = mesh(new THREE.BoxGeometry(COLS + 0.6, 0.9, ROWS + 0.6), plinthM, [0, -0.57, 0]);
+    const plinth = this.plinth = mesh(new THREE.BoxGeometry(COLS + 0.6, 0.9, ROWS + 0.6), plinthM, [0, -0.57, 0]);
     this.scene.add(plinth);
     const rockM = mat('#8f9888', { flatShading: true, roughness: 1 });
     for (let i = 0; i < 18; i++) {
@@ -226,6 +227,10 @@ export class BoardScene {
   // ---------------------------------------------------------------- build from state
   build(state) {
     this.clear();
+    // the Dragon Express: no stone plinth, the board is the roof of a moving train
+    this.trainMode = isTrainBoard(state);
+    this.plinth.visible = !this.trainMode;
+    if (this.trainMode) { this.train = buildTrain(); this.tiles.add(this.train); }
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const t = this._tile(state.tiles[key(x, y)], x, y);
       t.position.copy(this.w(x, y));
@@ -246,6 +251,7 @@ export class BoardScene {
     for (const g of [this.tiles, this.ents, this.fx, this.marks, this.goalG]) while (g.children.length) g.remove(g.children[0]);
     this.goalKey = '';
     this.heroObjs = []; this.foeObjs.clear(); this.objObjs.clear(); this.fogObjs.clear(); this.ember = null;
+    this.train = null; this.trainMode = false; this.peek = null;
   }
 
   _labels() {
@@ -301,7 +307,7 @@ export class BoardScene {
       }
       if (!o.userData.moving && !o.userData.dying) { const p = this.w(ob.x, ob.y); o.position.x = p.x; o.position.z = p.z; }
       if (ob.type === 'treasure') {
-        o.userData.ready = true;
+        o.userData.ready = true; o.userData.treasure = true;
         // a secret chest is invisible, but a tiny twinkle gives sharp eyes a clue (an Easter egg to find)
         if (ob.hidden && !fogged(ob.x, ob.y)) {
           if (!o.userData.glint) { const g = textSprite('✨', '#fff3b0', 64); g.scale.multiplyScalar(0.5); g.position.y = 0.35; g.userData.glint = true; this.fx.add(g); o.userData.glint = g; }
@@ -315,7 +321,7 @@ export class BoardScene {
       if (ob.hidden) vis = state.phase === 'quest' && state.quest && state.quest.showObjects === ob.type;
       if (ob.hiddenUntil) vis = vis && (ob.hiddenUntil === 'woken' ? !!state.flags.woken : !!state.twisted);
       if (ob.type === 'lamp') { o.userData.lit = !!ob.lit; o.userData.ready = !!ob.use; }
-      if (ob.type === 'coal') o.userData.ready = !!ob.use;
+      if (ob.type === 'coal') { o.userData.ready = !!ob.use; o.userData.fed = state.flags.fedRound === state.round; }
       if (ob.type === 'poolstone') { o.userData.flipped = !!ob.flipped; o.userData.ready = !!ob.use; }
       if (ob.type === 'banner') {
         const near = (u) => Math.abs(u.x - ob.x) + Math.abs(u.y - ob.y) === 1;
@@ -334,6 +340,20 @@ export class BoardScene {
     for (const [id, o] of this.objObjs) if (!live.has(id) && !o.userData.dying) { if (o.userData.glint) { this.fx.remove(o.userData.glint); o.userData.glint = null; } this.ents.remove(o); this.objObjs.delete(id); }
     // heroes
     state.heroes.forEach((h, i) => { const o = this.heroObjs[i]; if (o && !o.userData.moving) o.position.copy(this.w(h.x, h.y)); });
+    if (this.train) {
+      // the next Mistwalker is already on its way up the ladder: a misty one peeks over the edge
+      const at = this.train.userData.setClimb(state.phase === 'over' || state.phase === 'quest' ? null : state.flags.climbAt);
+      if (at && !this.peek) {
+        this.peek = makeFoe('mistwalker');
+        this.peek.traverse(c => { if (c.material && c.material.map) { c.material = c.material.clone(); c.material.transparent = true; c.material.opacity = 0.6; } });
+        this.peek.children.slice(0, 3).forEach(c => { c.visible = false; });
+        this.peek.scale.setScalar(0.8); this.fx.add(this.peek);
+        const base = this.peek.userData.update;
+        this.peek.userData.update = (t) => { if (base) base(t); this.peek.position.y = -0.62 + Math.sin(t * 2.2) * 0.07; };
+      }
+      if (this.peek) { this.peek.visible = !!at; if (at) { this.peek.position.x = at.x; this.peek.position.z = at.z; } }
+      this.train.userData.speed = state.flags.fedRound === state.round ? 1.3 : 0.7;
+    }
     // Ember rides with the young hero once hatched
     if (state.ember !== 'egg' && !this.ember) this.attachEmber(state);
     this.setMistLevel(state.mist);
@@ -350,6 +370,7 @@ export class BoardScene {
 
   // A square of ground, with a painted tree, standing stone or boulder on it when there is one.
   _tile(terrain, x, y) {
+    if (this.trainMode && (terrain === 'roof' || terrain === 'gap')) return makeTrainTile(terrain, x, y);
     const prop = propIdFor(terrain);
     const t = makeTile(terrain, x, y, { bare: !!prop });
     if (prop) {
@@ -468,7 +489,7 @@ export class BoardScene {
     const active = slot >= 0 ? this.heroObjs[slot] : null;
     for (const o of this.ents.children) {
       o.userData.active = o === active;
-      o.userData.dim = dimOthers && o !== active;
+      o.userData.dim = dimOthers && o !== active && !o.userData.treasure; // a treasure chest always shines
     }
   }
 
@@ -619,6 +640,57 @@ export class BoardScene {
     await this.wait(0.4);
   }
 
+  // ---------------------------------------------------------------- Dragon Express moves
+
+  // A Mistwalker climbs up the side of the carriage and swings onto the roof; an ogre drops from a tree.
+  async climbAboard(uid, x, y, drop = false) {
+    const o = this.foeObjs.get(uid); if (!o) return;
+    const p = this.w(x, y);
+    o.userData.moving = true;
+    if (drop) {
+      await this.tween(0.5, k => { o.position.set(p.x, (1 - k * k) * 4, p.z); });
+      this.shakeCam(0.4); this.puff(x, y, ['#c9c2b2', '#ffffff', '#8a6bb8']);
+    } else {
+      const side = x < 3 ? -1 : 1;
+      o.position.set(p.x + side * 0.85, -1.1, p.z);
+      await this.tween(0.75, k => { o.position.y = -1.1 + k * 1.25; o.rotation.z = Math.sin(k * 18) * 0.12; o.position.x = p.x + side * (0.85 - k * 0.15); });
+      await this.tween(0.3, k => { o.position.set(p.x + side * 0.7 * (1 - k), 0.15 + Math.sin(k * Math.PI) * 0.3 - k * 0.15, p.z); o.rotation.z = 0; });
+    }
+    o.position.copy(p); o.rotation.z = 0; o.userData.moving = false;
+  }
+
+  // Bonk! Off the edge it goes, tumbling down past the wheels and left behind on the track.
+  async fallOff(uid, push = 1) {
+    const o = this.foeObjs.get(uid); if (!o) return;
+    o.userData.dying = true; o.userData.moving = true;
+    const from = o.position.clone();
+    const gx = from.x + (COLS - 1) / 2, side = gx < 3 ? -1 : gx > 3 ? 1 : (Math.random() < 0.5 ? -1 : 1);
+    const out = Math.max(0.9, (side < 0 ? from.x + 3.5 : 3.5 - from.x) + 0.6) * push;
+    await this.tween(1.25, k => {
+      const a = Math.min(1, k / 0.3), b = Math.max(0, (k - 0.3) / 0.7);
+      o.position.set(from.x + side * out * a, from.y + Math.sin(a * Math.PI * 0.6) * 0.5 - b * b * 3.2, from.z + b * b * 3.5);
+      o.rotation.z = -side * k * 5;
+      o.scale.setScalar(1 - b * 0.5);
+    });
+    this.ents.remove(o); this.foeObjs.delete(uid);
+  }
+
+  // Shovel! The firebox flares up.
+  feedFire(x, y) {
+    for (const o of this.objObjs.values()) { const p = this.w(x, y); if (Math.abs(o.position.x - p.x) < 0.1 && Math.abs(o.position.z - p.z) < 0.1) { o.userData.flare = 1; o.userData.fed = true; } }
+    if (this.train) this.train.userData.speed = 1.3;
+  }
+
+  // Clunk! The back wagon (its squares and the wagon under them) rolls away down the track, and its squares become open air.
+  async uncouple(tiles) {
+    if (!this.train) return;
+    const ks = new Set(tiles.map(([x, y]) => `${x},${y}`));
+    const old = this.tiles.children.filter(t => ks.has(`${t.userData.gx},${t.userData.gy}`));
+    const z0 = old.map(t => t.position.z), wagon = this.train.userData.wagon;
+    await this.tween(2.4, k => { const dz = k * k * 9; old.forEach((t, i) => { t.position.z = z0[i] + dz; t.position.y = -k * 0.3; }); wagon.position.z = dz; wagon.position.y = -k * 0.3; });
+    for (const [x, y] of tiles) this.setTile(x, y, 'gap');
+  }
+
   async removeFoe(uid) {
     const o = this.foeObjs.get(uid); if (!o) return;
     o.userData.dying = true;
@@ -641,6 +713,8 @@ export class BoardScene {
       if (k >= 1) { this.tweens.splice(i, 1); tw.res(); }
     }
     this.ents.traverse(o => { if (o.userData.update) o.userData.update(t); });
+    if (this.train) this.train.userData.update(t);
+    if (this.peek && this.peek.visible) this.peek.userData.update(t);
     if (this.ember && this.ember.userData.update) this.ember.userData.update(t);
     for (const m of this.marks.children) if (m.userData.pulse) m.material.opacity = 0.6 + Math.sin(t * 5) * 0.3;
     if (this.goalG.children.length && !this.calm) { const k = Math.sin(t * 2.4); MARK_MAT.goldFill.opacity = 0.6 + k * 0.15; MARK_MAT.goldGlow.opacity = 0.3 + k * 0.25; }
@@ -675,6 +749,7 @@ function makeObject(ob) {
     return o;
   }
   const prop = propIdFor(ob.type);
+  if (ob.type === 'coal') return makeFireStation();
   if (prop) {
     const o = makeProp(prop, { scale: ob.type === 'banner' ? 1.1 : ob.type === 'decoy' ? 0.72 : 1 });
     if (ob.type === 'decoy') o.userData.decoy = true;
@@ -692,7 +767,7 @@ function makeObject(ob) {
     case 'decoy': return makeDecoy();
     case 'exit': return makeExit();
     case 'heatherpatch': return makeHeatherPatch();
-    case 'coal': return makeCoal();
+    case 'coal': return makeFireStation();
     case 'lamp': return makeLamp();
     case 'chest': return makeChest();
     case 'pebble': return makePebble();

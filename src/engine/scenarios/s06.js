@@ -11,8 +11,8 @@ export const TUNE = { need: 5, needUnhooked: 5, unhookMist: 1, spawnFrom: 1, ogr
 
 const PUFFER = [3, 7];   // D8
 const LAMP = [3, 8];     // D9, the very front of the engine
-const COAL = [4, 5];     // E6, the coal tender
-const CHEST = [3, 0];    // D1, the treasure carriage
+const COAL = [4, 5];     // E6, the coal tender: a coal heap with Puffer's firebox right behind it (one square)
+const CHEST = [3, 0];    // D1, the treasure carriage: the real treasure chest sits here (TREASURE_OF in data.js)
 const NEAR_PUFFER = [[2, 7], [4, 7], [3, 6]];
 const FRONT = [[1, 8], [5, 5], [1, 6], [5, 8], [1, 5], [5, 6]];
 
@@ -46,12 +46,12 @@ export default {
     addObject(state, { type: 'sleepdragon', dragon: 'puffer', x: PUFFER[0], y: PUFFER[1], color: '#3a3f4a', block: true, awakeOnBoard: true });
     addObject(state, { type: 'lamp', x: LAMP[0], y: LAMP[1], block: true, use: false, useLabel: 'Light', free: true }); // a quick flick: you still get your action
     addObject(state, { type: 'coal', x: COAL[0], y: COAL[1], block: true, use: true, useLabel: 'Feed', free: true }); // one quick shovel: you still get your action
-    addObject(state, { type: 'chest', x: CHEST[0], y: CHEST[1], block: true });
     addFoe(state, 'mistwalker', 1, 6, { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp });
     addFoe(state, 'mistwalker', 5, 3, { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp });
     state.flags.chugs = 0;
     state.flags.need = TUNE.need;
     state.flags.fedRound = 0;
+    state.flags.climbAt = FRONT[1 % FRONT.length]; // where the next Mistwalker grabs the edge (shown as misty hands)
     state.quest = {
       prompts: [
         'Grid squares! Puffer, the sleepy engine dragon, is at D8. Find D along the bottom, then go up to 8. Tap D8!',
@@ -85,15 +85,17 @@ export default {
       ev.push({ e: 'mist', from: state.mist + TUNE.unhookMist, to: state.mist, why: 'unhook' });
       const tiles = [];
       for (let y = 0; y <= 1; y++) for (let x = 0; x < 7; x++) if (terrainAt(state, x, y) !== 'gap') { state.tiles[key(x, y)] = 'gap'; tiles.push([x, y]); }
-      const chest = state.objects.find(o => o.type === 'chest');
-      if (chest) { chest.gone = true; ev.push({ e: 'pickup', id: chest.id, type: 'chest', away: true }); }
+      const chest = state.objects.find(o => o.type === 'treasure' && !o.gone);
+      if (chest) { chest.gone = true; ev.push({ e: 'pickup', id: chest.id, type: 'treasure', away: true }); }
       ev.push({ e: 'terrain', tiles, to: 'gap' });
       for (const f of state.foes) if (f.hp > 0 && f.y <= 1) knockOff(state, f, ev);
       say(ev, 'Clunk! The treasure carriage rolls away down the track. The train feels lighter already!');
     } else {
       state.flags.keptTreasure = true;
       state.stickers.push('s6.treasure');
-      say(ev, 'We keep the treasure! Guard the back of the train too.');
+      say(ev, state.objects.some(o => o.type === 'treasure' && !o.gone)
+        ? 'We keep the treasure! The chest is at the very back of the train. Walk onto it to open it, but don\'t forget the coal!'
+        : 'We keep the treasure! Guard the back of the train too.');
     }
   },
 
@@ -191,6 +193,7 @@ function climbAboard(state, ev) {
   const f = FRONT[r % FRONT.length];
   addFoe(state, 'mistwalker', f[0], f[1], { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp }, ev);
   if (TUNE.doubleAt.includes(r)) { const g = FRONT[(r + 1) % FRONT.length]; addFoe(state, 'mistwalker', g[0], g[1], { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp }, ev); }
+  state.flags.climbAt = FRONT[(r + 1) % FRONT.length];
   say(ev, 'Mmmisty... a Mistwalker climbs up the side of the train!', 'mistwalker');
   if (r === TUNE.ogreAt && !state.flags.ogre) {
     state.flags.ogre = true;

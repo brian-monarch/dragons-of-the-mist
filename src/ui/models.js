@@ -775,7 +775,7 @@ export function makeTile(terrain, x, y, { bare = false } = {}) {
   return g;
 }
 
-function roundedTileGeo() {
+export function roundedTileGeo() {
   const s = 0.47, r = 0.12;
   const sh = new THREE.Shape();
   sh.moveTo(-s + r, -s); sh.lineTo(s - r, -s); sh.quadraticCurveTo(s, -s, s, -s + r);

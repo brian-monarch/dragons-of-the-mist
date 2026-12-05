@@ -672,6 +672,9 @@ function boardTapAt(p) {
   if (f) return showCard(foeCard(f));
   if (heroHere === h) return heroDance(h);
   if (heroHere) return openCardFor('hero' + heroHere.slot);
+  // a treasure chest opens when you walk onto it
+  const chest = st.objects.find(x => !x.gone && x.type === 'treasure' && !x.hidden && x.x === p.x && x.y === p.y);
+  if (chest) return toastHint(h.stage === 'move' ? `Walk onto the chest to open it! It is ${dist(h.x, h.y, chest.x, chest.y)} steps away.` : 'Next turn, walk onto the chest to open it!');
   const near = st.objects.find(x => !x.gone && x.use && x.x === p.x && x.y === p.y);
   if (near) return toastHint(`Walk next to it first, then tap ${near.useLabel || 'Use'}!`);
   if (h.stage === 'move') toastHint('Too far! Tap one of the glowing circles, or Stay here.');
@@ -1032,6 +1035,7 @@ async function playEvents(evs) {
       case 'spawn': {
         app.scene.sync(st);
         const fo = sc.foeObjs.get(e.uid);
+        if (fo && sc.train && st.phase !== 'quest') { if (e.type === 'ogre') sfx.boom(); else sfx.groan(); await sc.climbAboard(e.uid, e.x, e.y, e.type === 'ogre'); break; }
         if (fo) { fo.scale.setScalar(0.01); await sc.tween(0.35, k => fo.scale.setScalar(k)); }
         if (e.type === 'rattlebones') sfx.kazoo(); else sfx.groan();
         break;
@@ -1088,6 +1092,7 @@ async function playEvents(evs) {
         break;
       }
       case 'terrain': {
+        if (e.to === 'gap' && sc.train) { sfx.boom(); await sc.uncouple(e.tiles); break; }
         for (const [x, y] of e.tiles) sc.setTile(x, y, e.to);
         if (e.to === 'water') sfx.splash(); else if (e.to === 'gap') { sfx.boom(); sc.shakeCam(0.4); } else sfx.good();
         await sc.wait(0.35);
@@ -1099,6 +1104,7 @@ async function playEvents(evs) {
         const fo = sc.foeObjs.get(e.uid);
         if (e.off) { sfx.whoops(); if (fo) bubbleQuick('Bye bye! Off the train!'); }
         if (e.sneeze) { sfx.boom(); if (fo) bubbleQuick('ACHOO! Puffer sneezes it away!'); }
+        if (fo && sc.train) { await sc.fallOff(e.uid, e.sneeze ? 1.3 : 1); break; }
         if (fo) { fo.userData.dying = true; const from = fo.position.clone(); await sc.tween(1.2, k => { fo.position.set(from.x + k * 5, Math.sin(k * 12) * 0.1 - 0.2, from.z + k * 1.5); fo.rotation.z = Math.sin(k * 10) * 0.3; }); sc.ents.remove(fo); sc.foeObjs.delete(e.uid); }
         break;
       }
@@ -1199,9 +1205,10 @@ async function playEvents(evs) {
         await sc.wait(0.35);
         break;
       }
-      case 'feed': { sfx.fire(); sc.puff(e.x, e.y, ['#ff9a4a', '#ffc35a', '#3a3a42']); sc.floatText(e.x, e.y, 'Shovel!', '#e0703a', 1.2); await sc.wait(0.3); break; }
+      case 'feed': { sfx.fire(); sc.feedFire(e.x, e.y); sc.puff(e.x, e.y, ['#ff9a4a', '#ffc35a', '#3a3a42']); sc.floatText(e.x, e.y, 'Shovel!', '#e0703a', 1.2); await sc.wait(0.3); break; }
       case 'chug': {
         sfx.choo(); sc.shakeCam(0.15);
+        if (sc.train) sc.train.userData.boost();
         const pf = st.objects.find(o => o.type === 'sleepdragon');
         if (pf) sc.puff(pf.x, pf.y, ['#ffffff', '#e8eef2', '#c9d6df']);
         renderHUD();

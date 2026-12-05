@@ -282,7 +282,9 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 #### 6 · The Dragon Express — Glenfinnan Viaduct · travel West · target 77% (built: 77%)
 - **Arrive:** "A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon is falling asleep, and Mistwalkers are climbing aboard!"
 - **Map Quest:** Grid squares (no compass): Puffer D8, the coal tender E6, the treasure carriage D1.
-- **Board:** The board is the train: engine at the top, coal tender, passenger carriage, treasure carriage. The gaps between carriages show the heather rushing by far below.
+- **Board:** The board is the roof of a moving train on the viaduct: the green engine at the top (smokestack puffing steam), the coal tender, the passenger carriage, and the wooden treasure wagon at the back, joined by plank walkways. Beside the train you look down past the spinning wheels to the track rushing by. The coal heap at E6 sits right in front of Puffer's firebox: shovel it in and the fire roars.
+- **Treasure:** The real treasure chest (Ember Stone) sits in the treasure wagon at D1: walk onto it to open it. Going back for it costs steps away from the coal and Puffer, so it is a choice between the treasure and helping your partner. Unhooking the wagon loses it.
+- **Climbing on and falling off:** A ladder and a misty Mistwalker peeking over the edge show where the next one will climb up. Knocked-off foes tumble over the side and are left behind on the track.
 - **Goal:** Help Puffer **chug 5 times**. A round chugs only if the coal was fed (Feed is a quick action: you still get your turn), no Mistwalker is next to Puffer's nose, and (after the twist) the lamp is lit. An unfed round also lets the Mist catch up (+1). A pest that spoils a chug gets sneezed off the train.
 - **Foes:** A Mistwalker climbs aboard near the engine every round (two on round 4) and creeps toward Puffer. An Ogre Grunt jumps on at round 3: "Ogre King Bogroot says STOP THIS TRAIN!" A hit on a foe at the roof edge knocks it off the train.
 - **Twist:** The track ahead vanishes in Mist. Light Puffer's lamp at D9 (a quick action) or puff dragon fire at it.

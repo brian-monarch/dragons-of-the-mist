@@ -38,7 +38,7 @@ export const ITEMS = {
 // which treasure each scenario hides, and whether it is a secret (only shows up when a hero is right next to it)
 // optional third value: a hand-picked square (used where the automatic spot fell on the main path)
 export const TREASURE_OF = { 2: ['shell', false], 3: ['feather', true], 4: ['heather', false, [6, 1]], 5: ['crystal', true],
-  6: ['emberstone', false, [1, 2]], 7: ['pebble', true, [0, 3]], 8: ['shield', false], 9: ['bannock', true] };
+  6: ['emberstone', false, [3, 0]], 7: ['pebble', true, [0, 3]], 8: ['shield', false], 9: ['bannock', true] };
 
 // The dragon die: 2 stars, 1 double star, 3 sparks. A face is the hearts it takes off: 1, 2, or 0 for a spark
 // (a spark goes into Ember's meter instead).
