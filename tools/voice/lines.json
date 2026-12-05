@@ -258,8 +258,98 @@
   "from": "compass"
  },
  {
+  "key": "2glqfk0it8z",
+  "text": "A little frost magic!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "19148wdayjo",
+  "text": "Compass spin!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "1a1n5vrn8g0",
+  "text": "Dragon flap!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "1mgj5nar2k8",
+  "text": "Ember, wings out!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "hauoiw7d0x",
+  "text": "Follow me!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "1rff3aiuzjz",
+  "text": "Highland fling!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "g2iyq2vqkq",
+  "text": "Hooch!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "2137unm3axd",
+  "text": "Mind the caber!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "g73smunxg",
+  "text": "Moon twirl!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "2fkzzxehcu2",
+  "text": "North, south, east, WHEE!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "27p2mxopvol",
+  "text": "Rawr!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "6qqeraehwy",
+  "text": "Snowflakes, dance with me!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "13ovbatwbe3",
+  "text": "That means hello.",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "1fp0s0fznxv",
+  "text": "0 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "2v1vsdoxji",
   "text": "1 heart off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "u6ewiugz6p",
+  "text": "1 left",
   "kind": "chatter",
   "from": "dice"
  },
@@ -270,8 +360,44 @@
   "from": "dice"
  },
  {
+  "key": "29d9cn5tp73",
+  "text": "10 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "24xprdo1e5h",
+  "text": "11 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "21gx7ldpsvs",
+  "text": "12 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1zjh2jarxml",
+  "text": "13 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "28cqpc2xwus",
+  "text": "14 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "249p375yzym",
   "text": "2 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1w0t5gs7ndb",
+  "text": "2 left",
   "kind": "chatter",
   "from": "dice"
  },
@@ -288,6 +414,12 @@
   "from": "dice"
  },
  {
+  "key": "1lobs547v7x",
+  "text": "3 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "ax3gvylvwd",
   "text": "3 stars!",
   "kind": "chatter",
@@ -296,6 +428,12 @@
  {
   "key": "1yiq373nbcm",
   "text": "4 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "13xeyvnsnyb",
+  "text": "4 left",
   "kind": "chatter",
   "from": "dice"
  },
@@ -312,6 +450,12 @@
   "from": "dice"
  },
  {
+  "key": "v0pulp7l10",
+  "text": "5 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "14mh62tju2g",
   "text": "5 stars!",
   "kind": "chatter",
@@ -320,6 +464,12 @@
  {
   "key": "oe8lqs204o",
   "text": "6 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "284k1is5pv1",
+  "text": "6 left",
   "kind": "chatter",
   "from": "dice"
  },
@@ -336,6 +486,12 @@
   "from": "dice"
  },
  {
+  "key": "13z0io1s2ga",
+  "text": "7 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1ovxy3lt10y",
   "text": "7 stars!",
   "kind": "chatter",
@@ -348,8 +504,32 @@
   "from": "dice"
  },
  {
+  "key": "dpdt88czc6",
+  "text": "8 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1bfxnseqte7",
   "text": "8 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "6xi99ec5d7",
+  "text": "9 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "edawmkffx0",
+  "text": "9 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "21ksjo9xadh",
+  "text": "DRAGON BURST!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -366,8 +546,20 @@
   "from": "dice"
  },
  {
+  "key": "az93wnu8yc",
+  "text": "No stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1jsif03z49b",
   "text": "No stars.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "xz2zxgmrmh",
+  "text": "POP!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -382,6 +574,24 @@
   "text": "Weak...",
   "kind": "chatter",
   "from": "dice"
+ },
+ {
+  "key": "vn73l5j9j2",
+  "text": "Whoops!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "9dch6ign7",
+  "text": "Here are the Mist creatures.",
+  "kind": "hint",
+  "from": "foes"
+ },
+ {
+  "key": "1ulo7msp99g",
+  "text": "Tap one to see its card.",
+  "kind": "hint",
+  "from": "foes"
  },
  {
   "key": "1utop8hsq1m",
@@ -892,6 +1102,156 @@
   "text": "Your adventure starts at the castle.",
   "kind": "prompt",
   "from": "map"
+ },
+ {
+  "key": "1pjpmes4s2n",
+  "text": "Earth has the best chance: Chips away hearts",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1gt294yrp3g",
+  "text": "Earth has the best chance: Good chance",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "11f1kmddozf",
+  "text": "Earth has the best chance: Great chance!",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "yncl15d8n0",
+  "text": "Earth has the best chance: Long shot",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "2202vqxxgso",
+  "text": "Earth has the best chance: Maybe!",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "wi2ajvz461",
+  "text": "Fire has the best chance: Chips away hearts",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "tnldzetf1r",
+  "text": "Fire has the best chance: Good chance",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1u5d6budx9g",
+  "text": "Fire has the best chance: Great chance!",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "2lsowd51kg",
+  "text": "Fire has the best chance: Long shot",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "16zy8n8gkl1",
+  "text": "Fire has the best chance: Maybe!",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1nr91nujynb",
+  "text": "Ice has the best chance: Chips away hearts",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "abkathgmgb",
+  "text": "Ice has the best chance: Good chance",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1q2766avxfo",
+  "text": "Ice has the best chance: Great chance!",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "9md671vkbm",
+  "text": "Ice has the best chance: Long shot",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1w1sl7fmvho",
+  "text": "Ice has the best chance: Maybe!",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "vbyt98xp09",
+  "text": "Water has the best chance: Chips away hearts",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "bgomrv81fi",
+  "text": "Water has the best chance: Good chance",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1z6yffvc7d4",
+  "text": "Water has the best chance: Great chance!",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "2fnqs83s20a",
+  "text": "Water has the best chance: Long shot",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1r8oxqawboc",
+  "text": "Water has the best chance: Maybe!",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1y55ahqwtty",
+  "text": "Wind has the best chance: Chips away hearts",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1ux0rn36c8x",
+  "text": "Wind has the best chance: Good chance",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "9qiy6wljgr",
+  "text": "Wind has the best chance: Great chance!",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "iipwzo2ez1",
+  "text": "Wind has the best chance: Long shot",
+  "kind": "prompt",
+  "from": "odds"
+ },
+ {
+  "key": "1v50m1glmnz",
+  "text": "Wind has the best chance: Maybe!",
+  "kind": "prompt",
+  "from": "odds"
  },
  {
   "key": "12m4kgn31dt",
@@ -2316,6 +2676,12 @@
   "from": "s10 goal"
  },
  {
+  "key": "247qkh0lztn",
+  "text": "Next: the glowing stone at F3",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
   "key": "1gpibr8lecj",
   "text": "Next: the glowing stone at F3.",
   "kind": "prompt",
@@ -2538,6 +2904,12 @@
   "from": "s2 choice"
  },
  {
+  "key": "18squbr9tn9",
+  "text": "Riddle me this! What has lots of keys but cannot open a single door?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
   "key": "k770vm9whv",
   "text": "Get past Grumbleguts",
   "kind": "prompt",
@@ -2696,6 +3068,12 @@
  {
   "key": "dc10hdk9zq",
   "text": "Grrr... that's RIGHT! A bottle! Grumbleguts laughs so hard his nose wobbles. \"You can cross, clever friends!\"",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "1sylark46pk",
+  "text": "Grrr... that's RIGHT! A piano! Grumbleguts laughs so hard his nose wobbles. \"You can cross, clever friends!\"",
   "kind": "foe",
   "from": "s2 say"
  },
@@ -3276,38 +3654,44 @@
   "from": "s5 goal"
  },
  {
-  "key": "eq1gvces5x",
-  "text": "Bonk Gorm: 2 hearts left.",
+  "key": "186uxi70clr",
+  "text": "Bonk Gorm: 11 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
-  "key": "1y68scy6c0c",
-  "text": "Bonk Gorm: 3 hearts left.",
+  "key": "s0vttofzbb",
+  "text": "Bonk Gorm: 11 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
-  "key": "1s019rvc9r9",
-  "text": "Bonk Gorm: 4 hearts left.",
+  "key": "1c3iorp4azd",
+  "text": "Bonk Gorm: 12 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
-  "key": "1199k6vplpw",
-  "text": "Bonk Gorm: 5 hearts left",
+  "key": "80r3zh6io0",
+  "text": "Bonk Gorm: 12 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1ge0ak623sc",
+  "text": "Bonk Gorm: 13 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "nm3a8knqr6",
+  "text": "Bonk Gorm: 13 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
   "key": "pz02qoikmx",
   "text": "Bonk Gorm: 5 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "kf3r2gx3ip",
-  "text": "Bonk Gorm: 6 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -3344,12 +3728,6 @@
  {
   "key": "23oqas9kipl",
   "text": "Bonk Gorm: 9 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "125y9dw4agr",
-  "text": "Bonk Gorm: 9 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -3426,8 +3804,38 @@
   "from": "s5 goal"
  },
  {
-  "key": "1kayl14480",
-  "text": "Your goal: Bonk Gorm: 2 hearts left",
+  "key": "28eni92854a",
+  "text": "Your goal: Bonk Gorm: 11 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1vzr1tt69z8",
+  "text": "Your goal: Bonk Gorm: 11 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1psyblkojfw",
+  "text": "Your goal: Bonk Gorm: 12 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "2kyzly0p95",
+  "text": "Your goal: Bonk Gorm: 12 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1on8oxi3kuf",
+  "text": "Your goal: Bonk Gorm: 13 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "vg72rf3tmo",
+  "text": "Your goal: Bonk Gorm: 13 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -3446,12 +3854,6 @@
  {
   "key": "1ct2ejzj9mf",
   "text": "Your goal: Bonk Gorm: 3 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "cc9h7t1z95",
-  "text": "Your goal: Bonk Gorm: 4 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -3748,6 +4150,12 @@
   "text": "The treasure carriage is heavy. Unhook it so the train goes faster?",
   "kind": "prompt",
   "from": "s6 choice"
+ },
+ {
+  "key": "187pe9agsmv",
+  "text": "A Mistwalker is bothering Puffer!",
+  "kind": "prompt",
+  "from": "s6 goal"
  },
  {
   "key": "17uzr85zoch",
@@ -4080,8 +4488,26 @@
   "from": "s7 goal"
  },
  {
+  "key": "1da9gqbx5ps",
+  "text": "Your goal: Find the fish stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
   "key": "1lh2smyoqho",
   "text": "Your goal: Find the heart stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1yw81mwvzrp",
+  "text": "Your goal: Find the moon stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1y6e8scryp7",
+  "text": "Your goal: Find the seashell stone by a pool",
   "kind": "prompt",
   "from": "s7 goal"
  },
@@ -4650,6 +5076,12 @@
   "from": "s8 say"
  },
  {
+  "key": "ncbpcb9v26",
+  "text": "CRASH! Bogroot bashes the gate right open! \"Nobody locks out the Ogre King!\"",
+  "kind": "foe",
+  "from": "s8 say"
+ },
+ {
   "key": "m28q8edoqx",
   "text": "Creak... the gate rises up again. Pull the lever when it is ready!",
   "kind": "story",
@@ -4728,6 +5160,12 @@
   "from": "s9 choice"
  },
  {
+  "key": "1iocf5lc4cf",
+  "text": "Bonk Bogroot: 1 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
   "key": "1r1s6h3tpwa",
   "text": "Bonk Bogroot: 2 hearts left",
   "kind": "prompt",
@@ -4760,6 +5198,24 @@
  {
   "key": "r1vaqcpiio",
   "text": "Carrying an egg: 1 square slower",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "ac4q1fq7ya",
+  "text": "Your goal: Babies home 0 of 2.",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1ocidktxwuv",
+  "text": "Your goal: Babies home 0 of 3",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1yoabw8awq7",
+  "text": "Your goal: Babies home 1 of 2",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -4938,6 +5394,12 @@
   "from": "s9 say"
  },
  {
+  "key": "1go1kjc1vej",
+  "text": "A baby dragon snuggles into the nest! 2 more to go.",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
   "key": "ju7u7kiolw",
   "text": "After him! While you chase Bogroot, one little egg rolls away into a soft snowdrift. Don't worry: Ailsa will find it later. Bonk Bogroot and bring the others home!",
   "kind": "story",
@@ -4986,12 +5448,6 @@
   "from": "s9 say"
  },
  {
-  "key": "290ig3hhzfa",
-  "text": "The last egg is home! The nest is full and warm.",
-  "kind": "story",
-  "from": "s9 say"
- },
- {
   "key": "171j5ls8hsv",
   "text": "Walk next to an egg to pick it up, then carry it back next to the nest at D8. Eggs are heavy: you walk 1 square slower while you carry one.",
   "kind": "story",
@@ -5008,6 +5464,126 @@
   "text": "You pick up a warm dragon egg! Carry it back to the nest at D8.",
   "kind": "story",
   "from": "s9 say"
+ },
+ {
+  "key": "28qsg6f8z4i",
+  "text": "A dragon is pulling a steam train over the great bridge, and it is falling asleep!",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "13t0xzdylfu",
+  "text": "and he LOVES shiny coins.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "1cxehf29r77",
+  "text": "Can friendship set her free?",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "wfpe02fwyp",
+  "text": "Deep under Loch Ness, the Gloom Pearl is glowing.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "ydk9gqjh8a",
+  "text": "High in the Cairngorms, the biggest dragon of all is waiting for her eggs to come home.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "qfizsowgww",
+  "text": "Is that a mountain...",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "1f80agg1nhx",
+  "text": "Next time...",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "ri66j64g5v",
+  "text": "or a GIANT?",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "1gvg36599qa",
+  "text": "Somebody big is snoring under Stirling Bridge...",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "1pbgso5o2rt",
+  "text": "Something in a saucepan helmet is marching through the Glencoe fog.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "ar8xbgwpia",
+  "text": "Something very old is about to wake.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "1ofvdmh6kxx",
+  "text": "Stomp, stomp.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "1flbztt2ol9",
+  "text": "The Ogre King has one last trick on the shore of Loch Ness.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "24580i7e1w3",
+  "text": "The Ogre King is marching on the island castle, with his sack of stolen eggs.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "1s62n0ns75z",
+  "text": "The standing stones are humming.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "4emcq15f4n",
+  "text": "The whole of Ben Nevis is snoring.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "14pfrwch74k",
+  "text": "Toot!",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "adoykizn1s",
+  "text": "Two hungry ogres are stirring a giant soup pot by Loch Lomond.",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "2nqmzshp5r",
+  "text": "Who is playing a kazoo by the Fairy Pools?",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "1ou3z8o2vp3",
+  "text": "Who is trapped in their camp?",
+  "kind": "story",
+  "from": "tease"
  },
  {
   "key": "1l70nrq5yp1",
@@ -5044,6 +5620,366 @@
   "text": "You brought the Train Whistle! At the Fairy Pools, the whistle scares a Bog Mistwalker away every other round.",
   "kind": "story",
   "from": "token reel"
+ },
+ {
+  "key": "23srbs0d03r",
+  "text": "+1 Earth die on every attack.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2ct4pxn5usx",
+  "text": "+1 Fire die on every attack.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1gjfn3tfwld",
+  "text": "+1 heart, always.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1ynue4tx303",
+  "text": "+1 Ice die on every attack.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1ivo1h87oyn",
+  "text": "+1 Water die on every attack.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1512uehp0tm",
+  "text": "+1 Wind die on every attack.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1btodc24n79",
+  "text": "A secret treasure!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2foghoxcb0q",
+  "text": "Blocks 1 star of the first bump each round.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1jdbdtrt5lb",
+  "text": "Chris found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "ze0msc9j1x",
+  "text": "Chris found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "iuv2kz4d3r",
+  "text": "Chris found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "3tt6rksova",
+  "text": "Chris found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "a1xddxavag",
+  "text": "Chris found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "60mvbblnl7",
+  "text": "Chris found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "54ncf814nk",
+  "text": "Chris found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "jjt7qyv8mr",
+  "text": "Chris found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2pib4wxmst",
+  "text": "Hamish found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "20ogrnqzl7y",
+  "text": "Hamish found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "629rvwdf7s",
+  "text": "Hamish found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "wdwdgtyqij",
+  "text": "Hamish found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "277xmzacpjm",
+  "text": "Hamish found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "9w14qrz7n",
+  "text": "Hamish found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2f0r5zhjyi5",
+  "text": "Hamish found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "vfewlh3810",
+  "text": "Hamish found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1y9z0bt01dw",
+  "text": "Isla found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "85tj3v96io",
+  "text": "Isla found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "27n4mpg9qnu",
+  "text": "Isla found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1yvzf8mprfd",
+  "text": "Isla found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "stvjn63hkx",
+  "text": "Isla found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "262noa14882",
+  "text": "Isla found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "bjox5jcajb",
+  "text": "Isla found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "zj6ijn7lji",
+  "text": "Isla found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "17mdd81wo2b",
+  "text": "Morag found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2c7unjhsdw6",
+  "text": "Morag found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "285q9hqilqe",
+  "text": "Morag found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "joldmgfj25",
+  "text": "Morag found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1e2kfrjosmd",
+  "text": "Morag found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1zp4llnq924",
+  "text": "Morag found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "kj1z250pzi",
+  "text": "Morag found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1ou3l6z4ptl",
+  "text": "Morag found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "222dkxfx4wq",
+  "text": "Nolan found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "7kks96hxzo",
+  "text": "Nolan found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "uu8gwi1hix",
+  "text": "Nolan found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1pa20gi83zw",
+  "text": "Nolan found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "22d8aecw37v",
+  "text": "Nolan found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "o7u09q3dym",
+  "text": "Nolan found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1d93tb7tw9h",
+  "text": "Nolan found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "hkb2a28j2k",
+  "text": "Nolan found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "19n30c8tdym",
+  "text": "Once a scenario, a poor roll re-rolls its blank dice.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "rvj4lx65z2",
+  "text": "Rory found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2648i15zy66",
+  "text": "Rory found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1hcfgg2rrzk",
+  "text": "Rory found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1r2b1tw9se0",
+  "text": "Rory found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "oe0fda4mqr",
+  "text": "Rory found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "h3njvzcx3t",
+  "text": "Rory found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "gerjuis36i",
+  "text": "Rory found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1sxhzhmt87p",
+  "text": "Rory found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1m2uiirij57",
+  "text": "Something sparkly is hiding here!",
+  "kind": "chatter",
+  "from": "treasure"
+ },
+ {
+  "key": "2a9hfvt8uno",
+  "text": "Step on it!",
+  "kind": "chatter",
+  "from": "treasure"
+ },
+ {
+  "key": "p9rt06hilj",
+  "text": "Treasure!",
+  "kind": "story",
+  "from": "treasure"
  },
  {
   "key": "13jja2metky",

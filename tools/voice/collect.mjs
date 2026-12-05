@@ -11,7 +11,8 @@ import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENAR
   HEROES, POWERS, ELEMENT_INFO, DRAGON_CARDS, DIR_WORDS, coordName, COLS, ROWS,
   PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
 import { prologueReel, scenarioReel, ACT_REELS } from '../../src/ui/reels.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT } from '../../src/ui/script.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE } from '../../src/ui/script.js';
+import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
 
 const here = new URL('.', import.meta.url);
@@ -143,6 +144,21 @@ for (const [id, p] of Object.entries(PLACES)) {
   S(`Next stop, ${p.name}!`, 'prompt', 'map');
 }
 for (const v of Object.values(VEHICLES)) S(`All aboard the ${v}!`, 'prompt', 'map');
+
+// ---------------------------------------------------------------- foes, odds, dice drama, treasure, teasers, dances
+S('Here are the Mist creatures. Tap one to see its card.', 'hint', 'foes');
+for (const el of Object.values(ELEMENT_INFO)) for (const w of ['Great chance!', 'Good chance', 'Maybe!', 'Long shot', 'Chips away hearts'])
+  S(`Which element? ${el.name} has the best chance: ${w}`, 'prompt', 'odds');
+for (const t of ['DRAGON BURST!', 'POP!', 'No stars! Whoops!']) S(t, 'chatter', 'dice');
+for (let n = 1; n <= 9; n++) for (let left = 0; left <= 14; left++) S(`${n} heart${n > 1 ? 's' : ''} off! ${left} left`, 'chatter', 'dice');
+S('Something sparkly is hiding here! Step on it!', 'chatter', 'treasure');
+for (const it of Object.values(ITEMS)) for (const pair of cast.pairs) for (const h of pair) {
+  const name = h.name || HEROES[h.id].names[0];
+  for (const lead of ['A secret treasure! ', 'Treasure! ']) S(`${lead}${name} found the ${it.name}! ${it.help}`, 'story', 'treasure');
+}
+for (const t of Object.values(TEASE)) S(`Next time... ${t.q}`, 'story', 'tease');
+for (const l of ['Ember, wings out!', 'Dragon flap!', 'Rawr! That means hello.', 'Compass spin!', 'North, south, east, WHEE!', 'Follow me!',
+  'Highland fling!', 'Hooch!', 'Mind the caber!', 'Moon twirl!', 'Snowflakes, dance with me!', 'A little frost magic!']) S(l, 'chatter', 'dance');
 for (const g of GROUPS) if (g.length === 2) for (const [x, y] of [g, [...g].reverse()]) S(`Tap ${PLACES[x].name} or ${PLACES[y].name}.`, 'prompt', 'map');
 for (const u of UPGRADES) S(u.help, 'prompt', 'badge');
 

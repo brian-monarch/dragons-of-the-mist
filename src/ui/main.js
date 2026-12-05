@@ -1236,7 +1236,7 @@ async function attackRoll(e, h, f, what) {
   else if (e.stars) verdict = (verdict || '') + `<span class="verdict">${e.stars} heart${e.stars > 1 ? 's' : ''} off! ${Math.max(0, e.hpBefore - e.stars)} left</span>`;
   else verdict = `<span class="verdict miss">No stars! Whoops!</span>`;
   $('dice-result').innerHTML = verdict;
-  speak($('dice-result').textContent);
+  speak([e.burst ? 'DRAGON BURST!' : '', popped ? 'POP!' : e.stars ? `${e.stars} heart${e.stars > 1 ? 's' : ''} off! ${Math.max(0, e.hpBefore - e.stars)} left` : 'No stars! Whoops!'].filter(Boolean).join(' '));
   await app.scene.wait(e.burst || popped ? 1.6 : 1.3);
   tray.hidden = true; tray.classList.remove('drama');
 }
