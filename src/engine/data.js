@@ -68,7 +68,7 @@ export const HEROES = {
   isla: {
     id: 'isla', role: 'Sky Pathfinder', slot: 0, move: 4, speed: 4, hearts: 6, main: 'wind',
     elements: { wind: 5, ice: 3, water: 2, fire: 2, earth: 1 },
-    names: ['Isla'],
+    names: ['Isla', 'Lydia', 'Julia'],
     cloaks: ['#2f9c8f', '#e0a93a', '#d65f8c'],
     power: 'glide',
     blurb: 'Carries the Living Map and glides on the wind. The fastest hero!',
@@ -86,7 +86,7 @@ export const HEROES = {
   morag: {
     id: 'morag', role: 'Frost Rune-Weaver', slot: 1, move: 3, speed: 2, hearts: 8, main: 'ice',
     elements: { ice: 5, water: 4, wind: 2, earth: 1, fire: 1 },
-    names: ['Morag'],
+    names: ['Morag', 'Sarah', 'Jess'],
     cloaks: ['#6a5acd', '#2e8b9a', '#c25a7c'],
     power: 'rune',
     blurb: 'Snow and water magic. Her Healing Rune gives both heroes hearts back.',

@@ -25,6 +25,13 @@ jobs:
           node-version: 22
       - name: Collect every line the narrator says
         run: node tools/voice/collect.mjs
+      - name: Show ElevenLabs credits left
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          curl -sf -H "xi-api-key: $ELEVENLABS_API_KEY" https://api.elevenlabs.io/v1/user/subscription \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log(`ElevenLabs credits: ${j.character_count} used of ${j.character_limit}, ${j.character_limit-j.character_count} left (resets ${new Date(j.next_character_count_reset_unix*1000).toISOString().slice(0,10)})`)})' \
+            || echo "Could not read the credit balance."
       - name: Record new or changed lines
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

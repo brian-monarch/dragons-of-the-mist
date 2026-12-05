@@ -70,7 +70,10 @@ export default {
   onQuestSolved(state, ev) {
     say(ev, 'Walk next to an egg to pick it up, then carry it back next to the nest at D8. Eggs are heavy: you walk 1 square slower while you carry one.');
     if (state.flags.lunchFriends) say(ev, 'Mudge and Fudge are here, but they remember your packed lunch at Loch Lomond. "We not fight our sandwich friends!" They wave and go for a nap.');
-    if (state.campaign.tokens.includes('stoneshard')) say(ev, "The Lit Stone Shard from Clava glows in Morag's pocket. Her rune never needs to rest today!");
+    if (state.campaign.tokens.includes('stoneshard')) {
+      const m = state.heroes.find(h => h.id === 'morag');
+      say(ev, m ? `The Lit Stone Shard from Clava glows in ${m.name}'s pocket. Her rune never needs to rest today!` : 'The Lit Stone Shard from Clava glows in your pocket.');
+    }
   },
 
   onChoice(state, id, opt, ev) {

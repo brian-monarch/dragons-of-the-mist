@@ -1,5 +1,5 @@
 {
-  "_note": "Hero pairs to record lines for: every combination of the names a player can pick (Rory or Nolan, Isla; Hamish or Chris, Morag). Keep in step with names in src/engine/data.js.",
+  "_note": "Hero pairs to record lines for: every combination of the names a player can pick (Rory or Nolan; Isla, Lydia or Julia; Hamish or Chris; Morag, Sarah or Jess). Keep in step with names in src/engine/data.js.",
   "pairs": [
     [
       {
@@ -34,6 +34,26 @@
     [
       {
         "id": "rory",
+        "name": "Rory"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Rory"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "rory",
         "name": "Nolan"
       },
       {
@@ -63,6 +83,26 @@
     ],
     [
       {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
         "id": "isla",
         "name": "Isla"
       },
@@ -89,6 +129,126 @@
       {
         "id": "morag",
         "name": "Morag"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Isla"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Isla"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "hamish",
+        "name": "Hamish"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "hamish",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "morag",
+        "name": "Morag"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "hamish",
+        "name": "Hamish"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "hamish",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "morag",
+        "name": "Morag"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
       }
     ]
   ]

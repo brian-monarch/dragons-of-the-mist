@@ -102,6 +102,24 @@
   "from": "badge"
  },
  {
+  "key": "b3jlhapzey",
+  "text": "Jess, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1clbv7cgw00",
+  "text": "Julia, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "jhst8wwzm",
+  "text": "Lydia, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "cr95tjbi0j",
   "text": "Morag, pick your upgrade.",
   "kind": "prompt",
@@ -116,6 +134,12 @@
  {
   "key": "17qljq6dw0r",
   "text": "Rory, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "199zxwbbnz3",
+  "text": "Sarah, pick your upgrade.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -174,6 +198,42 @@
   "from": "bubble"
  },
  {
+  "key": "5m4vwzmpts",
+  "text": "Jess is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "21oeoucekl2",
+  "text": "Jess rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "nlzo5til4b",
+  "text": "Julia is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1zd9gn1qtch",
+  "text": "Julia rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "181y7pdnvq3",
+  "text": "Lydia is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1x4mv5yy0z0",
+  "text": "Lydia rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
   "key": "15rlay7syka",
   "text": "Morag is busy waking the guards!",
   "kind": "chatter",
@@ -206,6 +266,18 @@
  {
   "key": "yoj10j1w1m",
   "text": "Rory rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "q5z1fli3eo",
+  "text": "Sarah is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "67k9sb04pp",
+  "text": "Sarah rests.",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -1326,8 +1398,8 @@
   "from": "outcome"
  },
  {
-  "key": "zz0kuxw538",
-  "text": "In the Cairngorms, Morag's rune never needs to rest.",
+  "key": "cbexe11jwy",
+  "text": "In the Cairngorms, the Frost Rune-Weaver's rune never needs to rest.",
   "kind": "story",
   "from": "outcome"
  },
@@ -1356,6 +1428,18 @@
   "from": "outcome"
  },
  {
+  "key": "2fiorm2v09",
+  "text": "Isla and Jess did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "d12ydfg65d",
+  "text": "Isla and Jess did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "25xqk1japfg",
   "text": "Isla and Morag did it together!",
   "kind": "story",
@@ -1364,6 +1448,138 @@
  {
   "key": "lox1ivfka1",
   "text": "Isla and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1fs85o2h78",
+  "text": "Isla and Sarah did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1hav0macv3i",
+  "text": "Isla and Sarah did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "15acg0h6eca",
+  "text": "Julia and Chris did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "y3jn4grsjx",
+  "text": "Julia and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1ddh2fhroo8",
+  "text": "Julia and Hamish did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "qq70kr8qj2",
+  "text": "Julia and Hamish did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "19rjiq0jmi6",
+  "text": "Julia and Jess did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2crzhdfyw25",
+  "text": "Julia and Jess did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "ead3xfcc7i",
+  "text": "Julia and Morag did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "kkje2amwrp",
+  "text": "Julia and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "221ch382lzb",
+  "text": "Julia and Sarah did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2gce5a5tjl8",
+  "text": "Julia and Sarah did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "v22r6bl53k",
+  "text": "Lydia and Chris did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "if77v68tzs",
+  "text": "Lydia and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1hk0bywrwrf",
+  "text": "Lydia and Hamish did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1i3zgtzgbv4",
+  "text": "Lydia and Hamish did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1i84883hlew",
+  "text": "Lydia and Jess did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1ahxvoibbl3",
+  "text": "Lydia and Jess did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "qr41023jdo",
+  "text": "Lydia and Morag did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1xs8n3j02ek",
+  "text": "Lydia and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2070riqpl0x",
+  "text": "Lydia and Sarah did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "28j99t1nhhy",
+  "text": "Lydia and Sarah did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -1398,6 +1614,18 @@
   "from": "outcome"
  },
  {
+  "key": "23jptj41mwb",
+  "text": "Nolan and Jess did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1ade3nvpxjt",
+  "text": "Nolan and Jess did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "4851lnn9o7",
   "text": "Nolan and Morag did it together!",
   "kind": "story",
@@ -1406,6 +1634,18 @@
  {
   "key": "1twjeim3ixf",
   "text": "Nolan and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "10hm4lz3vue",
+  "text": "Nolan and Sarah did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1o5hvgfqfph",
+  "text": "Nolan and Sarah did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -1446,6 +1686,18 @@
   "from": "outcome"
  },
  {
+  "key": "dly7jj0tw6",
+  "text": "Rory and Jess did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1ot9byyg068",
+  "text": "Rory and Jess did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "1johe8u9yg",
   "text": "Rory and Morag did it together!",
   "kind": "story",
@@ -1454,6 +1706,18 @@
  {
   "key": "11d354pbqwf",
   "text": "Rory and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "5qfkf9swn1",
+  "text": "Rory and Sarah did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "gqxu1ttsx7",
+  "text": "Rory and Sarah did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -1596,6 +1860,24 @@
   "from": "owl"
  },
  {
+  "key": "110k1x6m2mm",
+  "text": "Nothing more to do, Jess.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1h0d39b1rir",
+  "text": "Nothing more to do, Julia.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "ydvoaixvqo",
+  "text": "Nothing more to do, Lydia.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "2eclzllslnd",
   "text": "Nothing more to do, Morag.",
   "kind": "hint",
@@ -1610,6 +1892,12 @@
  {
   "key": "16uhas17hjv",
   "text": "Nothing more to do, Rory.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "11n0yhh6801",
+  "text": "Nothing more to do, Sarah.",
   "kind": "hint",
   "from": "owl"
  },
@@ -1710,8 +1998,26 @@
   "from": "owl"
  },
  {
+  "key": "1ln12xrw3et",
+  "text": "Tap Jess to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "uq8px49nv5",
+  "text": "Tap Julia to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "49hrmhf2b1",
   "text": "Tap Light!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "fpy3t46869",
+  "text": "Tap Lydia to start the turn.",
   "kind": "hint",
   "from": "owl"
  },
@@ -1736,6 +2042,12 @@
  {
   "key": "o6gzuva6av",
   "text": "Tap Rory to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "x4a6pen6ad",
+  "text": "Tap Sarah to start the turn.",
   "kind": "hint",
   "from": "owl"
  },
@@ -2280,8 +2592,80 @@
   "from": "prologue"
  },
  {
+  "key": "s7o2n2vw3a",
+  "text": "That is you! Isla and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
   "key": "1vmzu7w50rt",
   "text": "That is you! Isla and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "hjh2xsttks",
+  "text": "That is you! Isla and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "wjvkovuu0o",
+  "text": "That is you! Julia and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "68uanxhq54",
+  "text": "That is you! Julia and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1dxvnl42q9u",
+  "text": "That is you! Julia and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "27a9kbib82b",
+  "text": "That is you! Julia and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1rxbkv3tzsl",
+  "text": "That is you! Julia and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "u1llo8n95v",
+  "text": "That is you! Lydia and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "gzs0vzrthc",
+  "text": "That is you! Lydia and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "2dgo829ki63",
+  "text": "That is you! Lydia and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "fd6kk6f63x",
+  "text": "That is you! Lydia and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "2407nfjxd7n",
+  "text": "That is you! Lydia and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
   "kind": "story",
   "from": "prologue"
  },
@@ -2298,8 +2682,20 @@
   "from": "prologue"
  },
  {
+  "key": "2fbkn7er5me",
+  "text": "That is you! Nolan and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
   "key": "k05qw77w8j",
   "text": "That is you! Nolan and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "tianheyd95",
+  "text": "That is you! Nolan and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
   "kind": "story",
   "from": "prologue"
  },
@@ -2316,8 +2712,20 @@
   "from": "prologue"
  },
  {
+  "key": "ah5mr9m0x9",
+  "text": "That is you! Rory and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
   "key": "1bfydekjazn",
   "text": "That is you! Rory and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1u3dieql7ch",
+  "text": "That is you! Rory and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
   "kind": "story",
   "from": "prologue"
  },
@@ -2724,6 +3132,18 @@
   "from": "s10 reel"
  },
  {
+  "key": "22a2qbqast9",
+  "text": "Julia gasps. The Living Map is pointing at the centre stone, the same way Grandpa Fergus always drew his maps. Could he be here?",
+  "kind": "story",
+  "from": "s10 reel"
+ },
+ {
+  "key": "es1vx35op0",
+  "text": "Lydia gasps. The Living Map is pointing at the centre stone, the same way Grandpa Fergus always drew his maps. Could he be here?",
+  "kind": "story",
+  "from": "s10 reel"
+ },
+ {
   "key": "2ajus7j26n4",
   "text": "The Living Map is pointing at the centre stone. Somebody old and wise is fast asleep in there.",
   "kind": "story",
@@ -2786,6 +3206,18 @@
  {
   "key": "5acytr0qxp",
   "text": "The lit stones shine the Living Map up into the sky! The centre stone cracks open, and out steps Old Fergus, Isla's grandpa!",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "1z5k6kwnr0y",
+  "text": "The lit stones shine the Living Map up into the sky! The centre stone cracks open, and out steps Old Fergus, Julia's grandpa!",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "14oc994tirs",
+  "text": "The lit stones shine the Living Map up into the sky! The centre stone cracks open, and out steps Old Fergus, Lydia's grandpa!",
   "kind": "story",
   "from": "s10 say"
  },
@@ -3606,8 +4038,26 @@
   "from": "s5 goal"
  },
  {
+  "key": "1s019rvc9r9",
+  "text": "Bonk Gorm: 4 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "pz02qoikmx",
+  "text": "Bonk Gorm: 5 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "kf3r2gx3ip",
   "text": "Bonk Gorm: 6 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1fup6ry4av0",
+  "text": "Bonk Gorm: 6 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -3618,20 +4068,14 @@
   "from": "s5 goal"
  },
  {
-  "key": "1yt2k6305zy",
-  "text": "Bonk Gorm: 8 hearts left.",
+  "key": "17wkr6i18ku",
+  "text": "Bonk Gorm: 8 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
   "key": "23oqas9kipl",
   "text": "Bonk Gorm: 9 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "125y9dw4agr",
-  "text": "Bonk Gorm: 9 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -3758,12 +4202,6 @@
  {
   "key": "23ma8wkb4k5",
   "text": "Your goal: Bonk Gorm: 2 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "1x4pylagsjw",
-  "text": "Your goal: Bonk Gorm: 3 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -4062,12 +4500,6 @@
   "from": "s6 choice"
  },
  {
-  "key": "187pe9agsmv",
-  "text": "A Mistwalker is bothering Puffer!",
-  "kind": "prompt",
-  "from": "s6 goal"
- },
- {
   "key": "17uzr85zoch",
   "text": "Keep Mistwalkers away from Puffer",
   "kind": "prompt",
@@ -4308,8 +4740,8 @@
   "from": "s6 say"
  },
  {
-  "key": "26mjo6g44cw",
-  "text": "We keep the treasure! Guard the back of the train too.",
+  "key": "1ym8gal0u87",
+  "text": "We keep the treasure! The chest is at the very back of the train. Walk onto it to open it, but don't forget the coal!",
   "kind": "story",
   "from": "s6 say"
  },
@@ -4398,12 +4830,6 @@
   "from": "s7 goal"
  },
  {
-  "key": "1lh2smyoqho",
-  "text": "Your goal: Find the heart stone by a pool",
-  "kind": "prompt",
-  "from": "s7 goal"
- },
- {
   "key": "1yw81mwvzrp",
   "text": "Your goal: Find the moon stone by a pool",
   "kind": "prompt",
@@ -4412,12 +4838,6 @@
  {
   "key": "1y6e8scryp7",
   "text": "Your goal: Find the seashell stone by a pool",
-  "kind": "prompt",
-  "from": "s7 goal"
- },
- {
-  "key": "7u1nb1y284",
-  "text": "Your goal: Find the star stone by a pool",
   "kind": "prompt",
   "from": "s7 goal"
  },
@@ -4602,6 +5022,12 @@
   "from": "s7 say"
  },
  {
+  "key": "hg27idr1m3",
+  "text": "Jess hears a sad song in the water. Is Nessie bad... or is she trapped?",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
   "key": "i14rl8d4ft",
   "text": "Mmmsquelch... a Bog Mistwalker rises out of a pool!",
   "kind": "foe",
@@ -4623,6 +5049,12 @@
   "key": "111o2ne1yei",
   "text": "Rattle rattle, toot! Captain Rattlebones jumps out of a pool. \"No peeking! The Gloom Pearl is a SECRET!\"",
   "kind": "foe",
+  "from": "s7 say"
+ },
+ {
+  "key": "w6ox5i9tm0",
+  "text": "Sarah hears a sad song in the water. Is Nessie bad... or is she trapped?",
+  "kind": "story",
   "from": "s7 say"
  },
  {
@@ -5076,6 +5508,12 @@
   "from": "s9 goal"
  },
  {
+  "key": "t47w26hmz8",
+  "text": "Bonk Bogroot: 3 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
   "key": "2fykmeaaaat",
   "text": "Bonk Bogroot: 4 hearts left",
   "kind": "prompt",
@@ -5496,8 +5934,8 @@
   "from": "token reel"
  },
  {
-  "key": "123xdmaknew",
-  "text": "You brought the Lit Stone Shard! In the Cairngorms, Morag's rune never needs to rest.",
+  "key": "2bx6vpfud20",
+  "text": "You brought the Lit Stone Shard! In the Cairngorms, the Frost Rune-Weaver's rune never needs to rest.",
   "kind": "story",
   "from": "token reel"
  },
@@ -5518,6 +5956,12 @@
   "text": "You brought the Train Whistle! At the Fairy Pools, the whistle scares a Bog Mistwalker away every third round.",
   "kind": "story",
   "from": "token reel"
+ },
+ {
+  "key": "1qnjpql696h",
+  "text": "+1 die when your element beats the foe.",
+  "kind": "story",
+  "from": "treasure"
  },
  {
   "key": "23srbs0d03r",
@@ -5568,6 +6012,12 @@
   "from": "treasure"
  },
  {
+  "key": "s0uhwyrfdp",
+  "text": "Chris found the Bog Boots!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "1jdbdtrt5lb",
   "text": "Chris found the Ember Stone!",
   "kind": "story",
@@ -5576,6 +6026,12 @@
  {
   "key": "ze0msc9j1x",
   "text": "Chris found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "28hi2syc0z9",
+  "text": "Chris found the Golden Acorn!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5610,14 +6066,32 @@
   "from": "treasure"
  },
  {
+  "key": "bsqgn8xu62",
+  "text": "Chris found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "jjt7qyv8mr",
   "text": "Chris found the Tartan Shield!",
   "kind": "story",
   "from": "treasure"
  },
  {
+  "key": "12h4o55qnnp",
+  "text": "Chris found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "f0otig6ip7",
   "text": "Ember's meter starts with 2 sparks.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1bzexfts2pv",
+  "text": "Hamish found the Bog Boots!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5630,6 +6104,12 @@
  {
   "key": "20ogrnqzl7y",
   "text": "Hamish found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "v1olcecs6b",
+  "text": "Hamish found the Golden Acorn!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5664,8 +6144,26 @@
   "from": "treasure"
  },
  {
+  "key": "1gd8ticlsqw",
+  "text": "Hamish found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "vfewlh3810",
   "text": "Hamish found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2897wqd0y7f",
+  "text": "Hamish found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "enr36tm034",
+  "text": "Isla found the Bog Boots!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5678,6 +6176,12 @@
  {
   "key": "85tj3v96io",
   "text": "Isla found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "v5ptr6tzof",
+  "text": "Isla found the Golden Acorn!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5712,8 +6216,242 @@
   "from": "treasure"
  },
  {
+  "key": "26oqbopj5rg",
+  "text": "Isla found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "zj6ijn7lji",
   "text": "Isla found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "va0dakxkdt",
+  "text": "Isla found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1h3lndbfns3",
+  "text": "Jess found the Bog Boots!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "ajllw43qll",
+  "text": "Jess found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1do5djiz2cn",
+  "text": "Jess found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1lsz8ojfd8j",
+  "text": "Jess found the Golden Acorn!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1g10463e9u0",
+  "text": "Jess found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "zy4qc790ne",
+  "text": "Jess found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "tg9s33ajsw",
+  "text": "Jess found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "ayk4mx035e",
+  "text": "Jess found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "isldft5a0q",
+  "text": "Jess found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "4grsgnjzst",
+  "text": "Jess found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "212dr83jw76",
+  "text": "Jess found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "211srl0jvxr",
+  "text": "Jess found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "hdek6769qh",
+  "text": "Julia found the Bog Boots!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "259tzz6cgy2",
+  "text": "Julia found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2zm6ajquzj",
+  "text": "Julia found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2027lhuc9h1",
+  "text": "Julia found the Golden Acorn!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "j0yz9f45im",
+  "text": "Julia found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "71okqrvzp0",
+  "text": "Julia found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "dajlt2zl5v",
+  "text": "Julia found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "16giyvnjuq0",
+  "text": "Julia found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "8v5yi5uk5x",
+  "text": "Julia found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "24mmubwsw1h",
+  "text": "Julia found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1zt39lwiy0a",
+  "text": "Julia found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "h7cuf22865",
+  "text": "Julia found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1e524klxk05",
+  "text": "Lydia found the Bog Boots!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1np4v59e3z2",
+  "text": "Lydia found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "239jwjwc8uv",
+  "text": "Lydia found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1pd9qrx2kqa",
+  "text": "Lydia found the Golden Acorn!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1i28qa6vp4g",
+  "text": "Lydia found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2f3e3mfnldk",
+  "text": "Lydia found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "22hddu2p97f",
+  "text": "Lydia found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1ezri6i3fjm",
+  "text": "Lydia found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "g4mukc4f6f",
+  "text": "Lydia found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "c4uw0zaosh",
+  "text": "Lydia found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "uamc1n60m2",
+  "text": "Lydia found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "jbug9i2iq9",
+  "text": "Lydia found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "9bzp2tjvx9",
+  "text": "Morag found the Bog Boots!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5726,6 +6464,12 @@
  {
   "key": "2c7unjhsdw6",
   "text": "Morag found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1vtslxewl7r",
+  "text": "Morag found the Golden Acorn!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5760,8 +6504,26 @@
   "from": "treasure"
  },
  {
+  "key": "1rx7o6642s9",
+  "text": "Morag found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "1ou3l6z4ptl",
   "text": "Morag found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "wkue9163ql",
+  "text": "Morag found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1l8snsbg3t7",
+  "text": "Nolan found the Bog Boots!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5774,6 +6536,12 @@
  {
   "key": "7kks96hxzo",
   "text": "Nolan found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "wm9j6tq7ir",
+  "text": "Nolan found the Golden Acorn!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5808,8 +6576,32 @@
   "from": "treasure"
  },
  {
+  "key": "iawxepww36",
+  "text": "Nolan found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "hkb2a28j2k",
   "text": "Nolan found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "r0bvni0a8j",
+  "text": "Nolan found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "71s364j1lc",
+  "text": "Resting heals 1 more heart.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "6zl3tf1d31",
+  "text": "Rory found the Bog Boots!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5822,6 +6614,12 @@
  {
   "key": "2648i15zy66",
   "text": "Rory found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1c6077j0uil",
+  "text": "Rory found the Golden Acorn!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5856,8 +6654,92 @@
   "from": "treasure"
  },
  {
+  "key": "16r0hpansmc",
+  "text": "Rory found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "1sxhzhmt87p",
   "text": "Rory found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2g47r1fx44p",
+  "text": "Rory found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2dw4gpm1h3r",
+  "text": "Sarah found the Bog Boots!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1xbfyeta25o",
+  "text": "Sarah found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1bv3h556zr3",
+  "text": "Sarah found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "xr8b2mlo9s",
+  "text": "Sarah found the Golden Acorn!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "158ml9pxja8",
+  "text": "Sarah found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "24k6az2j3d3",
+  "text": "Sarah found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "10l381ulseh",
+  "text": "Sarah found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "17nepgkyxn8",
+  "text": "Sarah found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "19jd8rks8rf",
+  "text": "Sarah found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "10v20wi1oo9",
+  "text": "Sarah found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "248pysrfxee",
+  "text": "Sarah found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "28o69md7pz2",
+  "text": "Sarah found the Thistle Brooch!",
   "kind": "story",
   "from": "treasure"
  },
@@ -5880,6 +6762,18 @@
   "from": "treasure"
  },
  {
+  "key": "r5sh96c8ks",
+  "text": "Walk 1 more square every turn.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "uhpoekrqwg",
+  "text": "Your power is ready 1 turn sooner.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "13jja2metky",
   "text": "It's Chris's turn!",
   "kind": "hint",
@@ -5898,6 +6792,24 @@
   "from": "turn hint"
  },
  {
+  "key": "12mmybg6ojm",
+  "text": "It's Jess's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "xk2r1bm3s0",
+  "text": "It's Julia's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "1owwakeqea5",
+  "text": "It's Lydia's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
   "key": "21fferkfdvm",
   "text": "It's Morag's turn!",
   "kind": "hint",
@@ -5912,6 +6824,12 @@
  {
   "key": "mn5qfolxvc",
   "text": "It's Rory's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "ty2vjpqo18",
+  "text": "It's Sarah's turn!",
   "kind": "hint",
   "from": "turn hint"
  },
@@ -5952,6 +6870,42 @@
   "from": "turn hint"
  },
  {
+  "key": "1x6yjlznrzm",
+  "text": "Tap Jess (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "1oi7hvb5feg",
+  "text": "Tap Jess to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "75xxqb93m4",
+  "text": "Tap Julia (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "ocqbxjdp0g",
+  "text": "Tap Julia to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "2b4aump1z8l",
+  "text": "Tap Lydia (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "25kbuv35vns",
+  "text": "Tap Lydia to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
   "key": "1e4oyvdvpm6",
   "text": "Tap Morag (with the gold ring) to start the turn!",
   "kind": "hint",
@@ -5984,6 +6938,18 @@
  {
   "key": "xqjgjxruid",
   "text": "Tap Rory to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "e1t1hsrttv",
+  "text": "Tap Sarah (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "ggo06jvqyw",
+  "text": "Tap Sarah to start.",
   "kind": "hint",
   "from": "turn hint"
  },
