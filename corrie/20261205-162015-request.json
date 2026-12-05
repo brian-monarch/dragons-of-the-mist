@@ -1,0 +1,17 @@
+{
+  "id": "corrie",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this cloud dragon so it belongs with the other wild Highland dragons in the attached pictures (the Ogre Grunt sets the finish, the ice dragon sets the dragon family): a stylised animated-feature 3D look with real sculpted volume, rich dramatic lighting and a clear, readable silhouette. A lean, graceful dragon whose body is made of thick white storm cloud with soft grey shading, wisps of mist curling off the wings and tail, a faint rainbow shimmer along the edges, sharp silvery horns and small glowing pale blue eyes. Solid enough to read clearly at a small size, not washed out. Majestic and a little wild, but not evil. Full body, three-quarter view turned slightly to the viewer's right, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain light grey background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/frost.png"
+  ],
+  "source": "art-source/corrie.png",
+  "takes": [
+    "../../../../../tmp/review/corrie/20261205-162015-take1.png",
+    "../../../../../tmp/review/corrie/20261205-162015-take2.png"
+  ]
+}

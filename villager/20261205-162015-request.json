@@ -1,0 +1,17 @@
+{
+  "id": "villager",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Proportions first, this matters most: a grown-up woman about 40 years old with realistic adult proportions (head about one seventh of her height, long legs), plump and friendly but clearly an adult, NOT a child, toddler or chibi. She is about as tall and grown-up as the woman in the third attached picture. Redraw her in the same style as the attached Ogre Grunt picture: a stylised animated-feature look with real textures and rich lighting. Keep the curly brown hair, rosy cheeks, cream blouse and green skirt, knitted tartan scarf, wicker basket of flowers, wave and happy smile. Warm and friendly. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/morag.png"
+  ],
+  "source": "art-source/villager.png",
+  "takes": [
+    "../../../../../tmp/review/villager/20261205-162015-take1.png",
+    "../../../../../tmp/review/villager/20261205-162015-take2.png"
+  ]
+}

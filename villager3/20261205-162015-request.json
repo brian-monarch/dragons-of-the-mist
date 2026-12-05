@@ -1,0 +1,17 @@
+{
+  "id": "villager3",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Proportions first: a real 8-year-old boy with natural child proportions (head about one sixth of his height, longer legs), the same age and proportions as the girl in the third attached picture, NOT a toddler or chibi. Redraw him in the same style as the attached Ogre Grunt picture: a stylised animated-feature look with real wool and leather textures and rich lighting. Keep the messy blond hair, freckles, gap-toothed grin, green knitted jumper, tartan scarf, brown shorts and boots, the wave and the little lantern. Warm and friendly. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/isla.png"
+  ],
+  "source": "art-source/villager3.png",
+  "takes": [
+    "../../../../../tmp/review/villager3/20261205-162015-take1.png",
+    "../../../../../tmp/review/villager3/20261205-162015-take2.png"
+  ]
+}

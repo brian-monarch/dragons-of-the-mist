@@ -1,0 +1,17 @@
+{
+  "id": "granite",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw this stone dragon so it belongs with the other wild Highland dragons in the attached pictures (the Ogre Grunt sets the finish, the ice dragon sets the dragon family): a stylised animated-feature look with real textures, rich dramatic lighting and believable weight. Leaner and stronger: a deep chest, longer neck and tail, sharp horns and claws, big bat-like wings of cracked slate with visible bone structure, and smaller intelligent amber eyes with slit pupils. No round belly, no rosy cheeks, no baby face. Keep the grey granite body carved with spiral Pictish patterns, the patches of green moss and lichen, and a proud, watchful guardian stance. Majestic and a little dangerous, but not evil. Full body, three-quarter view turned slightly to the viewer's right, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/frost.png"
+  ],
+  "source": "art-source/granite.png",
+  "takes": [
+    "../../../../../tmp/review/granite/20261205-162015-take1.png",
+    "../../../../../tmp/review/granite/20261205-162015-take2.png"
+  ]
+}
