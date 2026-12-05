@@ -112,13 +112,27 @@ export function recordBookHTML(progress) {
     const where = sid ? `Chest in Scenario ${sid[0]}` : `Badge: ${(BADGES.find(b => b.reward === id) || {}).name || '?'}`;
     return `<button class="rb-item" data-item="${id}" data-where="${where}"><span class="rb-bi"><span class="rb-q">?</span></span><b>???</b><small>${where}</small></button>`;
   }).join('');
-  const stickers = (p.stickers || []).map(sid => { const d = stickerDef(sid); return `<div class="sticker-wrap"><div class="sticker">${ICON[d.icon] || ICON.star}</div>${d.name}</div>`; }).join('');
+  const stickers = (p.stickers || []).map(sid => awardTile('sticker', sid)).join('');
   return `${top}
     <h3>Adventures</h3><p class="small-note muted">Play any adventure you've won again to beat your score or find its treasure.</p>
     <div class="rb-list">${rows}</div>
-    <h3>Badges</h3><div class="rb-grid">${badges}</div>
+    <h3>Badges</h3><p class="small-note muted">Tap a badge to see how to earn it.</p><div class="rb-grid">${badges}</div>
     <h3>Treasure bag</h3><div class="rb-grid">${items}</div>
     ${stickers ? `<h3>Stickers</h3><div class="sticker-row rb-stickers">${stickers}</div>` : ''}`;
+}
+
+// The card for a tapped Record Book tile (badge, treasure or sticker), or null.
+export function recordAward(el, progress) {
+  if (el.dataset.badge) {
+    const a = awardInfo('badge', el.dataset.badge), got = progress && progress.awards && progress.awards[el.dataset.badge];
+    return got ? { ...a, tag: 'Badge · you have it!' } : a;
+  }
+  if (el.dataset.item) {
+    if (el.dataset.where) return { tag: 'Treasure', name: 'A secret treasure!', icon: '<span class="rb-q">?</span>', what: 'Nobody knows what is inside yet.', how: `${el.dataset.where}.` };
+    return awardInfo('item', el.dataset.item);
+  }
+  if (el.dataset.kind) return awardInfo(el.dataset.kind, el.dataset.id);
+  return null;
 }
 
 // What the narrator says when a Record Book tile is tapped.
@@ -141,4 +155,48 @@ export function scoreHTML(res) {
   const lines = res.score.parts.map(x => `<li><span>${x.label}${x.n > 1 && x.id !== 'speed' && x.id !== 'win' ? ` ×${x.n}` : ''}</span><b>+${x.pts}</b></li>`).join('');
   const best = res.newBest ? `<span class="sc-best">New best!</span>` : `<span class="sc-was">Best: ${res.best}</span>`;
   return `<div class="sc-total"><span>Score</span><b data-count="${res.score.total}">${res.score.total}</b>${best}</div><ul class="sc-lines">${lines}</ul>`;
+}
+
+// ---------------------------------------------------------------- what is this award? (victory card, Record Book)
+// Every award tile on the victory card is a button: tapping it says what it is and how to earn it.
+// { tag, name, icon, what, how } for one award.
+const STICKER_ICON = { egg: 'egg', bridge: 'bridge', star: 'star', coin: 'coin', unicorn: 'unicorn', heart: 'heart', mist: 'mist', hug: 'hug' };
+export function awardInfo(kind, id, extra = {}) {
+  if (kind === 'sticker') {
+    const d = stickerDef(id), m = /^s(\d+)$/.exec(id), sc = m && SCENARIOS[+m[1]];
+    return { tag: 'Sticker', name: d.name, icon: ICON[STICKER_ICON[d.icon] || d.icon] || ICON.star,
+      what: 'A sticker for your Record Book.', how: d.how || (sc ? `Win ${sc.name}.` : 'Found on an adventure.') };
+  }
+  if (kind === 'badge') {
+    const b = BADGES.find(x => x.id === id);
+    return { tag: 'Badge', name: b.name, icon: badgeIcon(b), what: `A badge for your Record Book.${b.reward ? ` It gives you the ${ITEMS[b.reward].name}.` : ''}`, how: b.how };
+  }
+  if (kind === 'item') {
+    const it = ITEMS[id], from = BADGES.find(b => b.reward === id);
+    return { tag: 'Treasure', name: it.name, icon: itemIcon(id), what: it.help,
+      how: from ? `Earn the ${from.name} badge.` : 'Open the treasure chest on this adventure and win.' };
+  }
+  if (kind === 'dragon') {
+    const c = DRAGON_CARDS[id];
+    return { tag: 'Dragon card', name: c.name, icon: ICON.card, what: `A new dragon friend! Pack it before an adventure and play it when you need it: ${c.help}`,
+      how: extra.scenario ? `Win ${extra.scenario}.` : 'Win the adventure where this dragon wakes up.' };
+  }
+  if (kind === 'token') return { tag: 'Lucky token', name: extra.name, icon: extra.icon || ICON.pebble, what: extra.help || 'It helps on a later adventure.', how: 'Found on this adventure. Bring it along next time!' };
+  if (kind === 'ember') return { tag: 'Ember', name: 'Ember grew!', icon: ICON.dragon, what: 'Ember is bigger now, and her Roar is stronger.', how: 'Ember grows as your story goes on.' };
+  if (kind === 'helper') return { tag: 'Helper', name: 'Helper', icon: ICON.card, what: 'Ember starts your next try with 2 sparks.', how: 'The dragons send a helper after a Retreat.' };
+  return null;
+}
+
+// one tappable award tile
+export function awardTile(kind, id, extra) {
+  const a = awardInfo(kind, id, extra); if (!a) return '';
+  return `<button type="button" class="sticker-wrap award" data-kind="${kind}" data-id="${id ?? ''}"${extra && extra.key ? ` data-key="${extra.key}"` : ''}><span class="sticker">${a.icon}</span><span class="aw-name">${a.name}</span><span class="aw-tag">${a.tag}</span></button>`;
+}
+
+// what the narrator reads (sentence by sentence; tools/voice/collect.mjs records them)
+export const awardSay = a => `${a.name}. ${a.what} How to earn it: ${a.how}`;
+
+// the little card that pops up when an award is tapped
+export function awardCardHTML(a) {
+  return `<div class="aw-card" role="dialog"><span class="aw-ico">${a.icon}</span><div class="aw-txt"><small>${a.tag}</small><b>${a.name}</b><p>${a.what}</p><p class="aw-how"><b>How to earn it:</b> ${a.how}</p></div><span class="aw-x" aria-hidden="true">×</span></div>`;
 }

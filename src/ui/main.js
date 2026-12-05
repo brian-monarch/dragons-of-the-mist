@@ -7,19 +7,19 @@ import { castGalleryHTML, castCardHTML, castName, castMet, castIntroSay, castLoc
 import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
 import { victoryShow, animateVictoryCard } from './celebrate.js';
-import { maybePokeEmber, maybeFindHaggis, placeHaggis, haggisLine, isChristmas, startSnow, putSantaHat, HAGGIS_TOTAL } from './eggs.js';
+import { maybePokeEmber, maybeMeetHaggis, placeHaggis, haggisLine, isChristmas, startSnow, putSantaHat, HAGGIS_TOTAL } from './eggs.js';
 import { ICON, heroFace as plainFace, dragonDie, SPARK_ICON } from './icons.js';
 import { faceSVG, hasArt, artURL } from './art.js';
 const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
 import { speak, setVoice, stop as stopVoice, preload } from './narrator.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE } from './script.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO } from './script.js';
 import { loadSave, writeSave } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
 import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
   ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, isReplay, badgeDef } from '../engine/index.js';
-import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, itemIcon, badgeIcon } from './record.js';
+import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, itemIcon, badgeIcon, awardInfo, awardTile, awardCardHTML, awardSay, recordAward } from './record.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
@@ -606,8 +606,10 @@ function wireTitleMenu() {
   $('record-body').addEventListener('click', e => {
     const r = e.target.closest('[data-replay]');
     if (r) { sfx.good(); return replay(+r.dataset.replay); }
-    const t = e.target.closest('[data-badge],[data-item]'); if (!t) return;
-    sfx.tap(); speak(recordSay(t, app.save.progress));
+    const t = e.target.closest('[data-badge],[data-item],.award'); if (!t) return;
+    sfx.tap();
+    const a = recordAward(t, app.save.progress);
+    if (a) { showAwardCard(a); speak(awardSay(a)); } else speak(recordSay(t, app.save.progress));
     t.classList.remove('wiggle'); void t.offsetWidth; t.classList.add('wiggle');
   });
   $('btn-more-howto').onclick = () => { sfx.tap(); overlay('scr-more', false); openHowTo(back); };
@@ -718,11 +720,8 @@ function onBoardTap(e) {
   unlockAudio();
   if (app.boardDragged) return; // that was a drag or a pinch, not a tap (cleared when the next touch starts)
   const st = app.state;
-  // easter eggs first: poking Ember never uses up the tap; finding the haggis does
-  if (st && !$('hud').hidden) {
-    maybePokeEmber(app.scene, e.clientX, e.clientY);
-    if (maybeFindHaggis(app.scene, e.clientX, e.clientY, foundHaggis)) return;
-  }
+  // easter egg: poking Ember never uses up the tap
+  if (st && !$('hud').hidden) maybePokeEmber(app.scene, e.clientX, e.clientY);
   if (!st || app.busy || $('hud').hidden) return;
   const pk = app.scene.pick(e.clientX, e.clientY);
   if (!pk) return;
@@ -734,20 +733,37 @@ function onBoardTap(e) {
   boardTapAt(p);
 }
 
-// the wee haggis: found once per board, all 12 earn the Haggis Hunter sticker
-function foundHaggis() {
-  const p = app.save.progress; if (!p) return;
-  p.haggis = p.haggis || {};
-  p.haggis[app.scenarioId] = true;
-  const n = Object.keys(p.haggis).length;
-  const all = n >= HAGGIS_TOTAL && !(p.stickers || []).includes('haggis');
-  if (all) (p.stickers = p.stickers || []).push('haggis');
-  persist();
+// the wee haggis hides on a random square: land on it or next to it and he pops up to say hullo.
+// Meeting him counts once per board; all 12 earn the Haggis Hunter sticker.
+async function meetHaggis() {
+  if (!app.state || app.state.outcome) return;
+  let met = null;
+  try { met = await maybeMeetHaggis(app.scene, app.state); } catch (err) { console.error('haggis skipped:', err); return; }
+  if (!met) return;
+  const p = app.save.progress;
+  let n = 0, all = false;
+  if (met.isNew && p) {
+    p.haggis = p.haggis || {};
+    p.haggis[app.scenarioId] = true;
+    n = Object.keys(p.haggis).length;
+    all = n >= HAGGIS_TOTAL && !(p.stickers || []).includes('haggis');
+    if (all) (p.stickers = p.stickers || []).push('haggis');
+    persist();
+  }
+  const hello = HAGGIS_HELLO[app.scenarioId] || HAGGIS_HELLO[1];
+  const pic = hasArt('haggis') ? `<img src="${artURL('haggis', true)}" alt="">` : ICON.haggis;
   const t = document.createElement('div');
-  t.className = 'egg-toast';
-  t.innerHTML = `<div class="egg-pic">${ICON.haggis}</div><b>You found the wee haggis!</b><span>${all ? 'All 12! Haggis Hunter sticker!' : `${n} of ${HAGGIS_TOTAL}`}</span>`;
-  document.body.appendChild(t); setTimeout(() => t.remove(), 3600);
-  speak(haggisLine(n));
+  t.className = 'haggis-hello';
+  t.innerHTML = `<div class="hh-pic">${pic}</div><div class="hh-say"><b>The wee haggis!</b><span class="hh-line">“${hello}”</span>${met.isNew ? `<span class="hh-count">${all ? 'All 12 found! Haggis Hunter sticker!' : `Found ${n} of ${HAGGIS_TOTAL}`}</span>` : ''}</div>`;
+  document.body.appendChild(t);
+  const k = app.fast ?? 1;
+  const skip = new Promise(r => t.addEventListener('pointerdown', r, { once: true }));
+  await Promise.race([speak(hello), new Promise(r => setTimeout(r, 6000 * k)), skip]);
+  const count = haggisLine(n, met.isNew);
+  await Promise.race([count ? speak(count) : app.scene.wait(0.5), new Promise(r => setTimeout(r, 5000 * k)), skip]);
+  t.classList.add('bye');
+  setTimeout(() => t.remove(), 400);
+  await met.bye();
 }
 
 function tapMeans(p) {
@@ -968,6 +984,7 @@ async function act(a) {
   app.busy = true; app.mode = null; app.armed = null;
   renderActions();
   await safePlay(ev);
+  await meetHaggis();
   app.busy = false;
   afterEvents();
 }
@@ -1540,7 +1557,7 @@ async function attackRoll(e, h, f, what) {
   $('dice-result').innerHTML = '';
   const extra = e.m > 0 ? Math.min(3, e.faces.length) : 0, firstPlus = e.faces.length - extra;
   $('dice-row').innerHTML = e.faces.map((_, i) => dieHTML(1, e.el, i >= firstPlus, 'spin')).join('');
-  tray.hidden = false; tray.classList.add('drama'); tray.style.transform = 'translate(-50%, -50%) scale(1)';
+  tray.hidden = false; tray.classList.add('drama'); tray.style.transform = 'scale(1)';
   sfx.tap();
   await app.scene.wait(0.85);
   const dice = $('dice-row').children;
@@ -1587,7 +1604,7 @@ async function rollTray(title, faces, result, small = false, el = 'fire') {
   $('dice-title').textContent = title;
   $('dice-result').innerHTML = '';
   $('dice-row').innerHTML = faces.map(() => `<span class="die spin">${dragonDie(1, el)}</span>`).join('');
-  tray.hidden = false; tray.style.transform = `translate(-50%, -50%) scale(${small ? 0.85 : 1})`;
+  tray.hidden = false; tray.style.transform = `scale(${small ? 0.85 : 1})`;
   sfx.tap();
   await app.scene.wait(small ? 0.45 : 0.7);
   const dice = $('dice-row').children;
@@ -1629,7 +1646,35 @@ function confetti(n = 40) {
 }
 
 // ---------------------------------------------------------------- outcome
-const STICKER_ICON = { egg: 'egg', bridge: 'bridge', star: 'star', coin: 'coin', unicorn: 'unicorn', heart: 'heart', mist: 'mist', hug: 'hug' };
+
+// A Record Book tile was tapped: its card floats at the bottom of the screen until tapped away.
+function showAwardCard(a) {
+  document.querySelectorAll('.aw-float').forEach(x => x.remove());
+  const d = document.createElement('div');
+  d.className = 'aw-float'; d.innerHTML = awardCardHTML(a);
+  d.onclick = () => d.remove();
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 12000);
+}
+
+// Tap an award on the victory card: a little card says what it is and how to earn it (and the narrator reads it).
+function awardTaps(extras) {
+  const row = $('outcome-stickers');
+  row.querySelectorAll('.aw-card').forEach(c => c.remove());
+  row.onclick = e => {
+    const b = e.target.closest('.award'), cur = row.querySelector('.award.on');
+    row.querySelectorAll('.aw-card').forEach(c => c.remove());
+    if (cur) cur.classList.remove('on');
+    if (!b || b === cur) return;
+    const a = awardInfo(b.dataset.kind, b.dataset.id, extras[b.dataset.kind + ':' + b.dataset.id]);
+    if (!a) return;
+    sfx.tap();
+    b.classList.add('on');
+    row.insertAdjacentHTML('beforeend', awardCardHTML(a));
+    row.querySelector('.aw-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    speak(awardSay(a));
+  };
+}
 
 async function showOutcome() {
   const st = app.state, sc = scenarioDef(st), r = st.outcome.result;
@@ -1645,9 +1690,10 @@ async function showOutcome() {
     $('outcome-title').textContent = 'Great try!';
     $('outcome-text').textContent = RETREAT_TEXT;
     // a Brave Try sticker and a helper are kept; a treasure goes back in its chest until you win
-    const kept = [`<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>Helper: 2 sparks for Ember</div>`];
-    for (const sid of res.stickers) { const d = stickerDef(sid); kept.push(`<div class="sticker-wrap"><div class="sticker">${ICON[d.icon] || ICON.star}</div>${d.name}</div>`); }
+    const kept = [awardTile('helper')];
+    for (const sid of res.stickers) kept.push(awardTile('sticker', sid));
     $('outcome-stickers').innerHTML = `<div class="kept-title">You keep</div>` + kept.join('');
+    awardTaps({});
     $('outcome-score').innerHTML = (st.found || []).length ? `<p class="sc-back">The treasure hops back in its chest. Win the adventure to keep it!</p>` : '';
     $('outcome-tease').innerHTML = '';
     $('btn-outcome-replay').hidden = false;
@@ -1668,18 +1714,19 @@ async function showOutcome() {
   const names = app.save.heroes.map(h => h.name).join(' and ');
   const line = VICTORY_LINES[sc.id] || 'Another dragon is awake!';
   $('outcome-text').textContent = full ? `${names} did it together! ${line}` : `${names} did it, just in time! ${line} But the Mist crept a little closer.`;
-  const bits = [];
-  for (const sid of res.stickers) { const d = stickerDef(sid); bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON[STICKER_ICON[d.icon] || d.icon] || ICON.star}</div>${d.name}</div>`); }
-  if (res.dragon && DRAGON_CARDS[res.dragon.id]) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>${DRAGON_CARDS[res.dragon.id].name}</div>`);
-  if (res.unlocks.includes('ember-small') || res.unlocks.includes('ember-big')) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON.dragon}</div>Ember grew!</div>`);
-  if (res.token) bits.push(`<div class="sticker-wrap"><div class="sticker">${ICON[res.token.id === 'shinycoin' ? 'coin' : res.token.id === 'whistle' ? 'whistle' : 'pebble']}</div>${res.token.name}</div>`);
-  for (const t of res.items || []) bits.push(`<div class="sticker-wrap"><div class="sticker">${itemIcon(t.item)}</div>${ITEMS[t.item].name}</div>`);
+  const bits = [], extras = {};
+  const tile = (kind, id, extra) => { if (extra) extras[kind + ':' + id] = extra; return awardTile(kind, id, extra); };
+  for (const sid of res.stickers) bits.push(tile('sticker', sid));
+  if (res.dragon && DRAGON_CARDS[res.dragon.id]) bits.push(tile('dragon', res.dragon.id, { scenario: sc.name }));
+  if (res.unlocks.includes('ember-small') || res.unlocks.includes('ember-big')) bits.push(tile('ember', 'ember'));
+  if (res.token) bits.push(tile('token', res.token.id, { name: res.token.name, help: res.token.help, icon: ICON[res.token.id === 'shinycoin' ? 'coin' : res.token.id === 'whistle' ? 'whistle' : 'pebble'] }));
+  for (const t of res.items || []) bits.push(tile('item', t.item));
   for (const b of res.badges || []) {
-    const d = badgeDef(b.id);
-    bits.push(`<div class="sticker-wrap badge-won"><div class="sticker">${badgeIcon(d)}</div>${d.name}</div>`);
-    if (b.reward) bits.push(`<div class="sticker-wrap"><div class="sticker">${itemIcon(b.reward)}</div>${ITEMS[b.reward].name}</div>`);
+    bits.push(tile('badge', b.id));
+    if (b.reward) bits.push(tile('item', b.reward));
   }
-  $('outcome-stickers').innerHTML = bits.join('');
+  $('outcome-stickers').innerHTML = bits.join('') + (bits.length ? '<p class="aw-hint">Tap one to see what it is</p>' : '');
+  awardTaps(extras);
   $('outcome-score').innerHTML = scoreHTML(res);
   $('outcome-tease').innerHTML = teaseHTML(p);
   $('btn-outcome-replay').hidden = false;

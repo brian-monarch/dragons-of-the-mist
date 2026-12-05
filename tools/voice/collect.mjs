@@ -11,9 +11,11 @@ import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENAR
   HEROES, POWERS, ELEMENT_INFO, DRAGON_CARDS, DIR_WORDS, coordName, COLS, ROWS,
   PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
 import { prologueReel, scenarioReel, ACT_REELS, epilogueReel } from '../../src/ui/reels.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE } from '../../src/ui/script.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO } from '../../src/ui/script.js';
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
+import { awardInfo, awardSay } from '../../src/ui/record.js';
+import { BADGES } from '../../src/engine/index.js';
 
 const here = new URL('.', import.meta.url);
 const cast = JSON.parse(readFileSync(new URL('cast.json', here), 'utf8'));
@@ -174,6 +176,20 @@ for (const u of UPGRADES) S(u.help, 'prompt', 'badge');
 S('You found the wee haggis!', 'chatter', 'haggis');
 for (let n = 1; n <= 12; n++) S(`That's ${n} of 12.`, 'chatter', 'haggis');
 S('Every wee haggis is found! You earned the Haggis Hunter sticker.', 'story', 'haggis');
+for (const l of Object.values(HAGGIS_HELLO)) add(l, 'chatter', 'haggis');
+
+// ---------------------------------------------------------------- tapping an award on the victory card (record.js awardInfo)
+{
+  const say = (k, id, x) => { const a = awardInfo(k, id, x); if (a) S(awardSay(a), 'prompt', 'award'); };
+  const sids = [...SCENARIO_LIST.map(sc => 's' + sc.id), ...SCENARIO_LIST.map(sc => `s${sc.id}.brave`),
+    's2.riddle', 's2.toll', 's3.lunch', 's4.together', 's5.gorm', 's6.treasure', 's7.gift', 's9.eggs', 's10.villagers', 'haggis'];
+  for (const sid of sids) say('sticker', sid);
+  for (const b of BADGES) say('badge', b.id);
+  for (const id of Object.keys(ITEMS)) say('item', id);
+  for (const sc of SCENARIO_LIST) if (sc.dragon && DRAGON_CARDS[sc.dragon]) say('dragon', sc.dragon, { scenario: sc.name });
+  for (const t of Object.values(PAIR_TOKENS)) say('token', t.id, t);
+  say('ember', 'ember'); say('helper');
+}
 
 // ---------------------------------------------------------------- write
 const list = [...units.values()].sort((a, b) => a.from.localeCompare(b.from) || a.text.localeCompare(b.text));

@@ -90,6 +90,864 @@
   "from": "act reveal"
  },
  {
+  "key": "1mh5mf0yhb3",
+  "text": "A badge for your Record Book.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "oy905482hp",
+  "text": "A Gift for Nessie.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "j29yfzz9h7",
+  "text": "A new dragon friend!",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1m7upviyfa6",
+  "text": "A sticker for your Record Book.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "g4fbtteq41",
+  "text": "Act 1 Champion.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "26t64kc2mg1",
+  "text": "Act 2 Champion.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1owpvoz6uyw",
+  "text": "Better Than Ever.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "xh76jgc47f",
+  "text": "Bog Boots.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "mrnfobyay",
+  "text": "Bramble's River Pebble.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "kjgjapfqv7",
+  "text": "Bramble's Splash.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "10saq2jbm5h",
+  "text": "Brave Try.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "q6ecnhyn7j",
+  "text": "Bring it along next time!",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "6erybb3r1f",
+  "text": "Castle Defender.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "19u26blqa75",
+  "text": "Castle Stormers.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "edc38ivlna",
+  "text": "Corrie's Cloud.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "16ppsw170ov",
+  "text": "Double Roar.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "chikmc5dpq",
+  "text": "Dragon Egg Warmth.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "21t3hhoosdi",
+  "text": "Dragon Express.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2awgn1h9o4r",
+  "text": "Dragon Friends.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "249j0b5mj7a",
+  "text": "Dragon Mother.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1irtl5rp4om",
+  "text": "Egg-cellent!",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2e3uk936dv1",
+  "text": "Element Expert.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "178ghakm24o",
+  "text": "Element Rainbow.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "ql4dymewh5",
+  "text": "Ember grew!",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "142duv0os87",
+  "text": "Ember is bigger now, and her Roar is stronger.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "24d24kh24p7",
+  "text": "Ember starts your next try with 2 sparks.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1tyhildzug",
+  "text": "Ember Stone.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "20rgkb7b6h3",
+  "text": "Ember's Warm Puff.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "gasgfvb0ht",
+  "text": "Every Chest.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1j5e4zlxei2",
+  "text": "Every Egg Home.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "88sm6kmlgy",
+  "text": "Fairy Pools.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "7nsvqkwuax",
+  "text": "Friend of the Loch.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "mtdbrkt7sy",
+  "text": "Frost Crystal.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "251drd8gzr",
+  "text": "Frost's Freeze.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "13gazj7in37",
+  "text": "Gold Rush.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "knkh5kc17b",
+  "text": "Golden Acorn.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "21ecej5vokf",
+  "text": "Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "mr9ozxv0xe",
+  "text": "Gorm's Pillow Pal.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1fjpgn07w1n",
+  "text": "Granite's Wall.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "4n2oaaw9dm",
+  "text": "Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "hwug5rwm94",
+  "text": "Haggis Hunter.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1v5z77tic8s",
+  "text": "He hides on a square: land on it or next to it!",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "22waxah49l6",
+  "text": "Helper.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "17516khn9sm",
+  "text": "High Five Friends.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "18xeucpb83d",
+  "text": "How to earn it: Answer Grumbleguts's riddle at the troll bridge.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2byci03n6k3",
+  "text": "How to earn it: Attack with 4 different elements in one adventure.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "19d9p2uyzk0",
+  "text": "How to earn it: Beat your best score on a replay.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "8t4aadulr5",
+  "text": "How to earn it: Call Ember's Roar twice in one adventure.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "un09lnvrr",
+  "text": "How to earn it: Chase the Mistwalkers to free the muddled villagers.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "22otnqkf5gf",
+  "text": "How to earn it: Choose to save every egg from Bogroot.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2am7t7y6ihz",
+  "text": "How to earn it: Choose to stay together in the Glencoe fog.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "zs6vjgi9cu",
+  "text": "How to earn it: Earn the Element Rainbow badge.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "xf69i6t4in",
+  "text": "How to earn it: Earn the Gold Rush badge.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1a36neqdtmm",
+  "text": "How to earn it: Earn the Quick as the Wind badge.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "yvp1cdnsek",
+  "text": "How to earn it: Earn the Treasure Hunter badge.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1sbg32puv4i",
+  "text": "How to earn it: Ember grows as your story goes on.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1y6lrfabpon",
+  "text": "How to earn it: Find the wee haggis on all 12 adventures.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "gbynaxem75",
+  "text": "How to earn it: Found on this adventure.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "w29e1gy4ek",
+  "text": "How to earn it: Gold medals on scenarios 1 to 4.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "4t4990f85l",
+  "text": "How to earn it: Gold medals on scenarios 5 to 8.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "u424q2vwbz",
+  "text": "How to earn it: Have a go at an adventure, even if the Mist wins this time.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "gsb8umedyl",
+  "text": "How to earn it: High five 3 times in one adventure.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "259s5sxdz59",
+  "text": "How to earn it: Keep 4 treasures.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1d2olgf93mq",
+  "text": "How to earn it: Keep all 8 treasures.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "f5ficr15h4",
+  "text": "How to earn it: Keep the treasure carriage on the Dragon Express.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "135350gsl6m",
+  "text": "How to earn it: Leave your lunch for the sleepy ogres at Loch Lomond.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "4of2kpq7h5",
+  "text": "How to earn it: Make friends with Gorm the giant on Ben Nevis.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "yuig8hp0u4",
+  "text": "How to earn it: Open the treasure chest on this adventure and win.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "p7pdu3vixa",
+  "text": "How to earn it: Pay the troll's toll at the troll bridge.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "qxxozce57p",
+  "text": "How to earn it: Play 3 Dragon Cards in one adventure.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "223amorkctx",
+  "text": "How to earn it: Pop 6 foes in one adventure.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "mrxo5stnh4",
+  "text": "How to earn it: Take 6 hearts off with one throw.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1nkrvm01z5d",
+  "text": "How to earn it: The dragons send a helper after a Retreat.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "kip82cz4lk",
+  "text": "How to earn it: Throw 3 double stars at once.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2f3syo3av35",
+  "text": "How to earn it: Throw a pebble for Nessie at the Fairy Pools.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "12uy24tlabw",
+  "text": "How to earn it: Use the element that beats the foe 6 times.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "12zje4rka5t",
+  "text": "How to earn it: Win 5 gold medals.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1jrdxyy7es1",
+  "text": "How to earn it: Win after a hero got tired.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "d6vl4of5wk",
+  "text": "How to earn it: Win and lose 3 hearts or fewer.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1ctm3ak5gh3",
+  "text": "How to earn it: Win faster than usual.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "szo9wa3p6h",
+  "text": "How to earn it: Win Ogre Fog in Glencoe.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1i6rhth2l5n",
+  "text": "How to earn it: Win Queen of the Loch.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "27a1blkvi2e",
+  "text": "How to earn it: Win Rescue the Unicorn.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "palnlhlgjl",
+  "text": "How to earn it: Win Siege of the Island Castle.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "4u17smk0ox",
+  "text": "How to earn it: Win The Battle of Urquhart Castle.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1gpyg3f5ggq",
+  "text": "How to earn it: Win The Dragon Express.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "107niz7kcwk",
+  "text": "How to earn it: Win The Dragon Mother.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2727n7oqrg4",
+  "text": "How to earn it: Win The Fairy Pools of Skye.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "jhlc83vaq0",
+  "text": "How to earn it: Win The Giant of Ben Nevis.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "v51az57uvu",
+  "text": "How to earn it: Win The Ring of Standing Stones.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "100kn9py2e9",
+  "text": "How to earn it: Win The Sleeping Castle.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "24cet79fqom",
+  "text": "How to earn it: Win The Troll's Toll.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1m1kpfk398e",
+  "text": "How to earn it: Win with Dragon Cards packed but none played.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "22cuc5y4lo6",
+  "text": "How to earn it: Win with the Mist Clock at 2 or lower.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "o5kz2j5vhr",
+  "text": "It gives you the Bog Boots.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "gycqts68tg",
+  "text": "It gives you the Golden Acorn.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "n7upnzt3tv",
+  "text": "It gives you the Silver Quaich.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "sju91qecw7",
+  "text": "It gives you the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "41el7l0zq3",
+  "text": "Just Us Two.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2b988sralc2",
+  "text": "Kind to Ogres.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "5mbakyanud",
+  "text": "Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2u08j22rfd",
+  "text": "Lit Stone Shard.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "243vd4l2ljs",
+  "text": "Lucky White Heather.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1923yz5jvs5",
+  "text": "Mighty Throw.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "25k0q2yprxl",
+  "text": "Mist Buster.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "ewyzaamvmi",
+  "text": "Mist Popper.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "174udh6q8aw",
+  "text": "Mother's Wing.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "lkdo1qfp0o",
+  "text": "Never Give Up.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "hu4zszzp7a",
+  "text": "Pack it before an adventure and play it when you need it: All foes skip their next move.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2215nzigrkl",
+  "text": "Pack it before an adventure and play it when you need it: Blow away every foe within 2 squares.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1675os4d7bj",
+  "text": "Pack it before an adventure and play it when you need it: Both heroes heal 3 and may swim this round.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "8yy7qwl1qq",
+  "text": "Pack it before an adventure and play it when you need it: Both heroes heal 3 and the Mist goes back 1.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "ddmseqcrn1",
+  "text": "Pack it before an adventure and play it when you need it: Foes lose track of you for a round.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "16ryti3zcz7",
+  "text": "Pack it before an adventure and play it when you need it: Foes next to you are stuck for a round.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "ua1jhkuiq7",
+  "text": "Pack it before an adventure and play it when you need it: Push every foe next to a hero 2 squares away.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2b4bwvc2c3x",
+  "text": "Pack it before an adventure and play it when you need it: Push the Mist Clock back 1.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1lwl8741l5s",
+  "text": "Pack it before an adventure and play it when you need it: Recharge every power.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1sm2nw1owe0",
+  "text": "Pack it before an adventure and play it when you need it: This round, foes that bump you take 1.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "223lphtrusz",
+  "text": "Puffer's Steam.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "aahkw5heda",
+  "text": "Quick as the Wind.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "ds9hqpsh8c",
+  "text": "Riddle Master.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "konrogekxs",
+  "text": "Ring of Fire.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "jz9rsws381",
+  "text": "Selkie Shell.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "16tv2460mam",
+  "text": "Selkie's Wave.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1hxstlhwvm2",
+  "text": "Shiny Coin.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "et4itgg2ai",
+  "text": "Silver Quaich.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "hngrqd887d",
+  "text": "Star Pebble.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "20f7kdgo32k",
+  "text": "Stonewing's Glow.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "3jrmdfd6l0",
+  "text": "Stronger Together.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1b316g9xpai",
+  "text": "Tartan Shield.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1h9az4lfzzz",
+  "text": "Thistle Brooch.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "b9vfw8cnyo",
+  "text": "Thistle's Prickles.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "14p6tygmarm",
+  "text": "Through the Fog.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1ktaloh3xux",
+  "text": "Toll Paid.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "oc82k6pznd",
+  "text": "Tough as Granite.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "28fj65mdbpu",
+  "text": "Train Whistle.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "pfp3bjy4em",
+  "text": "Treasure Hunter.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "73d2crh0ko",
+  "text": "Treasure Keeper.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1lrgbrlcgvg",
+  "text": "Triple Double!",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "100zq0ltlw2",
+  "text": "Troll Bridge.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "2483rwmzjyr",
+  "text": "Unicorn Rescue.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "1s96l6sixv2",
+  "text": "Up Ben Nevis.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
+  "key": "27lf5jp6h2g",
+  "text": "Villagers Freed.",
+  "kind": "prompt",
+  "from": "award"
+ },
+ {
   "key": "1l50h5s34nk",
   "text": "Bonk foes a little harder.",
   "kind": "prompt",
@@ -870,9 +1728,75 @@
   "from": "foes"
  },
  {
+  "key": "tpfkvvk2zx",
+  "text": "Ahoy! I'm the smallest guard in the castle. And the fluffiest!",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
   "key": "237t4dzlg00",
   "text": "Every wee haggis is found!",
   "kind": "story",
+  "from": "haggis"
+ },
+ {
+  "key": "bba7au5um",
+  "text": "Hi! I've been hiding here since breakfast. Is it lunchtime yet?",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "swk22p65du",
+  "text": "Hiya! I'm not a fairy, but I am very sparkly on the inside.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "13z0jhy17p8",
+  "text": "Hullo there! I never pay the troll. I just roll under the bridge!",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "ra0igw1k4q",
+  "text": "Hullo! I'm not a standing stone. I'm a sitting haggis. Very different!",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "21imtwpw5yx",
+  "text": "Hullo! I've been keeping the eggs company. They're not very chatty.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "1mrku8fodt1",
+  "text": "Hullo! My left legs are shorter, so I can only go round this mountain one way!",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "qhrn6le6g4",
+  "text": "Hullo! Nessie is my best pal. She's the biggest, and I'm the roundest!",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "2bp34n1qnk9",
+  "text": "Och! Hullo! Don't mind me. I'm guarding this very important bit of castle.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "gzm345o294",
+  "text": "Oh! You found me! I was having a wee paddle. Don't tell the unicorn.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "tel27746sq",
+  "text": "Peekaboo! Fog is brilliant for hide and seek. I always win!",
+  "kind": "chatter",
   "from": "haggis"
  },
  {
@@ -944,6 +1868,12 @@
  {
   "key": "1mkvugvzp8y",
   "text": "That's 9 of 12.",
+  "kind": "chatter",
+  "from": "haggis"
+ },
+ {
+  "key": "1i0dr1gx1lz",
+  "text": "Tickets, please! Oh, wait. I haven't got one either. Shh!",
   "kind": "chatter",
   "from": "haggis"
  },

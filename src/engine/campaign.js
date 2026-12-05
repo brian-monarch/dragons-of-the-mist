@@ -159,30 +159,31 @@ export function campaignFor(progress, id, { helper = false, pack = null } = {}) 
 const STICKER_DEFS = {
   's1': { name: 'Egg-cellent!', icon: 'egg' },
   's2': { name: 'Troll Bridge', icon: 'bridge' },
-  's2.riddle': { name: 'Riddle Master', icon: 'star' },
-  's2.toll': { name: 'Toll Paid', icon: 'coin' },
+  's2.riddle': { name: 'Riddle Master', icon: 'star', how: "Answer Grumbleguts's riddle at the troll bridge." },
+  's2.toll': { name: 'Toll Paid', icon: 'coin', how: "Pay the troll's toll at the troll bridge." },
   's3': { name: 'Unicorn Rescue', icon: 'unicorn' },
-  's3.lunch': { name: 'Kind to Ogres', icon: 'heart' },
+  's3.lunch': { name: 'Kind to Ogres', icon: 'heart', how: 'Leave your lunch for the sleepy ogres at Loch Lomond.' },
   's4': { name: 'Through the Fog', icon: 'mist' },
-  's4.together': { name: 'Stronger Together', icon: 'hug' },
+  's4.together': { name: 'Stronger Together', icon: 'hug', how: 'Choose to stay together in the Glencoe fog.' },
   's5': { name: 'Up Ben Nevis', icon: 'boot' },
-  's5.gorm': { name: "Gorm's Pillow Pal", icon: 'heart' },
+  's5.gorm': { name: "Gorm's Pillow Pal", icon: 'heart', how: 'Make friends with Gorm the giant on Ben Nevis.' },
   's6': { name: 'Dragon Express', icon: 'fire' },
-  's6.treasure': { name: 'Treasure Keeper', icon: 'coin' },
+  's6.treasure': { name: 'Treasure Keeper', icon: 'coin', how: 'Keep the treasure carriage on the Dragon Express.' },
   's7': { name: 'Fairy Pools', icon: 'pebble' },
-  's7.gift': { name: 'A Gift for Nessie', icon: 'hug' },
+  's7.gift': { name: 'A Gift for Nessie', icon: 'hug', how: 'Throw a pebble for Nessie at the Fairy Pools.' },
   's8': { name: 'Castle Defender', icon: 'shield' },
   's9': { name: 'Dragon Mother', icon: 'egg' },
-  's9.eggs': { name: 'Every Egg Home', icon: 'heart' },
+  's9.eggs': { name: 'Every Egg Home', icon: 'heart', how: 'Choose to save every egg from Bogroot.' },
   's10': { name: 'Ring of Fire', icon: 'fire' },
-  's10.villagers': { name: 'Villagers Freed', icon: 'villager' },
+  's10.villagers': { name: 'Villagers Freed', icon: 'villager', how: 'Chase the Mistwalkers to free the muddled villagers.' },
   's11': { name: 'Castle Stormers', icon: 'shield' },
   's12': { name: 'Friend of the Loch', icon: 'heart' },
-  'haggis': { name: 'Haggis Hunter', icon: 'haggis' }, // found the wee haggis on every board (an easter egg)
+  'haggis': { name: 'Haggis Hunter', icon: 'haggis', how: 'Find the wee haggis on all 12 adventures. He hides on a square: land on it or next to it!' }, // found the wee haggis on every board (an easter egg)
 };
+// Stickers without their own `how` are for winning an adventure (sN): the UI says "Win <adventure>".
 export function stickerDef(id) {
   if (STICKER_DEFS[id]) return STICKER_DEFS[id];
-  if (/^s\d+\.brave$/.test(id)) return { name: 'Brave Try', icon: 'shield' };
+  if (/^s\d+\.brave$/.test(id)) return { name: 'Brave Try', icon: 'shield', how: 'Have a go at an adventure, even if the Mist wins this time.' };
   return { name: id, icon: 'star' };
 }
 

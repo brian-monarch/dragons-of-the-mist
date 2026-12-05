@@ -17,7 +17,7 @@ export const ART_MANIFEST = {
   "granite": {"w": 768, "h": 755, "size": 1.2, "v": "a4db3466", "maxW": 1.4, "face": true},
   "grumbleguts": {"w": 708, "h": 768, "size": 1.6, "v": "6ee1bcd4", "face": true},
   "guard": {"w": 427, "h": 768, "size": 1.25, "v": "0d78f4c6", "face": true},
-  "haggis": {"w": 595, "h": 768, "size": 0.65, "v": "05f28fe2", "face": true},
+  "haggis": {"w": 652, "h": 768, "size": 0.65, "v": "5a0b4961", "face": true},
   "hamish": {"w": 668, "h": 768, "size": 1.76, "v": "8d06ce0e", "face": true},
   "isla": {"w": 627, "h": 768, "size": 1.35, "v": "44e6ffe1", "face": true},
   "mistwalker": {"w": 734, "h": 768, "size": 1.15, "v": "09990ae0", "face": true},

@@ -2,14 +2,14 @@
 import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones, makeVillager, makeGuard, makeEgg,
   makeLivingMap, makeTile, fogTexture, makeBrute, makeSleepDragon, makeUnicorn, makeKnot, makeBoat, makeHoof, makeDecoy, makeExit,
   makeHeatherPatch, makeCoal, makeLamp, makeChest, makePebble, makePoolStone,
-  makeBanner, makeLever, makePortcullis, makeRingStone, makeSpellStone, makeRuinWall, makeWaterGate, boardTex } from './models.js';
+  makeBanner, makeLever, roundedTileGeo, makePortcullis, makeRingStone, makeSpellStone, makeRuinWall, makeWaterGate, boardTex } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
 import { artIdFor, makeStandee, makeProp, propIdFor, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
 import { isTrainBoard, makeTrainTile, buildTrain, makeFireStation } from './train.js';
 import { MistLayer } from './mist.js';
 import { liftFor, buildSkirts } from './lift.js';
-import { isWaterBoard, isWet, buildWater, dressBridge, makeFord, makeFalls, tickFalls, WADE_Y, BANK_BOTTOM } from './water.js';
+import { isWaterBoard, isWet, buildWater, dressBridge, makeFord, makeFalls, tickFalls, tickFoam, WADE_Y, BANK_BOTTOM } from './water.js';
 
 export class BoardScene {
   constructor(canvas) {
@@ -557,30 +557,26 @@ export class BoardScene {
     }
   }
 
-  // The finish square: a gold square with a shining gold frame, shown only when reaching it is all that is left.
+  // The finish square: the tile itself turns to gold tartan (gold, cream and a fine red line), and it glows
+  // gently, shown only when reaching it is all that is left.
   // Returns true when the squares changed to something new (so the app can say so once).
   setGoalSquares(list = []) {
     const k = list.map(p => p.join(',')).join(' ');
     if (k === this.goalKey) return false;
     this.goalKey = k;
     while (this.goalG.children.length) this.goalG.remove(this.goalG.children[0]);
-    if (!MARK_GEO.goldFill) {
-      MARK_GEO.goldFill = new THREE.PlaneGeometry(0.9, 0.9);
-      MARK_GEO.goldFrame = new THREE.RingGeometry(0.5, 0.66, 4, 1, Math.PI / 4); // 4 segments turned 45 degrees: a square frame
-      MARK_GEO.goldGlow = new THREE.RingGeometry(0.66, 0.8, 4, 1, Math.PI / 4);
-      MARK_MAT.goldFill = new THREE.MeshBasicMaterial({ color: '#ffc928', transparent: true, opacity: 0.6, depthWrite: false });
-      MARK_MAT.goldFrame = new THREE.MeshBasicMaterial({ color: '#f2a900', transparent: true, opacity: 0.95, depthWrite: false, depthTest: false });
-      MARK_MAT.goldGlow = new THREE.MeshBasicMaterial({ color: '#ffe27a', transparent: true, opacity: 0.4, depthWrite: false, depthTest: false });
+    if (!MARK_MAT.goldTop) {
+      const tex = goldTartan();
+      MARK_MAT.goldTop = new THREE.MeshStandardMaterial({ map: tex, color: '#ffffff', emissive: '#ffbf3a', emissiveIntensity: 0.25, metalness: 0.35, roughness: 0.45 });
+      MARK_MAT.goldSide = new THREE.MeshStandardMaterial({ color: '#d99a1c', emissive: '#a86a00', emissiveIntensity: 0.25, metalness: 0.5, roughness: 0.4 });
+      MARK_GEO.goldTile = roundedTileGeo();
     }
     for (const [x, y] of list) {
       const p = this.w(x, y), by = this.baseY(x, y);
-      const fill = new THREE.Mesh(MARK_GEO.goldFill, MARK_MAT.goldFill);
-      fill.rotation.x = -Math.PI / 2; fill.position.set(p.x, 0.03 + by, p.z); fill.renderOrder = 5;
-      const frame = new THREE.Mesh(MARK_GEO.goldFrame, MARK_MAT.goldFrame);
-      frame.rotation.x = -Math.PI / 2; frame.position.set(p.x, 0.05 + by, p.z); frame.renderOrder = 19;
-      const glow = new THREE.Mesh(MARK_GEO.goldGlow, MARK_MAT.goldGlow);
-      glow.rotation.x = -Math.PI / 2; glow.position.set(p.x, 0.05 + by, p.z); glow.renderOrder = 18;
-      this.goalG.add(fill, frame, glow);
+      // a gold tile laid exactly over the square's own tile, a hair taller so it covers it
+      const t = new THREE.Mesh(MARK_GEO.goldTile, [MARK_MAT.goldTop, MARK_MAT.goldSide]);
+      t.position.set(p.x, by - 0.11 + 0.012, p.z); t.scale.set(1.012, 1, 1.012);
+      this.goalG.add(t);
     }
     return list.length > 0;
   }
@@ -844,13 +840,13 @@ export class BoardScene {
     this.ents.traverse(o => { if (o.userData.update) o.userData.update(t); });
     if (this.train) this.train.userData.update(t);
     if (this.water) this.water.userData.update(t);
-    tickFalls(t);
+    tickFalls(t); tickFoam(t);
     for (const u of this.updaters) { if (u.parent && u.parent.parent) u.userData.update(t); else this.updaters.delete(u); }
     this.mist.update(t, Math.min(0.1, t - (this._lastT ?? t))); this._lastT = t;
     if (this.peek && this.peek.visible) this.peek.userData.update(t);
     if (this.ember && this.ember.userData.update) this.ember.userData.update(t);
     for (const m of this.marks.children) if (m.userData.pulse) m.material.opacity = 0.6 + Math.sin(t * 5) * 0.3;
-    if (this.goalG.children.length && !this.calm) { const k = Math.sin(t * 2.4); MARK_MAT.goldFill.opacity = 0.6 + k * 0.15; MARK_MAT.goldGlow.opacity = 0.3 + k * 0.25; }
+    if (this.goalG.children.length && !this.calm) { const k = Math.sin(t * 2.4); MARK_MAT.goldTop.emissiveIntensity = 0.28 + k * 0.14; MARK_MAT.goldSide.emissiveIntensity = 0.28 + k * 0.14; }
     for (const s of this.mistPuffs) {
       s.userData.a += s.userData.speed * 0.01;
       s.position.x = Math.cos(s.userData.a) * s.userData.r;
@@ -970,4 +966,28 @@ export function textSprite(text, color = '#2c3a30', px = 64, outline = false) {
   const origSet = sp.scale.setScalar.bind(sp.scale);
   sp.scale.setScalar = (v) => { s.set(v * a, v, 1); return s; };
   return sp;
+}
+
+// A gold tartan, made pixel by pixel (no canvas: Safari speckles canvas pictures). Warp and weft share one
+// sett of stripes, woven in a 2-over-2 twill, so it reads as real cloth even small.
+let _goldTartan;
+function goldTartan() {
+  if (_goldTartan) return _goldTartan;
+  const C = { g: [242, 190, 64], d: [196, 132, 24], c: [255, 240, 196], r: [178, 46, 38], b: [150, 96, 18] };
+  const sett = ['g', 'g', 'g', 'g', 'g', 'g', 'd', 'd', 'd', 'd', 'c', 'd', 'd', 'd', 'd', 'g', 'g', 'g', 'g', 'g', 'g', 'b', 'b', 'r', 'b', 'b'];
+  const n = 2 * sett.length, size = 4 * n; // the sett mirrored, each thread 4 pixels wide
+  const stripe = i => { const j = Math.floor(i / 4) % n; return sett[j < sett.length ? j : n - 1 - j]; };
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const warp = ((x + y) >> 1) % 2 === 0;
+    const a = C[stripe(x)], b = C[stripe(y)], c = warp ? a : b, o = (y * size + x) * 4;
+    // where warp and weft cross they blend a little, as woven cloth does
+    for (let k = 0; k < 3; k++) data[o + k] = Math.round(c[k] * 0.78 + (warp ? b : a)[k] * 0.22);
+    data[o + 3] = 255;
+  }
+  const t = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
+  t.repeat.set(1.3, 1.3); t.anisotropy = 4; t.needsUpdate = true;
+  return (_goldTartan = t);
 }

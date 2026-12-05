@@ -188,7 +188,7 @@ button { font-family: inherit; }
 .outcome-badge { width: 120px; height: 120px; margin: -4px auto 6px; animation: pop .5s ease; }
 .outcome p { font-size: 18px; line-height: 1.4; }
 .sticker-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-.sticker { width: 86px; height: 86px; border-radius: 50%; background: #fff; border: 3px dashed var(--sage-200); display: grid; place-items: center; animation: pop .6s ease; padding: 8px; }
+.sticker { width: 86px; height: 86px; border-radius: 50%; background: #fff; border: 3px solid #e3c977; display: grid; place-items: center; animation: pop .6s ease; padding: 8px; }
 .sticker svg { width: 100%; height: 100%; }
 
 /* ---------- toggles ---------- */
@@ -288,7 +288,7 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 .act.start { background: var(--gold); border-color: #c48d1d; color: #3a2a00; font-size: 16px; flex: 3; }
 
 /* dice */
-.dice-tray { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 60; background: rgba(255,250,240,.97); border: 2px solid var(--gold); border-radius: 22px; box-shadow: var(--shadow); padding: 12px 16px; min-width: 240px; max-width: 92vw; text-align: center; animation: pop .25s ease; pointer-events: none; }
+.dice-tray { position: fixed; left: 50%; top: 42%; translate: -50% -50%; z-index: 60; background: rgba(255,250,240,.97); border: 2px solid var(--gold); border-radius: 22px; box-shadow: var(--shadow); padding: 12px 16px; min-width: 240px; max-width: 92vw; text-align: center; animation: pop .25s ease; pointer-events: none; }
 .dice-title { font-weight: 900; color: var(--sage-800); font-size: 16px; margin-bottom: 8px; }
 .dice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .dice-row .die { width: 44px; height: 44px; }
@@ -824,3 +824,31 @@ body.calm .sunrays, body.calm .roar-word { display: none; }
 @keyframes snowfall { to { transform: translate3d(var(--drift), 105vh, 0); } }
 body.calm #snow i { animation-duration: 16s !important; }
 @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
+
+/* the wee haggis says hullo (src/ui/main.js meetHaggis) */
+.haggis-hello { position: fixed; left: 50%; top: calc(128px + var(--safe-top, 0px)); translate: -50% 0; z-index: 75; display: flex; gap: 12px; align-items: center; width: min(92vw, 400px); background: #fffaf0; border: 3px solid #c0392b; border-radius: 22px; padding: 10px 14px 10px 10px; box-shadow: var(--shadow); animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+.haggis-hello.bye { opacity: 0; transform: scale(.85); transition: opacity .35s, transform .35s; }
+.haggis-hello .hh-pic { flex: 0 0 72px; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: #f3e6cf; border: 2px solid #e7cf9f; }
+.haggis-hello .hh-pic img, .haggis-hello .hh-pic svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.haggis-hello .hh-say { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.haggis-hello b { font-size: 15px; color: #c0392b; letter-spacing: .3px; }
+.haggis-hello .hh-line { font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--ink, #2b2b2b); }
+.haggis-hello .hh-count { font-size: 13px; font-weight: 800; color: var(--muted); }
+
+/* victory card awards: every tile is a button; a tap opens a little card saying what it is and how to earn it */
+button.sticker-wrap.award { background: none; border: 0; padding: 0; font-family: inherit; font-size: 12px; font-weight: 800; color: var(--sage-800); cursor: pointer; min-height: 48px; }
+.award .aw-name { line-height: 1.15; }
+.award .aw-tag { font-size: 10.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+.award.on .sticker { box-shadow: 0 0 0 4px #ffe08a, 0 6px 16px rgba(0,0,0,.15); }
+#outcome-stickers { position: relative; }
+.aw-card { flex: 0 0 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; background: #fffaf0; border: 2px solid #e3c977; border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); animation: pop .25s ease; position: relative; cursor: pointer; }
+.aw-card .aw-ico { flex: 0 0 52px; width: 52px; height: 52px; } .aw-card .aw-ico svg, .aw-card .aw-ico img { width: 100%; height: 100%; }
+.aw-card .aw-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.aw-card small { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #b8860b; }
+.aw-card b { font-size: 17px; color: var(--sage-800); }
+.aw-card p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.35; }
+.aw-card .aw-how b { font-size: 14.5px; }
+.aw-card .aw-x { position: absolute; top: 6px; right: 10px; font-size: 20px; color: var(--muted); }
+.aw-hint { flex: 0 0 100%; margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); }
+.aw-float { position: fixed; left: 50%; bottom: calc(16px + var(--safe-bottom, 0px)); translate: -50% 0; width: min(92vw, 420px); z-index: 90; }
+.aw-card .rb-q { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #eee5cf; font-size: 28px; font-weight: 900; color: #8a7a55; }

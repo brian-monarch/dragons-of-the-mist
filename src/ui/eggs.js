@@ -1,6 +1,7 @@
 // Easter eggs: little secrets that do nothing to the game.
 //   Poke Ember 5 times quickly: Ember sneezes (smoke and sparks as a baby, a flame when bigger).
-//   A wee haggis hides at the edge of every board. Tap it and it scurries off. Find all 12 for a sticker.
+//   A wee haggis hides on a random square of every board. Land on it or next to it and he pops up to say hullo.
+//   Meet him on all 12 boards for a sticker.
 //   24 to 26 December (or ?xmas in the address): snow falls and Ember wears a Santa hat.
 import { THREE } from './models.js';
 import { COLS, ROWS, key } from '../engine/grid.js';
@@ -122,129 +123,118 @@ function hitObject(scene, obj, clientX, clientY) {
 }
 
 // ---------------------------------------------------------------- the wee haggis
-// Hand-placed spots, if a board needs one: { scenarioId: [x, y, cornerX, cornerY] }. Others pick a quiet edge square.
-const HAGGIS_SPOTS = {};
-const NO_HAGGIS = new Set(['water', 'deep', 'gap', 'tree', 'falls']);
+// He hides on a random square of every board (a new square every game). Nothing shows until a hero lands
+// on his square or right next to it: then he pops up, says hullo and scurries off. Meeting him counts once
+// per board towards the Haggis Hunter sticker.
+const NO_HAGGIS = new Set(['water', 'deep', 'gap', 'tree', 'falls', 'wall', 'stone', 'crag']);
+const near = (a, x, y) => Math.max(Math.abs(a.x - x), Math.abs(a.y - y));
 
-export function haggisSpot(state) {
-  if (HAGGIS_SPOTS[state.scenarioId]) return HAGGIS_SPOTS[state.scenarioId];
-  const busy = new Set([...state.heroes, ...state.foes, ...state.objects].map(o => key(o.x, o.y)));
-  const L = COLS - 1, B = ROWS - 1, mid = Math.floor(COLS / 2);
-  // the near side edges first (nothing tall stands in front of them), then further back, then the near edge
-  const cands = [[L, 1, 1, 0], [0, 2, -1, 0], [L, 3, 1, 0], [0, 1, -1, 0], [L, 2, 1, 0], [0, 3, -1, 0],
-    [L, 4, 1, 0], [0, 4, -1, 0], [1, 0, 0, -1], [L - 1, 0, 0, -1], [L, 5, 1, 0], [0, 5, -1, 0]];
-  // the same board always hides it in the same place, but each board picks differently
-  const start = (state.scenarioId * 5) % 6;
-  const order = [...cands.slice(start, 6), ...cands.slice(0, start), ...cands.slice(6)];
-  for (const c of order) {
-    const t = state.tiles[key(c[0], c[1])];
-    // not on anyone's square, and nobody standing just in front of it (tall pictures would hide it)
-    const front = c[1] > 0 ? busy.has(key(c[0], c[1] - 1)) : false;
-    if (!NO_HAGGIS.has(t) && !busy.has(key(c[0], c[1])) && !front) return c;
+// every square a hero could walk to from the start (ignoring foes, who move about), at least 3 steps from both heroes
+export function haggisSquares(state) {
+  const ok = (x, y) => x >= 0 && y >= 0 && x < COLS && y < ROWS && !NO_HAGGIS.has(state.tiles[key(x, y)]);
+  const seen = new Set(), q = [];
+  for (const h of state.heroes) if (ok(h.x, h.y)) { seen.add(key(h.x, h.y)); q.push([h.x, h.y]); }
+  while (q.length) {
+    const [x, y] = q.shift();
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (ok(nx, ny) && !seen.has(key(nx, ny))) { seen.add(key(nx, ny)); q.push([nx, ny]); }
+    }
   }
-  return null;
+  const busy = new Set([...state.foes, ...state.objects.filter(o => !o.gone)].map(o => key(o.x, o.y)));
+  const out = [];
+  for (const k of seen) {
+    const x = k % COLS, y = Math.floor(k / COLS);
+    if (busy.has(k) || state.heroes.some(h => near(h, x, y) < 3)) continue;
+    out.push([x, y]);
+  }
+  return out;
 }
 
 function makeHaggis() {
-  // the painted haggis, once its picture is in (tools/art batch "haggis"); until then a little toy one
+  // the painted haggis; a little toy one if the picture is missing
   if (hasArt('haggis')) {
-    const st = makeStandee('haggis', { kind: 'friend', bare: true, scale: 0.75 });
-    const hit = new THREE.Mesh(new THREE.SphereGeometry(0.3, 8, 6), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
-    hit.position.y = 0.2; st.add(hit);
-    st.userData.hit = hit;
+    const st = makeStandee('haggis', { kind: 'friend', bare: true, scale: 0.95 });
+    const body = new THREE.Group();
+    while (st.children.length) body.add(st.children[0]);
+    st.add(body); st.userData.body = body;
     return st;
   }
   const g = new THREE.Group();
   const fur = new THREE.MeshStandardMaterial({ color: '#8a5a32', roughness: 1, flatShading: true });
   const furD = new THREE.MeshStandardMaterial({ color: '#6b4226', roughness: 1, flatShading: true });
-  const belly = new THREE.MeshStandardMaterial({ color: '#d9b98a', roughness: 1 });
   const white = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.3 });
   const black = new THREE.MeshBasicMaterial({ color: '#1e1a16' });
-  const tartan = new THREE.MeshStandardMaterial({ color: '#2f6f4a', roughness: 0.8 });
-  const red = new THREE.MeshStandardMaterial({ color: '#c0392b', roughness: 0.8 });
+  const tartan = new THREE.MeshStandardMaterial({ color: '#c0392b', roughness: 0.8 });
   const body = new THREE.Group(); g.add(body);
   const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 1), fur); b.scale.set(1.15, 0.9, 1); b.position.y = 0.17; body.add(b);
-  const bl = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), belly); bl.position.set(0, 0.14, 0.1); bl.scale.set(1, 0.9, 0.5); body.add(bl);
-  // shaggy tufts
-  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; const t = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.09, 5), furD); t.position.set(Math.cos(a) * 0.15, 0.24 + Math.sin(i) * 0.02, Math.sin(a) * 0.12 - 0.02); t.rotation.set(Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); body.add(t); }
-  // big googly eyes
   for (const s of [-1, 1]) {
     const e = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), white); e.position.set(s * 0.06, 0.24, 0.12); body.add(e);
-    const p = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), black); p.position.set(s * 0.06 + s * 0.006, 0.235, 0.16); body.add(p);
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), black); p.position.set(s * 0.066, 0.235, 0.16); body.add(p);
   }
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 6), new THREE.MeshStandardMaterial({ color: '#3a2a20' })); nose.position.set(0, 0.19, 0.17); body.add(nose);
-  // a wee tartan bonnet
   const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.035, 16), tartan); cap.position.set(0.02, 0.32, 0); cap.rotation.z = -0.25; body.add(cap);
-  const capPom = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 6), red); capPom.position.set(0.03, 0.35, 0); body.add(capPom);
-  // legs: the left ones shorter, for running round hills (everybody knows that)
   for (const [x, z, h] of [[-0.08, 0.06, 0.05], [-0.08, -0.06, 0.05], [0.08, 0.06, 0.09], [0.08, -0.06, 0.09]]) {
     const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, h, 6), furD); l.position.set(x, h / 2, z); body.add(l);
   }
-  body.rotation.z = 0.1;
-  // a generous invisible tap target (a kid's fingertip is bigger than a haggis)
-  const hit = new THREE.Mesh(new THREE.SphereGeometry(0.34, 8, 6), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
-  hit.position.y = 0.2; g.add(hit);
-  g.userData.body = body; g.userData.hit = hit;
+  g.scale.setScalar(1.5);
+  g.userData.body = body;
   return g;
 }
 
-// Put the haggis on this board (unless it was already found here). Returns the haggis group or null.
-export function placeHaggis(scene, state, found) {
-  if (scene.haggis) { scene.haggis.parent && scene.haggis.parent.remove(scene.haggis); scene.haggis = null; }
-  if (found && found[state.scenarioId]) return null;
-  const spot = haggisSpot(state); if (!spot) return null;
-  const [x, y, cx, cy] = spot;
-  const h = makeHaggis();
-  const p = scene.w(x, y);
-  h.position.set(p.x + cx * 0.42, scene.baseY(x, y), p.z - cy * 0.42);
-  if (!h.userData.standee) h.scale.setScalar(1.5);
-  h.rotation.y = -cx * 0.5;
-  scene.fx.add(h);
-  scene.haggis = h;
-  // mostly hiding in the grass; now and then it pops up for a look around
-  const body = h.userData.body;
-  let t0 = 2 + Math.random() * 3;
-  const own = h.userData.update;
-  h.userData.update = t => {
-    if (own) own(t);
-    if (h.userData.gone) return;
-    const k = (t + t0) % 7;
-    const up = k < 1.4 ? Math.sin(Math.min(1, k / 0.25) * Math.PI / 2) * (k > 1.15 ? (1.4 - k) / 0.25 : 1) : 0;
-    body.position.y = -0.2 + up * 0.2;
-    body.rotation.y = up > 0.9 ? Math.sin(t * 6) * 0.5 : 0;
-  };
-  scene.updaters.add(h);
-  return h;
+// Hide the haggis on this board. `rand` is the UI's own randomness (the rules never know he is there).
+export function placeHaggis(scene, state, found, rand = Math.random) {
+  if (scene.haggis && scene.haggis.obj && scene.haggis.obj.parent) scene.haggis.obj.parent.remove(scene.haggis.obj);
+  scene.haggis = null;
+  const spots = haggisSquares(state); if (!spots.length) return null;
+  const [x, y] = spots[Math.floor(rand() * spots.length)];
+  scene.haggis = { x, y, met: false, isNew: !(found && found[state.scenarioId]) };
+  return scene.haggis;
 }
 
-// call on every board tap; returns true when the tap found the haggis (and so is used up)
-export function maybeFindHaggis(scene, clientX, clientY, onFound) {
-  const h = scene.haggis;
-  if (!h || h.userData.gone || !h.parent) return false;
-  const r = scene.canvas.getBoundingClientRect();
-  const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
-  const rc = new THREE.Raycaster(); rc.setFromCamera(ndc, scene.camera);
-  if (!rc.intersectObject(h, true).length) return false;
-  h.userData.gone = true;
-  scurry(scene, h);
-  onFound();
-  return true;
+// After every move: is a hero on the haggis's square or next to it? Then he pops up and says hullo.
+// Returns null, or { isNew, bye } where bye() sends him scurrying off.
+export async function maybeMeetHaggis(scene, state) {
+  const hg = scene.haggis;
+  if (!hg || hg.met) return null;
+  const hero = state.heroes.find(h => near(h, hg.x, hg.y) <= 1);
+  if (!hero) return null;
+  hg.met = true;
+  const h = makeHaggis(), body = h.userData.body;
+  const p = scene.w(hg.x, hg.y);
+  // if a hero is standing right on his square, he pops up in its corner, away from the hero's feet
+  const onTop = state.heroes.some(o => o.x === hg.x && o.y === hg.y);
+  const cx = onTop ? (hg.x < COLS / 2 ? -1 : 1) : 0, cz = onTop ? 1 : 0;
+  h.position.set(p.x + cx * 0.32, scene.baseY(hg.x, hg.y), p.z + cz * 0.3);
+  scene.fx.add(h); hg.obj = h;
+  scene.updaters.add(h);
+  const own = h.userData.update;
+  let wave = true;
+  h.userData.update = t => { if (own) own(t); if (wave) body.rotation.z = Math.sin(t * 7) * 0.06; };
+  // a little puff of grass and out he pops
+  burst(scene, h.position.clone().setY(h.position.y + 0.15), ['#9bc46a', '#c7e08f', '#7a5a3a'], 10, { up: 0.8, size: 0.14 });
+  sounds.squeak();
+  await scene.tween(0.45, k => {
+    const e = 1 - Math.pow(1 - k, 3);
+    body.position.y = -0.35 + e * 0.35 + Math.sin(k * Math.PI) * 0.18;
+    body.scale.set(1, 0.6 + e * 0.4, 1);
+  });
+  return { isNew: hg.isNew, bye: () => { wave = false; return scurry(scene, h); } };
 }
 
 async function scurry(scene, h) {
   const body = h.userData.body;
   sounds.squeak();
-  await scene.tween(0.25, k => { body.position.y = -0.2 + Math.sin(k * Math.PI) * 0.45 + k * 0.2; body.rotation.y = k * Math.PI * 2; });
+  await scene.tween(0.25, k => { body.position.y = Math.sin(k * Math.PI) * 0.25; });
   sounds.scurry();
   const p0 = h.position.clone(), dir = new THREE.Vector3(Math.sign(p0.x) || 1, 0, 0);
-  await scene.tween(0.8, k => { h.position.copy(p0).addScaledVector(dir, k * 4); body.position.y = Math.abs(Math.sin(k * Math.PI * 8)) * 0.08; body.rotation.z = Math.sin(k * Math.PI * 8) * 0.2; });
+  await scene.tween(0.8, k => { h.position.copy(p0).addScaledVector(dir, k * 5); body.position.y = Math.abs(Math.sin(k * Math.PI * 8)) * 0.08; body.rotation.z = Math.sin(k * Math.PI * 8) * 0.2; });
   scene.updaters.delete(h);
   if (h.parent) h.parent.remove(h);
-  if (scene.haggis === h) scene.haggis = null;
 }
 
 // what the narrator says (keep in step with tools/voice/collect.mjs)
-export function haggisLine(n) {
+export function haggisLine(n, isNew = true) {
+  if (!isNew) return '';
   let s = `You found the wee haggis! That's ${n} of ${HAGGIS_TOTAL}.`;
   if (n >= HAGGIS_TOTAL) s += ' Every wee haggis is found! You earned the Haggis Hunter sticker.';
   return s;

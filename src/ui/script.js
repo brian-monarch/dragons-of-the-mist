@@ -38,3 +38,19 @@ export const TEASE = {
   11: { art: 'bogroot', q: 'The Ogre King has one last trick on the shore of Loch Ness.' },
   12: { art: 'nessie', q: 'Deep under Loch Ness, the Gloom Pearl is glowing. Can friendship set her free?' },
 };
+
+// The wee haggis says hullo when a hero finds his hiding square (src/ui/eggs.js). One line per board.
+export const HAGGIS_HELLO = {
+  1: "Och! Hullo! Don't mind me. I'm guarding this very important bit of castle.",
+  2: "Hullo there! I never pay the troll. I just roll under the bridge!",
+  3: "Oh! You found me! I was having a wee paddle. Don't tell the unicorn.",
+  4: "Peekaboo! Fog is brilliant for hide and seek. I always win!",
+  5: "Hullo! My left legs are shorter, so I can only go round this mountain one way!",
+  6: "Tickets, please! Oh, wait. I haven't got one either. Shh!",
+  7: "Hiya! I'm not a fairy, but I am very sparkly on the inside.",
+  8: "Ahoy! I'm the smallest guard in the castle. And the fluffiest!",
+  9: "Hullo! I've been keeping the eggs company. They're not very chatty.",
+  10: "Hullo! I'm not a standing stone. I'm a sitting haggis. Very different!",
+  11: "Hi! I've been hiding here since breakfast. Is it lunchtime yet?",
+  12: "Hullo! Nessie is my best pal. She's the biggest, and I'm the roundest!",
+};

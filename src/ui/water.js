@@ -13,6 +13,8 @@ const WET = new Set(['water', 'ford']);
 export const isWaterBoard = (tiles) => tiles.some(t => t === 'water' || t === 'ford');
 export const isWet = (t) => WET.has(t);
 
+const FALL_VERT_SRC = /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+
 // ---------------------------------------------------------------- the mask: where the water is
 // A small picture of the board (PX pixels a square): red = water (soft edged, for the foam line),
 // green = deep water (very blurred, so the middle of a big loch is darker than the shallows).
@@ -147,14 +149,84 @@ export function dressBridge(tile, tiles, x, y) {
   }
 }
 
-// Stepping stones poking up out of the water, flat-topped so a hero can stand on them.
-export function makeFord(x, y) {
-  const g = new THREE.Group();
-  const rock = mat('#b9b2a3', { flatShading: true, roughness: 0.9 });
-  const geo = G.ford ||= new THREE.CylinderGeometry(0.2, 0.26, 0.36, 7);
-  for (const [dx, dz, s] of [[-0.18, -0.14, 1], [0.2, 0.16, 0.9], [0.04, -0.02, 1.15]]) g.add(mesh(geo, rock, [dx, -0.16, dz], [s, 1, s], [0, (x * 3 + y + dx * 10) % 3, 0]));
+// Stepping stones poking up out of the water: one big, flat-topped, mossy boulder a hero can stand on, a couple
+// of wee ones beside it, darker and wet where the water laps, and a ring of foam that breathes around them.
+// Each square's stones are shaped by its own position, so no two look the same.
+function hash(n) { return (Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1; }
+function rockGeo(seed, rx, rz, top, bottom, detail = 3) {
+  const g = new THREE.IcosahedronGeometry(1, detail);
+  const p = g.attributes.position, v = new THREE.Vector3();
+  const a = [1, 2, 3, 4].map(i => Math.abs(hash(seed + i)) * 6.283);
+  const col = new Float32Array(p.count * 3), uv = new Float32Array(p.count * 2);
+  const dry = new THREE.Color('#fbf6ec'), dark = new THREE.Color('#d9d1c0'), wet = new THREE.Color('#8a857a');
+  const moss = new THREE.Color('#b9cf74'), moss2 = new THREE.Color('#93b158'), weed = new THREE.Color('#6f9466'), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    // lumpy, a bit squarish: a few slow waves round the stone and a little fine grit
+    const ang = Math.atan2(v.z, v.x);
+    const lump = 1 + 0.13 * Math.sin(ang * 2 + a[0]) + 0.08 * Math.sin(ang * 3 + a[1]) + 0.05 * Math.sin(v.y * 5 + a[2])
+      + 0.03 * Math.sin(v.x * 11 + v.z * 9 + a[3]);
+    let x = v.x * rx * lump, z = v.z * rz * lump;
+    let y = bottom + (v.y + 1) / 2 * (top - bottom + 0.1);
+    // a worn flat top, gently domed, with soft rounded shoulders
+    const flat = top - 0.015 * (x * x + z * z) / (rx * rx);
+    if (y > flat) { const k = Math.min(1, (y - flat) / 0.1); y = flat; x *= 1 - k * 0.12; z *= 1 - k * 0.12; }
+    p.setXYZ(i, x, y, z);
+    uv[i * 2] = x * 1.4 + 0.5 + hash(seed) * 0.3; uv[i * 2 + 1] = z * 1.4 + 0.5 + (v.y > 0.6 ? 0 : y * 1.2);
+    // colour: dry stone with darker cracks, moss creeping over the top edges, wet and weedy where the water laps
+    const n = 0.5 + 0.5 * Math.sin(x * 23 + a[0]) * Math.sin(z * 19 + a[1]);
+    c.copy(dry).lerp(dark, 0.25 + n * 0.35);
+    const up = v.y;
+    const mossy = Math.max(0, Math.sin(ang * 2 + a[2]) * 0.6 + Math.sin(ang * 5 + a[3]) * 0.4);
+    if (up > 0.15 && mossy > 0.45) c.lerp(n > 0.5 ? moss : moss2, Math.min(0.75, (mossy - 0.45) * 2.5) * Math.min(1, (up - 0.15) * 3));
+    const wl = WATER_Y + 0.07;
+    if (y < wl) c.lerp(wet, Math.min(1, (wl - y) / 0.07));
+    if (y < WATER_Y + 0.02 && y > WATER_Y - 0.06) c.lerp(weed, 0.35);
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.computeVertexNormals();
   return g;
 }
+let fordStoneMat, foamMat;
+const foamU = { uT: { value: 0 } };
+const FOAM_FRAG = /* glsl */`
+precision mediump float;
+uniform float uT;
+varying vec2 vUv;
+void main() {
+  vec2 d = vUv - 0.5;
+  float r = length(d) * 2.0, a = atan(d.y, d.x);
+  float wob = 0.05 * sin(a * 5.0 + uT * 1.3) + 0.03 * sin(a * 11.0 - uT * 2.1);
+  float ring = smoothstep(0.52 + wob, 0.62 + wob, r) * (1.0 - smoothstep(0.7 + wob, 0.98, r));
+  float breathe = 0.65 + 0.35 * sin(uT * 1.7 - r * 6.0);
+  float flecks = 0.5 + 0.5 * sin(a * 23.0 + sin(a * 7.0) * 2.0 + uT * 0.6);
+  gl_FragColor = vec4(vec3(1.0), ring * breathe * (0.45 + 0.35 * flecks));
+}`;
+export function makeFord(x, y) {
+  const g = new THREE.Group();
+  const ct = boardTex('tex-crag', { repeat: [1, 1] });
+  fordStoneMat ||= new THREE.MeshStandardMaterial({ vertexColors: true, map: ct || null, color: ct ? '#ffffff' : '#ffffff', roughness: 0.92 });
+  foamMat ||= new THREE.ShaderMaterial({ uniforms: foamU, vertexShader: FALL_VERT_SRC, fragmentShader: FOAM_FRAG, transparent: true, depthWrite: false, toneMapped: false });
+  const seed = x * 17 + y * 31;
+  // the big stone you stand on (its top is level with the land, so heroes stand at the same height)
+  const big = new THREE.Mesh(G['ford' + seed] ||= rockGeo(seed, 0.4, 0.36, 0.0, -0.5), fordStoneMat);
+  big.rotation.y = hash(seed + 9) * 3; g.add(big);
+  // a couple of wee stones poking up beside it
+  const spots = [[0.43, 0.36], [-0.44, 0.33], [0.4, -0.4], [-0.42, -0.38]];
+  for (let i = 0; i < 2; i++) {
+    const [sx, sz] = spots[Math.floor(Math.abs(hash(seed + i * 5)) * 4 + i * 2) % 4];
+    const s = 0.07 + Math.abs(hash(seed + i * 3 + 1)) * 0.04;
+    const sm = new THREE.Mesh(G['fordS' + seed + i] ||= rockGeo(seed + 40 + i, s, s * 0.85, WATER_Y + 0.05 + s * 0.3, WATER_Y - 0.15, 2), fordStoneMat);
+    sm.position.set(sx, 0, sz); sm.rotation.y = i * 2; g.add(sm);
+  }
+  // foam lapping round the big stone
+  const foam = new THREE.Mesh(G.fordFoam ||= new THREE.PlaneGeometry(1.15, 1.08), foamMat);
+  foam.rotation.x = -Math.PI / 2; foam.position.y = WATER_Y + 0.004; foam.renderOrder = 2; g.add(foam);
+  return g;
+}
+export function tickFoam(t) { foamU.uT.value = t; }
 
 // ---------------------------------------------------------------- the water itself
 export function buildWater(tiles, time = 'day') {
@@ -217,7 +289,7 @@ void main() {
   gl_FragColor = vec4(c, 0.9 * edge);
   #include <colorspace_fragment>
 }`;
-const FALL_VERT = /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const FALL_VERT = FALL_VERT_SRC;
 const fallU = { uT: { value: 0 } };
 let fallMat;
 export function tickFalls(t) { fallU.uT.value = t; }
