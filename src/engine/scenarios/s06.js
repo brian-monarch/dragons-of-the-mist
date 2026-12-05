@@ -71,7 +71,7 @@ export default {
       prompt: 'The treasure carriage is heavy. Unhook it so the train goes faster?',
       options: [
         { id: 'unhook', label: 'Unhook it', help: 'The lighter train is faster: the Mist Clock goes back 1. Bye bye, treasure!' },
-        { id: 'keep', label: 'Keep the treasure', help: 'A heavier train, so no head start. But the treasure gives you a Dragon Spark at the island castle later!' },
+        { id: 'keep', label: 'Keep the treasure', help: 'A heavier train, so no head start. But the treasure gives Ember 2 sparks at the island castle later!' },
       ],
     });
   },

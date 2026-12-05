@@ -30,7 +30,7 @@ export const PAIR_TOKENS = {
   3: { id: 'shinycoin', name: 'Shiny Coin', forId: 2, help: 'Grumbleguts will take it as his toll, for free!' },
   6: { id: 'whistle', name: 'Train Whistle', forId: 7, help: 'At the Fairy Pools, the whistle scares a Bog Mistwalker away every third round.' },
   7: { id: 'starpebble', name: 'Star Pebble', forId: 6, help: 'On the Dragon Express, the Mist Clock starts one step lower.' },
-  9: { id: 'eggwarmth', name: 'Dragon Egg Warmth', forId: 10, help: 'At Clava Cairns, a Dragon Spark lets you roll a miss again.' },
+  9: { id: 'eggwarmth', name: 'Dragon Egg Warmth', forId: 10, help: "At Clava Cairns, Ember's meter starts with 2 sparks." },
   10: { id: 'stoneshard', name: 'Lit Stone Shard', forId: 9, help: "In the Cairngorms, Morag's rune never needs to rest." },
 };
 

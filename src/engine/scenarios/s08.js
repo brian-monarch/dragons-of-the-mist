@@ -69,7 +69,7 @@ export default {
 
   onQuestSolved(state, ev) {
     say(ev, "Defend the castle! Keep foes away from the Clan Banner. Every round it flies free, it counts. Pull the lever to drop the gate and keep the bridge army outside!");
-    if (state.campaign.flags && state.campaign.flags['s6.keptTreasure']) say(ev, 'The treasure from the Dragon Express sparkles in your bag: a Dragon Spark for a missed roll!');
+    if (state.campaign.flags && state.campaign.flags['s6.keptTreasure']) say(ev, 'The treasure from the Dragon Express sparkles in your bag: Ember starts with 2 sparks!');
   },
 
   onChoice(state, id, opt, ev) {

@@ -15,23 +15,24 @@ export function beats(a, b) { return ELEMENT_INFO[a] && ELEMENT_INFO[a].beats ==
 export function weakTo(el) { return ELEMENTS.find(e => ELEMENT_INFO[e].beats === el); }
 // +1 strong, -1 weak, 0 neutral, attacker element vs defender element
 export function matchup(att, def) { return beats(att, def) ? 1 : beats(def, att) ? -1 : 0; }
-export const STRONG_BONUS = 2;   // extra dice when your element beats theirs
-export const WEAK_PENALTY = 2;   // fewer dice when their element beats yours
-export const MIX_BONUS = 1;      // "Mix it up!": +1 die when you attack with a different element than your last attack
-export const BURST_AT = 4;       // "Dragon Burst!": 4 or more stars in one attack...
-export const BURST_BONUS = 1;    // ...hits 1 heart harder
+export const STRONG_BONUS = 3;   // extra dice when your element beats theirs ("Fire melts ice! 3 more dice!")
+export const WEAK_PENALTY = 1;   // one die fewer when their element beats yours (never below 1)
+export const SPARKS_FULL = 6;    // sparks that fill Ember's meter
+export const ROAR_HEARTS = 3;    // Ember's Roar: hearts off one foe
+// Dice a hero throws in an element, from the 1-5 rating on the hero card: 5 -> 3 dice, 3-4 -> 2, 1-2 -> 1.
+export function diceFor(rating) { return rating >= 5 ? 3 : rating >= 3 ? 2 : rating >= 1 ? 1 : 0; }
 
 // Treasures: found in a chest hidden in each scenario 2-9, kept for the whole campaign by the hero who opened it.
-// el: +1 die in that element, always. block: stops 1 star of the first bump each round. luck: once a scenario, a
-// poor attack roll re-rolls its blank dice. heart: +1 heart.
+// el: +1 die in that element, always. block: stops 1 heart of the first bump each round. luck: Ember's meter
+// starts 2 sparks up. heart: +1 heart.
 export const ITEMS = {
   shell:     { id: 'shell', name: 'Selkie Shell', el: 'water', help: '+1 Water die on every attack.' },
   feather:   { id: 'feather', name: 'Golden Eagle Feather', el: 'wind', help: '+1 Wind die on every attack.' },
-  heather:   { id: 'heather', name: 'Lucky White Heather', luck: 1, help: 'Once a scenario, a poor roll re-rolls its blank dice.' },
+  heather:   { id: 'heather', name: 'Lucky White Heather', luck: 1, help: "Ember's meter starts with 2 sparks." },
   crystal:   { id: 'crystal', name: 'Frost Crystal', el: 'ice', help: '+1 Ice die on every attack.' },
   emberstone:{ id: 'emberstone', name: 'Ember Stone', el: 'fire', help: '+1 Fire die on every attack.' },
   pebble:    { id: 'pebble', name: 'Knotwork Pebble', el: 'earth', help: '+1 Earth die on every attack.' },
-  shield:    { id: 'shield', name: 'Tartan Shield', block: 1, help: 'Blocks 1 star of the first bump each round.' },
+  shield:    { id: 'shield', name: 'Tartan Shield', block: 1, help: 'Blocks 1 heart of the first bump each round.' },
   bannock:   { id: 'bannock', name: "Grannie's Bannock", heart: 1, help: '+1 heart, always.' },
 };
 // which treasure each scenario hides, and whether it is a secret (only shows up when a hero is right next to it)
@@ -39,8 +40,10 @@ export const ITEMS = {
 export const TREASURE_OF = { 2: ['shell', false], 3: ['feather', true], 4: ['heather', false, [6, 1]], 5: ['crystal', true],
   6: ['emberstone', false, [1, 2]], 7: ['pebble', true, [0, 3]], 8: ['shield', false], 9: ['bannock', true] };
 
-// Dragon dice: every die is a 50/50 star. Count the stars = hearts of damage.
-export function dieFace(r) { return r < 0.5 ? 0 : 1; }
+// The dragon die: 2 stars, 1 double star, 3 sparks. A face is the hearts it takes off: 1, 2, or 0 for a spark
+// (a spark goes into Ember's meter instead).
+export const DIE_FACES = [1, 1, 2, 0, 0, 0];
+export function dieFace(r) { return DIE_FACES[Math.min(5, Math.floor(r * 6))]; }
 
 export const HEROES = {
   rory: {
@@ -67,7 +70,7 @@ export const HEROES = {
     names: ['Hamish', 'Chris'],
     cloaks: ['#3f7d4e', '#9c3b3b', '#36598f'],
     power: 'caber',
-    blurb: 'Big, strong and hard to knock down. His shield blocks 1 star of every bump.',
+    blurb: 'Big, strong and hard to knock down. His shield blocks 1 heart of every bump.',
     weakness: 'Goes last, and wind wears down earth: wind foes hit harder.',
   },
   morag: {

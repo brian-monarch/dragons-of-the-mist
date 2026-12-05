@@ -3,14 +3,15 @@
 //
 // A round, board-game style:
 //   1. Turn order: heroes go fastest first (Speed on the hero card), then the Mist creatures.
-//   2. On your turn: MOVE once (or stay), then pick ONE ACTION (attack, power, use, rest), then ROLL the dragon dice.
-//   3. Mist creatures move and roll to bump you. The Mist Clock goes up 1.
-// Attacks: pick one of your 5 elements. Dice = your rating in it, +2 if it beats the foe's element, -2 if it is weak.
-// Every die is a 50/50 star. Each star is 1 heart of damage.
+//   2. On your turn: MOVE once (or stay), then pick ONE ACTION (attack, power, use, rest), then THROW the dragon dice.
+//   3. Mist creatures move and bump you (a fixed number, shown ahead of time). The Mist Clock goes up 1.
+// Attacks: pick one of your 5 elements and throw its dice (1-3, from the hero card), +3 dice if it beats the foe's
+// element, -1 if it is weak. The dragon die: star (1 heart), double star (2 hearts), or spark (fills Ember's meter).
+// 6 sparks: the young hero can call Ember's Roar (3 hearts off any foe).
 
 import { COLS, ROWS, DIRS, ORTHO, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt,
   objectsAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING } from './grid.js';
-import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, STRONG_BONUS, WEAK_PENALTY, MIX_BONUS, BURST_AT, BURST_BONUS, ITEMS, TREASURE_OF, dieFace } from './data.js';
+import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, STRONG_BONUS, WEAK_PENALTY, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, ITEMS, TREASURE_OF, dieFace } from './data.js';
 import { rand, shuffle } from './rng.js';
 
 export const MIST_MAX = 8;
@@ -56,11 +57,14 @@ export function createGame(cfg) {
     stickers: [],
     friendsMade: [],
     found: [],        // treasures opened this scenario: [{ item, slot }] (kept even after a Retreat)
-    sparks: (camp.sparks || 0) + (camp.helper ? 1 : 0), // Dragon Sparks: a roll with no stars is rolled again
+    // Ember's meter: every spark face fills it; full (6) lets the young hero call Ember's Roar.
+    // Campaign sparks and a helper token start it 2 up each; Lucky White Heather starts it 2 up.
+    sparks: 0,
     danger: [],       // squares where something lands next foe phase (shown on the board; dodge them)
     stats: { attacks: 0, stars: 0, misses: 0, strong: 0, weak: 0, popped: 0, highfives: 0, tired: 0, questMisses: 0, hurt: 0, rests: 0, powers: 0 },
   };
   state.order = turnOrder(state);
+  state.sparks = Math.min(SPARKS_FULL, 2 * ((camp.sparks || 0) + (camp.helper ? 1 : 0)) + 2 * state.heroes.reduce((s, h) => s + (h.luck || 0), 0));
   const ev = [];
   sc.setup(state, ev);
   placeTreasure(state, camp);
@@ -309,39 +313,50 @@ export function rollDice(state, n) {
   return faces;
 }
 
-// How many dice a hero rolls with an element against a foe (for the UI preview too).
-// Returns the parts too, so the UI can say exactly why: rating + strong/weak + mix it up (+ item, inside rating).
-export function attackDice(state, hero, el, foe, extra = 0) {
-  const rating = hero.elements[el] || 0;
+// Dice a hero throws in an element (shown on the hero card): 1-3 from the card's rating, +1 for a treasure of
+// that element, +1 for a badge or a scenario bonus.
+export function elementDice(hero, el) {
+  const d = HEROES[hero.id];
+  const base = diceFor((d && d.elements[el]) || 0);
   const item = (hero.items || []).filter(id => ITEMS[id] && ITEMS[id].el === el).length;
-  const mix = hero.lastEl && hero.lastEl !== el ? MIX_BONUS : 0;
-  const base = rating + hero.bonusDice + extra + mix;
-  const m = foe ? matchup(el, foe.el) : 0;
-  const n = Math.max(1, base + (m > 0 ? STRONG_BONUS : m < 0 ? -WEAK_PENALTY : 0));
-  return { n, m, base, rating, item, mix, upgrade: hero.bonusDice + extra };
+  return { base, item, n: base + item };
 }
 
-// Chance (0..1) that n dice roll at least k stars (each die is a 50/50 star).
+// How many dice a hero throws with an element against a foe (for the UI preview too).
+export function attackDice(state, hero, el, foe, extra = 0) {
+  const { base, item } = elementDice(hero, el);
+  const m = foe ? matchup(el, foe.el) : 0;
+  const own = base + item + hero.bonusDice + extra;
+  const n = Math.max(1, own + (m > 0 ? STRONG_BONUS : m < 0 ? -WEAK_PENALTY : 0));
+  return { n, m, own, base, item, upgrade: hero.bonusDice + extra };
+}
+
+// Chance (0..1) that n dragon dice take at least k hearts.
 export function chanceAtLeast(n, k) {
   if (k <= 0) return 1;
-  if (k > n) return 0;
-  let p = 0, c = 1;
-  for (let i = 0; i <= n; i++) { if (i >= k) p += c; c = c * (n - i) / (i + 1); }
-  return p / Math.pow(2, n);
+  let dist = [1];
+  for (let i = 0; i < n; i++) {
+    const nd = new Array(dist.length + 2).fill(0);
+    dist.forEach((p, s) => { for (const f of DIE_FACES) nd[s + f] += p / DIE_FACES.length; });
+    dist = nd;
+  }
+  return dist.reduce((a, p, s) => a + (s >= k ? p : 0), 0);
 }
 
 // best element against a foe (used by hints and the bot)
 export function bestElement(state, hero, foe, extra = 0) {
   let best = hero.main, bn = -1;
-  for (const el of ELEMENTS) { const { n, m } = attackDice(state, hero, el, foe, extra); const v = n + (m > 0 ? 0.5 : 0); if (v > bn) { bn = v; best = el; } }
+  for (const el of ELEMENTS) { const { n } = attackDice(state, hero, el, foe, extra); if (n > bn) { bn = n; best = el; } }
   return best;
 }
 
-// How many dice a foe rolls against a hero.
-export function foeDice(state, foe, hero) {
+// How hard a foe bumps a hero: a fixed number, shown on the board before the foes' turn.
+// Small foes bump 1, big ones 2; +1 if the foe's element beats the hero's main element, -1 if it is weak (never below 1).
+export function foeBump(state, foe, hero) {
   const m = matchup(foe.el, hero.main);
-  return { n: Math.max(1, foe.dice + (m > 0 ? 1 : m < 0 ? -1 : 0)), m };
+  return { n: Math.max(1, foe.dice - 1 + (m > 0 ? 1 : 0)), m };
 }
+export const foeDice = foeBump;
 
 // ---------------------------------------------------------------- damage
 
@@ -414,9 +429,8 @@ function foePhase(state, ev) {
     const target = state.heroes.filter(h => dist(h.x, h.y, f.x, f.y) === 1).sort((a, b) => a.hearts - b.hearts)[0];
     if (target) {
       if (state.shield.dragon) { ev.push({ e: 'block', hero: target.slot, by: 'dragonshield', from: f.uid }); continue; }
-      const { n, m } = foeDice(state, f, target);
-      const faces = rollDice(state, n);
-      let stars = faces.reduce((s, x) => s + x, 0);
+      const { n, m } = foeBump(state, f, target);
+      const stars = n;
       const p = partnerOf(state, target);
       const apart = dist(p.x, p.y, target.x, target.y) > 2;
       let extra = 0;
@@ -425,7 +439,7 @@ function foePhase(state, ev) {
       if (target.id === 'hamish' && stars > 0) shield = Math.min(stars, HAMISH_SHIELD);
       if (target.block > target.blockUsed && stars > shield) { const b = Math.min(stars - shield, target.block - target.blockUsed); shield += b; target.blockUsed += b; }
       const dmg = Math.max(0, stars - shield) + (stars > 0 ? extra : 0);
-      ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, faces, stars, m, shield, dmg, el: f.el });
+      ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, bump: n, stars, m, shield, dmg, el: f.el });
       if (dmg > 0) hurtHero(state, target, dmg, ev, f.uid);
       else ev.push({ e: 'block', hero: target.slot, by: shield ? 'shield' : 'miss', from: f.uid });
       if (state.shield.prickles) damageFoe(state, f, 1, ev, 'prickles');
@@ -478,7 +492,7 @@ export function previewFoes(state) {
   foePhase(sim, ev); // the real foe turn, played on a throwaway copy (dice there are throwaway too)
   for (const e of ev) {
     if (e.e === 'foemove') { const it = out.get(e.uid) || {}; it.path = (it.path || []).concat(e.path); out.set(e.uid, it); }
-    if (e.e === 'foeattack') { const it = out.get(e.uid) || {}; it.target = e.hero; it.dice = e.faces.length; it.m = e.m; out.set(e.uid, it); }
+    if (e.e === 'foeattack') { const it = out.get(e.uid) || {}; it.target = e.hero; it.bump = e.bump; it.dmg = e.dmg; it.m = e.m; out.set(e.uid, it); }
   }
   const res = [];
   for (const f of state.foes) {
@@ -487,7 +501,7 @@ export function previewFoes(state) {
     if (!it && (f.asleep || f.lurk)) continue;
     const def = FOES[f.type];
     res.push({ uid: f.uid, from: before.get(f.uid), path: (it && it.path) || [], target: it && it.target != null ? it.target : null,
-      dice: (it && it.dice) || 0, m: (it && it.m) || 0, el: f.el, summon: !!(def.summonEvery && (f.age + 1) % def.summonEvery === 0) });
+      bump: (it && it.bump) || 0, dmg: (it && it.dmg) || 0, m: (it && it.m) || 0, el: f.el, summon: !!(def.summonEvery && (f.age + 1) % def.summonEvery === 0) });
   }
   return res;
 }
@@ -550,10 +564,17 @@ export function canHighFive(state) {
   return state.highFived < state.round && dist(h.x, h.y, p.x, p.y) === 1 && h.stage !== 'roll';
 }
 
+// Ember's Roar: the young hero's action for the turn, once the meter is full.
+export function canRoar(state) {
+  if (state.phase !== 'hero' || state.sparks < SPARKS_FULL) return false;
+  const h = activeHero(state);
+  return h.slot === 0 && !h.acted && h.stage !== 'roll' && state.ember !== 'egg' && state.foes.some(f => f.hp > 0 && !f.untargetable);
+}
+
 // what the active hero can do right now
 export function options(state) {
   const h = activeHero(state);
-  const o = { hero: h.slot, stage: h.stage, moves: [], attacks: [], powers: [], uses: [], rest: false, highfive: canHighFive(state), cards: [], roll: null };
+  const o = { hero: h.slot, stage: h.stage, moves: [], attacks: [], powers: [], uses: [], rest: false, highfive: canHighFive(state), roar: canRoar(state), cards: [], roll: null };
   if (state.phase !== 'hero') return o;
   if (h.stage === 'roll') { o.roll = h.pending; return o; }
   if (!h.acted) {
@@ -621,6 +642,19 @@ export function apply(state, a) {
     state.stats.highfives++;
     ev.push({ e: 'highfive', hero: h.slot });
     heal(state, 1, ev, 'highfive');
+    return ev;
+  }
+  if (a.t === 'roar') {
+    const f = state.foes.find(x => x.uid === a.uid && x.hp > 0 && !x.untargetable);
+    if (!canRoar(state) || !f) return ev;
+    state.sparks = 0;
+    state.stats.roars = (state.stats.roars || 0) + 1;
+    ev.push({ e: 'roar', hero: h.slot, uid: f.uid, x: f.x, y: f.y });
+    damageFoe(state, f, ROAR_HEARTS, ev, 'roar');
+    h.acted = true;
+    if (checkWin(state, ev)) return ev;
+    if (state.phase === 'choice') { state.endAfterChoice = true; return ev; }
+    endTurn(state, ev);
     return ev;
   }
   if (a.t === 'card') {
@@ -744,26 +778,15 @@ export function wakeUncovered(state, ev) {
 function resolveRoll(state, h, ev) {
   const p = h.pending; h.pending = null;
   const sc = scenarioOf(state);
-  let faces = rollDice(state, p.dice);
-  if (!faces.some(Boolean) && state.sparks > 0) {
-    // a Dragon Spark: no stars, so roll again
-    state.sparks--;
-    ev.push({ e: 'spark', hero: h.slot, faces, left: state.sparks });
-    faces = rollDice(state, p.dice);
-  }
-  // Lucky White Heather: once a scenario, a poor roll (fewer than half stars) re-rolls its blank dice
-  if (h.luck > 0 && faces.length >= 2 && faces.reduce((s, x) => s + x, 0) * 2 < faces.length) {
-    h.luck--;
-    const before = faces.slice();
-    faces = faces.map(f => f || dieFace(rand(state)));
-    ev.push({ e: 'luck', hero: h.slot, before, faces });
-  }
-  let stars = faces.reduce((s, x) => s + x, 0);
-  // Dragon Burst: 4 or more stars in one attack hits 1 heart harder
-  const burst = stars >= BURST_AT && (p.kind === 'attack' || p.kind === 'caber');
-  if (burst) { stars += BURST_BONUS; state.stats.bursts = (state.stats.bursts || 0) + 1; }
+  const faces = rollDice(state, p.dice);
+  const stars = faces.reduce((s, x) => s + x, 0);
+  // sparks fill Ember's meter (only once Ember has hatched)
+  const sparks = faces.filter(x => x === 0).length;
+  const before = state.sparks;
+  if (state.ember !== 'egg') state.sparks = Math.min(SPARKS_FULL, state.sparks + sparks);
+  const gained = state.sparks - before;
+  state.stats.sparks = (state.stats.sparks || 0) + gained;
   if (p.kind === 'attack' || p.kind === 'caber') {
-    if (p.el && h.lastEl && p.el !== h.lastEl) state.stats.mixes = (state.stats.mixes || 0) + 1;
     h.lastEl = p.el || h.lastEl;
     state.stats.els = state.stats.els || {};
     if (p.el) state.stats.els[p.el] = (state.stats.els[p.el] || 0) + 1;
@@ -775,13 +798,13 @@ function resolveRoll(state, h, ev) {
   if (p.m < 0) state.stats.weak++;
   if (p.kind === 'attack' || p.kind === 'caber') {
     const f = state.foes.find(x => x.uid === p.uid && x.hp > 0);
-    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, stars, m: p.m, uid: p.uid, burst, hpBefore: f ? f.hp : 0, foeEl: f ? f.el : null });
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, stars, m: p.m, uid: p.uid, hpBefore: f ? f.hp : 0, foeEl: f ? f.el : null, sparks: gained, meter: state.sparks });
     if (f && stars > 0) damageFoe(state, f, stars, ev, p.kind);
     else if (f) ev.push({ e: 'whoops', uid: f.uid });
     if (p.kind === 'caber' && f && f.hp > 0 && !f.heavy) knockback(state, f, h.x, h.y, 2 + h.powerUp, ev);
   }
   if (p.kind === 'firepuff') {
-    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: 'fire', faces, stars, m: 0 });
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: 'fire', faces, stars, m: 0, sparks: gained, meter: state.sparks });
     ev.push({ e: 'firepuff', hero: h.slot, dir: p.dir, tiles: p.tiles });
     for (const [x, y] of p.tiles) {
       if (state.fog[key(x, y)]) { state.fog[key(x, y)] = false; ev.push({ e: 'unfog', x, y }); }
@@ -803,7 +826,7 @@ function usePower(state, h, a, ev) {
       if (!ORTHO.includes(a.dir)) return false;
       const em = EMBER[state.ember];
       const tiles = lineTiles(state, h.x, h.y, a.dir, em.puffLen + h.powerUp);
-      const dice = Math.max(1, h.elements.fire - 2 + em.puffDice + h.bonusDice);
+      const dice = Math.max(1, elementDice(h, 'fire').n - 1 + em.puffDice + h.bonusDice);
       h.pending = { kind: 'firepuff', dir: a.dir, tiles, dice, el: 'fire', m: 0 };
       h.cd.firepuff = POWERS.firepuff.cooldown + 1;
       ev.push({ e: 'aim', hero: h.slot, kind: 'firepuff', dir: a.dir, tiles, el: 'fire', dice, m: 0 });

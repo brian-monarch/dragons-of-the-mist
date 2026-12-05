@@ -108,6 +108,14 @@ function pickAction(state, h, o, targets, distGoal, bot, mistake) {
   const sloppy = botRand(bot) < mistake;
   if (o.uses.length && !sloppy) return { t: 'use', id: o.uses[0] };
   const powers = Object.fromEntries(o.powers.map(x => [x.power, x]));
+  if (o.roar && !sloppy) {
+    // Ember's Roar (the young hero's action): pop a foe near the heroes if it can, otherwise hit the biggest one
+    const fs = aliveFoes(state).filter(f => !f.untargetable);
+    const near = f => Math.min(...state.heroes.map(x => dist(f.x, f.y, x.x, x.y)));
+    const pop = fs.filter(f => f.hp <= 3 && f.hp >= 2).sort((a, b) => near(a) - near(b))[0];
+    const t = pop || fs.sort((a, b) => b.hp - a.hp)[0];
+    if (t) return { t: 'roar', uid: t.uid };
+  }
   const low = state.heroes.some(x => x.hearts <= x.maxHearts / 2);
   if (powers.rune && powers.rune.ok && low) return { t: 'power', power: 'rune' };
   if (powers.firepuff && powers.firepuff.ok) {

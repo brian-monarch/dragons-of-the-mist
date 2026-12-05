@@ -139,7 +139,7 @@ const SCENARIO = {
       prompt: 'Nessie looks so sad. Throw a Star Pebble into the pool for her?',
       options: [
         { id: 'gift', label: 'Throw one for Nessie', help: 'A kind gift. A new pebble pops up nearby to pick up, and your kindness will help Nessie at the very end.' },
-        { id: 'keep', label: 'Keep all our pebbles', help: 'Keep them safe. Their glow gives you a Dragon Spark for the rest of the Highlands.' },
+        { id: 'keep', label: 'Keep all our pebbles', help: 'Keep them safe. Their glow gives Ember 2 sparks at the start of every Highlands adventure.' },
       ],
     });
   },

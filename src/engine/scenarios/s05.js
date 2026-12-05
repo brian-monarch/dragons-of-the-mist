@@ -116,12 +116,11 @@ export default {
       for (const h of state.heroes) {
         if (!state.danger.some(([x, y]) => x === h.x && y === h.y)) continue;
         // a snowball is just snow: the same dice for every hero, no element bonus
-        const n = TUNE.snowDice + (big ? 1 : 0), m = 0;
-        const faces = rollDice(state, n);
-        let stars = faces.reduce((s, x) => s + x, 0);
+        const n = Math.round((TUNE.snowDice + (big ? 1 : 0)) / 2), m = 0;
+        const stars = n;
         const shield = h.id === 'hamish' && stars > 0 ? 1 : 0;
         const dmg = Math.max(0, stars - shield);
-        ev.push({ e: 'foeattack', uid: f.uid, hero: h.slot, faces, stars, m, shield, dmg, el: f.el, what: 'snowball' });
+        ev.push({ e: 'foeattack', uid: f.uid, hero: h.slot, bump: n, stars, m, shield, dmg, el: f.el, what: 'snowball' });
         if (dmg > 0) hurtHero(state, h, dmg, ev, f.uid);
         if (state.phase === 'over') return true;
       }
