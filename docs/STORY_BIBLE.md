@@ -96,18 +96,20 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **See the foes.** Tap any foe to open its card (hearts, element, next move). Footprints on the board show where each foe will walk on the Mist creatures' turn and a red ring shows who it will bump (worked out exactly from the rules, since foes never act randomly). The **Foes** chip lists every foe with hearts, its next move and the best element to use. The board itself stays clear: no heart bars over the foes.
 
-**Treasures.** Scenarios 2–9 each hide one chest a few steps off the main path. Walk onto it to open it (free). Secret chests (3, 5, 7, 9) only show as a faint twinkle until a hero stands next to them. The hero who opens it keeps the treasure for the whole campaign, even after a Retreat:
+**Treasures.** Scenarios 2–9 each hide one chest in a far corner or edge of the board, somewhere the heroes would not naturally go, so fetching it is a risky detour. Walk onto it to open it (free). Secret chests (3, 5, 7, 9) only show as a faint twinkle until a hero stands next to them. The hero who opens it keeps the treasure for the whole campaign, even after a Retreat:
 
-| Scenario | Treasure | Does |
-|---|---|---|
-| 2 | Selkie Shell | +1 Water die |
-| 3 (secret) | Golden Eagle Feather | +1 Wind die |
-| 4 | Lucky White Heather | Ember's meter starts with 2 sparks |
-| 5 (secret) | Frost Crystal | +1 Ice die |
-| 6 | Ember Stone | +1 Fire die |
-| 7 (secret) | Knotwork Pebble | +1 Earth die |
-| 8 | Tartan Shield | Blocks 1 heart of the first bump each round |
-| 9 (secret) | Grannie's Bannock | +1 heart |
+| Scenario | Treasure | Where | Does |
+|---|---|---|---|
+| 2 | Selkie Shell | A8, across the river in the troll's corner | +1 Water die |
+| 3 (secret) | Golden Eagle Feather | B1, down by the loch shore | +1 Wind die |
+| 4 | Lucky White Heather | A8, deep in the fog | Ember's meter starts with 2 sparks |
+| 5 (secret) | Frost Crystal | G1, a pocket behind the crags | +1 Ice die |
+| 6 | Ember Stone | D1, the treasure wagon | +1 Fire die |
+| 7 (secret) | Knotwork Pebble | G7, the far edge between the pools | +1 Earth die |
+| 8 | Tartan Shield | F8, by the water gate at the back | Blocks 1 heart of the first bump each round |
+| 9 (secret) | Grannie's Bannock | A8, the snowy corner | +1 heart |
+
+**Boards you can read at a glance.** Water boards (2, 3, 7, 8) stand the land up as islands with earthy banks, with living water (ripples, sparkles, foam along the banks) lying lower down; bridges stand on posts above the river. The castle courtyard in 1 stands on the Castle Rock above the grassy slopes, and Ben Nevis (5) rises in steps to its snowy summit. Raised squares play exactly like flat ones. The Mist over hidden squares (Glencoe) is soft, slowly flowing cloud.
 
 **Hearts.** Each hero has their own hearts. At 0 a hero is "Too tired!": back up at half hearts and the Mist Clock moves up 1. No one is ever out.
 

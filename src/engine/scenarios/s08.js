@@ -138,7 +138,7 @@ export default {
       prompt: 'Where should the clan help most?',
       options: [
         { id: 'bridge', label: 'Defend the bridge', help: 'The clan splashes everyone on the bridge into the loch, and no more ogres cross. Bogroot will still be sore at the Cairngorms!' },
-        { id: 'tower', label: 'Defend the tower', help: `A second banner goes up: ${TUNE.towerBonus} rounds of flying right now!` },
+        { id: 'tower', label: 'Defend the tower', help: `A second banner goes up: ${TUNE.towerBonus} more round${TUNE.towerBonus === 1 ? '' : 's'} of flying right now!` },
       ],
     });
   },
