@@ -791,14 +791,22 @@ export function roundedTileGeo() {
 let _fogTex;
 export function fogTexture() {
   if (_fogTex) return _fogTex;
-  const c = document.createElement('canvas'); c.width = c.height = 128;
+  // a soft round cloud: many overlapping puffs, each fading smoothly to nothing (no hard rings or speckles)
+  const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d');
-  for (let i = 0; i < 6; i++) {
-    const x = 34 + Math.random() * 60, y = 34 + Math.random() * 60, r = 26 + Math.random() * 22;
-    const rg = g.createRadialGradient(x, y, 0, x, y, r);
-    rg.addColorStop(0, 'rgba(255,255,255,0.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+  let sd = 11; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 22; i++) {
+    const a = r() * Math.PI * 2, d = r() * 52;
+    const x = 128 + Math.cos(a) * d, y = 132 + Math.sin(a) * d * 0.7, rad = 40 + r() * 46;
+    const rg = g.createRadialGradient(x, y, 0, x, y, rad);
+    rg.addColorStop(0, 'rgba(255,255,255,0.22)'); rg.addColorStop(0.45, 'rgba(255,255,255,0.12)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
   }
+  // fade the whole cloud out before the square's edge, so a sprite never shows a cut-off side
+  g.globalCompositeOperation = 'destination-in';
+  const edge = g.createRadialGradient(128, 128, 60, 128, 128, 127);
+  edge.addColorStop(0, 'rgba(0,0,0,1)'); edge.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = edge; g.fillRect(0, 0, 256, 256);
   _fogTex = new THREE.CanvasTexture(c);
   _fogTex.colorSpace = THREE.SRGBColorSpace;
   return _fogTex;

@@ -1,12 +1,15 @@
 // Three.js diorama: board, characters, highlights, effects. Knows nothing about rules beyond reading state.
 import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones, makeVillager, makeGuard, makeEgg,
   makeLivingMap, makeTile, fogTexture, makeBrute, makeSleepDragon, makeUnicorn, makeKnot, makeBoat, makeHoof, makeDecoy, makeExit,
-  makeFogPuff, makeHeatherPatch, makeCoal, makeLamp, makeChest, makePebble, makePoolStone,
+  makeHeatherPatch, makeCoal, makeLamp, makeChest, makePebble, makePoolStone,
   makeBanner, makeLever, makePortcullis, makeRingStone, makeSpellStone, boardTex } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
 import { artIdFor, makeStandee, makeProp, propIdFor, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
 import { isTrainBoard, makeTrainTile, buildTrain, makeFireStation } from './train.js';
+import { MistLayer } from './mist.js';
+import { liftFor, buildSkirts } from './lift.js';
+import { isWaterBoard, isWet, buildWater, dressBridge, makeFord, makeFalls, tickFalls, WADE_Y, BANK_BOTTOM } from './water.js';
 
 export class BoardScene {
   constructor(canvas) {
@@ -31,7 +34,8 @@ export class BoardScene {
     this.fx = new THREE.Group(); this.root.add(this.fx);
     this.marks = new THREE.Group(); this.root.add(this.marks);
     this.goalG = new THREE.Group(); this.root.add(this.goalG); this.goalKey = '';
-    this.heroObjs = []; this.foeObjs = new Map(); this.objObjs = new Map(); this.fogObjs = new Map();
+    this.mist = new MistLayer(); this.root.add(this.mist.group);
+    this.heroObjs = []; this.foeObjs = new Map(); this.objObjs = new Map();
     this.tweens = []; this.updaters = new Set();
     this.margins = { top: 150, bottom: 170 };
     this.shake = 0; this.calm = false;
@@ -152,7 +156,7 @@ export class BoardScene {
         const a = this.w(pts[i - 1][0], pts[i - 1][1]), b = this.w(pts[i][0], pts[i][1]);
         for (const t of [0.35, 0.7, 1]) {
           const m = new THREE.Mesh(stepG, stepM); m.rotation.x = -Math.PI / 2;
-          m.position.set(a.x + (b.x - a.x) * t, 0.05, a.z + (b.z - a.z) * t);
+          m.position.set(a.x + (b.x - a.x) * t, 0.05 + this.baseY(pts[i][0], pts[i][1]), a.z + (b.z - a.z) * t);
           if (t === 1) m.scale.setScalar(1.7);
           this.intents.add(m);
         }
@@ -161,7 +165,7 @@ export class BoardScene {
         const h = this.heroObjs[it.target];
         if (!h) continue;
         const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.6, 40), new THREE.MeshBasicMaterial({ color: '#ff5a3c', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide }));
-        ring.rotation.x = -Math.PI / 2; ring.position.set(h.position.x, 0.06, h.position.z);
+        ring.rotation.x = -Math.PI / 2; ring.position.set(h.position.x, h.position.y + 0.06, h.position.z);
         ring.userData.pulse = true;
         this.intents.add(ring);
         // how hard it will bump, beside the foe's last step (shields already counted)
@@ -181,7 +185,8 @@ export class BoardScene {
     const [sky, gnd, hi, sunC, sunI] = LIGHT[time] || LIGHT.day;
     this.hemi.color.set(sky); this.hemi.groundColor.set(gnd); this.hemi.intensity = hi;
     this.sun.color.set(sunC); this.sun.intensity = sunI;
-    this._placeUrl = url;
+    this._placeUrl = url; this._placeTime = time;
+    if (this.water) this.water.userData.setTime(time);
     if (!url) { this.scene.background = new THREE.Color('#e3ebe4'); this.scene.fog.color.set('#e3ebe4'); this.decor.forEach(d => { d.visible = true; }); return; }
     this.decor.forEach(d => { d.visible = false; }); // no flash of the plain rocks while the painting loads
     const img = new Image();
@@ -231,17 +236,25 @@ export class BoardScene {
     this.trainMode = isTrainBoard(state);
     this.plinth.visible = !this.trainMode;
     if (this.trainMode) { this.train = buildTrain(); this.tiles.add(this.train); }
+    // water boards: the land stands up as islands with earthy banks, the water lies lower as one living surface
+    this.terrain = state.tiles.slice();
+    this.waterMode = !this.trainMode && isWaterBoard(state.tiles);
+    this.plinth.position.y = this.waterMode ? -1.07 : -0.57;
+    if (this.waterMode) { this.water = buildWater(this.terrain, this._placeTime); this.tiles.add(this.water); }
+    this.liftFn = liftFor(state);
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const t = this._tile(state.tiles[key(x, y)], x, y);
-      t.position.copy(this.w(x, y));
+      t.position.copy(this.w(x, y)); t.position.y = this.lift(x, y);
       t.userData.gx = x; t.userData.gy = y;
       this.tiles.add(t);
     }
+    this._skirts();
     this._labels();
+    this.mist.set(state.fog || {}, true);
     state.heroes.forEach((h, i) => {
       const art = artIdFor('hero', h);
       const o = art ? makeStandee(art, { base: h.cloak, kind: 'hero' }) : makeHero(h.id, h.cloak);
-      o.position.copy(this.w(h.x, h.y));
+      o.position.copy(this.w(h.x, h.y)); o.position.y = this.baseY(h.x, h.y);
       this.ents.add(o); this.heroObjs[i] = o;
     });
     this.sync(state);
@@ -250,30 +263,38 @@ export class BoardScene {
   clear() {
     for (const g of [this.tiles, this.ents, this.fx, this.marks, this.goalG]) while (g.children.length) g.remove(g.children[0]);
     this.goalKey = '';
-    this.heroObjs = []; this.foeObjs.clear(); this.objObjs.clear(); this.fogObjs.clear(); this.ember = null;
-    this.train = null; this.trainMode = false; this.peek = null;
+    this.heroObjs = []; this.foeObjs.clear(); this.objObjs.clear(); this.ember = null;
+    this.mist.set(null, true);
+    if (this.water) this.water.userData.dispose();
+    if (this.skirts) this.skirts.userData.dispose();
+    this.skirts = null;
+    this.train = null; this.trainMode = false; this.peek = null; this.water = null; this.waterMode = false; this.liftFn = null;
   }
+
+  // raised ground (see lift.js): how high this square's top is
+  lift(x, y) { return this.liftFn && this.terrain ? this.liftFn(x, y, this.terrain[key(x, y)]) : 0; }
+
+  // how high a piece stands on this square: swimmers and boats sit down in the water
+  baseY(x, y) { return this.lift(x, y) + this._wade(x, y); }
+  _wade(x, y) { return this.waterMode && this.terrain && isWet(this.terrain[key(x, y)]) && this.terrain[key(x, y)] !== 'ford' ? WADE_Y : 0; }
 
   _labels() {
     // cream letters with a dark outline: readable on grass, snow, water and stone alike
-    const mk = (txt, x, z, size = 0.58, color = '#fff6dc') => {
+    const mk = (txt, x, z, size = 0.58, color = '#fff6dc', y = 0) => {
       const sp = textSprite(txt, color, 64, '#2a3328');
-      sp.position.set(x, 0.05, z); sp.scale.setScalar(size);
+      sp.position.set(x, 0.05 + y, z); sp.scale.setScalar(size);
+      sp.renderOrder = 10; // drawn after the mist, so the letters and numbers always show
       this.tiles.add(sp);
     };
     for (let x = 0; x < COLS; x++) { const p = this.w(x, 0); mk(LETTERS[x], p.x, p.z + 0.72); }
-    for (let y = 0; y < ROWS; y++) { const p = this.w(0, y); mk(String(y + 1), p.x - 0.7, p.z); }
+    for (let y = 0; y < ROWS; y++) { const p = this.w(0, y); mk(String(y + 1), p.x - 0.7, p.z, 0.58, '#fff6dc', this.lift(0, y)); }
   }
 
   sync(state) {
     const fog = state.fog || {};
     const fogged = (x, y) => !!fog[key(x, y)];
-    // fog puffs
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-      const k = key(x, y), has = this.fogObjs.get(k);
-      if (fogged(x, y) && !has) { const f = makeFogPuff(); f.position.copy(this.w(x, y)); this.fx.add(f); this.fogObjs.set(k, f); }
-      else if (!fogged(x, y) && has && !has.userData.fading) this.clearFog(x, y);
-    }
+    // the mist over hidden squares (fades softly when a square is cleared)
+    this.mist.set(fog);
     // foes
     const alive = new Set();
     for (const f of state.foes) {
@@ -285,7 +306,7 @@ export class BoardScene {
         o.position.copy(this.w(f.x, f.y));
         this.ents.add(o); this.foeObjs.set(f.uid, o);
       }
-      if (!o.userData.moving) o.position.copy(this.w(f.x, f.y));
+      if (!o.userData.moving) { o.position.copy(this.w(f.x, f.y)); o.position.y = this.baseY(f.x, f.y); }
       o.userData.uid = f.uid;
       o.userData.sleeping = !!f.asleep;
       o.visible = !(f.lurk && fogged(f.x, f.y));
@@ -302,6 +323,7 @@ export class BoardScene {
         o = makeObject(ob);
         if (!o) continue;
         o.position.copy(this.w(ob.x, ob.y));
+        o.position.y = this.baseY(ob.x, ob.y);
         if (ob.type === 'guard') o.position.y = 0.95;
         this.ents.add(o); this.objObjs.set(ob.id, o);
       }
@@ -339,7 +361,7 @@ export class BoardScene {
     }
     for (const [id, o] of this.objObjs) if (!live.has(id) && !o.userData.dying) { if (o.userData.glint) { this.fx.remove(o.userData.glint); o.userData.glint = null; } this.ents.remove(o); this.objObjs.delete(id); }
     // heroes
-    state.heroes.forEach((h, i) => { const o = this.heroObjs[i]; if (o && !o.userData.moving) o.position.copy(this.w(h.x, h.y)); });
+    state.heroes.forEach((h, i) => { const o = this.heroObjs[i]; if (o && !o.userData.moving) { o.position.copy(this.w(h.x, h.y)); o.position.y = this.baseY(h.x, h.y); } });
     if (this.train) {
       // the next Mistwalker is already on its way up the ladder: a misty one peeks over the edge
       const at = this.train.userData.setClimb(state.phase === 'over' || state.phase === 'quest' ? null : state.flags.climbAt);
@@ -359,18 +381,21 @@ export class BoardScene {
     this.setMistLevel(state.mist);
   }
 
-  clearFog(x, y) {
-    const k = key(x, y), f = this.fogObjs.get(k);
-    if (!f || f.userData.fading) return;
-    f.userData.fading = true;
-    const m = f.children.map(c => c.material)[0];
-    const mm = m.clone(); f.children.forEach(c => { c.material = mm; });
-    this.tween(0.6, k2 => { mm.opacity = 0.95 * (1 - k2); f.position.y = k2 * 0.6; }).then(() => { this.fx.remove(f); if (this.fogObjs.get(k) === f) this.fogObjs.delete(k); });
-  }
+  clearFog(x, y) { this.mist.clear(x, y); }
 
   // A square of ground, with a painted tree, standing stone or boulder on it when there is one.
   _tile(terrain, x, y) {
     if (this.trainMode && (terrain === 'roof' || terrain === 'gap')) return makeTrainTile(terrain, x, y);
+    if (terrain === 'falls') {
+      // a real waterfall pouring down a rock face (it opens into the secret path later)
+      const t = makeTile('cobble', x, y, { bare: true });
+      const f = makeFalls(x, y); t.add(f); this.updaters.add(f);
+      return t;
+    }
+    if (this.waterMode) {
+      if (terrain === 'water') return new THREE.Group(); // the water surface is drawn once for the whole board
+      if (terrain === 'ford') return makeFord(x, y);
+    }
     const prop = propIdFor(terrain);
     const t = makeTile(terrain, x, y, { bare: !!prop });
     if (prop) {
@@ -379,14 +404,35 @@ export class BoardScene {
       p.userData.update(0); // props on squares never move, so face the camera once
       t.add(p);
     }
+    if (this.waterMode && terrain === 'bridge') dressBridge(t, this.terrain, x, y);
     return t;
   }
 
+  // The earthy banks (water boards) and rock faces (raised ground) under the squares, all in a couple of draw calls.
+  _skirts() {
+    if (this.skirts) { this.tiles.remove(this.skirts); this.skirts.userData.dispose(); this.skirts = null; }
+    if (!this.waterMode && !this.liftFn) return;
+    const list = [];
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      const t = this.terrain[key(x, y)], lift = this.lift(x, y), p = this.w(x, y);
+      const built = t === 'cobble' || t === 'wall';
+      if (this.waterMode) {
+        if (isWet(t) || t === 'bridge') continue;
+        list.push({ x: p.x, z: p.z, top: lift - 0.16, bottom: BANK_BOTTOM, kind: built ? 'stone' : 'earth' });
+      } else if (lift > 0) list.push({ x: p.x, z: p.z, top: lift - 0.16, bottom: -0.2, kind: built ? 'masonry' : 'rock' });
+    }
+    this.skirts = buildSkirts(list);
+    this.tiles.add(this.skirts);
+  }
+
   setTile(x, y, terrain) {
+    if (this.terrain) this.terrain[key(x, y)] = terrain;
+    if (this.water) this.water.userData.setTiles(this.terrain);
+    if (this.skirts) this._skirts();
     const old = this.tiles.children.find(t => t.userData.gx === x && t.userData.gy === y);
     if (old) this.tiles.remove(old);
     const t = this._tile(terrain, x, y);
-    t.position.copy(this.w(x, y)); t.userData.gx = x; t.userData.gy = y;
+    t.position.copy(this.w(x, y)); t.position.y = this.lift(x, y); t.userData.gx = x; t.userData.gy = y;
     t.scale.setScalar(0.01);
     this.tiles.add(t);
     this.tween(0.35, k => t.scale.setScalar(Math.max(0.01, k)), easeOutBack);
@@ -429,7 +475,7 @@ export class BoardScene {
       const m = new THREE.Mesh(g, mm);
       m.renderOrder = 20; // drawn over the standees, so a square behind a tall character still shows its circle
       m.rotation.x = -Math.PI / 2;
-      m.position.copy(this.w(x, y)); m.position.y = 0.04;
+      m.position.copy(this.w(x, y)); m.position.y = 0.04 + this.baseY(x, y);
       m.userData.pulse = kind !== 'move';
       m.userData.gx = x; m.userData.gy = y;
       this.marks.add(m);
@@ -452,13 +498,13 @@ export class BoardScene {
       MARK_MAT.goldGlow = new THREE.MeshBasicMaterial({ color: '#ffe27a', transparent: true, opacity: 0.4, depthWrite: false, depthTest: false });
     }
     for (const [x, y] of list) {
-      const p = this.w(x, y);
+      const p = this.w(x, y), by = this.baseY(x, y);
       const fill = new THREE.Mesh(MARK_GEO.goldFill, MARK_MAT.goldFill);
-      fill.rotation.x = -Math.PI / 2; fill.position.set(p.x, 0.03, p.z); fill.renderOrder = 5;
+      fill.rotation.x = -Math.PI / 2; fill.position.set(p.x, 0.03 + by, p.z); fill.renderOrder = 5;
       const frame = new THREE.Mesh(MARK_GEO.goldFrame, MARK_MAT.goldFrame);
-      frame.rotation.x = -Math.PI / 2; frame.position.set(p.x, 0.05, p.z); frame.renderOrder = 19;
+      frame.rotation.x = -Math.PI / 2; frame.position.set(p.x, 0.05 + by, p.z); frame.renderOrder = 19;
       const glow = new THREE.Mesh(MARK_GEO.goldGlow, MARK_MAT.goldGlow);
-      glow.rotation.x = -Math.PI / 2; glow.position.set(p.x, 0.05, p.z); glow.renderOrder = 18;
+      glow.rotation.x = -Math.PI / 2; glow.position.set(p.x, 0.05 + by, p.z); glow.renderOrder = 18;
       this.goalG.add(fill, frame, glow);
     }
     return list.length > 0;
@@ -477,7 +523,7 @@ export class BoardScene {
       const m = new THREE.Mesh(MARK_GEO.arrow, MARK_MAT.arrow);
       m.renderOrder = 20;
       m.rotation.x = -Math.PI / 2; m.rotation.z = rot;
-      m.position.copy(this.w(hx + dx, hy + dy)); m.position.y = 0.08;
+      m.position.copy(this.w(hx + dx, hy + dy)); m.position.y = 0.08 + this.baseY(hx + dx, hy + dy);
       m.userData.pulse = true; m.userData.dir = d;
       this.marks.add(m);
     }
@@ -516,10 +562,15 @@ export class BoardScene {
     }
     const p = new THREE.Vector3();
     let ground = null;
-    if (this.raycaster.ray.intersectPlane(this.ground, p)) {
+    // raised boards: try the highest ground first, so a tap lands on the top of a raised square
+    const levels = this.liftFn ? [...new Set(this.terrain.map((t, i) => this.lift(i % COLS, Math.floor(i / COLS))))].sort((a, b) => b - a) : [0];
+    for (const lv of levels) {
+      this.ground.constant = -lv;
+      if (!this.raycaster.ray.intersectPlane(this.ground, p)) continue;
       const gx = Math.round(p.x + (COLS - 1) / 2), gy = Math.round(-p.z + (ROWS - 1) / 2);
-      if (gx >= 0 && gy >= 0 && gx < COLS && gy < ROWS) ground = { x: gx, y: gy };
+      if (gx >= 0 && gy >= 0 && gx < COLS && gy < ROWS && (this.lift(gx, gy) >= lv - 1e-6 || lv === levels[levels.length - 1])) { ground = { x: gx, y: gy }; break; }
     }
+    this.ground.constant = 0;
     if (!ground && !alts.length) return null;
     const first = ground || alts[0];
     return { x: first.x, y: first.y, ground, alts };
@@ -537,9 +588,11 @@ export class BoardScene {
       const from = obj.position.clone(), to = this.w(x, y);
       const ang = Math.atan2(to.x - from.x, to.z - from.z);
       obj.rotation.y = ang;
-      await this.tween(speed, k => { obj.position.lerpVectors(from, to, k); obj.position.y = Math.sin(k * Math.PI) * 0.18; });
+      const y0 = from.y, y1 = this.baseY(x, y);
+      await this.tween(speed, k => { obj.position.lerpVectors(from, to, k); obj.position.y = y0 + (y1 - y0) * k + Math.sin(k * Math.PI) * 0.18; });
     }
-    obj.position.y = 0;
+    const last = path[path.length - 1];
+    obj.position.y = last ? this.baseY(last[0], last[1]) : 0;
     obj.userData.moving = false;
     this.faceCamera(obj);
   }
@@ -566,15 +619,16 @@ export class BoardScene {
   }
 
   async hop(obj, n = 1, h = 0.5) {
-    for (let i = 0; i < n; i++) await this.tween(0.32, k => { obj.position.y = Math.sin(k * Math.PI) * h; obj.rotation.y += 0.2; });
-    obj.position.y = 0;
+    const y0 = obj.position.y;
+    for (let i = 0; i < n; i++) await this.tween(0.32, k => { obj.position.y = y0 + Math.sin(k * Math.PI) * h; obj.rotation.y += 0.2; });
+    obj.position.y = y0;
   }
 
   async dance(obj, style) {
-    const body = obj.userData.body || obj;
-    if (style === 'spin') await this.tween(0.9, k => { obj.rotation.y = k * Math.PI * 4; obj.position.y = Math.sin(k * Math.PI * 2) * 0.3; });
-    else await this.tween(1.0, k => { body.rotation.z = Math.sin(k * Math.PI * 6) * 0.35; obj.position.y = Math.abs(Math.sin(k * Math.PI * 4)) * 0.35; });
-    body.rotation.z = 0; obj.position.y = 0;
+    const body = obj.userData.body || obj, y0 = obj.position.y;
+    if (style === 'spin') await this.tween(0.9, k => { obj.rotation.y = k * Math.PI * 4; obj.position.y = y0 + Math.sin(k * Math.PI * 2) * 0.3; });
+    else await this.tween(1.0, k => { body.rotation.z = Math.sin(k * Math.PI * 6) * 0.35; obj.position.y = y0 + Math.abs(Math.sin(k * Math.PI * 4)) * 0.35; });
+    body.rotation.z = 0; obj.position.y = y0;
   }
 
   floatText(x, y, text, color = '#e2506b', h = 1.2) {
@@ -616,9 +670,9 @@ export class BoardScene {
 
   async arc(obj, toX, toY, h = 2.5, dur = 0.9) {
     obj.userData.moving = true;
-    const from = obj.position.clone(), to = this.w(toX, toY);
-    await this.tween(dur, k => { obj.position.lerpVectors(from, to, k); obj.position.y = Math.sin(k * Math.PI) * h; });
-    obj.position.y = 0; obj.userData.moving = false;
+    const from = obj.position.clone(), to = this.w(toX, toY), y1 = this.baseY(toX, toY);
+    await this.tween(dur, k => { obj.position.lerpVectors(from, to, k); obj.position.y = from.y + (y1 - from.y) * k + Math.sin(k * Math.PI) * h; });
+    obj.position.y = y1; obj.userData.moving = false;
   }
 
   shakeCam(s = 0.25) { if (!this.calm) this.shake = s; }
@@ -714,6 +768,10 @@ export class BoardScene {
     }
     this.ents.traverse(o => { if (o.userData.update) o.userData.update(t); });
     if (this.train) this.train.userData.update(t);
+    if (this.water) this.water.userData.update(t);
+    tickFalls(t);
+    for (const u of this.updaters) { if (u.parent && u.parent.parent) u.userData.update(t); else this.updaters.delete(u); }
+    this.mist.update(t, Math.min(0.1, t - (this._lastT ?? t))); this._lastT = t;
     if (this.peek && this.peek.visible) this.peek.userData.update(t);
     if (this.ember && this.ember.userData.update) this.ember.userData.update(t);
     for (const m of this.marks.children) if (m.userData.pulse) m.material.opacity = 0.6 + Math.sin(t * 5) * 0.3;
