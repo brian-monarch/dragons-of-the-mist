@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENARIOS, typicalCampaign,
   HEROES, POWERS, ELEMENT_INFO, DRAGON_CARDS, DIR_WORDS, coordName, COLS, ROWS,
   PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
-import { prologueReel, scenarioReel, ACT_REELS } from '../../src/ui/reels.js';
+import { prologueReel, scenarioReel, ACT_REELS, epilogueReel } from '../../src/ui/reels.js';
 import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE } from '../../src/ui/script.js';
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
@@ -88,6 +88,9 @@ for (const pair of cast.pairs) {
     for (const sc of SCENARIO_LIST) for (const p of scenarioReel(sc, { ...ctx, progress })) add(p.text, 'story', `s${sc.id} reel`);
     for (const act of Object.keys(ACT_REELS)) for (const p of ACT_REELS[act]({ ...ctx, progress })) add(p.text, 'story', `act ${act} reel`);
   }
+  // the epilogue, with and without the friends who come to the bonfire; the Urquhart reel with and without Bogroot
+  for (const friends of [{}, { gorm: true }]) for (const p of epilogueReel({ ...ctx, progress: { ...newProgress(), friends } })) add(p.text, 'story', 'epilogue');
+  for (const flags of [{}, { 's9.chase': true }]) for (const sc of SCENARIO_LIST.filter(s => s.id === 11)) for (const p of scenarioReel(sc, { ...ctx, progress: { ...newProgress(), flags } })) add(p.text, 'story', 's11 reel');
 }
 for (const t of Object.values(PAIR_TOKENS)) add(`You brought the ${t.name}! ${t.help}`, 'story', 'token reel');
 add('The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!', 'story', 'helper reel');
@@ -119,6 +122,11 @@ for (const t of ['Tap the big Roll button!', 'Too far! Tap one of the glowing ci
   'Here it is, glowing gold. Tap it!', 'Which element? Look for super strong!', 'High Five! +1 heart each',
   'Hoo! Stay where you are this time.', 'Hoo... Rest to get 2 hearts back.', 'Hoo! High Five your friend!', 'Hoo! Roll the dice!', 'Hoo?']) S(t, 'hint', 'ui');
 for (const l of useLabels) { S(`Walk next to it first, then tap ${l}!`, 'hint', 'ui'); S(`Hoo! Tap ${l}!`, 'hint', 'owl'); }
+// the finale's hunt for Nessie: every loch square can come back warm or cold
+for (let x = 0; x < 6; x++) for (let y = 0; y < 6; y++) {
+  add(`${coordName(x, y)} is warm! Nessie is close.`, 'story', 's12 ripple');
+  add(`${coordName(x, y)} is cold. Nessie is far away.`, 'story', 's12 ripple');
+}
 for (const [id, def] of Object.entries(POWERS)) { S(`Hoo! Try ${def.name}!`, 'hint', 'owl'); if (def.needsDir) S(`${def.help} Tap an arrow!`, 'hint', 'ui'); }
 for (const n of [1, 2, 3, 4]) add(`Recharging: ready in ${n} turn${n === 1 ? '' : 's'}.`, 'hint', 'power why');
 for (const el of Object.values(ELEMENT_INFO)) S(`Hoo! Attack with ${el.name}!`, 'hint', 'owl');

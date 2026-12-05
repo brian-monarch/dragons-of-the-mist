@@ -37,7 +37,7 @@ Alba is the old name for Scotland: castles on rocks, deep lochs, purple heather,
 | **Mist Clock** | 8 steps. +1 at the end of every round. Some steps bring new Mistwalkers. Step 4 = the Twist. Step 8 = Retreat. Dragon fire and some Dragon Cards push it back 1. | Nessie's Mist is always creeping closer. |
 | **Highland Weather** | One card per scenario, shown at Arrive. **Drizzle:** bog costs 2 steps. **Gale:** flying costs 1 extra. **Snow:** ice tiles slide you 1 more square. **Sunny Spell:** +1 Courage each round. | Scotland's weather changes every hour. |
 | **Terrain** | **Heather:** foes can't see you from 2+ squares away. **Bog:** stop moving. **Loch water:** needs Big Ember, Sorcha or a boat. **Crags:** walls unless you have the rope. **Standing stones:** recharge magic. **Castle walls:** block movement and foes. **Fog:** hides what is under it until revealed. | The land is part of the adventure. |
-| **World Mist** | A 0–5 meter on the Living Map. Retreat or Misty Victory: +1. Full Victory: −1. In the finale it sets how many Gloom Tentacles Nessie has. | Losing a place lets the Mist spread. |
+| **World Mist** | A 0–5 meter on the Living Map. Retreat or Misty Victory: +1. Full Victory: −1. In the finale a World Mist of 3+ adds a little Gloom Tentacle. | Losing a place lets the Mist spread. |
 | **Shifting friends** | Grumbleguts, Gorm, Mudge & Fudge can be won over by choices and return to help in Scenario 11 and the epilogue. | Not every monster is bad, just misty. |
 
 ---
@@ -159,7 +159,8 @@ Every outcome screen ends with **Next time...**: the next scenario's creature as
 | **Ogre King Bogroot** | Big belly, wonky crown, egg sack | 12 | 2 | 2 | Summons a Grunt every 3 rounds. | Beaten in 8, 9 or 11 depending on choices. |
 | **Gorm the Giant** | Snoring mountain of a man in a nightcap | 12 | 0 | 2 | Sleep-throws a snowball each round at the nearest hero within 5. | Fight him, or bring 3 heather for a pillow and win a friend. |
 | **Snow Troll** | Fluffy white, icicle beard | 4 | 1 | 1 | Chases. | Any hits. |
-| **Nessie, Queen of the Loch** | Teal, long-necked, sad eyes, Gloom Pearl on her crown | — | — | — | Three-phase finale (§8). | Knock the Pearl loose with a Team-Up; she is freed, never destroyed. |
+| **Gloom Tentacle** | Grey-teal, curling up out of the loch floor | 4 | 0 | 1 | Grabs any hero within 2 squares. Water or wind. | Any hits. |
+| **Nessie, Queen of the Loch** | Teal, long-necked, sad eyes, Gloom Pearl on her crown | — | — | — | Three-phase finale (§8). | Both heroes strike the Pearl in the same round; she is freed, never destroyed. |
 
 ---
 
@@ -209,16 +210,16 @@ The Living Map is the spine of the game: a real map of Scotland that starts grey
 | Choice in | Option | Effect later |
 |---|---|---|
 | 1 Castle guards | Wake the guards | The castle guards cheer at the epilogue bonfire. |
-| 2 Grumbleguts | Toll or riddle → friend | **Scenario 11:** Grumbleguts holds a gate (one wall starts broken). Epilogue cameo. |
+| 2 Grumbleguts | Toll or riddle → friend | **Scenario 11:** Grumbleguts holds up one crumbly stone of the first wall. Epilogue cameo. |
 | 3 Ogres | Give lunch → they stay asleep | **Scenario 9:** Mudge & Fudge refuse to fight for Bogroot (2 fewer grunts). Epilogue cameo. |
 | 4 Glencoe | Stay together | Ember's meter starts with 2 sparks for the rest of Act 1 → shows the theme. Split: faster but each hero is hit +1 while apart. |
-| 5 Gorm | Heather pillow → friend | **Scenario 11:** Gorm smashes a wall. Travel by giant. Epilogue cameo. |
+| 5 Gorm | Heather pillow → friend | **Scenario 11:** Gorm throws a boulder at a wall on round 2. Epilogue cameo. |
 | 6 Treasure carriage | Keep it | +1 sticker and a Dragon Spark for Scenario 8. |
 | 7 Star Pebble | Gift one to Nessie | **Finale:** −1 Gloom Tentacle (kindness). |
 | 8 Defend | Tower (banner safe) | Hamish's clan joins the epilogue. Bridge: Bogroot loses 3 HP for Scenario 9. |
 | 9 Bogroot | Chase him | Bogroot is gone from Scenario 11; one egg rolls into a snowdrift (no Every Egg Home sticker). Save eggs: all eggs safe, Bogroot returns in 11. |
 | 10 Stones | Keep them lit | **Finale:** Nessie's Pearl phase needs 1 fewer hit. Chase: more villagers freed (sticker). |
-| 11 Rest or press on | Press on | **Finale:** −1 Gloom Tentacle. Rest: start the finale with full Courage. |
+| 11 Rest or press on | Press on | **Finale:** −1 Gloom Tentacle. Rest: both heroes start the finale with 2 extra hearts (and heal up at once, but the Mist creeps 1). |
 
 ---
 
@@ -343,29 +344,35 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Dragon woken:** **Stonewing**, the oldest dragon of all. **Card — Stonewing's Glow:** recharge every power.
 - **Reward:** Shard 10.
 
-#### 11 · The Battle of Urquhart Castle — Loch Ness shore · travel West · target 62%
+#### 11 · The Battle of Urquhart Castle — Loch Ness shore · travel West · target 62% (built: 64%)
 - **Arrive:** "The ruined castle on the shore of Loch Ness is Nessie's front door. Every monster that's left is waiting there."
-- **Map Quest:** Plan the attack: the kid draws each dragon's flight path (tap 3 squares in a line in a named direction).
-- **Goal:** Break through 3 walls of the ruins (each wall has 6 HP) to reach the water gate.
-- **Foes:** Every foe still standing. Bogroot is here unless beaten in 9.
-- **Payoff:** Friends from earlier choices join: **Grumbleguts** holds a gate (one wall starts broken), **Gorm** smashes a wall at round 2, **Sorcha** heals 2 each round, **Mudge & Fudge** cook soup (+1 Courage) if fed in 3.
-- **Twist:** Nessie's tail rises from the loch and sweeps a lane of the shore each round (shown one round ahead: dodge the glowing lane).
-- **Choice:** **Rest at the castle** (full Courage for the finale) or **Press on** (finale: −1 Gloom Tentacle).
-- **Dragon woken:** Every dragon arrives at once for the **Dragon Roll Call**.
-- **Reward:** Shard 11. The map shows the way under the loch.
+- **Map Quest:** Plan the attack with grid squares (no compass): the three crumbly walls C3, E5, D7, then the water gate F9.
+- **Board:** The castle ruins on their point in the loch. The loch runs down the east side (F–G); the courtyard (rows 8–9) stands up on its rock. Three old walls cross the board, each with **two crumbly stones** side by side (pale, cracked, a gold ring underneath): C3+D3, D5+E5, C7+D7. The water gate (a stone arch with steps down into the loch) is at F9. Sorcha waits on the shore at A1.
+- **Goal:** Bonk both crumbly stones of every wall (3 hearts each; the heroes bash side by side), then get a hero to the water gate (it turns into the gold finish square once the last wall falls).
+- **Foes:** A Mistwalker and an Ogre Grunt behind the walls; a Bog Mistwalker wades out of the loch beside the heroes every other round until the walls are down. **Ogre King Bogroot** (6 hearts, calls grunts) guards the water gate, unless you chased him in the Cairngorms (then two grunts stand there instead).
+- **Payoff (campaign memory):** **Grumbleguts** (befriended at Stirling) holds up one stone of the first wall, so only one is left to bonk. **Gorm** (pillow pal) throws a boulder at the next wall on round 2 (3 hearts off a stone). **Mudge & Fudge** (fed at Loch Lomond) bring soup on round 3: 2 hearts each. **Sorcha** heals the most tired hero 1 heart every round.
+- **Twist:** Nessie's tail rises from the loch. Every round it sweeps one row of the shore (2 hearts to a hero in it, 1 to a foe), shown a round ahead as a glowing blue row: step off it.
+- **Choice (when the last wall falls):** **Rest at the castle** (everyone heals up now and starts the finale with 2 extra hearts, but the Mist creeps 1 closer) or **Press on** (both heroes run 1 extra square; the finale has 1 fewer Gloom Tentacle).
+- **Dragon Roll Call:** reaching the water gate brings every dragon the heroes packed swooping down beside it.
+- **Reward:** Shard 11, sticker "Castle Stormers". The map shows the way under the loch. End of Act 3: hero upgrades and the Act 3 reel (the dragons circle the castle; the Pearl glows; "Two heroes, together").
+- **Balance by memory (sim):** no friends 64%; Grumbleguts 83%; Gorm 80%; Bogroot chased 89%.
 
 ### Finale
 
-#### 12 · Queen of the Loch — under Loch Ness · dive down · target 50%
+#### 12 · Queen of the Loch — under Loch Ness · dive down · target 50% (built: 52%)
 - **Arrive:** "The water of Loch Ness is dark and deep. Somewhere below, a Pearl is glowing, and a great shape is moving. All your dragons are with you. Dive!"
-- **Phase 1: Find Nessie (map game).** Nessie hides under a 6×6 grid of loch squares (A–F, 1–6). Each round the kid calls a square ("C4!"). Ripples give clues: **warm**, **cold** or **splash**. Three splashes and she rises. Each round spent searching ticks the Mist Clock.
-- **Phase 2: The Gloom Tentacles.** Tentacles = **3 + World Mist − kindness** (Star Pebble gift, Press On). Each has 3 HP and grabs 1 Courage a round. Dragons and heroes burn them away.
-- **Phase 3: The Pearl.** Nessie's crown opens and the Pearl shows. It **only cracks to a Team-Up** with both heroes (Old Fergus's clue). It needs 2 Team-Up hits (1 if the stones were kept lit). Big Ember can dive with the **Dragon Mother's Flame** once for a free Team-Up strike.
-- **Win:** The Pearl cracks before Mist step 8.
-- **Resolution:** "The Gloom Pearl cracks into 12 lights that fly back to the 12 dragons. The Mist lifts across the whole map, region by region." Nessie blinks, smiles shyly and speaks: "I found the Pearl so long ago. It whispered that I should keep all the magic for myself. Thank you for being brave together." She gives them a scale: **Friend of the Loch**. "And that is why, to this very day, Nessie is so hard to find."
-- **Retreat here** is still never a game over: "The Pearl is too strong today. Every dragon gives you a spark. Try again!" (helper token as usual).
+- **Board:** The muddy, weedy floor of the loch with a few round boulders; bubbles drift up. The heroes start at the top (C9, E9).
+- **Phase 1: Find Nessie (the Map Quest).** Nessie hides under one of the squares A1–F6. The young hero taps a square and the ripples answer: **warm** (2 squares away or closer, an orange ring), **cold** (a blue ring) or **SPLASH** (found her: she dives off to a new spot 2–3 squares away). Three splashes and she rises. Every 5 taps the Mist creeps 1 closer.
+- **Phase 2: The Gloom Tentacles.** Nessie settles at D4 with **3 Gloom Tentacles** (4 hearts each) around her; kindness removes one each (the Star Pebble gift at Skye, Press On at Urquhart), never fewer than 2. A World Mist of 3 or more adds a little one (1 heart). Tentacles never move, but grab any hero within 2 squares (1 heart, 2 if their element beats the hero's). Water and wind tentacles take turns, so every hero has a good element for some. A Bog Mistwalker drifts in every round from round 2.
+- **Phase 3: The Pearl.** When the last tentacle is gone, Nessie's crown opens. The Pearl only cracks when **both heroes strike it in the same round** (any throw with a star, Fire Puff or a Roar counts; Old Fergus's clue). It needs **2 cracks** (1 if the stones at Clava were kept lit). The **Dragon Mother's Flame** (Ailsa's gift) is a sure strike, once, for a hero next to Nessie.
+- **Twist (Mist 4):** the Pearl pulses: one more tentacle grows (if the crown is still shut) and Nessie's tail starts sweeping a row each round (shown a round ahead).
+- **Win:** The Pearl cracks before Mist step 8. "The Gloom Pearl breaks into twelve little lights, and they zoom away to the twelve dragons. Nessie blinks, and smiles a shy smile."
+- **Reward:** sticker "Friend of the Loch", then the Epilogue reel.
+- **Retreat here** is still never a game over: helper token as usual.
+- **Balance by memory (sim):** typical 52%; World Mist 3+ about 40%; one kindness 66%; stones kept lit 82%; rested 56%.
 
-### Epilogue
+### Epilogue (a narrated reel after the finale)
+- Nessie thanks the heroes, gives them a scale and slips back into the loch: "And that is why, to this very day, Nessie is so hard to find."
 - The Living Map is in full colour, every region named and lit.
 - Freed villagers line the Royal Mile; dragons light a bonfire on Edinburgh Castle.
 - The heroes are named **Dragon Wardens of Alba** and keep their badges.

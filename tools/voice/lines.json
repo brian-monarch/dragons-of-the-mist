@@ -54,6 +54,24 @@
   "from": "act 2 reel"
  },
  {
+  "key": "25e7r4eizr6",
+  "text": "Far below, the Gloom Pearl glows grey on Nessie's crown. \"Remember,\" whispers the wind, in Old Fergus's voice. \"Two heroes, together.\"",
+  "kind": "story",
+  "from": "act 3 reel"
+ },
+ {
+  "key": "1dvzzqnf3zl",
+  "text": "That night, the dragons circle over Urquhart Castle like a ring of warm lanterns. Eleven shards glow on the Living Map.",
+  "kind": "story",
+  "from": "act 3 reel"
+ },
+ {
+  "key": "1jg42x71qm9",
+  "text": "The last piece of the map is the Pearl itself. Take a deep breath, heroes. It is time to dive.",
+  "kind": "story",
+  "from": "act 3 reel"
+ },
+ {
   "key": "239y5nvtdmr",
   "text": "\"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey Mist has crept out of the loch.\"",
   "kind": "story",
@@ -652,6 +670,192 @@
   "text": "Whoops!",
   "kind": "chatter",
   "from": "dice"
+ },
+ {
+  "key": "1parz22l5ik",
+  "text": "Back in Edinburgh, the villagers line the Royal Mile and the dragons light a great bonfire on the castle.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "13pva61obm5",
+  "text": "Back in Edinburgh, the villagers line the Royal Mile and the dragons light a great bonfire on the castle. All the friends you made are dancing too!",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "142tebng5gj",
+  "text": "But up in the Dragon Mother's nest, one egg is wobbling. Its shell is bright red, and nobody knows where it came from... A new adventure? Maybe one day.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "8qpf05ko2f",
+  "text": "Isla and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "quqt0x44ne",
+  "text": "Isla and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "15oof2vlpqi",
+  "text": "Isla and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "zs0x35firn",
+  "text": "Isla and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1s1u101onif",
+  "text": "Isla and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "5ephfda0jq",
+  "text": "Julia and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1s948yiuinb",
+  "text": "Julia and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "2ep1pxl835s",
+  "text": "Julia and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1nwp51ihg4d",
+  "text": "Julia and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "49slr75qeu",
+  "text": "Julia and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "ndwpcx667n",
+  "text": "Lydia and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "2997x6tffwc",
+  "text": "Lydia and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "2bkn3o3h1uz",
+  "text": "Lydia and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1zn9v2p0yxz",
+  "text": "Lydia and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "2g08puq3d38",
+  "text": "Lydia and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1mx5ilketvo",
+  "text": "Nessie blinks her big eyes. \"I found the Pearl so long ago,\" she says softly. \"It whispered that I should keep all the magic for myself. Thank you for being brave together.\"",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "nxw4ywasj1",
+  "text": "Nolan and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "11w65czdlix",
+  "text": "Nolan and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "n1mcpfl6ae",
+  "text": "Nolan and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "wsvad7e8",
+  "text": "Nolan and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "21p6vvjfbgd",
+  "text": "Nolan and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "32f6tknlgo",
+  "text": "Rory and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "130qt5d4uzx",
+  "text": "Rory and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "2a0xguquwow",
+  "text": "Rory and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "ssvygm28kg",
+  "text": "Rory and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "h7od4mc72n",
+  "text": "Rory and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "28equ7r1udk",
+  "text": "She gives you one of her shining scales, waves her flipper, and slips back down into the loch. And that is why, to this very day, Nessie is so hard to find.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "rcos9rwcut",
+  "text": "The grey Mist lifts from the whole of Scotland, glen by glen. Colour floods back into the heather, and all twelve dragons wake up and stretch.",
+  "kind": "story",
+  "from": "epilogue"
  },
  {
   "key": "9dch6ign7",
@@ -1590,6 +1794,18 @@
   "from": "outcome"
  },
  {
+  "key": "1n5qyflr873",
+  "text": "Nessie gives you one of her shining scales: you are Friends of the Loch!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1ta09611gyn",
+  "text": "Nessie is free!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "29kqdky5lyz",
   "text": "Nolan and Chris did it together!",
   "kind": "story",
@@ -1746,8 +1962,26 @@
   "from": "outcome"
  },
  {
+  "key": "1lxanx0760n",
+  "text": "The eleventh shard glows: the Living Map shows the way down under the loch.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "1d3pkak1fh7",
   "text": "The Living Map shows the way to Loch Ness!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1sbyk7la4eh",
+  "text": "The Mist lifts from the whole of Scotland, and every dragon is awake.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1qxe7s9y8oh",
+  "text": "The water gate of Urquhart Castle swings open, and every dragon you woke swoops down for the Dragon Roll Call!",
   "kind": "story",
   "from": "outcome"
  },
@@ -2024,6 +2258,12 @@
  {
   "key": "2ghrdzk929h",
   "text": "Tap Morag to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1brfme6zmrm",
+  "text": "Tap Mother's Flame!",
   "kind": "hint",
   "from": "owl"
  },
@@ -3262,6 +3502,900 @@
   "text": "You cup your hands around the flames. The lit stones burn bright and strong now: no Mistwalker can blow them out!",
   "kind": "story",
   "from": "s10 say"
+ },
+ {
+  "key": "1skikbiqwwz",
+  "text": "The ruined castle on the shore of Loch Ness is Nessie's front door. Every monster that's left is waiting there.",
+  "kind": "story",
+  "from": "s11 arrive"
+ },
+ {
+  "key": "1wqom0e1byn",
+  "text": "The water gate is open! Rest first, or press on?",
+  "kind": "prompt",
+  "from": "s11 choice"
+ },
+ {
+  "key": "1sus3jbhfpk",
+  "text": "Bonk the crumbly stones: C3 and D3.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "13y7qsd4zbh",
+  "text": "Bonk the crumbly stones: C3.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "2coyj6qxad1",
+  "text": "Bonk the crumbly stones: C7 and D7.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "1pcj8zfz0lx",
+  "text": "Bonk the crumbly stones: C7.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "684jj0vblx",
+  "text": "Bonk the crumbly stones: D3.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "82id37clji",
+  "text": "Bonk the crumbly stones: D5 and E5.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "1kmihjrpima",
+  "text": "Bonk the crumbly stones: D5.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "11ecv5jfwe7",
+  "text": "Bonk the crumbly stones: D7.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "134ufct1ia4",
+  "text": "Bonk the crumbly stones: E5.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "16apjp049bq",
+  "text": "Nessie's tail!",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "u94c11g5li",
+  "text": "Reach the water gate at F9",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "sbnv2v11wx",
+  "text": "Reach the water gate at F9.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "189c3r6418v",
+  "text": "Step off the glowing row",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "1fq8g82dayo",
+  "text": "Your goal: Reach the water gate at F9",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "1566upyts9h",
+  "text": "Your goal: Reach the water gate at F9.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "k88sn8u4du",
+  "text": "Your goal: Walls down 0 of 3.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "28dedwsowxf",
+  "text": "Your goal: Walls down 1 of 3.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "sczuekpohc",
+  "text": "Your goal: Walls down 2 of 3.",
+  "kind": "prompt",
+  "from": "s11 goal"
+ },
+ {
+  "key": "19vg45dzuht",
+  "text": "And Nessie's water gate is at F9. Tap F9!",
+  "kind": "prompt",
+  "from": "s11 quest"
+ },
+ {
+  "key": "179d1sekc2p",
+  "text": "Plan the attack with grid squares! Each old wall has two crumbly stones. The first wall crumbles at C3. Tap C3!",
+  "kind": "prompt",
+  "from": "s11 quest"
+ },
+ {
+  "key": "26g0ghfsof5",
+  "text": "The second wall crumbles at E5, by the water. Tap E5!",
+  "kind": "prompt",
+  "from": "s11 quest"
+ },
+ {
+  "key": "1qeuut154ck",
+  "text": "The third wall crumbles at D7. Tap D7!",
+  "kind": "prompt",
+  "from": "s11 quest"
+ },
+ {
+  "key": "1tf63dejhg4",
+  "text": "10 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
+  "kind": "story",
+  "from": "s11 reel"
+ },
+ {
+  "key": "ygb5iapl4d",
+  "text": "But you are not alone. Every friend you made on your journey has come to help!",
+  "kind": "story",
+  "from": "s11 reel"
+ },
+ {
+  "key": "2dg71lwiojj",
+  "text": "Ogre grunts and Mistwalkers are lined up behind three old castle walls, and Ogre King Bogroot is guarding the water gate.",
+  "kind": "story",
+  "from": "s11 reel"
+ },
+ {
+  "key": "1zh4qdgyrpx",
+  "text": "Ogre grunts and Mistwalkers are lined up behind three old castle walls. Bogroot is not here: you chased him off in the Cairngorms!",
+  "kind": "story",
+  "from": "s11 reel"
+ },
+ {
+  "key": "1qpfab8wvpj",
+  "text": "Your quest: bonk the crumbly stones, break through all three walls of the ruins, and reach the water gate!",
+  "kind": "story",
+  "from": "s11 reel"
+ },
+ {
+  "key": "w4388bqnlk",
+  "text": "Bogroot sits down with a splash. \"Fine! FINE! I'm going home to my mum!\" He waddles off along the shore.",
+  "kind": "foe",
+  "from": "s11 say"
+ },
+ {
+  "key": "24dpwjoi1cu",
+  "text": "CRASH! The last wall tumbles down! The water gate is open.",
+  "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "zjjy9w30uz",
+  "text": "CRASH! The wall tumbles down! One more wall to go.",
+  "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "t6eyz7sdfv",
+  "text": "CRASH! The wall tumbles down! Two more walls to go.",
+  "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "2bs890vnmwr",
+  "text": "Crunch! One crumbly stone is down. Bonk the other one too!",
+  "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "10pbpbl2xe4",
+  "text": "Every wall has two crumbly stones. Bonk them both, side by side, to bring the wall down. Then get a hero to the water gate!",
+  "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "x6dolrd2vx",
+  "text": "Mmmsquelch... a Bog Mistwalker wades out of the loch!",
+  "kind": "foe",
+  "from": "s11 say"
+ },
+ {
+  "key": "rvpyzndzu6",
+  "text": "No time to lose! You both run 1 extra square, and Nessie will have one fewer Gloom Tentacle when you dive.",
+  "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "1g5jvogue1r",
+  "text": "Sorcha the unicorn waits on the shore. Every round she heals the most tired hero.",
+  "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "2372jyi1781",
+  "text": "SPLOOSH! A giant tail rises out of Loch Ness! The Gloom Pearl makes Nessie thrash. Watch the glowing row: that's where the tail will sweep next!",
+  "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "17whxiyw4cr",
+  "text": "You sit by the old fire and catch your breath. Everyone is full of hearts again, and you will dive with 2 extra hearts each. But the Mist creeps a little closer...",
+  "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "1r2zy7npxq9",
+  "text": "The water of Loch Ness is dark and deep. Somewhere below, a Pearl is glowing, and a great shape is moving. All your dragons are with you. Dive!",
+  "kind": "story",
+  "from": "s12 arrive"
+ },
+ {
+  "key": "1wihufx5h0f",
+  "text": "Your goal: Find Nessie: splashes 0 of 3",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "r51egc973a",
+  "text": "Your goal: Find Nessie: splashes 1 of 3",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "q9rkycz0g6",
+  "text": "Your goal: Find Nessie: splashes 2 of 3",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "2883vn3llnh",
+  "text": "Your goal: Gloom Tentacles left: 1",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "15himez865y",
+  "text": "Your goal: Gloom Tentacles left: 1.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "15jbe4z463m",
+  "text": "Your goal: Gloom Tentacles left: 2",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "gcmradw446",
+  "text": "Your goal: Gloom Tentacles left: 2.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1i7z8wdmh4a",
+  "text": "Your goal: Gloom Tentacles left: 3",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1vq90cm5v9u",
+  "text": "Your goal: Gloom Tentacles left: 3.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "204vgw9zz6o",
+  "text": "Your goal: Gloom Tentacles left: 4.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1uzibh5w1yd",
+  "text": "Your goal: Strike the Pearl together: 0 of 2",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1094cslacne",
+  "text": "Your goal: Strike the Pearl together: 0 of 2.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "175t5agqvk6",
+  "text": "Your goal: Strike the Pearl together: 1 of 2.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1nksuih2vlh",
+  "text": "Nessie is hiding under one of the loch squares, from A1 to F6. Tap a square to send down a ripple! Warm means she is close. Cold means far away.",
+  "kind": "prompt",
+  "from": "s12 quest"
+ },
+ {
+  "key": "1un38d977jb",
+  "text": "SPLASH! One more splash and Nessie will rise. She is still close by!",
+  "kind": "prompt",
+  "from": "s12 quest"
+ },
+ {
+  "key": "10zfjmalwt2",
+  "text": "SPLASH! You found her, and she dived away, somewhere close by. Find her again!",
+  "kind": "prompt",
+  "from": "s12 quest"
+ },
+ {
+  "key": "noqaubwa94",
+  "text": "Tap a square near the warm ripples. Cold ripples mean she is far from there.",
+  "kind": "hint",
+  "from": "s12 quest hint"
+ },
+ {
+  "key": "t9wv7fqwp",
+  "text": "Somewhere below, the Gloom Pearl is glowing on Nessie's crown. She is not bad. She is trapped, and she needs friends.",
+  "kind": "story",
+  "from": "s12 reel"
+ },
+ {
+  "key": "21rzw686wob",
+  "text": "The water of Loch Ness is dark and deep. All your dragons are with you. Dive!",
+  "kind": "story",
+  "from": "s12 reel"
+ },
+ {
+  "key": "1ua3ablywnp",
+  "text": "Your quest: find Nessie with the ripples, clear the Gloom Tentacles, then both strike the Pearl in the same round!",
+  "kind": "story",
+  "from": "s12 reel"
+ },
+ {
+  "key": "pbmm717t71",
+  "text": "A strike on the Pearl! Now the other hero must strike it too, this round!",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1tt3xnoc7pa",
+  "text": "A1 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "xp9n8b2749",
+  "text": "A1 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1rkozas488",
+  "text": "A2 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "27g4x1ijrwf",
+  "text": "A2 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "25jqlt15joh",
+  "text": "A3 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "qtnw3kmfbm",
+  "text": "A3 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "lgss4yqdt4",
+  "text": "A4 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "168xodqk34g",
+  "text": "A4 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1k2vrdrm1sc",
+  "text": "A5 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "153vqvs2o7n",
+  "text": "A5 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "nir2633nx6",
+  "text": "A6 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "s2p424okie",
+  "text": "A6 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1ylpzgxldyz",
+  "text": "B1 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1djmgcdn8v3",
+  "text": "B1 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "jn3tzlb2y3",
+  "text": "B2 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "b3oyzqwl4g",
+  "text": "B2 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "dsw8j0ix5z",
+  "text": "B3 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "yhxugfzjrp",
+  "text": "B3 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "23496jijls0",
+  "text": "B4 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "5jvnzc9rby",
+  "text": "B4 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "3kuuu95qhw",
+  "text": "B5 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "nekv2whxv2",
+  "text": "B5 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1hi2exbj3zw",
+  "text": "B6 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "3i5h6qswt3",
+  "text": "B6 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1g47v3csfat",
+  "text": "C1 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "16jtyc75k7e",
+  "text": "C1 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "29ugiw3ggyc",
+  "text": "C2 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "14d6j2o1pfa",
+  "text": "C2 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "2foimf2dl30",
+  "text": "C3 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "hcli2q2159",
+  "text": "C3 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "10xzkznerzd",
+  "text": "C4 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "16ntwlhhndc",
+  "text": "C4 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "3aokwqe8ew",
+  "text": "C5 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "2b39wcxc6p1",
+  "text": "C5 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "22dsy9pg84c",
+  "text": "C6 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "7vut909vbb",
+  "text": "C6 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "4pw3in4xou",
+  "text": "Clear the Gloom Tentacles! There are 3. Each one grabs any hero within 2 squares, so be quick and brave!",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "mds2kknfo",
+  "text": "CRACK! The Gloom Pearl breaks into twelve little lights, and they zoom away to the twelve dragons. Nessie blinks, and smiles a shy smile.",
+  "kind": "foe",
+  "from": "s12 say"
+ },
+ {
+  "key": "17fiewfuc2l",
+  "text": "CRACK! Together! A big crack runs across the Gloom Pearl. One more strike together!",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "2fjge186lx",
+  "text": "D1 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "ftzbgk9hgi",
+  "text": "D1 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1dz1zj34hkn",
+  "text": "D2 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "tmg789jje0",
+  "text": "D2 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "kvrewvk6kb",
+  "text": "D3 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1dfehmv4wha",
+  "text": "D3 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "9c9ecqpdqn",
+  "text": "D4 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "sz9a3uacu1",
+  "text": "D4 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "zb88fwhswk",
+  "text": "D5 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1pif1mvh8fd",
+  "text": "D5 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "299kw1enzi9",
+  "text": "D6 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "tpucfo6k1w",
+  "text": "D6 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1ertdjyvlkw",
+  "text": "E1 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1r4spw7bpca",
+  "text": "E1 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "7cjjm96ipf",
+  "text": "E2 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "4crnajftbj",
+  "text": "E2 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "xdc5g6f8zz",
+  "text": "E3 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "7f2w98tflv",
+  "text": "E3 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "rsb94grybn",
+  "text": "E4 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "9gw2ljk0rx",
+  "text": "E4 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "154f23os2du",
+  "text": "E5 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "23ardqusk3k",
+  "text": "E5 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1kl33w62gn5",
+  "text": "E6 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1b7z4kk9bil",
+  "text": "E6 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "thrs010ax",
+  "text": "Ember dives with the Dragon Mother's Flame! WHOOSH! A sure strike on the Pearl!",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "13b58qk7b7b",
+  "text": "F1 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "63o4werhyu",
+  "text": "F1 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1jt4bni417o",
+  "text": "F2 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1ice6n8ts8e",
+  "text": "F2 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1rtwl6gu4v8",
+  "text": "F3 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "2d0m4agt7zv",
+  "text": "F3 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1k4j53lfiwm",
+  "text": "F4 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "25yg4bil2h3",
+  "text": "F4 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "2evi7bhi4op",
+  "text": "F5 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "u2auoqgoeq",
+  "text": "F5 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1i6snq2o4wb",
+  "text": "F6 is cold. Nessie is far away.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1f4xay4842d",
+  "text": "F6 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "jskd1imalz",
+  "text": "Glooom... and one more Gloom Tentacle grows!",
+  "kind": "foe",
+  "from": "s12 say"
+ },
+ {
+  "key": "10l7yv49h44",
+  "text": "Gloooom... Gloom Tentacles curl up around her!",
+  "kind": "foe",
+  "from": "s12 say"
+ },
+ {
+  "key": "1c432un7hcl",
+  "text": "Mmmsquelch... a Bog Mistwalker drifts out of the dark water!",
+  "kind": "foe",
+  "from": "s12 say"
+ },
+ {
+  "key": "gbrwvwm010",
+  "text": "Only one hero struck the Pearl this round. Strike it together next time!",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "5i9n2x15j9",
+  "text": "SPLASH! Nessie rises up out of the deep! The grey Gloom Pearl glows on her crown, and her sad eyes look at you.",
+  "kind": "foe",
+  "from": "s12 say"
+ },
+ {
+  "key": "apks0j5jza",
+  "text": "The Gloom Pearl pulses grey! Nessie's tail starts to thrash. Watch the glowing row: that's where it will sweep next!",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "18s3cssidlt",
+  "text": "The last tentacle is gone! Nessie's crown opens, and there is the Gloom Pearl. Remember Old Fergus: both heroes must strike it in the same round! It needs two strikes together.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "456uy9fl2y",
+  "text": "The Mist creeps a little closer while you search...",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "oueo8f7v61",
+  "text": "The tentacle melts away into bubbles! 2 more to go.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1w8kihdrzei",
+  "text": "The tentacle melts away into bubbles! 3 more to go.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "2ebkxl3tdzk",
+  "text": "The tentacle melts away into bubbles! One more to go.",
+  "kind": "story",
+  "from": "s12 say"
  },
  {
   "key": "1jtbtnju1eu",
@@ -7100,6 +8234,12 @@
  {
   "key": "1y7qfkjet3g",
   "text": "Walk next to it first, then tap Light!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1pultrzvu3h",
+  "text": "Walk next to it first, then tap Mother's Flame!",
   "kind": "hint",
   "from": "ui"
  },

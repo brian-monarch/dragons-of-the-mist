@@ -10,6 +10,7 @@ export const GROUPS = [
   { n: 1, title: 'The prologue', note: 'These seven tell the history of the dragons and the mist. Do Alba, golden age first: it sets the look for the rest.' },
   { n: 2, title: 'Act 1 places', note: 'Edinburgh, Stirling, Loch Lomond and Glencoe: scenarios 1 to 4 and the end of Act 1.' },
   { n: 3, title: 'Act 2 and 3 places', note: 'Ben Nevis to the standing stones: scenarios 5 to 10 and the end of Act 2.' },
+  { n: 4, title: 'The happy ending', note: 'The epilogue after the finale. Until this lands, the sunny Highlands picture stands in.' },
 ];
 
 export const BACKDROPS = [
@@ -56,6 +57,9 @@ export const BACKDROPS = [
     desc: 'A snowy mountain plateau in the Cairngorms on a bright day, with a huge cozy nest of branches and heather sitting empty in the middle. Soft snowdrifts and a few pine trees around the edge.' },
   { id: 'clava-night', group: 3, name: 'Clava Cairns at night', used: 'Scenario 10 intro: The Ring of Standing Stones',
     desc: 'A ring of tall, mossy standing stones in a grassy clearing among pine trees at night, under a starry sky. The stones are cold and dark, waiting to be lit. Soft moonlight.' },
+  // ---- the ending
+  { id: 'lochness-day', group: 4, name: 'Loch Ness in the sunshine', used: 'Epilogue: the Mist lifts and Nessie waves goodbye',
+    desc: 'Loch Ness on a bright, clear summer morning after a storm has passed: a long sparkling blue loch between green wooded hills, the ruined stone tower of Urquhart Castle on its grassy point at the water\'s edge, purple heather on the near shore, a few round white clouds and a faint rainbow over the far hills. The water in the middle is calm and open, with gentle ripples where something has just dived. Happy, fresh and full of colour.' },
 ];
 
 export function promptFor(b) {
