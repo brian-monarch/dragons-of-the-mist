@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, key } from '../grid.js';
 
-export const TUNE = { trollHp: 8, startWalkers: 5, tollCost: 3, riddleOdds: 0.7 };
+export const TUNE = { trollHp: 9, startWalkers: 5, tollCost: 3, riddleOdds: 0.7 };
 
 const STONES = [[6, 3], [5, 3], [5, 4], [4, 4], [4, 5]];   // G4 F4 F5 E5 E6
 const BRIDGE = [[3, 3], [3, 4], [3, 5]];                    // D4 D5 D6

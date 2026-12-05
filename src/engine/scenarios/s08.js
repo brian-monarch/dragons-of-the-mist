@@ -8,7 +8,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, ROWS } from '../grid.js';
 
-export const TUNE = { need: 6, towerBonus: 1, gateRounds: 2, gateRest: 2, bogrootAt: 2, bogrootHp: 15, ogreEvery: 1, backFrom: 0, bridgeBonk: 2 };
+export const TUNE = { need: 6, towerBonus: 1, gateRounds: 2, gateRest: 2, bogrootAt: 2, bogrootHp: 15, ogreEvery: 1, backFrom: 0, bridgeBonk: 2, ogreHp: 5 };
 
 const BANNER = [3, 6];       // D7, in the middle of the courtyard
 const LEVER = [4, 4];        // E5, just inside the gate
@@ -211,7 +211,7 @@ function march(state, ev) {
   if (!state.flags.bridge) {
     const s = SHORE[r % SHORE.length];
     addFoe(state, 'mistwalker', s[0], s[1], { goal: NEAR_BANNER }, ev);
-    if (r % TUNE.ogreEvery === 0) { const o = SHORE[(r + 2) % SHORE.length]; addFoe(state, 'ogre', o[0], o[1], { goal: NEAR_BANNER }, ev); }
+    if (r % TUNE.ogreEvery === 0) { const o = SHORE[(r + 2) % SHORE.length]; addFoe(state, 'ogre', o[0], o[1], { goal: NEAR_BANNER, hp: TUNE.ogreHp }, ev); }
     say(ev, 'Stomp, stomp! More of Bogroot\'s army marches onto the bridge!', 'ogre');
   }
   if (r === TUNE.bogrootAt && !state.flags.bogroot) {

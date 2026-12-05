@@ -241,7 +241,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Goal:** Get both heroes to the far bank (north side).
 - **Foes:** Grumbleguts on the bridge middle; 5 Mistwalkers on the riverbank; more come from the far bank at Mist steps 3–6 (never from behind, so a fight-happy kid keeps heading forward). Toll costs 3 hearts each.
 - **Twist:** Half the bridge crumbles into the river. The stepping stones from the Map Quest are now the only way.
-- **Choice (when a hero first reaches Grumbleguts):** **Pay the toll** (lose 1 treasure; he steps aside, friend), **Answer his riddle** (the kid answers a picture riddle; he steps aside, friend), or **Fight** (8 HP).
+- **Choice (when a hero first reaches Grumbleguts):** **Pay the toll** (lose 1 treasure; he steps aside, friend), **Answer his riddle** (the kid answers a picture riddle; he steps aside, friend), or **Fight** (9 HP).
 - **Dragon woken:** **Bramble**, a mossy river dragon under the bridge. **Card — Bramble's Splash:** every foe in the river or next to it is pushed 1 square away.
 - **Reward:** Shard 2, sticker "Riddle Master" or "Troll Toll Paid".
 
@@ -307,7 +307,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Board:** Castle courtyard at the top, the gatehouse at D4, a one-lane stone bridge down to the shore, the loch all round.
 - **Goal:** The Clan Banner flies 6 rounds. A round counts when no foe is next to it, or when as many heroes stand guard beside it as foes are tugging it.
 - **The lever:** Pull it (an action) and the portcullis drops: foes can't get through for 2 rounds (heroes can). It rests 2 rounds before it can drop again. Bogroot smashes it open if he reaches it.
-- **Foes:** A Mistwalker and an Ogre Grunt march up from the shore every round. Bogroot arrives on round 3 (10 hearts, calls more grunts).
+- **Foes:** A Mistwalker and an Ogre Grunt (5 hearts here, the castle's toughest) march up from the shore every round. Bogroot arrives on round 3 (10 hearts, calls more grunts).
 - **Twist:** Bog Mistwalkers wade in through the water gate at the back, one every round. Two fronts.
 - **Choice (at the twist):** **Defend the bridge** (the clan splashes everyone on the bridge into the loch, no more shore waves, Bogroot loses 3 hearts now and is bruised for Scenario 9) or **Defend the tower** (+1 banner round now). About 76% vs 71%.
 - **Dragon woken:** **Granite**, carved beside the gate. **Card — Granite's Wall:** foes next to you are stuck for a round.
