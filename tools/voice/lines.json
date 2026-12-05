@@ -1254,8 +1254,8 @@
   "from": "outcome"
  },
  {
-  "key": "29z7z3k4hbl",
-  "text": "At Clava Cairns, a Dragon Spark lets you roll a miss again.",
+  "key": "214kigjg0dp",
+  "text": "At Clava Cairns, Ember's meter starts with 2 sparks.",
   "kind": "story",
   "from": "outcome"
  },
@@ -3552,6 +3552,12 @@
   "from": "s5 choice"
  },
  {
+  "key": "1ut6p000r1m",
+  "text": "Bonk Gorm: 1 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "h8ymcthyp8",
   "text": "Bonk Gorm: 10 hearts left",
   "kind": "prompt",
@@ -3600,32 +3606,14 @@
   "from": "s5 goal"
  },
  {
-  "key": "pz02qoikmx",
-  "text": "Bonk Gorm: 5 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "1fup6ry4av0",
-  "text": "Bonk Gorm: 6 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "1d048feltta",
-  "text": "Bonk Gorm: 7 hearts left",
+  "key": "kf3r2gx3ip",
+  "text": "Bonk Gorm: 6 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
   "key": "1uhuny9kz2p",
   "text": "Bonk Gorm: 7 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "17wkr6i18ku",
-  "text": "Bonk Gorm: 8 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -3638,6 +3626,12 @@
  {
   "key": "23oqas9kipl",
   "text": "Bonk Gorm: 9 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "125y9dw4agr",
+  "text": "Bonk Gorm: 9 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -3696,6 +3690,12 @@
   "from": "s5 goal"
  },
  {
+  "key": "2dcbzx9w8x",
+  "text": "Your goal: Bonk Gorm: 1 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "299pr2zuevz",
   "text": "Your goal: Bonk Gorm: 1 hearts left.",
   "kind": "prompt",
@@ -3750,6 +3750,12 @@
   "from": "s5 goal"
  },
  {
+  "key": "1kayl14480",
+  "text": "Your goal: Bonk Gorm: 2 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "23ma8wkb4k5",
   "text": "Your goal: Bonk Gorm: 2 hearts left.",
   "kind": "prompt",
@@ -3764,6 +3770,12 @@
  {
   "key": "1ct2ejzj9mf",
   "text": "Your goal: Bonk Gorm: 3 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "cc9h7t1z95",
+  "text": "Your goal: Bonk Gorm: 4 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -5064,12 +5076,6 @@
   "from": "s9 goal"
  },
  {
-  "key": "t47w26hmz8",
-  "text": "Bonk Bogroot: 3 hearts left",
-  "kind": "prompt",
-  "from": "s9 goal"
- },
- {
   "key": "2fykmeaaaat",
   "text": "Bonk Bogroot: 4 hearts left",
   "kind": "prompt",
@@ -5484,8 +5490,8 @@
   "from": "token reel"
  },
  {
-  "key": "uj0n3hx4yl",
-  "text": "You brought the Dragon Egg Warmth! At Clava Cairns, a Dragon Spark lets you roll a miss again.",
+  "key": "anmmgnhpod",
+  "text": "You brought the Dragon Egg Warmth! At Clava Cairns, Ember's meter starts with 2 sparks.",
   "kind": "story",
   "from": "token reel"
  },
@@ -5556,8 +5562,8 @@
   "from": "treasure"
  },
  {
-  "key": "2foghoxcb0q",
-  "text": "Blocks 1 star of the first bump each round.",
+  "key": "1vtc32roe75",
+  "text": "Blocks 1 heart of the first bump each round.",
   "kind": "story",
   "from": "treasure"
  },
@@ -5606,6 +5612,12 @@
  {
   "key": "jjt7qyv8mr",
   "text": "Chris found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "f0otig6ip7",
+  "text": "Ember's meter starts with 2 sparks.",
   "kind": "story",
   "from": "treasure"
  },
@@ -5798,12 +5810,6 @@
  {
   "key": "hkb2a28j2k",
   "text": "Nolan found the Tartan Shield!",
-  "kind": "story",
-  "from": "treasure"
- },
- {
-  "key": "19n30c8tdym",
-  "text": "Once a scenario, a poor roll re-rolls its blank dice.",
   "kind": "story",
   "from": "treasure"
  },

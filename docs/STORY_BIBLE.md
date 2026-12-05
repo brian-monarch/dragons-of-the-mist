@@ -54,7 +54,7 @@ Every hero has a **character card** (shown when picking heroes and any time in p
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **Rory** (Dragon Rider) | Fire | 7 | 4 | 3 | 5 | 1 | 3 | 2 | 2 | **Fire Puff:** roll Fire dice against every foe in a line of 3 (needs Ember hatched). Recharges in 2 turns. | Water foes hit harder. |
 | **Isla** (Sky Pathfinder) | Wind | 6 | 4 | 4 | 2 | 2 | 1 | 5 | 3 | **Glide:** fly up to 4 more squares over water, walls and foes. **Map Read** in fog. | Ice foes hit harder; fewest hearts. |
-| **Hamish** (Shield of the Glen) | Earth | 10 | 3 | 1 | 2 | 2 | 5 | 1 | 3 | **Caber Toss:** Earth dice +2 and knock the foe back 2. **Shield:** blocks 1 star of every bump. | Slow, goes last; wind foes hit harder. |
+| **Hamish** (Shield of the Glen) | Earth | 10 | 3 | 1 | 2 | 2 | 5 | 1 | 3 | **Caber Toss:** Earth dice +2 and knock the foe back 2. **Shield:** blocks 1 heart of every bump. | Slow, goes last; wind foes hit harder. |
 | **Morag** (Frost Rune-Weaver) | Ice | 8 | 3 | 2 | 1 | 4 | 1 | 2 | 5 | **Healing Rune:** both heroes +3 hearts. **Unicorn Call** after Scenario 3. | Fire foes hit harder. |
 
 ### Ember's growth (shown on Rory's model, the Roost and the map)
@@ -80,19 +80,19 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 ## 4. Core rules for the screen
 
-**A round (board-game style).** 1) The heroes take turns, **fastest Speed first** (ties go to the young hero). 2) Then the **Mist creatures' turn**: each moves and rolls to bump an adjacent hero. 3) The **Mist Clock** goes up 1. A turn-order strip at the top of the screen always shows who is next.
+**A round (board-game style).** 1) The heroes take turns, **fastest Speed first** (ties go to the young hero). 2) Then the **Mist creatures' turn**: each moves and bumps an adjacent hero. Foes never roll: every foe shows its fixed bump (hearts) ahead of time. 3) The **Mist Clock** goes up 1. A turn-order strip at the top of the screen always shows who is next.
 
-**A turn, in four steps shown on screen:** **1. Tap your hero** to start. **2. Move** once, up to your Move (tap a glowing circle) or **Stay here**. **3. Pick ONE action:** Attack (tap an adjacent foe), Power, Use (an object next to you), **Rest** (+2 hearts) or Done. **4. Roll** the dragon dice. Free any time: Dragon Card, High Five.
+**A turn: Move, then Act.** **1. Tap your hero** to start. **2. Move** once, up to your Move (tap a glowing circle) or **Stay here**. **3. Pick ONE action:** Attack (tap an adjacent foe), Power, Use (an object next to you), **Rest** (+2 hearts), **ROAR** (young hero, when Ember's meter is full) or Done. An attack ends with throwing the dragon dice (tap Throw or swipe up). Free any time: Dragon Card, High Five.
 
 **Elements (the 5-way wheel).** Fire melts **Ice** · Ice freezes **Wind** · Wind blows away **Earth** · Earth soaks up **Water** · Water puts out **Fire**. Every element beats one, is weak to one and is neutral to two. Every foe has one element (Mistwalkers are Wind, trolls and ogres Earth, Bogroot Water, Rattlebones Ice).
 
-**Dragon dice.** To attack, pick one of your 5 elements. Roll dice equal to your rating in it: **+2 dice** if it beats the foe's element, **−2** if it is weak (always at least 1). Each die is a 50/50 star; **every star is 1 heart** off the foe. Foes roll their bump dice the same way (+1 die if their element beats your hero's main element, −1 if yours beats theirs).
+**Dragon dice (decided Dec 5, 2026).** There is ONE kind of die, coloured like the element you throw. Its six faces: **2 stars, 1 double star, 3 sparks**. Every star is 1 heart off the foe (a double star is 2). Sparks hit nothing, but each one fills a cell of **Ember's meter**.
 
-**Mix it up!** +1 die when you attack with a different element than your last attack (shown on the element buttons). It gives every hero a reason to use more than one element.
+**Dice per element.** Every hero card shows 1–3 dice beside each element: rating 5 → 3 dice, 3–4 → 2 dice, 1–2 → 1 die. Treasures add +1 die to their element. **Right element** (it beats the foe): **+3 dice**, shown as gold-rimmed dice and the line "Fire melts ice! 3 more dice!". **Wrong element** (the foe beats it): **−1 die** (always at least 1).
 
-**Dragon Burst!** 4 or more stars in one attack hit 1 heart harder, with a big celebration.
+**Ember's ROAR.** Ember's meter has 6 cells. When it is full (and Ember has hatched), the young hero can use their action to **ROAR**: tap any foe and it loses 3 hearts. The meter then empties. Helper tokens, Lucky White Heather and Dragon Spark rewards each start the meter with 2 sparks.
 
-**See the odds first.** Every element button shows the dice, the reasons (rating, +2 strong, −2 weak, +1 Mix it up, +1 treasure, +1 badge) and the chance to pop the foe this turn: Great chance (80%+), Good chance (50%+), Maybe (25%+), Long shot, or Chips away hearts. Like checking the odds before an attack in Risk.
+**Picking an element.** Tapping a foe opens one sheet: the foe and its hearts, 5 element tokens with their dice pips, the dice you are about to throw, Ember's meter and one big **Throw N dice!** button. The foe's hearts glow when the throw is more likely than not to pop it. No percentages on screen.
 
 **See the foes.** Tap any foe to open its card (hearts, element, next move). Footprints on the board show where each foe will walk on the Mist creatures' turn and a red ring shows who it will bump (worked out exactly from the rules, since foes never act randomly). The **Foes** chip lists every foe with hearts, its next move and the best element to use. The board itself stays clear: no heart bars over the foes.
 
@@ -102,11 +102,11 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 |---|---|---|
 | 2 | Selkie Shell | +1 Water die |
 | 3 (secret) | Golden Eagle Feather | +1 Wind die |
-| 4 | Lucky White Heather | Once a scenario, a poor roll re-rolls its blank dice |
+| 4 | Lucky White Heather | Ember's meter starts with 2 sparks |
 | 5 (secret) | Frost Crystal | +1 Ice die |
 | 6 | Ember Stone | +1 Fire die |
 | 7 (secret) | Knotwork Pebble | +1 Earth die |
-| 8 | Tartan Shield | Blocks 1 star of the first bump each round |
+| 8 | Tartan Shield | Blocks 1 heart of the first bump each round |
 | 9 (secret) | Grannie's Bannock | +1 heart |
 
 **Hearts.** Each hero has their own hearts. At 0 a hero is "Too tired!": back up at half hearts and the Mist Clock moves up 1. No one is ever out.
@@ -121,7 +121,7 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 |---|---|---|
 | **Full Victory** | Goal done at Mist step 0–5 | Dragon wakes, Map Shard, World Mist −1, bonus sticker. |
 | **Misty Victory** | Goal done at Mist step 6–7 | Dragon wakes, Map Shard, World Mist +1, next scenario starts 1 step mistier. |
-| **Retreat** | Mist Clock reaches 8 | Back to camp, World Mist +1. Replay with a free **helper token**: a sleepy dragon's spark (one extra Spark card and the Mist Clock starts at −1). Treasures found are kept, and the first Retreat in a scenario earns a **Brave Try** sticker. |
+| **Retreat** | Mist Clock reaches 8 | Back to camp, World Mist +1. Replay with a free **helper token**: a sleepy dragon's spark (Ember's meter starts with 2 sparks and the Mist Clock starts at −1). Treasures found are kept, and the first Retreat in a scenario earns a **Brave Try** sticker. |
 
 Every outcome screen ends with **Next time...**: the next scenario's creature as a glowing silhouette and one story question (two when the map offers two paths).
 
@@ -196,7 +196,7 @@ The Living Map is the spine of the game: a real map of Scotland that starts grey
 |---|---|
 | Stirling → Loch Lomond | **Bramble's River Pebble** (the loch at Loch Lomond floods more slowly) |
 | Glenfinnan → Skye | **Train Whistle** (on Skye, scares a Bog Mistwalker back into the pools every third round) |
-| Cairngorms → Clava | **Dragon Egg Warmth** (+1 Spark card at Clava) |
+| Cairngorms → Clava | **Dragon Egg Warmth** (Ember's meter starts with 2 sparks at Clava) |
 
 ### Choices that matter later (the "campaign memory")
 
@@ -205,7 +205,7 @@ The Living Map is the spine of the game: a real map of Scotland that starts grey
 | 1 Castle guards | Wake the guards | The castle guards cheer at the epilogue bonfire. |
 | 2 Grumbleguts | Toll or riddle → friend | **Scenario 11:** Grumbleguts holds a gate (one wall starts broken). Epilogue cameo. |
 | 3 Ogres | Give lunch → they stay asleep | **Scenario 9:** Mudge & Fudge refuse to fight for Bogroot (2 fewer grunts). Epilogue cameo. |
-| 4 Glencoe | Stay together | +1 Spark card for the rest of Act 1 → shows the theme. Split: faster but each hero is hit +1 while apart. |
+| 4 Glencoe | Stay together | Ember's meter starts with 2 sparks for the rest of Act 1 → shows the theme. Split: faster but each hero is hit +1 while apart. |
 | 5 Gorm | Heather pillow → friend | **Scenario 11:** Gorm smashes a wall. Travel by giant. Epilogue cameo. |
 | 6 Treasure carriage | Keep it | +1 sticker and a Dragon Spark for Scenario 8. |
 | 7 Star Pebble | Gift one to Nessie | **Finale:** −1 Gloom Tentacle (kindness). |
@@ -261,7 +261,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Goal:** Lead 3 lost villagers (they follow the nearest hero) to the exit at F9.
 - **Foes:** 2 Ogre Grunt patrols, Mistwalkers hiding under fog (revealed when uncovered).
 - **Twist:** **Ogre King Bogroot** appears and blocks the exit. The secret path behind the waterfall (column G) opens.
-- **Choice (at the twist):** **Split up** (each hero takes a path: both move +1, but each is hit +1 while apart) or **Stay together** (+1 Spark card for the rest of Act 1).
+- **Choice (at the twist):** **Split up** (each hero takes a path: both move +1, but each is hit +1 while apart) or **Stay together** (Ember's meter starts with 2 sparks for the rest of Act 1).
 - **Dragon woken:** **Corrie**, a cloud dragon behind the waterfall. **Card — Corrie's Cloud:** both heroes are hidden for one round (foes don't move toward them).
 - **Reward:** Shard 4. **Act 1 reveal:** the villagers tell of Nessie and the glowing Pearl. The villain is named. Clan Badges.
 
