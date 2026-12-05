@@ -9,8 +9,11 @@ const W = 400, H = 760;
 // Painted backdrops from Gemini (assets/story/<id>.webp) win over the drawn SVG when they exist.
 // id = kind-time; near matches share one picture.
 const ALIASES = { 'highlands-gold': 'highlands-day', 'edinburgh-dusk': 'edinburgh-night', 'deep-deep': 'deep-loch', 'deep-day': 'deep-loch', 'map-day': 'living-map', 'map-undefined': 'living-map' };
+// pictures still to come from Brian: a near match stands in until they land
+const STAND_IN = { 'lochness-day': 'highlands-day' };
 export function paintedBackdrop(kind, time) {
-  const id = ALIASES[`${kind}-${time}`] || `${kind}-${time}`;
+  let id = ALIASES[`${kind}-${time}`] || `${kind}-${time}`;
+  if (!BACKDROP_MANIFEST[id] && STAND_IN[id]) id = STAND_IN[id];
   const m = BACKDROP_MANIFEST[id];
   return m ? new URL(`../../assets/story/${id}.webp?v=${m.v}`, import.meta.url).href : null;
 }

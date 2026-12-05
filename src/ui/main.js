@@ -21,7 +21,7 @@ import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, 
 import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, itemIcon, badgeIcon } from './record.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
-import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace } from './reels.js';
+import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
 export const VERSION = '0.7.0 · Record Book';
@@ -353,6 +353,8 @@ function visibleFoes(st) {
 
 // What a foe will do next, in one short sentence, from the engine's exact preview.
 function intentText(st, f, plan) {
+  if (FOES[f.type].thing) return 'A crumbly stone in the old wall. Bonk it down!';
+  if (f.type === 'nessie') return 'Both heroes strike the Pearl on her crown in the same round!';
   if (f.asleep) return 'Asleep. Shh!';
   const it = (plan || previewFoes(st)).find(x => x.uid === f.uid);
   if (!it) return FOES[f.type].hp >= 8 ? 'Watch out: this one has its own tricks!' : 'Waiting.';
@@ -428,7 +430,7 @@ function stepIndex(h) {
   return 2;
 }
 
-const USE_ICON = { coal: 'fire', lamp: 'star', poolstone: 'dragon', pillowspot: 'rest', lever: 'shield', ringstone: 'fire' };
+const USE_ICON = { coal: 'fire', lamp: 'star', poolstone: 'dragon', pillowspot: 'rest', lever: 'shield', ringstone: 'fire', flame: 'fire' };
 function renderActions() {
   const st = app.state;
   const bar = $('actions'), chip = $('turn-chip');
@@ -442,12 +444,14 @@ function renderActions() {
     app.scene.setFocus(st.phase === 'hero' ? st.active : -1, false);
     bar.innerHTML = '';
     renderSteps(-1);
-    chip.innerHTML = st.phase === 'quest' ? '<span class="say">Puzzle time! The young hero taps the glowing square. Tap Puzzle to hear it again.</span>' : '';
+    chip.innerHTML = st.phase === 'quest' ? `<span class="say">${st.quest.chip || 'Puzzle time! The young hero taps the glowing square. Tap Puzzle to hear it again.'}</span>` : '';
     if (st.phase === 'quest' && !app.busy) {
       const q = st.quest;
       if (q.guide) app.scene.markTiles([q.answer[q.progress || 0]], 'quest');
       else if ((q.progress || 0) === 0 && q.from) app.scene.markTiles([q.from], 'quest');
       if (app.questAnswer) app.scene.markTiles([app.questAnswer], 'hint');
+      // the finale's hunt: where the ripples came back warm or cold
+      for (const t of q.taps || []) app.scene.markTiles([[t.x, t.y]], t.clue);
     }
     return;
   }
@@ -1102,9 +1106,9 @@ async function playEvents(evs) {
       case 'foeattack': {
         const fo = sc.foeObjs.get(e.uid), h = st.heroes[e.hero];
         const f = st.foes.find(x => x.uid === e.uid);
-        const name = f ? FOES[f.type].name : 'A foe';
+        const name = e.what === 'tail' ? "Nessie's tail" : f ? FOES[f.type].name : 'A foe';
         if (fo) { sfx.groan(); await sc.lunge(fo, h.x, h.y); }
-        let res = `${name} bumps ${h.name}${e.dmg ? ` for ${e.dmg}` : ''}!`;
+        let res = `${name} ${e.what === 'grab' ? 'grabs' : e.what === 'tail' ? 'swats' : 'bumps'} ${h.name}${e.dmg ? ` for ${e.dmg}` : ''}!`;
         if (e.shield) res += ` ${h.name}'s shield blocks ${e.shield}!`;
         await bubble(res, false, 650);
         break;
@@ -1378,6 +1382,72 @@ async function playEvents(evs) {
       }
       case 'stoneout': { sfx.mist(); app.scene.sync(st); renderHUD(); const ob = st.objects.find(o => o.id === e.id); if (ob) sc.puff(ob.x, ob.y, ['#cfd6da', '#ffffff']); await sc.wait(0.4); break; }
       case 'stonesafe': { sfx.heal(); break; }
+      // ---- Urquhart Castle (11) and the Finale (12)
+      case 'boulder': {
+        sfx.boom(); sc_shake();
+        sc.puff(e.x, e.y, ['#9a958a', '#c9c2b2', '#ffffff']);
+        sc.floatText(e.x, e.y, 'WHUMP!', '#8e6a45', 1.4);
+        await sc.wait(0.3);
+        break;
+      }
+      case 'rollcall': {
+        sfx.teamup(); app.scene.sync(st); confetti(50);
+        await banner('Dragon Roll Call!', 'Every dragon has come to help!', '#e0703a', 1500);
+        break;
+      }
+      case 'tailrise': { sfx.splash(); sc_shake(); await banner("Nessie's tail!", 'It sweeps a row of the shore every round', '#2e8b9a', 1500, 'twist'); break; }
+      case 'aimtail': {
+        sfx.tap();
+        sc.markTiles(e.tiles, 'danger');
+        for (const [x, y] of e.tiles) sc.floatText(x, y, '〰', '#5fb3ff', 0.9);
+        await sc.wait(0.4);
+        break;
+      }
+      case 'tailsweep': {
+        sfx.splash(); sc_shake();
+        for (const [x, y] of e.tiles) sc.puff(x, y, ['#7fd1d8', '#ffffff', '#2e8b9a']);
+        await sc.wait(0.35);
+        break;
+      }
+      case 'ripple': {
+        if (e.clue === 'warm') sfx.good(); else sfx.tap();
+        sc.puff(e.x, e.y, e.clue === 'warm' ? ['#ff8a3a', '#ffc35a', '#ffffff'] : ['#9fc6e8', '#ffffff', '#5fb3ff']);
+        sc.floatText(e.x, e.y, e.clue === 'warm' ? 'Warm!' : 'Cold', e.clue === 'warm' ? '#e0703a' : '#4f86a8', 1.0);
+        await sc.wait(0.3);
+        break;
+      }
+      case 'nessierise': {
+        sfx.splash(); sc_shake(); flash();
+        sc.puff(e.x, e.y, ['#7fd1d8', '#ffffff', '#2e8b9a']);
+        app.scene.sync(st);
+        await banner('Nessie rises!', 'Queen of the Loch', '#2e8b9a', 1600, 'twist');
+        break;
+      }
+      case 'crownopen': {
+        sfx.hatch(); flash(); confetti(30);
+        await banner('The crown opens!', 'Strike the Pearl together!', '#8a6bb8', 1600);
+        break;
+      }
+      case 'flame': { sfx.fire(); flash(); const n = st.foes.find(f => f.type === 'nessie'); if (n) sc.puff(n.x, n.y, ['#ff9a4a', '#ffd35a', '#c4542a']); await sc.wait(0.3); break; }
+      case 'pearlstrike': {
+        sfx.spark ? sfx.spark() : sfx.good();
+        const n = st.foes.find(f => f.type === 'nessie');
+        if (n) sc.floatText(n.x, n.y, '1 of 2!', '#8a6bb8', 2.2);
+        break;
+      }
+      case 'pearlcrack': {
+        sfx.boom(); sc_shake(); flash(); confetti(30);
+        renderHUD();
+        await banner('CRACK!', e.n < e.of ? 'One more strike together!' : 'The Pearl breaks!', '#8a6bb8', 1300);
+        break;
+      }
+      case 'pearlfree': {
+        sfx.hatch(); flash(); confetti(80);
+        sc.puff(e.x, e.y, ['#ffffff', '#e8b64a', '#7fd1d8', '#c8b4ff']);
+        app.scene.sync(st);
+        await banner('Nessie is free!', 'The Gloom Pearl is broken', '#2e8b9a', 1800);
+        break;
+      }
       case 'fergus': {
         sfx.hatch(); flash(); app.scene.sync(st);
         sc.puff(e.x, e.y, ['#c8b4ff', '#ffffff', '#e8b64a']);
@@ -1612,6 +1682,8 @@ function cardArt(id) { const u = artURLFor(id); return u ? `<img src="${u}" alt=
 // ---------------------------------------------------------------- between scenarios
 
 async function nextAfter(id, res) {
+  // the very end: the Mist lifts, Nessie says thank you, and the heroes become Dragon Wardens of Alba
+  if (id === 12) { show(null); return playReel(epilogueReel(reelCtx()), { calm: app.save.settings.calm }).then(() => showMap()); }
   const act = res && res.actEnd;
   if (act) {
     for (let slot = 0; slot < 2; slot++) {

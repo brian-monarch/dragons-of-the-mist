@@ -2,7 +2,7 @@
 import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones, makeVillager, makeGuard, makeEgg,
   makeLivingMap, makeTile, fogTexture, makeBrute, makeSleepDragon, makeUnicorn, makeKnot, makeBoat, makeHoof, makeDecoy, makeExit,
   makeHeatherPatch, makeCoal, makeLamp, makeChest, makePebble, makePoolStone,
-  makeBanner, makeLever, makePortcullis, makeRingStone, makeSpellStone, boardTex } from './models.js';
+  makeBanner, makeLever, makePortcullis, makeRingStone, makeSpellStone, makeRuinWall, makeWaterGate, boardTex } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
 import { artIdFor, makeStandee, makeProp, propIdFor, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
@@ -212,7 +212,8 @@ export class BoardScene {
   // url: a story backdrop (assets/story); time tints the light (day, dusk, night). No url = the plain meadow.
   setPlace(url, time = 'day') {
     const LIGHT = { day: ['#fffaf0', '#9bb59a', 1.5, '#fff3dc', 1.6], gold: ['#fff1d8', '#b0a882', 1.5, '#ffe2b0', 1.6],
-      dusk: ['#ffe6dc', '#8e86a8', 1.45, '#ffd0b0', 1.5], night: ['#dfe6ff', '#6f7da0', 1.35, '#e6ecff', 1.35] };
+      dusk: ['#ffe6dc', '#8e86a8', 1.45, '#ffd0b0', 1.5], night: ['#dfe6ff', '#6f7da0', 1.35, '#e6ecff', 1.35],
+      deep: ['#d4f2f0', '#3d6e74', 1.4, '#c4ecff', 1.3] };
     const [sky, gnd, hi, sunC, sunI] = LIGHT[time] || LIGHT.day;
     this.hemi.color.set(sky); this.hemi.groundColor.set(gnd); this.hemi.intensity = hi;
     this.sun.color.set(sunC); this.sun.intensity = sunI;
@@ -312,6 +313,8 @@ export class BoardScene {
     }
     this._skirts();
     this._labels();
+    // under Loch Ness: bubbles drift up from the loch floor
+    if (state.scenarioId === 12) { const b = makeBubbles(); this.tiles.add(b); this.updaters.add(b); }
     this.mist.set(state.fog || {}, true);
     state.heroes.forEach((h, i) => {
       const art = artIdFor('hero', h);
@@ -528,7 +531,7 @@ export class BoardScene {
   clearMarks() { while (this.marks.children.length) this.marks.remove(this.marks.children[0]); }
 
   markTiles(list, kind = 'move') {
-    const colors = { danger: '#5fb3ff', move: '#ffffff', quest: '#c8b4ff', attack: '#e2506b', target: '#e8b64a', hint: '#e8b64a', path: '#e8b64a' };
+    const colors = { danger: '#5fb3ff', move: '#ffffff', quest: '#c8b4ff', attack: '#e2506b', target: '#e8b64a', hint: '#e8b64a', path: '#e8b64a', warm: '#ff8a3a', cold: '#9fc6e8' };
     // geometry and one material per kind are shared, so redrawing the marks every tap allocates nothing on the GPU
     if (!MARK_GEO.disc) { MARK_GEO.disc = new THREE.CircleGeometry(0.33, 28); MARK_GEO.ring = new THREE.RingGeometry(0.28, 0.4, 28); }
     const g = kind === 'move' || kind === 'danger' ? MARK_GEO.disc : MARK_GEO.ring;
@@ -862,7 +865,27 @@ export class BoardScene {
 
 const MARK_GEO = {}, MARK_MAT = {};
 
+// Little bubbles rising through the water of the finale board (one draw call).
+function makeBubbles() {
+  const n = 46, g = new THREE.Group();
+  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: '#e8fbff', transparent: true, opacity: 0.55, depthWrite: false }), n);
+  const seeds = Array.from({ length: n }, (_, i) => [((i * 37) % 70) / 10 - 3.5, ((i * 53) % 90) / 10 - 4.5, (i * 0.137) % 1, 0.6 + ((i * 29) % 10) / 10]);
+  const m4 = new THREE.Matrix4();
+  g.add(im);
+  g.userData.update = (t) => {
+    seeds.forEach(([x, z, ph, sp], i) => {
+      const k = (t * 0.12 * sp + ph) % 1;
+      const s = 0.6 + sp * 0.6;
+      m4.makeScale(s, s, s); m4.setPosition(x + Math.sin(t * 1.5 + i) * 0.08, 0.1 + k * 3.2, z);
+      im.setMatrixAt(i, m4);
+    });
+    im.instanceMatrix.needsUpdate = true;
+  };
+  return g;
+}
+
 function makeFoe(type) {
+  if (type === 'ruinwall') return makeRuinWall();
   const art = artIdFor('foe', { type });
   if (art) { const o = makeStandee(art, { kind: 'foe', base: FOES[type] && FOES[type].boss ? BASE_BOSS : BASE_FOE }); if (FOES[type] && FOES[type].boss) o.userData.boss = true; return o; }
   if (type === 'rattlebones') return makeRattlebones();
@@ -906,6 +929,7 @@ function makeObject(ob) {
     case 'portcullis': return makePortcullis();
     case 'ringstone': { const r = makeRingStone(); r.scale.setScalar(1.35); return r; }
     case 'fergusstone': return makeSpellStone();
+    case 'watergate': return makeWaterGate();
     case 'baby': { const e = makeEmber('hatchling'); e.scale.setScalar(0.7); return e; }
     case 'trollfriend': { const t = makeBrute('grumbleguts'); t.scale.setScalar(1.3); return t; }
     case 'lost': {

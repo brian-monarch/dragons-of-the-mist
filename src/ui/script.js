@@ -11,6 +11,8 @@ export const VICTORY_LINES = {
   8: 'The Clan Banner flies high over the castle, and Granite the stone dragon stretches awake above the gate with a rumbly yawn!',
   9: 'Ailsa, the great Dragon Mother, opens her golden eyes and curls around her babies. Ember snuggles in too: Ember is home, and grows into a big, strong dragon!',
   10: 'All five stones blaze with dragon fire, and Stonewing, the oldest dragon of all, lifts off from the ring. The Living Map shows the way to Loch Ness!',
+  11: 'The water gate of Urquhart Castle swings open, and every dragon you woke swoops down for the Dragon Roll Call! The eleventh shard glows: the Living Map shows the way down under the loch.',
+  12: 'Nessie is free! The Mist lifts from the whole of Scotland, and every dragon is awake. Nessie gives you one of her shining scales: you are Friends of the Loch!',
 };
 
 export const ACT_REVEAL = {

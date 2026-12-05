@@ -95,6 +95,8 @@ const TUNES = {
   granite: [[196, 0], [247, .18], [294, .36], [392, .56, .6]],
   ailsa: [[440, 0], [554, .18], [659, .36], [880, .56, .7]],
   stonewing: [[220, 0], [330, .18], [440, .36], [660, .56, .7]],
+  // the finale: a gentle loch song that climbs into a big finish
+  nessie: [[392, 0], [494, .2], [587, .4], [784, .6], [988, .8], [1175, 1.0, .9]],
 };
 export const stings = {
   fanfare(dragon) { for (const [f, t, d = 0.22] of TUNES[dragon] || TUNES.ember) { note(f, d, 'triangle', 0.17, t); note(f / 2, d, 'sine', 0.1, t); } },
@@ -215,7 +217,7 @@ export const DRAGON_COLORS = {
   ember: ['#ff8a3a', '#ffd166', '#fff1b8'], bramble: ['#7fbf6a', '#c9f08f', '#e8b64a'], thistle: ['#b48cf0', '#f3c6ff', '#e8b64a'],
   corrie: ['#ffffff', '#bfe3ff', '#e8b64a'], frost: ['#9fe3ff', '#ffffff', '#7fb8ff'], puffer: ['#ff7a3a', '#ffd166', '#cfd6dc'],
   selkie: ['#7fd1d8', '#ffffff', '#4f86a8'], granite: ['#e8b64a', '#ffffff', '#b9c2b0'], ailsa: ['#ff5a2a', '#ffb347', '#ffe08a'],
-  stonewing: ['#cfe3d0', '#e8b64a', '#ffffff'],
+  stonewing: ['#cfe3d0', '#e8b64a', '#ffffff'], nessie: ['#7fd1d8', '#ffd166', '#c8b4ff'],
 };
 // opts: { dragon: scenario dragon id, colors: [3 colours], calm }
 export async function victoryShow(sc, { dragon = 'ember', calm = false } = {}) {

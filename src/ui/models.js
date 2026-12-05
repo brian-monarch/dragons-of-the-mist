@@ -654,6 +654,47 @@ export function makeSpellStone() {
   return root;
 }
 
+// A crumbly stone in the old castle wall at Urquhart: a broken-down stump of the wall around it, pale and cracked,
+// with fallen stones at its foot and a gold ring pulsing under it, so a child can see at once which bit to bonk.
+export function makeRuinWall() {
+  const root = new THREE.Group();
+  const stoneM = mat('#e6d8b8', { roughness: 0.9, flatShading: true });
+  const body = new THREE.Group(); root.add(body);
+  // a lower, jagged stump: three uneven pale blocks, the top one knocked askew
+  body.add(mesh(BOX(), stoneM, [0, 0.2, 0], [0.74, 0.4, 0.7]));
+  body.add(mesh(BOX(), mat('#d8c9a6', { roughness: 0.9, flatShading: true }), [-0.16, 0.5, -0.05], [0.38, 0.22, 0.52], [0, 0.1, 0.12]));
+  body.add(mesh(BOX(), stoneM, [0.2, 0.47, 0.08], [0.3, 0.16, 0.44], [0.15, -0.2, -0.22]));
+  // big dark cracks on the faces the camera sees
+  const crack = mat('#3a3028', { roughness: 1 });
+  for (const [x, y, rz, w] of [[-0.16, 0.3, 0.9, 0.26], [0.0, 0.18, -0.7, 0.24], [0.17, 0.08, 0.9, 0.2], [0.26, 0.3, -0.5, 0.16]]) {
+    body.add(mesh(BOX(), crack, [x * 0.85, y, 0.355], [w, 0.045, 0.02], [0, 0, rz]));
+    body.add(mesh(BOX(), crack, [0.375, y, -x * 0.85], [0.02, 0.045, w], [rz, 0, 0]));
+  }
+  body.add(mesh(SPHERE_LO(), mat('#7d9a5f', { roughness: 1 }), [-0.3, 0.42, 0.34], [0.14, 0.05, 0.07]));
+  for (const [x, z, r] of [[0.38, 0.42, 0.11], [-0.4, 0.44, 0.09], [0.12, 0.5, 0.08], [0.46, -0.1, 0.07]]) root.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), mat('#d9ccb0', { flatShading: true }), [x, 0.04, z], [r * 2, r * 1.4, r * 2]));
+  const ring = mesh(geo('ruinring', () => new THREE.RingGeometry(0.4, 0.48, 32)), new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }), [0, 0.03, 0], 1, [-Math.PI / 2, 0, 0]);
+  root.add(ring);
+  root.userData.update = (t) => {
+    const k = Math.sin(t * 4);
+    ring.scale.setScalar(1 + k * 0.05); ring.material.opacity = 0.6 + k * 0.3;
+  };
+  return root;
+}
+
+// The water gate of Urquhart: an old stone arch over steps going down into the loch, with a glowing doorway.
+export function makeWaterGate() {
+  const root = new THREE.Group();
+  const stone = mat('#bdb3a0', { roughness: 0.95, flatShading: true });
+  for (const sx of [-1, 1]) root.add(mesh(BOX(), stone, [sx * 0.38, 0.5, -0.25], [0.18, 1.0, 0.24]));
+  root.add(mesh(BOX(), stone, [0, 1.06, -0.25], [0.98, 0.18, 0.26]));
+  root.add(mesh(BOX(), mat('#c9bfab', { roughness: 0.95 }), [0, 1.2, -0.25], [0.3, 0.12, 0.26]));
+  const door = mesh(BOX(), mat('#7fc8d8', { transparent: true, opacity: 0.55, emissive: '#7fd1d8', emissiveIntensity: 0.6 }), [0, 0.48, -0.26], [0.58, 0.94, 0.04]);
+  root.add(door);
+  for (let i = 0; i < 3; i++) root.add(mesh(BOX(), mat('#a89e8a', { roughness: 1 }), [0, 0.02 + i * 0.01, 0.12 - i * 0.14], [0.6 - i * 0.04, 0.04, 0.14]));
+  root.userData.update = (t) => { door.material.opacity = 0.45 + Math.sin(t * 2.4) * 0.15; };
+  return root;
+}
+
 // ---------------------------------------------------------------- terrain
 
 export const TERRAIN_COLORS = {
@@ -673,12 +714,13 @@ export const TERRAIN_COLORS = {
   snow: ['#f4f8fb', '#eaf1f6', '#f8fbfd'],
   roof: ['#a8473a', '#9c4034'],
   gap: ['#5b6b52'],
+  seabed: ['#5f8f8c', '#588783', '#66968f'],
 };
 
 // Painted ground (assets/tiles, made with tools/art/textures.mjs). Squares without a picture keep their colour.
 const TEX_OF = { grass: 'tex-grass', stone: 'tex-grass', tree: 'tex-grass', path: 'tex-grass', floor: 'tex-flagstone',
   cobble: 'tex-cobble', heather: 'tex-heather', bog: 'tex-bog', water: 'tex-water', ford: 'tex-water', falls: 'tex-water',
-  ice: 'tex-ice', snow: 'tex-snow', bridge: 'tex-bridge', wall: 'tex-flagstone', crag: 'tex-crag', roof: 'tex-roof', gap: 'tex-gap' };
+  ice: 'tex-ice', snow: 'tex-snow', bridge: 'tex-bridge', wall: 'tex-flagstone', crag: 'tex-crag', roof: 'tex-roof', gap: 'tex-gap', seabed: 'tex-bog' };
 const NO_TURN = new Set(['tex-bridge', 'tex-roof', 'tex-water']); // planks, roof panels and ripples run one way
 const texCache = new Map();
 let texLoader;
@@ -709,8 +751,10 @@ function topMat(terrain, x, y, o = {}) {
   const id = TEX_OF[terrain];
   if (!id || !TILE_MANIFEST[id]) return null;
   const turn = NO_TURN.has(id) ? ((x + y) % 2) * 2 : (x * 3 + y * 7) % 4;
-  return texMat(`${id}|${turn}`, '#ffffff', boardTex(id, { turn }), o);
+  return texMat(`${id}|${turn}`, TINT_OF[terrain] || '#ffffff', boardTex(id, { turn }), o);
 }
+// the loch floor borrows the bog's mud, tinted deep green-blue
+const TINT_OF = { seabed: '#b8e4dc' };
 
 export function makeTile(terrain, x, y, { bare = false } = {}) {
   const g = new THREE.Group();
@@ -764,6 +808,11 @@ export function makeTile(terrain, x, y, { bare = false } = {}) {
   if (terrain === 'bridge' && !topM) for (let i = -1; i <= 1; i++) g.add(mesh(BOX(), mat('#9c7648'), [0, 0.02, i * 0.3], [0.94, 0.04, 0.22]));
   if (terrain === 'bog' && !topM) g.add(mesh(SPHERE_LO(), mat('#6d5a3e', { roughness: 0.3 }), [0.1, 0.01, 0.1], [0.25, 0.02, 0.2]));
   if (!bare && terrain === 'crag') { const ct = boardTex('tex-crag', { repeat: [1, 1] }); g.add(mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), ct ? texMat('crag', '#d8d4cc', ct, { flatShading: true }) : mat('#8d887d', { flatShading: true }), [0, 0.25, 0], [1, 0.8, 1])); }
+  if (terrain === 'seabed') {
+    // the floor of the loch: tinted mud, swaying weed and the odd pale pebble
+    if ((x * 5 + y * 3) % 4 === 0) for (let i = 0; i < 3; i++) g.add(mesh(CONE(), mat(i % 2 ? '#3f7a5a' : '#4f8f62', { roughness: 1 }), [-0.22 + i * 0.13, 0.16, 0.2 - i * 0.05], [0.05, 0.34 + i * 0.06, 0.05], [0, 0, (i - 1) * 0.25]));
+    if ((x * 3 + y * 7) % 5 === 1) g.add(mesh(SPHERE_LO(), mat('#d8d0bc', { roughness: 0.8 }), [0.22, 0.02, -0.18], [0.09, 0.04, 0.07]));
+  }
   if (terrain === 'cobble' && !topM && (x + y) % 3 === 0) g.add(mesh(SPHERE_LO(), mat('#c9c2b2'), [0.25, 0.01, -0.2], [0.12, 0.03, 0.1]));
   if (terrain === 'grass' && !topM && (x * 3 + y) % 4 === 0) {
     for (let i = 0; i < 3; i++) g.add(mesh(CONE(), mat('#7faa6e'), [-0.25 + i * 0.12, 0.06, 0.25], [0.03, 0.14, 0.03]));

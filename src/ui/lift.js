@@ -3,12 +3,14 @@
 // exactly like a flat one.
 //   Scenario 1, Edinburgh Castle: the castle courtyard and walls stand on the Castle Rock, above the grassy
 //     slopes where the Mistwalkers climb.
+//   Scenario 11, Urquhart Castle: the courtyard stands up on its rocky point in the loch.
 //   Scenario 5, Ben Nevis: the mountain rises in two steps, foothills, slopes and the snowy summit.
 import { THREE, boardTex } from './models.js';
 import { bankMaterial } from './water.js';
 
 export function liftFor(state) {
   if (state.scenarioId === 1) return (x, y, t) => (t === 'cobble' || t === 'wall' ? 0.22 : 0);
+  if (state.scenarioId === 11) return (x, y, t) => (y >= 7 && t !== 'water' ? 0.22 : 0);
   if (state.scenarioId === 5) return (x, y) => (y >= 6 ? 0.44 : y >= 3 ? 0.22 : 0);
   return null;
 }
