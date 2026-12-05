@@ -792,12 +792,6 @@
   "from": "map"
  },
  {
-  "key": "tf6jgb7st5",
-  "text": "Tap Clava Cairns or The Cairngorms.",
-  "kind": "prompt",
-  "from": "map"
- },
- {
   "key": "j4a73g2dn1",
   "text": "Tap Clava Cairns!",
   "kind": "prompt",
@@ -822,20 +816,8 @@
   "from": "map"
  },
  {
-  "key": "2dqq9wk2t6n",
-  "text": "Tap Glenfinnan Viaduct or Isle of Skye.",
-  "kind": "prompt",
-  "from": "map"
- },
- {
   "key": "wmfpheg5wm",
   "text": "Tap Glenfinnan Viaduct!",
-  "kind": "prompt",
-  "from": "map"
- },
- {
-  "key": "1fnlydla10t",
-  "text": "Tap Isle of Skye or Glenfinnan Viaduct.",
   "kind": "prompt",
   "from": "map"
  },
@@ -852,32 +834,14 @@
   "from": "map"
  },
  {
-  "key": "1v4asy3o1ws",
-  "text": "Tap Loch Lomond or Stirling Bridge.",
-  "kind": "prompt",
-  "from": "map"
- },
- {
   "key": "oy5fq60tq1",
   "text": "Tap Loch Lomond!",
   "kind": "prompt",
   "from": "map"
  },
  {
-  "key": "rjeqwvtq8t",
-  "text": "Tap Stirling Bridge or Loch Lomond.",
-  "kind": "prompt",
-  "from": "map"
- },
- {
   "key": "15v4nr0pqbv",
   "text": "Tap Stirling Bridge!",
-  "kind": "prompt",
-  "from": "map"
- },
- {
-  "key": "1y4jtfs6yjw",
-  "text": "Tap The Cairngorms or Clava Cairns.",
   "kind": "prompt",
   "from": "map"
  },
@@ -1302,8 +1266,8 @@
   "from": "outcome"
  },
  {
-  "key": "1axf6j5dtl1",
-  "text": "At the Fairy Pools, the whistle scares a Bog Mistwalker away every other round.",
+  "key": "2boiyfc47ei",
+  "text": "At the Fairy Pools, the whistle scares a Bog Mistwalker away every third round.",
   "kind": "story",
   "from": "outcome"
  },
@@ -2472,12 +2436,6 @@
   "from": "s1 reel"
  },
  {
-  "key": "tx5fq8iavi",
-  "text": "5 dragons are awake: Bramble, Thistle, Corrie, Frost and Selkie! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s1 reel"
- },
- {
   "key": "1u50h8j5rdo",
   "text": "6 dragons are awake: Bramble, Thistle, Corrie, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
@@ -2496,12 +2454,6 @@
   "from": "s1 reel"
  },
  {
-  "key": "cq594lrqw8",
-  "text": "8 dragons are awake: Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s1 reel"
- },
- {
   "key": "1d9xp7gsvhk",
   "text": "9 dragons are awake: Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
@@ -2516,12 +2468,6 @@
  {
   "key": "lgeeify7y3",
   "text": "One dragon is awake: Bramble! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s1 reel"
- },
- {
-  "key": "30mcbk919r",
-  "text": "One dragon is awake: Thistle! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s1 reel"
  },
@@ -3000,12 +2946,6 @@
   "from": "s2 reel"
  },
  {
-  "key": "1ixy20hff2o",
-  "text": "5 dragons are awake: Ember, Thistle, Corrie, Frost and Selkie! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s2 reel"
- },
- {
   "key": "14fewtqz9bl",
   "text": "6 dragons are awake: Ember, Thistle, Corrie, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
@@ -3020,12 +2960,6 @@
  {
   "key": "eiatvwn1tv",
   "text": "8 dragons are awake: Ember, Thistle, Corrie, Frost, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s2 reel"
- },
- {
-  "key": "lhf0d2wlzj",
-  "text": "8 dragons are awake: Ember, Thistle, Corrie, Frost, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s2 reel"
  },
@@ -3258,12 +3192,6 @@
   "from": "s3 reel"
  },
  {
-  "key": "1ukox0j8msj",
-  "text": "5 dragons are awake: Ember, Bramble, Corrie, Frost and Selkie! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s3 reel"
- },
- {
   "key": "2gtk867eg1",
   "text": "6 dragons are awake: Ember, Bramble, Corrie, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
@@ -3278,12 +3206,6 @@
  {
   "key": "5uhkaq9855",
   "text": "8 dragons are awake: Ember, Bramble, Corrie, Frost, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s3 reel"
- },
- {
-  "key": "19jmbp9io5b",
-  "text": "8 dragons are awake: Ember, Bramble, Corrie, Frost, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s3 reel"
  },
@@ -3516,12 +3438,6 @@
   "from": "s4 reel"
  },
  {
-  "key": "8msgk4ceet",
-  "text": "5 dragons are awake: Ember, Bramble, Thistle, Frost and Selkie! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s4 reel"
- },
- {
   "key": "cifq3p0cw8",
   "text": "6 dragons are awake: Ember, Bramble, Thistle, Frost, Puffer and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
@@ -3536,12 +3452,6 @@
  {
   "key": "1n4r7hixkz5",
   "text": "8 dragons are awake: Ember, Bramble, Thistle, Frost, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s4 reel"
- },
- {
-  "key": "2czgop1igh5",
-  "text": "8 dragons are awake: Ember, Bramble, Thistle, Frost, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s4 reel"
  },
@@ -4002,12 +3912,6 @@
   "from": "s5 reel"
  },
  {
-  "key": "1ezly42c92m",
-  "text": "5 dragons are awake: Ember, Bramble, Thistle, Corrie and Selkie! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s5 reel"
- },
- {
   "key": "2dv9xysdmf1",
   "text": "6 dragons are awake: Ember, Bramble, Thistle, Corrie, Puffer and Selkie! The Living Map glows a little brighter.",
   "kind": "story",
@@ -4022,12 +3926,6 @@
  {
   "key": "1kujod30qcc",
   "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Puffer, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s5 reel"
- },
- {
-  "key": "1evo2hkeyor",
-  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Puffer, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s5 reel"
  },
@@ -4268,12 +4166,6 @@
  {
   "key": "994c642yqd",
   "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Selkie, Granite and Ailsa! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s6 reel"
- },
- {
-  "key": "15aftjv52eb",
-  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Selkie, Granite and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s6 reel"
  },
@@ -4602,12 +4494,6 @@
   "from": "s7 reel"
  },
  {
-  "key": "2alycaawu2n",
-  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Granite and Stonewing! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s7 reel"
- },
- {
   "key": "1p3jc1fzc7w",
   "text": "9 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Granite, Ailsa and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
@@ -4830,6 +4716,18 @@
   "from": "s7 say"
  },
  {
+  "key": "28fmglowjaw",
+  "text": "TOOT TOOT! The Train Whistle scares a Bog Mistwalker back into the water!",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "283pky3iwhl",
+  "text": "Toot toot! You brought the Train Whistle. It will scare Bog Mistwalkers back into the pools.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
   "key": "1ha8smk03e",
   "text": "You drop the Star Pebbles into the pool. Plip, plop, plip! The water glows silver... and up pops Selkie the sea dragon, wide awake!",
   "kind": "story",
@@ -4982,12 +4880,6 @@
  {
   "key": "1zn9om4rikw",
   "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Selkie and Ailsa! The Living Map glows a little brighter.",
-  "kind": "story",
-  "from": "s8 reel"
- },
- {
-  "key": "22annesxdhf",
-  "text": "8 dragons are awake: Ember, Bramble, Thistle, Corrie, Frost, Puffer, Selkie and Stonewing! The Living Map glows a little brighter.",
   "kind": "story",
   "from": "s8 reel"
  },
@@ -5616,8 +5508,8 @@
   "from": "token reel"
  },
  {
-  "key": "29plbkcrzjd",
-  "text": "You brought the Train Whistle! At the Fairy Pools, the whistle scares a Bog Mistwalker away every other round.",
+  "key": "1wvahtocr2x",
+  "text": "You brought the Train Whistle! At the Fairy Pools, the whistle scares a Bog Mistwalker away every third round.",
   "kind": "story",
   "from": "token reel"
  },
