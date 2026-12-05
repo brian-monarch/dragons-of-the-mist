@@ -1,5 +1,6 @@
 // Campaign rules: scenario order, either-order pairs, helper tokens, choices that carry forward, rewards. Pure.
 import { compassBetween } from './grid.js';
+import { TREASURE_OF } from './data.js';
 
 // Real places (lat, lon). The Living Map and travel directions use these.
 export const PLACES = {
@@ -48,7 +49,7 @@ export const DRAGONS = {
 export function newProgress() {
   return {
     done: {}, order: [], ember: 'egg', cards: [], worldMist: 0, flags: {}, tokens: [], unicorn: false,
-    friends: {}, upgrades: {}, badges: {}, stickers: [], medals: {}, mistyNext: false, retreats: {},
+    friends: {}, upgrades: {}, badges: {}, stickers: [], medals: {}, mistyNext: false, retreats: {}, items: {},
   };
 }
 
@@ -92,6 +93,7 @@ export function campaignFor(progress, id, { helper = false } = {}) {
     upgrades: progress.upgrades,
     unicorn: progress.unicorn,
     worldMist: progress.worldMist,
+    items: { ...(progress.items || {}) },
   };
 }
 
@@ -116,15 +118,26 @@ const STICKER_DEFS = {
   's10': { name: 'Ring of Fire', icon: 'fire' },
   's10.villagers': { name: 'Villagers Freed', icon: 'villager' },
 };
-export function stickerDef(id) { return STICKER_DEFS[id] || { name: id, icon: 'star' }; }
+export function stickerDef(id) {
+  if (STICKER_DEFS[id]) return STICKER_DEFS[id];
+  if (/^s\d+\.brave$/.test(id)) return { name: 'Brave Try', icon: 'shield' };
+  return { name: id, icon: 'star' };
+}
 
 // Apply a finished scenario to campaign progress. Returns what changed so the UI can celebrate it.
 export function applyOutcome(progress, scenario, state) {
   const id = scenario.id, r = state.outcome.result;
   const res = { result: r, stickers: [], unlocks: [], dragon: null, token: null, actEnd: null, medal: null };
+  // treasures are kept whatever happens: a Retreat is still progress
+  progress.items = progress.items || {};
+  res.items = [];
+  for (const t of state.found || []) if (progress.items[t.item] == null) { progress.items[t.item] = t.slot; res.items.push(t); }
   if (r === 'retreat') {
     progress.worldMist = Math.min(5, progress.worldMist + 1);
     progress.retreats[id] = (progress.retreats[id] || 0) + 1;
+    // a Brave Try sticker the first time a scenario sends you home, so trying is never wasted
+    const sid = `s${id}.brave`;
+    if (!progress.stickers.includes(sid)) { progress.stickers.push(sid); res.stickers.push(sid); }
     return res;
   }
   const first = !progress.done[id];
@@ -182,5 +195,8 @@ export function typicalCampaign(id) {
   }
   p.ember = id > 9 ? 'big' : id > 5 ? 'small' : id > 1 ? 'hatchling' : 'egg';
   p.unicorn = id > 3;
+  // a typical family finds about two thirds of the treasures, shared between the players
+  let k = 0;
+  for (const [sid, [item]] of Object.entries(TREASURE_OF)) if (+sid < id && k++ % 3 !== 2) p.items[item] = k % 2;
   return campaignFor(p, id);
 }

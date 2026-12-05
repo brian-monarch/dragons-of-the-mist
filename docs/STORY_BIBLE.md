@@ -88,6 +88,27 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **Dragon dice.** To attack, pick one of your 5 elements. Roll dice equal to your rating in it: **+2 dice** if it beats the foe's element, **−2** if it is weak (always at least 1). Each die is a 50/50 star; **every star is 1 heart** off the foe. Foes roll their bump dice the same way (+1 die if their element beats your hero's main element, −1 if yours beats theirs).
 
+**Mix it up!** +1 die when you attack with a different element than your last attack (shown on the element buttons). It gives every hero a reason to use more than one element.
+
+**Dragon Burst!** 4 or more stars in one attack hit 1 heart harder, with a big celebration.
+
+**See the odds first.** Every element button shows the dice, the reasons (rating, +2 strong, −2 weak, +1 Mix it up, +1 treasure, +1 badge) and the chance to pop the foe this turn: Great chance (80%+), Good chance (50%+), Maybe (25%+), Long shot, or Chips away hearts. Like checking the odds before an attack in Risk.
+
+**See the foes.** Every foe shows its hearts and element over its head. Footprints on the board show where each foe will walk on the Mist creatures' turn and a red ring shows who it will bump (worked out exactly from the rules, since foes never act randomly). The **Foes** chip lists every foe with hearts, its next move and the best element to use; tapping a foe opens its card with the same.
+
+**Treasures.** Scenarios 2–9 each hide one chest a few steps off the main path. Walk onto it to open it (free). Secret chests (3, 5, 7, 9) only show as a faint twinkle until a hero stands next to them. The hero who opens it keeps the treasure for the whole campaign, even after a Retreat:
+
+| Scenario | Treasure | Does |
+|---|---|---|
+| 2 | Selkie Shell | +1 Water die |
+| 3 (secret) | Golden Eagle Feather | +1 Wind die |
+| 4 | Lucky White Heather | Once a scenario, a poor roll re-rolls its blank dice |
+| 5 (secret) | Frost Crystal | +1 Ice die |
+| 6 | Ember Stone | +1 Fire die |
+| 7 (secret) | Knotwork Pebble | +1 Earth die |
+| 8 | Tartan Shield | Blocks 1 star of the first bump each round |
+| 9 (secret) | Grannie's Bannock | +1 heart |
+
 **Hearts.** Each hero has their own hearts. At 0 a hero is "Too tired!": back up at half hearts and the Mist Clock moves up 1. No one is ever out.
 
 **Foes act after both heroes.** Each foe moves toward the nearest hero by the shortest path and bumps for its damage if next to one. Foes never act randomly, so the grown-up can plan.
@@ -100,7 +121,9 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 |---|---|---|
 | **Full Victory** | Goal done at Mist step 0–5 | Dragon wakes, Map Shard, World Mist −1, bonus sticker. |
 | **Misty Victory** | Goal done at Mist step 6–7 | Dragon wakes, Map Shard, World Mist +1, next scenario starts 1 step mistier. |
-| **Retreat** | Mist Clock reaches 8 | Back to camp, World Mist +1. Replay with a free **helper token**: a sleepy dragon's spark (one extra Spark card and the Mist Clock starts at −1). |
+| **Retreat** | Mist Clock reaches 8 | Back to camp, World Mist +1. Replay with a free **helper token**: a sleepy dragon's spark (one extra Spark card and the Mist Clock starts at −1). Treasures found are kept, and the first Retreat in a scenario earns a **Brave Try** sticker. |
+
+Every outcome screen ends with **Next time...**: the next scenario's creature as a glowing silhouette and one story question (two when the map offers two paths).
 
 ---
 
@@ -349,4 +372,5 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Medals:** Full Victory medals per scenario (bronze → silver → gold for winning with Courage left 3+/6+), plus campaign medals: _Dragon Rider_, _Map Master_ (all Map Quests first try), _Stronger Together_ (10 Team-Ups), _Pop Pop Pop_ (100 Mistwalkers freed), _Friend of the Loch_.
 - **Victory dances:** each hero has a dance (Rory's dragon flap, Isla's compass spin, Hamish's Highland fling, Morag's moon twirl). Tap a hero 5 times on the victory screen for a secret dance-off with Ember.
 - **Easter eggs:** a tiny Nessie peeks out of every loch on the Living Map if you tap it 3 times; the One O'Clock Gun can be fired from the map's Edinburgh icon; a sheep says "Baa-gpipes"; Captain Rattlebones' kazoo plays a wrong note if you tap him; Ember sneezes a smoke ring if you tap him on the camp screen.
+- **Hero dance:** tap your own hero again on your turn and they show off a little dance and a line.
 - **Mistwalker pop:** every beaten Mistwalker pops into a waving villager with a puff of colour and a pop sound. A counter tracks villagers freed.

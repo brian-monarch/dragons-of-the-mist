@@ -136,6 +136,68 @@ export class BoardScene {
     this.mistLevel = 0;
   }
 
+  // Hearts over every foe, always in view, so nobody has to guess how tough it is.
+  _hpBar(o, f) {
+    const k = `${f.hp}/${f.maxHp}/${f.el}`;
+    if (o.userData.hpKey === k) return;
+    o.userData.hpKey = k;
+    const per = f.maxHp <= 6 ? 1 : 2, n = Math.ceil(f.maxHp / per), on = Math.ceil(f.hp / per);
+    const W = 34 + n * 26, H = 40, c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2;
+    const g = c.getContext('2d'); g.scale(2, 2);
+    g.fillStyle = 'rgba(28,38,48,.82)'; g.beginPath(); g.roundRect(1, 4, W - 2, H - 8, 15); g.fill();
+    const EL = { fire: '#e0703a', water: '#3f8fd1', earth: '#8a6a3c', wind: '#7fbfa8', ice: '#9fd4f0' };
+    g.fillStyle = EL[f.el] || '#ccc'; g.beginPath(); g.arc(19, H / 2, 9, 0, Math.PI * 2); g.fill();
+    for (let i = 0; i < n; i++) {
+      const x = 38 + i * 26, y = H / 2;
+      g.fillStyle = i < on ? '#ff5d7a' : 'rgba(255,255,255,.25)';
+      g.beginPath(); g.moveTo(x + 10, y + 8); g.bezierCurveTo(x - 6, y - 2, x + 2, y - 12, x + 10, y - 4); g.bezierCurveTo(x + 18, y - 12, x + 26, y - 2, x + 10, y + 8); g.fill();
+    }
+    let sp = o.userData.hpSprite;
+    if (!sp) {
+      sp = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, toneMapped: false }));
+      sp.renderOrder = 20; o.add(sp); o.userData.hpSprite = sp;
+    }
+    if (sp.material.map) sp.material.map.dispose();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; sp.material.map = t; sp.material.needsUpdate = true;
+    const s = 0.0105; sp.scale.set(W * s, H * s, 1);
+    sp.position.set(0, (o.userData.height || 1.1) + 0.32, 0);
+  }
+
+  // Where each foe will go and who it will bump on the Mist creatures' turn (from previewFoes in the engine):
+  // a trail of soft footprints, and a pulsing ring with the dice count under the hero it will bump.
+  showIntents(list) {
+    if (!this.intents) { this.intents = new THREE.Group(); this.scene.add(this.intents); }
+    for (const c of [...this.intents.children]) { this.intents.remove(c); c.traverse(n => { if (n.material && n.material.map) n.material.map.dispose(); }); }
+    if (!list || !list.length) return;
+    const stepM = new THREE.MeshBasicMaterial({ color: '#b39ddb', transparent: true, opacity: 0.75, depthWrite: false });
+    const stepG = new THREE.CircleGeometry(0.09, 12);
+    for (const it of list) {
+      const pts = [it.from, ...it.path];
+      for (let i = 1; i < pts.length; i++) {
+        const a = this.w(pts[i - 1][0], pts[i - 1][1]), b = this.w(pts[i][0], pts[i][1]);
+        for (const t of [0.35, 0.7, 1]) {
+          const m = new THREE.Mesh(stepG, stepM); m.rotation.x = -Math.PI / 2;
+          m.position.set(a.x + (b.x - a.x) * t, 0.05, a.z + (b.z - a.z) * t);
+          if (t === 1) m.scale.setScalar(1.7);
+          this.intents.add(m);
+        }
+      }
+      if (it.target != null) {
+        const h = this.heroObjs[it.target];
+        if (!h) continue;
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.6, 40), new THREE.MeshBasicMaterial({ color: '#ff5a3c', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide }));
+        ring.rotation.x = -Math.PI / 2; ring.position.set(h.position.x, 0.06, h.position.z);
+        ring.userData.pulse = true;
+        this.intents.add(ring);
+        // dice label beside the foe's last step
+        const end = pts[pts.length - 1], p = this.w(end[0], end[1]);
+        const lab = textSprite(`${it.dice}🎲`, '#fff6dc', 52, '#7a2e1f');
+        lab.position.set(p.x + 0.32, 0.55, p.z + 0.1); lab.scale.multiplyScalar(0.55);
+        this.intents.add(lab);
+      }
+    }
+  }
+
   // The scenario's own painted place stands behind the board, softened so the board stays the star.
   // url: a story backdrop (assets/story); time tints the light (day, dusk, night). No url = the plain meadow.
   setPlace(url, time = 'day') {
@@ -244,6 +306,7 @@ export class BoardScene {
       if (!o.userData.moving) o.position.copy(this.w(f.x, f.y));
       o.userData.uid = f.uid;
       o.userData.sleeping = !!f.asleep;
+      this._hpBar(o, f);
       o.visible = !(f.lurk && fogged(f.x, f.y));
       if (f.glow && !o.userData.glowRing) { const p = makePebble(); p.position.y = 0.9; p.scale.setScalar(1.3); o.add(p); o.userData.glowRing = p; }
     }
@@ -262,6 +325,14 @@ export class BoardScene {
         this.ents.add(o); this.objObjs.set(ob.id, o);
       }
       if (!o.userData.moving && !o.userData.dying) { const p = this.w(ob.x, ob.y); o.position.x = p.x; o.position.z = p.z; }
+      if (ob.type === 'treasure') {
+        o.userData.ready = true;
+        // a secret chest is invisible, but a tiny twinkle gives sharp eyes a clue (an Easter egg to find)
+        if (ob.hidden && !fogged(ob.x, ob.y)) {
+          if (!o.userData.glint) { const g = textSprite('✨', '#fff3b0', 64); g.scale.multiplyScalar(0.5); g.position.y = 0.35; g.userData.glint = true; this.fx.add(g); o.userData.glint = g; }
+          const p = this.w(ob.x, ob.y); o.userData.glint.position.x = p.x; o.userData.glint.position.z = p.z; o.userData.glint.visible = true;
+        } else if (o.userData.glint) { this.fx.remove(o.userData.glint); o.userData.glint = null; }
+      }
       if (ob.type === 'egg') o.userData.wobble = 0.3 + (state.flags.hatch || 0) * 0.5;
       if (ob.type === 'sorcha') o.userData.free = !!ob.free;
       if (ob.type === 'lost') { o.userData.found = !!ob.found; o.userData.scared = !!ob.scared; }
@@ -285,7 +356,7 @@ export class BoardScene {
       }
       o.visible = vis;
     }
-    for (const [id, o] of this.objObjs) if (!live.has(id) && !o.userData.dying) { this.ents.remove(o); this.objObjs.delete(id); }
+    for (const [id, o] of this.objObjs) if (!live.has(id) && !o.userData.dying) { if (o.userData.glint) { this.fx.remove(o.userData.glint); o.userData.glint = null; } this.ents.remove(o); this.objObjs.delete(id); }
     // heroes
     state.heroes.forEach((h, i) => { const o = this.heroObjs[i]; if (o && !o.userData.moving) o.position.copy(this.w(h.x, h.y)); });
     // Ember rides with the young hero once hatched
@@ -556,6 +627,8 @@ export class BoardScene {
 
   // ---------------------------------------------------------------- frame
   _frame() {
+    for (const c of this.fx.children) if (c.userData.glint) { const t = performance.now() / 1000 + c.id; c.material.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(t * 2.2)); c.position.y = 0.35 + Math.sin(t * 1.3) * 0.06; }
+    if (this.intents) { const k = 0.85 + Math.sin(performance.now() / 260) * 0.15; for (const c of this.intents.children) if (c.userData.pulse) c.scale.setScalar(k); }
     const now = performance.now();
     const t = this.clock.getElapsedTime();
     for (let i = this.tweens.length - 1; i >= 0; i--) {

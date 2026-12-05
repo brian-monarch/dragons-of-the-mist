@@ -1,5 +1,5 @@
 // Character and foe cards (simplified "trading card" style) plus the element wheel.
-import { HEROES, FOES, POWERS, ELEMENTS, ELEMENT_INFO, weakTo } from '../engine/index.js';
+import { HEROES, FOES, POWERS, ELEMENTS, ELEMENT_INFO, ITEMS, weakTo } from '../engine/index.js';
 import { ICON, heroFace } from './icons.js';
 import { faceSVG, cardArtHTML } from './art.js';
 
@@ -33,19 +33,23 @@ export function heroCardHTML(id, { name, cloak, live = null, compact = false } =
     <div class="hcard-els">${elementRows(live ? live.elements : d.elements, main)}</div>
     <div class="hcard-power"><span class="pico">${ICON[p.icon] || ICON.star}</span><div><b>${p.name}</b><small>${p.help}</small></div></div>
     <div class="hcard-sw"><span class="good">Strong vs ${strong}</span><span class="bad">Weak vs ${weak}</span></div>
+    ${live && live.items && live.items.length ? `<div class="hcard-items"><b>Treasures</b>${live.items.map(id => `<span class="it">${ICON['item_' + id] || ICON.star}<span><b>${ITEMS[id].name}</b><small>${ITEMS[id].help}</small></span></span>`).join('')}</div>` : ''}
     ${compact ? '' : `<p class="hcard-weak">${d.weakness}</p>`}
   </div>`;
 }
 
-export function foeCardHTML(f) {
+export function foeCardHTML(f, { next = null, best = null } = {}) {
   const d = FOES[f.type];
   const info = ELEMENT_INFO[f.el];
   const weak = ELEMENT_INFO[weakTo(f.el)].name;
+  const extra = (next ? `<div class="fcard-next"><span class="pico">${ICON.boot}</span><div><b>Next turn</b><small>${next}</small></div></div>` : '')
+    + (best ? `<div class="fcard-next best"><span class="pico">${ICON['el_' + best.el]}</span><div><b>Best for ${best.who}: ${ELEMENT_INFO[best.el].name}</b><small>${d.blurb || ''}</small></div></div>` : '');
   return `<div class="fcard" style="--el:${info.color}">
     <div class="hcard-top"><span class="hcard-el">${ICON['el_' + f.el]}</span><div class="hcard-title"><b>${d.name}</b><small>${info.name} creature${f.asleep ? ' · asleep' : ''}</small></div></div>
     ${cardArtHTML(f.type, d.name)}
     <div class="hcard-stats"><span>${ICON.heart}<b>${f.hp}/${f.maxHp}</b><small>Hearts</small></span><span>${ICON.die_star}<b>${f.dice}</b><small>Bump dice</small></span><span>${ICON.boot}<b>${f.move}</b><small>Move</small></span></div>
     <p class="hcard-weak">Weak to <b>${weak}</b>! ${ELEMENT_INFO[weakTo(f.el)].why}</p>
+    ${extra}
   </div>`;
 }
 

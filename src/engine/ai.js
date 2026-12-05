@@ -47,9 +47,16 @@ export function chooseAction(state, cfg = {}) {
         const m = o.moves[Math.floor(botRand(bot) * o.moves.length)];
         return { t: 'move', x: m.x, y: m.y };
       }
-      let best = null, bestS = scoreTile(state, h, p, h.x, h.y, targets, distGoal);
+      // a family that spots a treasure chest usually goes for it (decided once per game)
+      if (bot.chest === undefined) { bot.chest = botRand(bot) < 0.6; bot.glint = botRand(bot) < 0.35; }
+      // visible chests are tempting; a secret one only shows as a twinkle, and some families spot it
+      const chest = state.objects.find(x => x.type === 'treasure' && !x.gone && (x.hidden ? bot.glint : bot.chest) && !state.fog[key(x.x, x.y)]);
+      if (chest) { const m = o.moves.find(m => m.x === chest.x && m.y === chest.y); if (m) return { t: 'move', x: m.x, y: m.y }; }
+      const chestField = chest ? fieldTo(state, h, [[chest.x, chest.y]]) : null;
+      const pull = (x, y) => chestField ? -Math.min(8, chestField[key(x, y)]) * 0.25 : 0;
+      let best = null, bestS = scoreTile(state, h, p, h.x, h.y, targets, distGoal) + pull(h.x, h.y);
       for (const m of o.moves) {
-        const sc2 = scoreTile(state, h, p, m.x, m.y, targets, distGoal) - m.cost * 0.01;
+        const sc2 = scoreTile(state, h, p, m.x, m.y, targets, distGoal) - m.cost * 0.01 + pull(m.x, m.y);
         if (sc2 > bestS + 0.001) { bestS = sc2; best = m; }
       }
       if (best) return { t: 'move', x: best.x, y: best.y };

@@ -202,7 +202,7 @@ export const BASE_FOE = '#5e6b72', BASE_BOSS = '#c99a3a', BASE_FRIEND = '#8fb08a
 const PROP_OF = { livingmap: 'prop_map', knot: 'prop_knot', boat: 'prop_boat', hoof: 'prop_hoof', decoy: 'prop_boulder',
   exit: 'prop_signpost', heatherpatch: 'prop_heather', coal: 'prop_coal', lamp: 'prop_lamp', chest: 'prop_chest',
   pebble: 'prop_pebble', banner: 'prop_banner', lever: 'prop_lever', portcullis: 'prop_portcullis', ringstone: 'prop_ringstone',
-  fergusstone: 'prop_spellstone', tree: 'prop_tree', stone: 'prop_standingstone', crag: 'prop_boulder' };
+  fergusstone: 'prop_spellstone', treasure: 'prop_chest', tree: 'prop_tree', stone: 'prop_standingstone', crag: 'prop_boulder' };
 // second looks: shown while the flag on userData is true
 const PROP_ALT = { prop_lamp: ['lit', 'prop_lamp_lit'], prop_lever: ['down', 'prop_lever_down'], prop_ringstone: ['lit', 'prop_ringstone_lit'] };
 export const propIdFor = (type) => (hasArt(PROP_OF[type]) ? PROP_OF[type] : null);

@@ -58,6 +58,8 @@ export function heroFace(color, accent = '#ffd2b0') {
 // Painted icons (assets/icons/painted, made with tools/art/icons.mjs) replace the drawn ones as they arrive.
 // They stay inside the same 48×48 <svg>, so every place that sizes an icon sizes the painted one too.
 export const paintedIconURL = (id) => ICON_MANIFEST[id] ? new URL(`../../assets/icons/painted/${id}.webp?v=${ICON_MANIFEST[id]}`, import.meta.url).href : null;
+// painted icons with no drawn version (treasures) are added too
+for (const id of Object.keys(ICON_MANIFEST)) if (id.startsWith('icon-') && !(id.slice(5) in ICON)) ICON[id.slice(5)] = '';
 for (const k of Object.keys(ICON)) {
   const url = paintedIconURL(`icon-${k}`);
   if (url) ICON[k] = s(`<image href="${url}" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>`);

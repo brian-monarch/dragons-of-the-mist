@@ -109,8 +109,8 @@ export default {
   onUse() {},
 
   onMist(state, step, ev) {
-    // Brian, Dec 2026: two fewer Mistwalkers drift in (was one at every mist step 3-6), so Glencoe is gentler
-    const spawn = { 3: [2, 8], 5: [6, 4] }[step];
+    // Brian, Dec 2026: fewer Mistwalkers drift in (was one at every mist step 3-6), so Glencoe is gentler
+    const spawn = { 3: [2, 8], 5: [6, 4], 6: [0, 7] }[step];
     if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker drifts down from the mountain!', 'mistwalker'); }
   },
 

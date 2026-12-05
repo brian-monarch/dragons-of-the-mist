@@ -17,6 +17,27 @@ export function weakTo(el) { return ELEMENTS.find(e => ELEMENT_INFO[e].beats ===
 export function matchup(att, def) { return beats(att, def) ? 1 : beats(def, att) ? -1 : 0; }
 export const STRONG_BONUS = 2;   // extra dice when your element beats theirs
 export const WEAK_PENALTY = 2;   // fewer dice when their element beats yours
+export const MIX_BONUS = 1;      // "Mix it up!": +1 die when you attack with a different element than your last attack
+export const BURST_AT = 4;       // "Dragon Burst!": 4 or more stars in one attack...
+export const BURST_BONUS = 1;    // ...hits 1 heart harder
+
+// Treasures: found in a chest hidden in each scenario 2-9, kept for the whole campaign by the hero who opened it.
+// el: +1 die in that element, always. block: stops 1 star of the first bump each round. luck: once a scenario, a
+// poor attack roll re-rolls its blank dice. heart: +1 heart.
+export const ITEMS = {
+  shell:     { id: 'shell', name: 'Selkie Shell', el: 'water', help: '+1 Water die on every attack.' },
+  feather:   { id: 'feather', name: 'Golden Eagle Feather', el: 'wind', help: '+1 Wind die on every attack.' },
+  heather:   { id: 'heather', name: 'Lucky White Heather', luck: 1, help: 'Once a scenario, a poor roll re-rolls its blank dice.' },
+  crystal:   { id: 'crystal', name: 'Frost Crystal', el: 'ice', help: '+1 Ice die on every attack.' },
+  emberstone:{ id: 'emberstone', name: 'Ember Stone', el: 'fire', help: '+1 Fire die on every attack.' },
+  pebble:    { id: 'pebble', name: 'Knotwork Pebble', el: 'earth', help: '+1 Earth die on every attack.' },
+  shield:    { id: 'shield', name: 'Tartan Shield', block: 1, help: 'Blocks 1 star of the first bump each round.' },
+  bannock:   { id: 'bannock', name: "Grannie's Bannock", heart: 1, help: '+1 heart, always.' },
+};
+// which treasure each scenario hides, and whether it is a secret (only shows up when a hero is right next to it)
+// optional third value: a hand-picked square (used where the automatic spot fell on the main path)
+export const TREASURE_OF = { 2: ['shell', false], 3: ['feather', true], 4: ['heather', false, [6, 1]], 5: ['crystal', true],
+  6: ['emberstone', false, [1, 2]], 7: ['pebble', true, [0, 3]], 8: ['shield', false], 9: ['bannock', true] };
 
 // Dragon dice: every die is a 50/50 star. Count the stars = hearts of damage.
 export function dieFace(r) { return r < 0.5 ? 0 : 1; }

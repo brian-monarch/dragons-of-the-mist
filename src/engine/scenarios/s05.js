@@ -6,7 +6,7 @@
 import { addFoe, addObject, placeHero, say, setChoice, hurtHero, foeDice, rollDice, partnerOf } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, terrainAt, ROWS } from '../grid.js';
 
-export const TUNE = { gormHp: 10, throwRange: 6, snowDice: 2, startWalkers: 2, slide: 1, bigAfterTwist: true, avalancheWalkers: 1 };
+export const TUNE = { gormHp: 13, throwRange: 6, snowDice: 2, startWalkers: 2, slide: 1, bigAfterTwist: true, avalancheWalkers: 1 };
 
 const GORM = [3, 8];           // D9, on the summit
 const CAIRN = [5, 8];          // F9, Frost frozen in the cairn

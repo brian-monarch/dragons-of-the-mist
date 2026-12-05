@@ -20,3 +20,19 @@ export const ACT_REVEAL = {
 };
 
 export const RETREAT_TEXT = 'The Mist was too thick this time, so the heroes went back to camp for cocoa. The dragons are sending a helper. Try again!';
+
+// "Next time..." at the end of every scenario: one story question answered, a new one asked,
+// with the next creature as a glowing silhouette. Keyed by the scenario that comes NEXT.
+export const TEASE = {
+  2: { art: 'grumbleguts', q: 'Somebody big is snoring under Stirling Bridge... and he LOVES shiny coins.' },
+  3: { art: 'mudge', q: 'Two hungry ogres are stirring a giant soup pot by Loch Lomond. Who is trapped in their camp?' },
+  4: { art: 'ogre', q: 'Stomp, stomp. Something in a saucepan helmet is marching through the Glencoe fog.' },
+  5: { art: 'gorm', q: 'The whole of Ben Nevis is snoring. Is that a mountain... or a GIANT?' },
+  6: { art: 'puffer', q: 'A dragon is pulling a steam train over the great bridge, and it is falling asleep!' },
+  7: { art: 'rattlebones', q: 'Toot! Who is playing a kazoo by the Fairy Pools?' },
+  8: { art: 'bogroot', q: 'The Ogre King is marching on the island castle, with his sack of stolen eggs.' },
+  9: { art: 'ailsa', q: 'High in the Cairngorms, the biggest dragon of all is waiting for her eggs to come home.' },
+  10: { art: 'stonewing', q: 'The standing stones are humming. Something very old is about to wake.' },
+  11: { art: 'bogroot', q: 'The Ogre King has one last trick on the shore of Loch Ness.' },
+  12: { art: 'nessie', q: 'Deep under Loch Ness, the Gloom Pearl is glowing. Can friendship set her free?' },
+};

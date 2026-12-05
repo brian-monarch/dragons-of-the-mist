@@ -10,7 +10,7 @@
 
 import { COLS, ROWS, DIRS, ORTHO, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt,
   objectsAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING } from './grid.js';
-import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, STRONG_BONUS, WEAK_PENALTY, dieFace } from './data.js';
+import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, STRONG_BONUS, WEAK_PENALTY, MIX_BONUS, BURST_AT, BURST_BONUS, ITEMS, TREASURE_OF, dieFace } from './data.js';
 import { rand, shuffle } from './rng.js';
 
 export const MIST_MAX = 8;
@@ -24,7 +24,7 @@ export function clone(state) { return JSON.parse(JSON.stringify(state)); }
 // cfg: { scenario, heroes: [{id, name, cloak}, {id, name, cloak}], seed, campaign: {...} }
 export function createGame(cfg) {
   const sc = cfg.scenario;
-  const camp = Object.assign({ ember: 'egg', cards: [], helper: false, sparks: 0, mistStart: 0, flags: {}, upgrades: {}, unicorn: false, tokens: [], friends: {}, worldMist: 0 }, cfg.campaign || {});
+  const camp = Object.assign({ ember: 'egg', cards: [], helper: false, sparks: 0, mistStart: 0, flags: {}, upgrades: {}, unicorn: false, tokens: [], friends: {}, worldMist: 0, items: {} }, cfg.campaign || {});
   const state = {
     v: 2,
     scenarioId: sc.id,
@@ -55,6 +55,7 @@ export function createGame(cfg) {
     nextUid: 1,
     stickers: [],
     friendsMade: [],
+    found: [],        // treasures opened this scenario: [{ item, slot }] (kept even after a Retreat)
     sparks: (camp.sparks || 0) + (camp.helper ? 1 : 0), // Dragon Sparks: a roll with no stars is rolled again
     danger: [],       // squares where something lands next foe phase (shown on the board; dodge them)
     stats: { attacks: 0, stars: 0, misses: 0, strong: 0, weak: 0, popped: 0, highfives: 0, tired: 0, questMisses: 0, hurt: 0, rests: 0, powers: 0 },
@@ -62,6 +63,7 @@ export function createGame(cfg) {
   state.order = turnOrder(state);
   const ev = [];
   sc.setup(state, ev);
+  placeTreasure(state, camp);
   for (const h of state.heroes) revealAround(state, h, 1, null);
   if (!state.quest) state.phase = state.choice ? 'choice' : 'hero';
   if (state.phase === 'hero') startRound(state, ev);
@@ -73,10 +75,15 @@ export function createGame(cfg) {
 function makeHero(h, slot, camp) {
   const d = HEROES[h.id];
   const up = (camp.upgrades && camp.upgrades[h.id]) || {};
-  const hearts = d.hearts + (camp.helper ? 1 : 0);
+  // treasures this player has found (campaign.items: { itemId: slot })
+  const items = Object.entries(camp.items || {}).filter(([, s]) => s === slot).map(([id]) => id).filter(id => ITEMS[id]);
+  const elements = { ...d.elements };
+  let extraHearts = 0, block = 0, luck = 0;
+  for (const id of items) { const it = ITEMS[id]; if (it.el) elements[it.el] = (elements[it.el] || 0) + 1; extraHearts += it.heart || 0; block += it.block || 0; luck += it.luck || 0; }
+  const hearts = d.hearts + (camp.helper ? 1 : 0) + extraHearts;
   return {
     kind: 'hero', id: h.id, slot, name: h.name || d.names[0], cloak: h.cloak || d.cloaks[0],
-    x: 0, y: 0, main: d.main, elements: { ...d.elements }, speed: d.speed,
+    x: 0, y: 0, main: d.main, elements, speed: d.speed, items, block, blockUsed: 0, luck, lastEl: null,
     hearts, maxHearts: hearts,
     move: d.move + (up.move || 0), bonusDice: up.attack || 0, powerUp: up.power || 0,
     steps: 0, stage: 'wait', acted: false, moved: false, pending: null, cd: {}, skip: false, swims: false,
@@ -160,10 +167,57 @@ function scenarioOf(state) { return SCENARIOS[state.scenarioId]; }
 let SCENARIOS = {};
 export function registerScenarios(map) { SCENARIOS = map; }
 
+// ---------------------------------------------------------------- treasure
+
+// Each scenario 2-9 hides one chest, a few steps off the heroes' path. Walk onto it to open it (free).
+// A secret chest only shows up when a hero stands next to it. Already found in an earlier try? No chest.
+function placeTreasure(state, camp) {
+  const t = TREASURE_OF[state.scenarioId];
+  if (!t || (camp.items && camp.items[t[0]] != null)) return;
+  const h0 = state.heroes[0];
+  const busy = (x, y) => heroAt(state, x, y) || foeAt(state, x, y) || state.objects.some(o => !o.gone && o.x === x && o.y === y)
+    || state.objects.some(o => !o.gone && dist(o.x, o.y, x, y) <= 1 && o.block);
+  const field = distanceField([[h0.x, h0.y]], (x, y) => canEnterTerrain(state, x, y, h0));
+  const cands = [];
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    const d = field[key(x, y)];
+    if (d >= 3 && d <= 6 && !busy(x, y) && !state.foes.some(f => dist(f.x, f.y, x, y) <= 1) && terrainAt(state, x, y) !== 'water') cands.push([x, y, d]);
+  }
+  if (t[2] && !busy(t[2][0], t[2][1])) cands.unshift([t[2][0], t[2][1], -1]);
+  if (!cands.length) return;
+  if (t[2]) { addObject(state, { type: 'treasure', x: cands[0][0], y: cands[0][1], item: t[0], secret: t[1], hidden: t[1], block: false }); return; }
+  // off to the side: prefer squares near the left/right edges, then a steady pick by scenario
+  cands.sort((a, b) => (Math.abs(b[0] - 3) - Math.abs(a[0] - 3)) || (a[2] - b[2]) || (a[1] - b[1]) || (a[0] - b[0]));
+  const [x, y] = cands[state.scenarioId % Math.min(3, cands.length)];
+  addObject(state, { type: 'treasure', x, y, item: t[0], secret: t[1], hidden: t[1], block: false });
+}
+
+function openTreasureAt(state, h, ev) {
+  const o = state.objects.find(o => o.type === 'treasure' && !o.gone && o.x === h.x && o.y === h.y);
+  if (!o) return;
+  o.gone = true;
+  state.found.push({ item: o.item, slot: h.slot });
+  // the treasure works straight away for the rest of this scenario
+  const it = ITEMS[o.item];
+  h.items.push(o.item);
+  if (it.el) h.elements[it.el] = (h.elements[it.el] || 0) + 1;
+  if (it.heart) { h.maxHearts += it.heart; h.hearts += it.heart; }
+  if (it.block) h.block += it.block;
+  if (it.luck) h.luck += it.luck;
+  ev.push({ e: 'treasure', hero: h.slot, id: o.id, item: o.item, secret: o.secret });
+}
+
+function revealSecrets(state, ev) {
+  for (const o of state.objects) if (o.type === 'treasure' && o.hidden && !o.gone && state.heroes.some(h => dist(h.x, h.y, o.x, o.y) <= 1)) {
+    o.hidden = false;
+    ev.push({ e: 'secret', id: o.id, x: o.x, y: o.y });
+  }
+}
+
 function startRound(state, ev) {
   state.order = turnOrder(state);
   state.turnIdx = 0;
-  for (const h of state.heroes) h.stage = 'wait';
+  for (const h of state.heroes) { h.stage = 'wait'; h.blockUsed = 0; }
   ev.push({ e: 'round', round: state.round, order: state.order.slice() });
   startTurn(state, state.order[0], ev);
 }
@@ -256,11 +310,24 @@ export function rollDice(state, n) {
 }
 
 // How many dice a hero rolls with an element against a foe (for the UI preview too).
+// Returns the parts too, so the UI can say exactly why: rating + strong/weak + mix it up (+ item, inside rating).
 export function attackDice(state, hero, el, foe, extra = 0) {
-  const base = (hero.elements[el] || 0) + hero.bonusDice + extra;
+  const rating = hero.elements[el] || 0;
+  const item = (hero.items || []).filter(id => ITEMS[id] && ITEMS[id].el === el).length;
+  const mix = hero.lastEl && hero.lastEl !== el ? MIX_BONUS : 0;
+  const base = rating + hero.bonusDice + extra + mix;
   const m = foe ? matchup(el, foe.el) : 0;
   const n = Math.max(1, base + (m > 0 ? STRONG_BONUS : m < 0 ? -WEAK_PENALTY : 0));
-  return { n, m, base };
+  return { n, m, base, rating, item, mix, upgrade: hero.bonusDice + extra };
+}
+
+// Chance (0..1) that n dice roll at least k stars (each die is a 50/50 star).
+export function chanceAtLeast(n, k) {
+  if (k <= 0) return 1;
+  if (k > n) return 0;
+  let p = 0, c = 1;
+  for (let i = 0; i <= n; i++) { if (i >= k) p += c; c = c * (n - i) / (i + 1); }
+  return p / Math.pow(2, n);
 }
 
 // best element against a foe (used by hints and the bot)
@@ -356,6 +423,7 @@ function foePhase(state, ev) {
       if (state.flags.split && apart) extra = 1;
       let shield = 0;
       if (target.id === 'hamish' && stars > 0) shield = Math.min(stars, HAMISH_SHIELD);
+      if (target.block > target.blockUsed && stars > shield) { const b = Math.min(stars - shield, target.block - target.blockUsed); shield += b; target.blockUsed += b; }
       const dmg = Math.max(0, stars - shield) + (stars > 0 ? extra : 0);
       ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, faces, stars, m, shield, dmg, el: f.el });
       if (dmg > 0) hurtHero(state, target, dmg, ev, f.uid);
@@ -394,6 +462,34 @@ export function foeMove(state, f, ev, goalTiles = null) {
     path.push(best);
   }
   if (path.length) ev.push({ e: 'foemove', uid: f.uid, path });
+}
+
+// ---------------------------------------------------------------- foe preview
+
+// What every awake foe will do in the next Mist creatures' turn, worked out on a copy of the game
+// (foes never act randomly, so this is exactly what happens unless the heroes change things first).
+// Returns [{ uid, path: [[x,y]...], target: heroSlot|null, dice, m, el, summon }]. Scenario-scripted foes are skipped.
+export function previewFoes(state) {
+  const sim = clone(state);
+  const out = new Map();
+  const before = new Map(sim.foes.map(f => [f.uid, [f.x, f.y]]));
+  const ev = [];
+  sim.phase = 'foes';
+  foePhase(sim, ev); // the real foe turn, played on a throwaway copy (dice there are throwaway too)
+  for (const e of ev) {
+    if (e.e === 'foemove') { const it = out.get(e.uid) || {}; it.path = (it.path || []).concat(e.path); out.set(e.uid, it); }
+    if (e.e === 'foeattack') { const it = out.get(e.uid) || {}; it.target = e.hero; it.dice = e.faces.length; it.m = e.m; out.set(e.uid, it); }
+  }
+  const res = [];
+  for (const f of state.foes) {
+    if (f.hp <= 0 || f.untargetable) continue;
+    const it = out.get(f.uid);
+    if (!it && (f.asleep || f.lurk)) continue;
+    const def = FOES[f.type];
+    res.push({ uid: f.uid, from: before.get(f.uid), path: (it && it.path) || [], target: it && it.target != null ? it.target : null,
+      dice: (it && it.dice) || 0, m: (it && it.m) || 0, el: f.el, summon: !!(def.summonEvery && (f.age + 1) % def.summonEvery === 0) });
+  }
+  return res;
 }
 
 // ---------------------------------------------------------------- options (for UI and AI)
@@ -551,6 +647,8 @@ export function apply(state, a) {
         h.x = a.x; h.y = a.y; h.moved = true; h.stage = 'action';
         ev.push({ e: 'move', hero: h.slot, path: r.path });
         revealAround(state, h, 1, ev);
+        openTreasureAt(state, h, ev);
+        revealSecrets(state, ev);
         if (sc.onEnter) sc.onEnter(state, h, ev);
         break;
       }
@@ -653,7 +751,23 @@ function resolveRoll(state, h, ev) {
     ev.push({ e: 'spark', hero: h.slot, faces, left: state.sparks });
     faces = rollDice(state, p.dice);
   }
-  const stars = faces.reduce((s, x) => s + x, 0);
+  // Lucky White Heather: once a scenario, a poor roll (fewer than half stars) re-rolls its blank dice
+  if (h.luck > 0 && faces.length >= 2 && faces.reduce((s, x) => s + x, 0) * 2 < faces.length) {
+    h.luck--;
+    const before = faces.slice();
+    faces = faces.map(f => f || dieFace(rand(state)));
+    ev.push({ e: 'luck', hero: h.slot, before, faces });
+  }
+  let stars = faces.reduce((s, x) => s + x, 0);
+  // Dragon Burst: 4 or more stars in one attack hits 1 heart harder
+  const burst = stars >= BURST_AT && (p.kind === 'attack' || p.kind === 'caber');
+  if (burst) { stars += BURST_BONUS; state.stats.bursts = (state.stats.bursts || 0) + 1; }
+  if (p.kind === 'attack' || p.kind === 'caber') {
+    if (p.el && h.lastEl && p.el !== h.lastEl) state.stats.mixes = (state.stats.mixes || 0) + 1;
+    h.lastEl = p.el || h.lastEl;
+    state.stats.els = state.stats.els || {};
+    if (p.el) state.stats.els[p.el] = (state.stats.els[p.el] || 0) + 1;
+  }
   state.stats.attacks++;
   state.stats.stars += stars;
   if (!stars) state.stats.misses++;
@@ -661,7 +775,7 @@ function resolveRoll(state, h, ev) {
   if (p.m < 0) state.stats.weak++;
   if (p.kind === 'attack' || p.kind === 'caber') {
     const f = state.foes.find(x => x.uid === p.uid && x.hp > 0);
-    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, stars, m: p.m, uid: p.uid });
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, stars, m: p.m, uid: p.uid, burst, hpBefore: f ? f.hp : 0 });
     if (f && stars > 0) damageFoe(state, f, stars, ev, p.kind);
     else if (f) ev.push({ e: 'whoops', uid: f.uid });
     if (p.kind === 'caber' && f && f.hp > 0 && !f.heavy) knockback(state, f, h.x, h.y, 2 + h.powerUp, ev);
