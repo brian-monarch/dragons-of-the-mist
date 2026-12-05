@@ -19,6 +19,7 @@ function seen(sc, games = 12) {
 test('the Characters page lists every foe in the adventures it really appears in', () => {
   for (const sc of SCENARIO_LIST) {
     for (const type of seen(sc)) {
+      if (FOES[type].thing) continue; // a crumbly wall is not a character
       const c = CAST.find(x => x.id === type);
       assert.ok(c, `${type} is missing from the Characters page`);
       assert.ok(c.in === 'all' || c.in.includes(sc.id), `${FOES[type].name} shows up in scenario ${sc.id} but the Characters page does not say so`);
@@ -28,7 +29,7 @@ test('the Characters page lists every foe in the adventures it really appears in
 
 test('every hero, foe and woken dragon has a place on the Characters page', () => {
   for (const id of Object.keys(HEROES)) assert.ok(CAST.some(c => c.id === id && c.kind === 'hero'), id);
-  for (const id of Object.keys(FOES)) assert.ok(CAST.some(c => c.id === id && c.kind === 'foe'), id);
+  for (const [id, d] of Object.entries(FOES)) if (!d.thing) assert.ok(CAST.some(c => c.id === id && (c.kind === 'foe' || (d.friend && c.kind === 'friend'))), id);
   for (const [n, d] of Object.entries(DRAGONS)) {
     const c = CAST.find(x => x.id === d.id);
     assert.ok(c, d.id);

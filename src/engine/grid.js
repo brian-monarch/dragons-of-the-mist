@@ -30,6 +30,7 @@ export const TERRAIN = {
   'n': 'snow',    // deep snow on the mountain: walkable
   'r': 'roof',    // train roof: walkable
   'g': 'gap',     // the drop beside the train: nobody can stand there; a foe pushed in falls off
+  'u': 'seabed',  // the bottom of Loch Ness (the finale): walk on it like grass
 };
 
 export const BLOCKING = new Set(['wall', 'stone', 'crag', 'tree', 'falls', 'gap']);

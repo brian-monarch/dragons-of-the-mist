@@ -176,6 +176,8 @@ const STICKER_DEFS = {
   's9.eggs': { name: 'Every Egg Home', icon: 'heart' },
   's10': { name: 'Ring of Fire', icon: 'fire' },
   's10.villagers': { name: 'Villagers Freed', icon: 'villager' },
+  's11': { name: 'Castle Stormers', icon: 'shield' },
+  's12': { name: 'Friend of the Loch', icon: 'heart' },
 };
 export function stickerDef(id) {
   if (STICKER_DEFS[id]) return STICKER_DEFS[id];

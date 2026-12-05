@@ -122,7 +122,10 @@ export const FOES = {
   bogroot: { name: 'Ogre King Bogroot', el: 'water', hp: 10, move: 2, dice: 3, boss: true, summonEvery: 3, says: 'Bring me eggs!' },
   gorm: { name: 'Gorm the Giant', el: 'ice', hp: 12, move: 0, dice: 3, boss: true, says: 'Zzzz... SNOWBALL!' },
   snowtroll: { name: 'Snow Troll', el: 'ice', hp: 4, move: 1, dice: 2, says: 'Grrr-brrr!' },
-  tentacle: { name: 'Gloom Tentacle', el: 'water', hp: 3, move: 0, dice: 2, says: 'Gloooom...' },
+  tentacle: { name: 'Gloom Tentacle', el: 'water', hp: 3, move: 0, dice: 2, reach: 2, says: 'Gloooom...' },
+  // not creatures: a crumbly bit of the old castle wall at Urquhart (bonk it down), and Nessie herself in the finale
+  ruinwall: { name: 'Crumbly Wall', el: 'earth', hp: 6, move: 0, dice: 0, thing: true, says: 'Crrrumble...' },
+  nessie: { name: 'Nessie, Queen of the Loch', el: 'water', hp: 2, move: 0, dice: 0, boss: true, friend: true, says: 'Mmmm... my Pearl...' },
 };
 
 // Gloomhaven-style attack modifier deck, kid flavoured.

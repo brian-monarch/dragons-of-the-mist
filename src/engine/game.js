@@ -399,6 +399,7 @@ export function damageFoe(state, foe, dmg, ev, src) {
 
 // every foe sent packing counts for the score; bosses count extra
 function countDefeat(state, foe) {
+  if (FOES[foe.type] && FOES[foe.type].thing) return; // a crumbly wall is not a foe
   if (FOES[foe.type] && FOES[foe.type].boss) state.stats.bosses++; else state.stats.defeated++;
 }
 
@@ -611,6 +612,17 @@ export function apply(state, a) {
   if (a.t === 'quest') {
     if (state.phase !== 'quest') return ev;
     const q = state.quest;
+    // a scenario with its own puzzle (the finale's hunt for Nessie) answers every tap itself
+    if (sc.onQuestTap) {
+      if (sc.onQuestTap(state, a.x, a.y, ev)) {
+        q.done = true;
+        state.phase = 'hero';
+        if (sc.onQuestSolved) sc.onQuestSolved(state, ev);
+        if (state.phase === 'hero') startRound(state, ev);
+        else state.pendingTurn = true;
+      }
+      return ev;
+    }
     const want = q.answer[q.progress || 0];
     if (want[0] === a.x && want[1] === a.y) {
       q.progress = (q.progress || 0) + 1;

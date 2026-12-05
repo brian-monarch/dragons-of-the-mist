@@ -15,6 +15,7 @@ export function chooseAction(state, cfg = {}) {
 
   if (state.phase === 'quest') {
     const q = state.quest;
+    if (sc.aiQuest) { const [x, y] = sc.aiQuest(state, () => botRand(bot), mistake); return { t: 'quest', x, y }; }
     const a = q.answer[q.progress || 0];
     return { t: 'quest', x: a[0], y: a[1] };
   }
@@ -106,6 +107,8 @@ function scoreTile(state, h, p, x, y, targets, distGoal) {
 
 function pickAction(state, h, o, targets, distGoal, bot, mistake) {
   const sloppy = botRand(bot) < mistake;
+  const sc = scenarioDef(state);
+  if (sc.aiAction && !sloppy) { const a = sc.aiAction(state, h, o); if (a) return a; }
   if (o.uses.length && !sloppy) return { t: 'use', id: o.uses[0] };
   const powers = Object.fromEntries(o.powers.map(x => [x.power, x]));
   if (o.roar && !sloppy) {
