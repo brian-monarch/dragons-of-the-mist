@@ -525,6 +525,7 @@ export class BoardScene {
     }
     if (host.userData.mount) host.userData.mount(this.ember);
     else { this.ember.position.set(0.32, 0.55, -0.05); host.add(this.ember); }
+    if (this.onEmber) this.onEmber(this.ember); // e.g. the Christmas hat
   }
 
   // ---------------------------------------------------------------- highlights
