@@ -45,6 +45,16 @@ export const ICONS = [
   ['rest', 'a soft pillow made of purple heather with little z z floating'],
   ['wind', 'a curling gust of wind with a few leaves'],
   ['campfire', 'a cozy little campfire of crossed logs'],
+  // treasures found in scenario chests (kept for the whole campaign)
+  ['item_shell', 'a shimmering pearly blue selkie sea shell with a tiny water sparkle'],
+  ['item_feather', 'a long golden eagle feather with a soft wind swirl'],
+  ['item_heather', 'a small sprig of lucky white heather tied with a green ribbon'],
+  ['item_crystal', 'a pale blue frost crystal on a little silver chain, glowing cold'],
+  ['item_emberstone', 'a smooth glowing orange ember stone, warm like a coal, with a tiny flame inside'],
+  ['item_pebble', 'a round mossy granite pebble with a carved Celtic knot'],
+  ['item_shield', 'a small round tartan-covered shield with a brass boss'],
+  ['item_bannock', 'a round golden oat bannock with a heart pressed into it, on a little cloth'],
+  ['treasure', 'a small open treasure chest overflowing with golden light and sparkles'],
 ].map(([k, desc]) => ({ id: `icon-${k}`, key: k, desc }))
   .concat([
     ['vehicle-cart', 'a little wooden farm cart pulled by a shaggy ginger Highland cow with long curved horns and a fringe over its eyes, seen from the side facing right'],

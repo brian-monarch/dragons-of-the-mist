@@ -1,0 +1,83 @@
+[
+ {
+  "id": "icon-item_shell",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-item_feather",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-item_heather",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-item_crystal",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-item_emberstone",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-item_pebble",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-item_shield",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-item_bannock",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ },
+ {
+  "id": "icon-treasure",
+  "change": "-",
+  "mode": "make",
+  "refs": "art-source/egg.png,art-source/ember.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "1K"
+ }
+]
