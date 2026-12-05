@@ -13,13 +13,25 @@ export function elementRows(elements, main) {
 }
 
 // Full hero card. h may be a hero definition id or a live hero (hearts etc.).
-export function heroCardHTML(id, { name, cloak, live = null, compact = false } = {}) {
+export function heroCardHTML(id, { name, cloak, live = null, compact = false, pick = false } = {}) {
   const d = HEROES[id];
   const main = d.main, info = ELEMENT_INFO[main];
   const hearts = live ? `${live.hearts}/${live.maxHearts}` : d.hearts;
   const move = live ? live.move : d.move;
   const p = POWERS[d.power];
   const strong = ELEMENT_INFO[info.beats].name, weak = ELEMENT_INFO[weakTo(main)].name;
+  if (pick) { // the hero picker: everything on one phone screen, picture beside the element bars
+    return `<div class="hcard pick" style="--el:${info.color}">
+    <div class="hcard-main">${cardArtHTML(id, name || d.names[0])}<div class="hcard-els">${elementRows(d.elements, main)}</div></div>
+    <div class="hcard-stats">
+      <span>${ICON.heart}<b>${hearts}</b><small>Hearts</small></span>
+      <span>${ICON.boot}<b>${move}</b><small>Move</small></span>
+      <span>${ICON.wind}<b>${d.speed}</b><small>Speed</small></span>
+    </div>
+    <div class="hcard-power"><span class="pico">${ICON[p.icon] || ICON.star}</span><div><b>${p.name}</b><small>${p.help}</small></div></div>
+    <div class="hcard-sw"><span class="good">Strong vs ${strong}</span><span class="bad">Weak vs ${weak}</span></div>
+  </div>`;
+  }
   return `<div class="hcard ${compact ? 'compact' : ''}" style="--el:${info.color}">
     <div class="hcard-top"><span class="hcard-face">${faceSVG(id, cloak || d.cloaks[0]) || heroFace(cloak || d.cloaks[0])}</span>
       <div class="hcard-title"><b>${name || d.names[0]}</b><small>${d.role}</small></div>

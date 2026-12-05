@@ -126,7 +126,7 @@ function renderCreate() {
     return `<button class="role ${pick.id === id ? 'sel' : ''}" data-role="${id}"><span class="face">${heroFace(d.cloaks[0], id)}</span><div><b class="role-name">${esc(shown)}</b><small>${d.role}</small></div></button>`;
   }).join('');
   const d = HEROES[pick.id];
-  $('role-card').innerHTML = heroCardHTML(pick.id, { name: esc(pick.name), cloak: pick.cloak });
+  $('role-card').innerHTML = heroCardHTML(pick.id, { name: esc(pick.name), cloak: pick.cloak, pick: true });
   $('role-blurb').textContent = d.blurb;
   $('name-pick').hidden = d.names.length < 2;
   $('name-row').innerHTML = d.names.map(n => `<button class="chip ${pick.name === n ? 'sel' : ''}" data-name="${esc(n)}">${esc(n)}</button>`).join('');

@@ -564,3 +564,27 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 .tz-sil img { max-height: 92px; max-width: 100%; filter: brightness(0) drop-shadow(0 0 6px #8a6bb8) drop-shadow(0 0 14px rgba(138,107,184,.8)); }
 .tz-mark { position: absolute; right: 18%; top: 4px; font-weight: 900; font-size: 26px; color: #e8b64a; }
 .tz-q { margin: 4px 0 0; font-size: 14px; line-height: 1.3; }
+
+/* Hero picker: the whole screen fits on a phone without scrolling */
+#scr-create .sheet { padding: 14px 14px 12px; }
+#scr-create .sheet h2 { margin: 0 0 8px; font-size: 22px; }
+#scr-create .role { min-height: 56px; padding: 6px 8px; }
+#scr-create .role .face { width: 40px; height: 40px; }
+.hcard.pick { margin-top: 8px; padding: 8px; }
+.hcard.pick .hcard-main { display: grid; grid-template-columns: 44% 1fr; gap: 10px; align-items: center; }
+.hcard.pick .card-art { height: clamp(110px, 19vh, 170px); margin: 0; }
+.hcard.pick .hcard-els { gap: 2px; }
+.hcard.pick .hcard-stats { margin: 6px 0 0; }
+.hcard.pick .hcard-stats span { flex-direction: row; justify-content: center; gap: 4px; padding: 5px 2px; }
+.hcard.pick .hcard-stats b { font-size: 17px; }
+.hcard.pick .hcard-power { margin-top: 6px; padding: 5px 8px; }
+.hcard.pick .hcard-power small { font-size: 12.5px; line-height: 1.3; display: block; }
+#scr-create .blurb { margin: 8px 2px 0; min-height: 0; font-size: 14px; }
+#scr-create #name-pick h3 { margin: 8px 0 6px; font-size: 13px; }
+#scr-create .sheet-actions { margin-top: 10px; }
+.hcard.pick .el-row { gap: 5px; font-size: 13px; padding: 1px 3px; }
+.hcard.pick .el-ico { width: 20px; height: 20px; }
+.hcard.pick .el-name { width: 42px; }
+.hcard.pick .pips { gap: 2px; }
+.hcard.pick .pips .pip { width: 11px; height: 11px; border-radius: 3px; }
+.hcard.pick .hcard-main { min-width: 0; } .hcard.pick .hcard-els { min-width: 0; }
