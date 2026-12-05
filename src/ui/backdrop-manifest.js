@@ -17,6 +17,7 @@ export const BACKDROP_MANIFEST = {
   "highlands-dusk": {"v": "bb23a66c"},
   "highlands-night": {"v": "3106c8b6"},
   "living-map": {"v": "dfbd57ef"},
+  "lochness-day": {"v": "7d45a8c7"},
   "lochness-dusk": {"v": "a80bbd09"},
   "lomond-day": {"v": "cf791afd"},
   "skye-day": {"v": "13fec8b6"},

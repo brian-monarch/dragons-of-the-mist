@@ -266,7 +266,7 @@ export function epilogueReel(ctx) {
   return [
     { bg: 'deep', time: 'deep', cam: 'in', title: 'Friend of the Loch', cast: [{ art: 'nessie', x: 33, y: 66, h: 37, anim: 'bob' }], fx: ['sparkle'],
       text: 'Nessie blinks her big eyes. "I found the Pearl so long ago," she says softly. "It whispered that I should keep all the magic for myself. Thank you for being brave together."' },
-    { bg: 'lochness', time: 'day', cam: 'out', cast: [{ art: 'selkie', x: 30, y: 56, h: 13, anim: 'bob', wade: 0.3 }, { art: 'nessie', x: 68, y: 60, h: 24, anim: 'sink', delay: 1.2, wade: 0.4, flip: true }], fx: ['sparkle'],
+    { bg: 'lochness', time: 'day', cam: 'out', cast: [{ art: 'selkie', x: 26, y: 54, h: 12, anim: 'bob', wade: 0.3 }, { art: 'nessie', x: 62, y: 72, h: 26, anim: 'bob', delay: 0.6, wade: 0.4, flip: true }], fx: ['sparkle'],
       text: 'She gives you one of her shining scales, waves her flipper, and slips back down into the loch. And that is why, to this very day, Nessie is so hard to find.' },
     { bg: 'alba', time: 'gold', cam: 'right', fx: ['sparkle'],
       cast: [{ art: 'frost', x: 26, y: 34, h: 10, anim: 'fly' }, { art: 'puffer', x: 72, y: 38, h: 10, anim: 'fly', delay: 0.4, flip: true }, { art: 'thistle', x: 34, y: 64, h: 15, anim: 'bob', delay: 0.8 }, { art: 'granite', x: 66, y: 63, h: 15, anim: 'bob', delay: 1.1, flip: true }],
