@@ -181,6 +181,7 @@ export class BoardScene {
     this.sun.color.set(sunC); this.sun.intensity = sunI;
     this._placeUrl = url;
     if (!url) { this.scene.background = new THREE.Color('#e3ebe4'); this.scene.fog.color.set('#e3ebe4'); this.decor.forEach(d => { d.visible = true; }); return; }
+    this.decor.forEach(d => { d.visible = false; }); // no flash of the plain rocks while the painting loads
     const img = new Image();
     img.onload = () => {
       if (this._placeUrl !== url) return;

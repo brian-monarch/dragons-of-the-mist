@@ -82,7 +82,12 @@ function titleBoard() {
   const st = createGame({ scenario: SCENARIOS[1], heroes: [{ id: 'rory' }, { id: 'hamish' }], seed: 1 });
   st.heroes[0].x = 2; st.heroes[0].y = 3; st.heroes[1].x = 4; st.heroes[1].y = 3;
   app.scene.setMargins(60, 60);
-  app.scene.build(st); app.scene.setPlace(null);
+  app.scene.build(st); homePlace();
+}
+// title and hero picker: the painted Scenario 1 backdrop, never the old plain rocks and cone trees
+function homePlace() {
+  const place = scenarioPlace(1);
+  app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time);
 }
 
 function updateTitle() {
@@ -140,7 +145,7 @@ function renderCreate() {
 function previewHeroes() {
   const st = createGame({ scenario: SCENARIOS[1], heroes: createState.picks.map(p => ({ id: p.id, cloak: p.cloak })), seed: 1 });
   st.heroes[0].x = 2; st.heroes[0].y = 3; st.heroes[1].x = 4; st.heroes[1].y = 3;
-  app.scene.build(st); app.scene.setPlace(null);
+  app.scene.build(st); homePlace();
   const o = app.scene.heroObjs[createState.step];
   app.scene.hop(o, 1, 0.4);
 }
