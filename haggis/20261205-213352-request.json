@@ -1,0 +1,19 @@
+{
+  "id": "haggis",
+  "kind": "character",
+  "mode": "make",
+  "change": "Character design, drawn with the same care as the attached Ogre Grunt: a stylised animated-feature 3D look with sculpted volume, real fur texture you can almost touch, warm rim lighting and rich colour. The wee haggis is a shy, cheeky little Highland creature about the size of a football: a round, plump body of thick shaggy russet-and-ginger fur with lighter honey tips, a soft cream tummy patch, huge glossy amber eyes full of mischief with sparkling highlights and expressive furry eyebrows, a tiny button pink nose, two little rounded ears poking out of the fur, and a wide delighted grin with one wee buck tooth. Its two left legs are clearly shorter than its two right legs (for running round hillsides), with small dark paws. It wears a slightly too-big red tartan tam o'shanter with a fluffy pom-pom, tilted at a jaunty angle, and a tiny sprig of heather tucked in the band. Pose: it has just popped up out of its hiding place and is waving hello with one raised front paw, leaning a little toward the viewer, ears perked, as if saying 'Oh! Hullo there!'. Standing on a small round tuft of purple heather and moss. Full body, three-quarter view, centred with plenty of empty space all round, nothing cropped. Square 1:1 picture on a plain white background. No text, no other characters.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/haggis/20261205-213352-take1.png",
+    "../../../../../tmp/review/haggis/20261205-213352-take2.png",
+    "../../../../../tmp/review/haggis/20261205-213352-take3.png",
+    "../../../../../tmp/review/haggis/20261205-213352-take4.png"
+  ]
+}
