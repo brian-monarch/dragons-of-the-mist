@@ -138,7 +138,9 @@ export function haggisSpot(state) {
   const order = [...cands.slice(start, 6), ...cands.slice(0, start), ...cands.slice(6)];
   for (const c of order) {
     const t = state.tiles[key(c[0], c[1])];
-    if (!NO_HAGGIS.has(t) && !busy.has(key(c[0], c[1]))) return c;
+    // not on anyone's square, and nobody standing just in front of it (tall pictures would hide it)
+    const front = c[1] > 0 ? busy.has(key(c[0], c[1] - 1)) : false;
+    if (!NO_HAGGIS.has(t) && !busy.has(key(c[0], c[1])) && !front) return c;
   }
   return null;
 }
