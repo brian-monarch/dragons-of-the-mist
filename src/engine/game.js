@@ -775,7 +775,7 @@ function resolveRoll(state, h, ev) {
   if (p.m < 0) state.stats.weak++;
   if (p.kind === 'attack' || p.kind === 'caber') {
     const f = state.foes.find(x => x.uid === p.uid && x.hp > 0);
-    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, stars, m: p.m, uid: p.uid, burst, hpBefore: f ? f.hp : 0 });
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, stars, m: p.m, uid: p.uid, burst, hpBefore: f ? f.hp : 0, foeEl: f ? f.el : null });
     if (f && stars > 0) damageFoe(state, f, stars, ev, p.kind);
     else if (f) ev.push({ e: 'whoops', uid: f.uid });
     if (p.kind === 'caber' && f && f.hp > 0 && !f.heavy) knockback(state, f, h.x, h.y, 2 + h.powerUp, ev);

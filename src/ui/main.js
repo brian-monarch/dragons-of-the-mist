@@ -232,7 +232,7 @@ async function beginPlay() {
   unlockAudio(); startDrone();
   app.busy = true;
   renderHUD();
-  await playEvents(app.state.introEvents || []);
+  await safePlay(app.state.introEvents || []);
   app.busy = false;
   afterEvents();
   if (!app.save.settings.seenHelp) { app.save.settings.seenHelp = true; persist(); showCard(howToPlayHTML()); }
@@ -733,9 +733,19 @@ async function act(a) {
   if (!ev.length) { sfx.nope(); return; }
   app.busy = true; app.mode = null; app.armed = null;
   renderActions();
-  await playEvents(ev);
+  await safePlay(ev);
   app.busy = false;
   afterEvents();
+}
+
+// A glitch in an animation must never freeze the game: the rules have already moved on,
+// so skip the rest of the show, tidy up and let the players carry on.
+async function safePlay(ev) {
+  try { await playEvents(ev); }
+  catch (err) {
+    console.error('animation skipped:', err);
+    const tray = $('dice'); if (tray) { tray.hidden = true; tray.classList.remove('drama'); }
+  }
 }
 
 function afterEvents() {
@@ -1217,9 +1227,11 @@ function banner(title, sub, color, ms = 1000, cls = '') {
 // The big moment: the two elements clash, the dice tumble and land one by one with a running count,
 // then the verdict: POP!, DRAGON BURST! or how many hearts came off.
 async function attackRoll(e, h, f, what) {
-  const tray = $('dice'), A = ELEMENT_INFO[e.el], D = f ? ELEMENT_INFO[f.el] : null;
-  const clash = e.m > 0 ? `<b class="s">${A.why}</b>` : e.m < 0 ? `<b class="w">${D.why} Weak...</b>` : `<b>${A.name} vs ${D ? D.name : ''}</b>`;
-  $('dice-title').innerHTML = `<span class="clash ${e.m > 0 ? 'strong' : e.m < 0 ? 'weak' : ''}"><span class="ce a">${ICON['el_' + e.el]}</span><span class="vs">VS</span>${D ? `<span class="ce d">${ICON['el_' + f.el]}</span>` : ''}</span><span class="clash-say">${h.name}'s ${what}! ${clash}</span>`;
+  // the foe may already be gone from the board (popped or knocked off by the hit), so the roll carries its element
+  const fel = (f && f.el) || e.foeEl;
+  const tray = $('dice'), A = ELEMENT_INFO[e.el], D = fel ? ELEMENT_INFO[fel] : null;
+  const clash = e.m > 0 ? `<b class="s">${A.why}</b>` : e.m < 0 && D ? `<b class="w">${D.why} Weak...</b>` : `<b>${A.name}${D ? ` vs ${D.name}` : ''}</b>`;
+  $('dice-title').innerHTML = `<span class="clash ${e.m > 0 ? 'strong' : e.m < 0 ? 'weak' : ''}"><span class="ce a">${ICON['el_' + e.el]}</span><span class="vs">VS</span>${D ? `<span class="ce d">${ICON['el_' + fel]}</span>` : ''}</span><span class="clash-say">${h.name}'s ${what}! ${clash}</span>`;
   $('dice-result').innerHTML = '';
   $('dice-row').innerHTML = e.faces.map(() => `<span class="die big spin">${ICON.die_blank}</span>`).join('');
   tray.hidden = false; tray.classList.add('drama'); tray.style.transform = 'translate(-50%, -50%) scale(1)';
