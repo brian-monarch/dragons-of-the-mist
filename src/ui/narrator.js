@@ -2,7 +2,7 @@
 // Lines recorded by our storyteller (Adam, via tools/voice) play as clips from assets/voice/<NARRATOR>/.
 // A line is looked up whole first, then sentence by sentence; anything not recorded falls back to the
 // device voice (prefers British English), so a new or unusual line is never silent.
-import { audioCtx } from './audio.js';
+import { audioCtx, wakeAudio } from './audio.js';
 import { spokenText, voiceKey, splitSentences } from './voicekey.js';
 
 const NARRATOR = 'adam'; // folder under assets/voice/, matches "narrator" in tools/voice/voices.json
@@ -11,6 +11,7 @@ const GAP_MS = 160;      // breath between stitched sentences
 
 let enabled = true, voice = null, clips = null, out = null, token = 0, current = null;
 const buffers = new Map(); // file → Promise<AudioBuffer>
+let bufCtx = null;         // the audio context those were decoded for (the sound can be restarted with a new one)
 
 fetch(BASE + 'manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(m => { clips = m?.clips || null; }).catch(() => {});
 
@@ -32,6 +33,7 @@ const clipFor = text => clips && clips[voiceKey(text)];
 function load(clip) {
   const c = audioCtx();
   if (!c) return Promise.reject(new Error('no audio'));
+  if (bufCtx !== c) { buffers.clear(); bufCtx = c; }
   if (!buffers.has(clip.f)) {
     const p = fetch(`${BASE}${clip.f}.mp3`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(b => new Promise((res, rej) => c.decodeAudioData(b, res, rej)));
@@ -133,9 +135,9 @@ function speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) {
       if (my !== token) break;
       try {
         if (p.clip && ctxReady()) await clipSay(p.clip, p.text, { onWord, offset: p.start, my });
-        else await deviceSay(p.text, { rate, pitch, onWord, offset: p.start });
+        else { await deviceSay(p.text, { rate, pitch, onWord, offset: p.start }); wakeAudio(); }
       } catch {
-        if (my === token) await deviceSay(p.text, { rate, pitch, onWord, offset: p.start });
+        if (my === token) { await deviceSay(p.text, { rate, pitch, onWord, offset: p.start }); wakeAudio(); }
       }
     }
     // if the voice failed or ended suspiciously fast, still give readers minMs to read

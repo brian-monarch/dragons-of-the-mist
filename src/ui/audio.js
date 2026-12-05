@@ -1,18 +1,94 @@
 // All sound is synthesized with Web Audio: no files, works offline.
 let ctx = null, master = null, enabled = true, drone = null;
 
+// iPhones can stop a page's sound partway through: a notification chime, a call, Siri, the screen locking or
+// the device voice speaking all "interrupt" it (state 'interrupted', or 'suspended'), and sometimes it even
+// says 'running' while its clock has stopped. Nothing brings it back on its own, so every tap checks it and
+// wakes it up, and a context that stays stuck is swapped for a fresh one (only a tap is allowed to start one).
+const log = [];
+function note(what) {
+  log.push(`${new Date().toISOString().slice(11, 19)} ${what}`);
+  if (log.length > 40) log.shift();
+}
+if (typeof window !== 'undefined') window.dotmAudioLog = log; // for checking on a phone: type dotmAudioLog in the console
+
+function build() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  ctx = new AC();
+  master = ctx.createGain(); master.gain.value = enabled ? 0.55 : 0; master.connect(ctx.destination);
+  const mine = ctx;
+  ctx.onstatechange = () => {
+    if (ctx !== mine) return;
+    note(`state ${mine.state}`);
+    clock = null;
+    // once an interruption ends, iOS lets the page carry on without a tap; try straight away and again shortly
+    if (mine.state !== 'running' && mine.state !== 'closed' && !document.hidden) {
+      setTimeout(wakeAudio, 300); setTimeout(wakeAudio, 1500);
+    }
+  };
+  note('new audio');
+}
+
+function rebuild() {
+  note('stuck: new audio');
+  const old = ctx, hadDrone = !!drone, mood = theme && theme.mood;
+  if (drone) { drone.os.forEach(o => { try { o.stop(); } catch {} }); drone = null; }
+  if (theme) { clearInterval(theme.timer); theme = null; }
+  ctx = null; clock = null; stuck = 0;
+  try { old.onstatechange = null; Promise.resolve(old.close()).catch(() => {}); } catch {}
+  build();
+  if (hadDrone) startDrone();
+  if (mood) startTheme(mood);
+}
+
+// Has the clock moved since the last tap? A 'running' context whose clock has stopped plays nothing.
+let clock = null, stuck = 0, lastCheck = -1e9;
+function frozen() {
+  const now = performance.now(), t = ctx.currentTime, last = clock;
+  clock = { now, t };
+  if (!last || now - last.now < 600) return null; // too soon to tell
+  return t === last.t;
+}
+
+// Gently ask the sound to carry on (no tap needed when iOS allows it).
+export function wakeAudio() {
+  if (!ctx || ctx.state === 'running' || ctx.state === 'closed' || document.hidden) return;
+  ctx.resume().catch(() => {});
+}
+
 export function setSound(on) { enabled = on; if (master) master.gain.value = on ? 0.55 : 0; if (!on) stopDrone(); }
 export function unlockAudio() {
   // iPhones mute Web Audio when the ring/silent switch is on silent (the narrator, music and sounds all go
   // through it). Saying this is "playback", like a video, makes it play anyway (Safari 17+).
   try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch {}
-  if (!ctx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    ctx = new AC();
-    master = ctx.createGain(); master.gain.value = enabled ? 0.55 : 0; master.connect(ctx.destination);
+  if (!ctx) { build(); if (!ctx) return; }
+  const now = performance.now();
+  if (now - lastCheck < 250) return; // one tap fires touchend, click and the button's own call: check once
+  lastCheck = now;
+  if (ctx.state === 'closed') return rebuild();
+  if (ctx.state !== 'running') {
+    // still not running a tap after we asked: start over with a fresh one
+    if (stuck++ >= 1) return rebuild();
+    note(`tap wakes ${ctx.state}`);
+    ctx.resume().then(() => { stuck = 0; }).catch(() => {});
+    return;
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  const f = frozen();
+  if (f) {
+    if (stuck++ >= 1) return rebuild();
+    note('clock stopped: restart');
+    const c = ctx; c.suspend().then(() => c.resume()).catch(() => {});
+    return;
+  }
+  if (f === false) stuck = 0;
+}
+
+// Every tap anywhere checks the sound, and coming back to the game tries to wake it.
+if (typeof document !== 'undefined') {
+  for (const ev of ['touchend', 'click']) document.addEventListener(ev, unlockAudio, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { clock = null; wakeAudio(); } });
+  window.addEventListener('pageshow', () => { clock = null; wakeAudio(); });
 }
 
 // the shared AudioContext (null until the first tap); the narrator plays its clips through it
@@ -109,7 +185,7 @@ export function startTheme(mood = 'warm') {
     og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.09, t + 0.02); og.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
     o.connect(og); og.connect(g); o.start(t); o.stop(t + 1.7);
   };
-  theme = { g, dr, timer: setInterval(pluck, 520) };
+  theme = { g, dr, mood, timer: setInterval(pluck, 520) };
 }
 export function stopTheme() {
   if (!theme || !ctx) return;
