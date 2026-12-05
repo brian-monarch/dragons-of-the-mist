@@ -628,6 +628,8 @@ export function apply(state, a) {
       q.progress = (q.progress || 0) + 1;
       q.misses = 0;
       ev.push({ e: 'questok', x: a.x, y: a.y, step: q.progress, of: q.answer.length });
+      // a puzzle that wakes squares one by one (the troll bridge's stepping stones) shows each as it is found
+      if (q.reveal && state.tiles[key(a.x, a.y)] !== q.reveal) { state.tiles[key(a.x, a.y)] = q.reveal; ev.push({ e: 'terrain', tiles: [[a.x, a.y]], to: q.reveal }); }
       if (q.progress >= q.answer.length) {
         state.quest.done = true;
         state.phase = 'hero';

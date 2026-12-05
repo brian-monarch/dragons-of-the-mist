@@ -54,6 +54,7 @@ export default {
         'Last one! Tap the final stone.',
       ],
       answer: STONES,
+      reveal: 'ford',               // each stone rises as it is found
       guide: true,
       hint: 'Look for the glowing purple circle in the river, and tap it!',
       progress: 0,
@@ -61,8 +62,9 @@ export default {
   },
 
   onQuestSolved(state, ev) {
-    for (const [x, y] of STONES) state.tiles[key(x, y)] = 'ford';
-    ev.push({ e: 'terrain', tiles: STONES, to: 'ford' });
+    const still = STONES.filter(([x, y]) => state.tiles[key(x, y)] !== 'ford');
+    for (const [x, y] of still) state.tiles[key(x, y)] = 'ford';
+    if (still.length) ev.push({ e: 'terrain', tiles: still, to: 'ford' });
     say(ev, 'The safe stones rise out of the river! Now cross to the far bank, both of you!');
   },
 
