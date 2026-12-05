@@ -136,33 +136,6 @@ export class BoardScene {
     this.mistLevel = 0;
   }
 
-  // Hearts over every foe, always in view, so nobody has to guess how tough it is.
-  _hpBar(o, f) {
-    const k = `${f.hp}/${f.maxHp}/${f.el}`;
-    if (o.userData.hpKey === k) return;
-    o.userData.hpKey = k;
-    const per = f.maxHp <= 6 ? 1 : 2, n = Math.ceil(f.maxHp / per), on = Math.ceil(f.hp / per);
-    const W = 34 + n * 26, H = 40, c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2;
-    const g = c.getContext('2d'); g.scale(2, 2);
-    g.fillStyle = 'rgba(28,38,48,.82)'; g.beginPath(); g.roundRect(1, 4, W - 2, H - 8, 15); g.fill();
-    const EL = { fire: '#e0703a', water: '#3f8fd1', earth: '#8a6a3c', wind: '#7fbfa8', ice: '#9fd4f0' };
-    g.fillStyle = EL[f.el] || '#ccc'; g.beginPath(); g.arc(19, H / 2, 9, 0, Math.PI * 2); g.fill();
-    for (let i = 0; i < n; i++) {
-      const x = 38 + i * 26, y = H / 2;
-      g.fillStyle = i < on ? '#ff5d7a' : 'rgba(255,255,255,.25)';
-      g.beginPath(); g.moveTo(x + 10, y + 8); g.bezierCurveTo(x - 6, y - 2, x + 2, y - 12, x + 10, y - 4); g.bezierCurveTo(x + 18, y - 12, x + 26, y - 2, x + 10, y + 8); g.fill();
-    }
-    let sp = o.userData.hpSprite;
-    if (!sp) {
-      sp = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, toneMapped: false }));
-      sp.renderOrder = 20; o.add(sp); o.userData.hpSprite = sp;
-    }
-    if (sp.material.map) sp.material.map.dispose();
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; sp.material.map = t; sp.material.needsUpdate = true;
-    const s = 0.0105; sp.scale.set(W * s, H * s, 1);
-    sp.position.set(0, (o.userData.height || 1.1) + 0.32, 0);
-  }
-
   // Where each foe will go and who it will bump on the Mist creatures' turn (from previewFoes in the engine):
   // a trail of soft footprints, and a pulsing ring with the dice count under the hero it will bump.
   showIntents(list) {
@@ -306,7 +279,6 @@ export class BoardScene {
       if (!o.userData.moving) o.position.copy(this.w(f.x, f.y));
       o.userData.uid = f.uid;
       o.userData.sleeping = !!f.asleep;
-      this._hpBar(o, f);
       o.visible = !(f.lurk && fogged(f.x, f.y));
       if (f.glow && !o.userData.glowRing) { const p = makePebble(); p.position.y = 0.9; p.scale.setScalar(1.3); o.add(p); o.userData.glowRing = p; }
     }

@@ -302,9 +302,11 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 /* hero + foe cards */
 .hcard, .fcard { border: 3px solid var(--el); border-radius: 18px; background: linear-gradient(180deg, #fff, #fbf8ef); padding: 10px; margin-top: 8px; }
 .hcard-top { display: flex; align-items: center; gap: 8px; }
-.card-art { height: clamp(120px, 22vh, 190px); margin: 8px 0 2px; border-radius: 14px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+.card-art { position: relative; height: clamp(120px, 22vh, 190px); margin: 8px 0 2px; border-radius: 14px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
   background: radial-gradient(ellipse 60% 70% at 50% 62%, color-mix(in srgb, var(--el) 30%, #fff), color-mix(in srgb, var(--el) 10%, #f7f8f4) 70%); }
-.card-art img { height: 94%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(44, 58, 48, .22)); }
+.card-art img { position: relative; z-index: 1; height: 94%; width: auto; max-width: 100%; object-fit: contain; }
+/* a soft ground shadow instead of a CSS filter: iPhone Safari half-paints filtered pictures swapped in off-screen */
+.card-art::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: 4px; height: 12px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(44, 58, 48, .28), transparent 70%); }
 .hcard-face { width: 48px; height: 48px; flex: none; }
 .hcard-face svg, .hcard-el svg { width: 100%; height: 100%; }
 .hcard-title { flex: 1; }

@@ -94,7 +94,7 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **See the odds first.** Every element button shows the dice, the reasons (rating, +2 strong, −2 weak, +1 Mix it up, +1 treasure, +1 badge) and the chance to pop the foe this turn: Great chance (80%+), Good chance (50%+), Maybe (25%+), Long shot, or Chips away hearts. Like checking the odds before an attack in Risk.
 
-**See the foes.** Every foe shows its hearts and element over its head. Footprints on the board show where each foe will walk on the Mist creatures' turn and a red ring shows who it will bump (worked out exactly from the rules, since foes never act randomly). The **Foes** chip lists every foe with hearts, its next move and the best element to use; tapping a foe opens its card with the same.
+**See the foes.** Tap any foe to open its card (hearts, element, next move). Footprints on the board show where each foe will walk on the Mist creatures' turn and a red ring shows who it will bump (worked out exactly from the rules, since foes never act randomly). The **Foes** chip lists every foe with hearts, its next move and the best element to use. The board itself stays clear: no heart bars over the foes.
 
 **Treasures.** Scenarios 2–9 each hide one chest a few steps off the main path. Walk onto it to open it (free). Secret chests (3, 5, 7, 9) only show as a faint twinkle until a hero stands next to them. The hero who opens it keeps the treasure for the whole campaign, even after a Retreat:
 

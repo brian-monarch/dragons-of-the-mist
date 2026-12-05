@@ -58,7 +58,7 @@ async function boot() {
   $('btn-menu').innerHTML = ICON.menu;
   $('version-line').textContent = 'Version ' + VERSION;
   wireUI();
-  if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, startScenario, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML };
+  if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, startScenario, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate };
   initSync(app).then(updateSignin).catch(() => {});
   show('scr-title');
   updateTitle();
@@ -106,7 +106,7 @@ function applySettings() {
 // ---------------------------------------------------------------- hero creation
 const createState = { step: 0, picks: [null, null] };
 function startCreate() {
-  createState.step = 0;
+  createState.step = 0; createState.shownStep = -1;
   createState.picks = [
     app.save.heroes?.[0] || { id: 'rory', name: 'Rory', cloak: HEROES.rory.cloaks[0] },
     app.save.heroes?.[1] || { id: 'hamish', name: 'Hamish', cloak: HEROES.hamish.cloaks[0] },
@@ -131,6 +131,10 @@ function renderCreate() {
   $('name-row').innerHTML = d.names.map(n => `<button class="chip ${pick.name === n ? 'sel' : ''}" data-name="${esc(n)}">${esc(n)}</button>`).join('');
   $('cloak-row').innerHTML = d.cloaks.map(c => `<button class="swatch ${pick.cloak === c ? 'sel' : ''}" data-cloak="${c}" style="background:${c}" aria-label="cloak colour"></button>`).join('');
   $('btn-create-next').textContent = step === 0 ? 'Next' : 'Begin!';
+  if (createState.shownStep !== step) { // new step: start at the top, not halfway down the last card
+    createState.shownStep = step;
+    const sh = $('scr-create').querySelector('.sheet'); if (sh) sh.scrollTop = 0;
+  }
   previewHeroes();
 }
 function previewHeroes() {
