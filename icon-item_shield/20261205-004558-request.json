@@ -1,0 +1,17 @@
+{
+  "id": "icon-item_shield",
+  "kind": "icon",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/egg.png",
+    "art-source/ember.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-item_shield/20261205-004558-take1.png",
+    "../../../../../tmp/review/icon-item_shield/20261205-004558-take2.png"
+  ]
+}
