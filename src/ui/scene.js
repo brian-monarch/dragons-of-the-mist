@@ -162,9 +162,9 @@ export class BoardScene {
         ring.rotation.x = -Math.PI / 2; ring.position.set(h.position.x, 0.06, h.position.z);
         ring.userData.pulse = true;
         this.intents.add(ring);
-        // dice label beside the foe's last step
+        // how hard it will bump, beside the foe's last step (shields already counted)
         const end = pts[pts.length - 1], p = this.w(end[0], end[1]);
-        const lab = textSprite(`${it.dice}🎲`, '#fff6dc', 52, '#7a2e1f');
+        const lab = textSprite(it.dmg ? `−${it.dmg}♥` : '0♥', '#fff6dc', 52, '#c2334f');
         lab.position.set(p.x + 0.32, 0.55, p.z + 0.1); lab.scale.multiplyScalar(0.55);
         this.intents.add(lab);
       }

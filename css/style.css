@@ -588,3 +588,53 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 .hcard.pick .pips { gap: 2px; }
 .hcard.pick .pips .pip { width: 11px; height: 11px; border-radius: 3px; }
 .hcard.pick .hcard-main { min-width: 0; } .hcard.pick .hcard-els { min-width: 0; }
+
+/* ---- Dragon dice (one die: star, double star, spark) ---- */
+.edice { display: flex; gap: 3px; margin-left: auto; }
+.edice .edie { width: 20px; height: 20px; display: block; } .edice .edie svg { width: 100%; height: 100%; display: block; }
+.hcard.pick .edice .edie { width: 17px; height: 17px; }
+.dice-key { display: flex; flex-wrap: wrap; gap: 8px 14px; font-weight: 800; font-size: 14px; }
+.dice-key span { display: flex; align-items: center; gap: 6px; } .dice-key svg { width: 30px; height: 30px; }
+.dice-row .die.spark { animation: pop .35s ease; filter: drop-shadow(0 0 6px #c9b6e6); }
+.dice-result .count { display: inline-flex; gap: 12px; align-items: center; justify-content: center; }
+.dice-result .count svg { width: 26px; height: 26px; vertical-align: middle; }
+.dice-result .count .spk { display: inline-flex; align-items: center; gap: 4px; color: #6c4fa0; }
+.dice-result .verdict.spark { font-size: 17px; color: #6c4fa0; }
+.dice-result .verdict.roar { font-size: 19px; color: #d9643a; animation: vsPop .5s both; }
+
+/* Ember's meter */
+.ember-chip { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; min-height: 40px; flex: none; background: rgba(247,248,244,.94); border: 1.5px solid var(--line); border-radius: 999px; font: 800 14px var(--font); cursor: pointer; }
+.ember-chip > svg { width: 32px; height: 32px; border-radius: 50%; }
+.ember-chip .cells { display: flex; gap: 3px; }
+.ember-chip .cells i { width: 9px; height: 14px; border-radius: 4px; background: #e5e0ee; display: block; }
+.ember-chip .cells i.on { background: #8a6bb8; }
+.ember-chip b { font-size: 13px; color: #d9643a; font-weight: 900; }
+.ember-chip.full { border-color: #8a6bb8; box-shadow: 0 0 0 3px #e3d8f5; animation: wiggle 1.6s ease-in-out infinite; }
+.act.roar { background: #8a6bb8; border-color: #5e4489; color: #fff; }
+.act.roar svg { border-radius: 50%; }
+.act.roar.armed { box-shadow: 0 0 0 3px #e3d8f5; }
+
+/* the element picker: pick, see your dice, throw */
+.sheet.picker #choice-prompt { margin: 4px 0 8px; }
+.pk-foe { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 18px; padding: 8px 12px; box-shadow: 0 2px 0 rgba(52,80,58,.08); }
+.pk-foe > svg { width: 52px; height: 52px; border-radius: 50%; flex: none; }
+.pk-foe b { display: block; font-size: 18px; line-height: 1.15; }
+.pk-foe .pk-el { margin-left: auto; width: 30px; height: 30px; align-self: flex-start; } .pk-foe .pk-el svg { width: 100%; height: 100%; }
+.pk-hearts { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 4px; }
+.pk-hearts i { width: 20px; height: 20px; display: block; } .pk-hearts i svg { width: 100%; height: 100%; }
+.pk-hearts.glow i { animation: heartGlow 1.1s ease-in-out infinite; }
+@keyframes heartGlow { 0%,100% { filter: drop-shadow(0 0 0 #ffd76a); transform: scale(1); } 50% { filter: drop-shadow(0 0 6px #ffcf4a); transform: scale(1.12); } }
+.pk-say { font-weight: 900; font-size: 18px; text-align: center; margin: 2px 0 10px; color: var(--sage-800); }
+.pk-say em { font-style: normal; color: #2e7d32; } .pk-say .w { color: #b0533a; }
+.pk-toks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.pk-tok { appearance: none; border: 2px solid var(--line); background: #fff; border-radius: 16px; padding: 8px 2px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 78px; cursor: pointer; font: inherit; }
+.pk-tok .ico { width: 38px; height: 38px; } .pk-tok .ico svg { width: 100%; height: 100%; }
+.pk-tok .pips { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 48px; }
+.pk-tok .pips i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+.pk-tok .pips i.gd { background: var(--gold); box-shadow: inset 0 0 0 1.5px #b98516; }
+.pk-tok.sel { border-color: var(--gold); background: #fff8e6; transform: translateY(-3px); box-shadow: 0 5px 0 -1px #f1d793; }
+.pk-tok.dim { opacity: .55; }
+.pk-hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; background: #fff; border-radius: 18px; padding: 10px; margin-bottom: 10px; touch-action: none; }
+.pk-hand .die { width: 44px; height: 44px; } .pk-hand .die svg { width: 100%; height: 100%; display: block; }
+.choice-options .ember-chip, #choice-options .ember-chip { margin: 0 auto 10px; width: max-content; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; }
+.pk-throw { width: 100%; min-height: 56px; font-size: 20px; margin-bottom: 6px; }

@@ -64,3 +64,24 @@ for (const k of Object.keys(ICON)) {
   const url = paintedIconURL(`icon-${k}`);
   if (url) ICON[k] = s(`<image href="${url}" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>`);
 }
+
+// The dragon die: face 1 = star, 2 = double star, 0 = spark (purple, fills Ember's meter). el colours the die;
+// plus = one of the extra dice for the right element (gold rim). face null = a blank die still tumbling.
+const DIE_COL = { fire: '#e0703a', water: '#3f8fd0', earth: '#a0703c', wind: '#8fa9bb', ice: '#5fb2dc' };
+function starPath(x, y, r) {
+  let p = '';
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; p += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); }
+  return `<path d="${p}Z" fill="#fff" stroke="rgba(0,0,0,.18)" stroke-width="1.2" stroke-linejoin="round"/>`;
+}
+export function sparkGlyph(x, y, r) {
+  return `<path d="M${x} ${y - r}C${x + r * .18} ${y - r * .2} ${x + r * .2} ${y - r * .18} ${x + r} ${y}C${x + r * .2} ${y + r * .18} ${x + r * .18} ${y + r * .2} ${x} ${y + r}C${x - r * .18} ${y + r * .2} ${x - r * .2} ${y + r * .18} ${x - r} ${y}C${x - r * .2} ${y - r * .18} ${x - r * .18} ${y - r * .2} ${x} ${y - r}Z" fill="#f4efff" stroke="#6c4fa0" stroke-width="1.6"/>`;
+}
+export function dragonDie(face, el = 'fire', plus = false) {
+  const col = DIE_COL[el] || DIE_COL.fire;
+  let g = '';
+  if (face === 1) g = starPath(30, 31, 15);
+  else if (face === 2) g = starPath(21, 23, 10.5) + starPath(39, 39, 10.5);
+  else if (face === 0) g = `<circle cx="30" cy="30" r="17" fill="#8a6bb8"/>` + sparkGlyph(30, 30, 12);
+  return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="5" width="54" height="54" rx="13" fill="rgba(0,0,0,.28)"/><rect x="3" y="2" width="54" height="54" rx="13" fill="${col}"/><rect x="7" y="5" width="46" height="20" rx="9" fill="#fff" opacity=".16"/>${plus ? '<rect x="4" y="3" width="52" height="52" rx="12" fill="none" stroke="#f6cf6a" stroke-width="4"/>' : ''}${g}</svg>`;
+}
+export const SPARK_ICON = `<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#8a6bb8"/>${sparkGlyph(15, 15, 9)}</svg>`;

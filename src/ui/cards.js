@@ -1,14 +1,17 @@
 // Character and foe cards (simplified "trading card" style) plus the element wheel.
-import { HEROES, FOES, POWERS, ELEMENTS, ELEMENT_INFO, ITEMS, weakTo } from '../engine/index.js';
-import { ICON, heroFace } from './icons.js';
+import { HEROES, FOES, POWERS, ELEMENTS, ELEMENT_INFO, ITEMS, weakTo, diceFor, elementDice } from '../engine/index.js';
+import { ICON, heroFace, dragonDie } from './icons.js';
 import { faceSVG, cardArtHTML } from './art.js';
 
 const pips = (n, color, max = 5) => Array.from({ length: max }, (_, i) => `<i class="pip ${i < n ? 'on' : ''}" style="${i < n ? `background:${color}` : ''}"></i>`).join('');
 
-export function elementRows(elements, main) {
+// One row per element with the dice you throw in it (1-3, plus a treasure's extra die).
+export function elementRows(elements, main, live = null) {
   return ELEMENTS.map(el => {
     const info = ELEMENT_INFO[el];
-    return `<div class="el-row ${el === main ? 'main' : ''}"><span class="el-ico">${ICON['el_' + el]}</span><span class="el-name">${info.name}</span><span class="pips">${pips(elements[el] || 0, info.color)}</span></div>`;
+    const n = live ? elementDice(live, el).n : diceFor(elements[el] || 0);
+    const dice = Array.from({ length: n }, () => `<i class="edie">${dragonDie(1, el)}</i>`).join('');
+    return `<div class="el-row ${el === main ? 'main' : ''}"><span class="el-ico">${ICON['el_' + el]}</span><span class="el-name">${info.name}</span><span class="edice" aria-label="${n} dice">${dice}</span></div>`;
   }).join('');
 }
 
@@ -42,7 +45,7 @@ export function heroCardHTML(id, { name, cloak, live = null, compact = false, pi
       <span>${ICON.boot}<b>${move}</b><small>Move</small></span>
       <span>${ICON.wind}<b>${d.speed}</b><small>Speed</small></span>
     </div>
-    <div class="hcard-els">${elementRows(live ? live.elements : d.elements, main)}</div>
+    <div class="hcard-els">${elementRows(d.elements, main, live)}</div>
     <div class="hcard-power"><span class="pico">${ICON[p.icon] || ICON.star}</span><div><b>${p.name}</b><small>${p.help}</small></div></div>
     <div class="hcard-sw"><span class="good">Strong vs ${strong}</span><span class="bad">Weak vs ${weak}</span></div>
     ${live && live.items && live.items.length ? `<div class="hcard-items"><b>Treasures</b>${live.items.map(id => `<span class="it">${ICON['item_' + id] || ICON.star}<span><b>${ITEMS[id].name}</b><small>${ITEMS[id].help}</small></span></span>`).join('')}</div>` : ''}
@@ -59,7 +62,7 @@ export function foeCardHTML(f, { next = null, best = null } = {}) {
   return `<div class="fcard" style="--el:${info.color}">
     <div class="hcard-top"><span class="hcard-el">${ICON['el_' + f.el]}</span><div class="hcard-title"><b>${d.name}</b><small>${info.name} creature${f.asleep ? ' · asleep' : ''}</small></div></div>
     ${cardArtHTML(f.type, d.name)}
-    <div class="hcard-stats"><span>${ICON.heart}<b>${f.hp}/${f.maxHp}</b><small>Hearts</small></span><span>${ICON.die_star}<b>${f.dice}</b><small>Bump dice</small></span><span>${ICON.boot}<b>${f.move}</b><small>Move</small></span></div>
+    <div class="hcard-stats"><span>${ICON.heart}<b>${f.hp}/${f.maxHp}</b><small>Hearts</small></span><span>${ICON.heart}<b>${Math.max(1, f.dice - 1)}</b><small>Bump</small></span><span>${ICON.boot}<b>${f.move}</b><small>Move</small></span></div>
     <p class="hcard-weak">Weak to <b>${weak}</b>! ${ELEMENT_INFO[weakTo(f.el)].why}</p>
     ${extra}
   </div>`;

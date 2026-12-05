@@ -1,10 +1,10 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
 import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, goalOf, scenarioDef,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist,
-  attackDice, bestElement, glideTiles, lineTiles, EMBER, previewFoes, chanceAtLeast, ITEMS } from '../engine/index.js';
+  attackDice, bestElement, glideTiles, lineTiles, EMBER, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
 import { BoardScene } from './scene.js';
-import { ICON, heroFace as plainFace } from './icons.js';
+import { ICON, heroFace as plainFace, dragonDie, SPARK_ICON } from './icons.js';
 import { faceSVG, hasArt, artURL } from './art.js';
 const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
@@ -221,7 +221,7 @@ function startScenario(id, { helper = false } = {}) {
   const extra = [];
   const toks = campaign.tokens.map(t => Object.values(PAIR_TOKENS).find(x => x.id === t)).filter(Boolean);
   for (const t of toks) extra.push(`You brought the ${t.name}! ${t.help}`);
-  if (helper) extra.push('The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!');
+  if (helper) extra.push("The dragons sent a helper: Ember's meter starts with 2 sparks and the Mist Clock starts one step back. You can do it!");
   show(null);
   playReel(scenarioReel(sc, { ...reelCtx(), extra }), { calm: app.save.settings.calm }).then(() => beginPlay());
 }
@@ -273,9 +273,16 @@ function renderChips() {
     (first.meter != null ? `<span class="meter"><i style="width:${Math.round(first.meter * 100)}%"></i></span>` : '') +
     `<span class="n">${goals.length - left.length}/${goals.length}</span></button>`;
   if (st.phase === 'quest') h += `<button class="chip quest-chip" id="chip-quest" aria-label="Read the puzzle">${ICON.star}<span>Puzzle</span></button>`;
+  if (st.ember !== 'egg') h += emberChip(st.sparks);
   const seen = visibleFoes(st);
   if (seen.length && st.phase !== 'quest') h += `<button class="chip foe-chip" id="chip-foes" aria-label="See the Mist creatures">${ICON.mist}<span>${seen.length}</span></button>`;
   $('chips').innerHTML = h;
+}
+
+// Ember's meter: one cell per spark; full means the young hero can ROAR.
+function emberChip(n) {
+  const full = n >= SPARKS_FULL;
+  return `<button class="chip ember-chip ${full ? 'full' : ''}" id="chip-ember" aria-label="Ember's meter: ${n} of ${SPARKS_FULL} sparks">${faceSVG('ember', '#e0703a') || ICON.dragon}<span class="cells">${Array.from({ length: SPARKS_FULL }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>${full ? '<b>ROAR!</b>' : ''}</button>`;
 }
 
 // Foes the heroes can see (not hidden in fog, not lurking).
@@ -290,7 +297,7 @@ function intentText(st, f, plan) {
   const it = (plan || previewFoes(st)).find(x => x.uid === f.uid);
   if (!it) return FOES[f.type].hp >= 8 ? 'Watch out: this one has its own tricks!' : 'Waiting.';
   const steps = it.path.length ? `Moves ${it.path.length} square${it.path.length > 1 ? 's' : ''}` : 'Stays put';
-  const tgt = it.target != null ? `, then bumps ${st.heroes[it.target].name} with ${it.dice} dice` : '';
+  const tgt = it.target != null ? `, then bumps ${st.heroes[it.target].name} for ${it.dmg} heart${it.dmg === 1 ? '' : 's'}` : '';
   return `${steps}${tgt}${it.summon ? ', and calls a helper!' : '.'}`;
 }
 
@@ -348,10 +355,10 @@ function renderOrder() {
   $('order').innerHTML = chips.join('<span class="arrow">›</span>');
 }
 
-const STEP_NAMES = ['Tap hero', 'Move', 'Action', 'Roll'];
+const STEP_NAMES = ['Move', 'Act', 'Throw'];
 function renderSteps(n) {
   if (!$('steps')) return;
-  $('steps').innerHTML = n < 0 ? '' : STEP_NAMES.map((t, i) => `<span class="${i < n ? 'done' : i === n ? 'now' : ''}">${i + 1}. ${t}</span>`).join('');
+  $('steps').innerHTML = n <= 0 ? '' : STEP_NAMES.map((t, i) => `<span class="${i < n - 1 ? 'done' : i === n - 1 ? 'now' : ''}">${i + 1}. ${t}</span>`).join('');
 }
 
 function stepIndex(h) {
@@ -401,13 +408,15 @@ function renderActions() {
     app.scene.markTiles(o.moves.map(m => [m.x, m.y]), 'move');
     btns.push(`<button class="act" data-act="stay">${ICON.check}<span>Stay here</span></button>`);
   } else if (n === 2) {
-    if (app.mode === 'target') { say = 'Tap the foe to toss your caber at!'; app.scene.markTiles(o.attacks.map(u => foeXY(u)), 'target'); }
+    if (app.mode === 'roar') { say = 'Tap any foe for Ember to ROAR at!'; app.scene.markTiles(roarTargets().map(f => [f.x, f.y]), 'target'); }
+    else if (app.mode === 'target') { say = 'Tap the foe to toss your caber at!'; app.scene.markTiles(o.attacks.map(u => foeXY(u)), 'target'); }
     else if (app.mode === 'dir') { say = 'Tap an arrow to pick a direction!'; app.scene.markArrows(h.x, h.y, ['N', 'E', 'S', 'W'].filter(d => inBoard(h.x, h.y, d))); }
     else if (app.mode === 'tile') { say = 'Tap a glowing square!'; app.scene.markTiles(app.tileChoices, 'target'); }
     else {
       say = o.attacks.length ? 'Pick one action. Tap a red foe to attack it!' : 'Pick one action, or tap Done.';
       app.scene.markTiles(o.attacks.map(u => foeXY(u)), 'attack');
     }
+    if (o.roar) btns.push(`<button class="act roar ${app.mode === 'roar' ? 'armed' : ''}" data-act="roar">${faceSVG('ember', '#e0703a') || ICON.dragon}<span>ROAR!</span></button>`);
     if (o.attacks.length) btns.push(`<button class="act hot" data-act="attack">${ICON.bonk}<span>Attack</span></button>`);
     for (const id of o.uses) {
       const ob = st.objects.find(x => x.id === id);
@@ -422,8 +431,8 @@ function renderActions() {
   } else {
     const p = h.pending;
     const info = ELEMENT_INFO[p.el];
-    say = p.m > 0 ? `${info.name} is super strong here! Roll the dice!` : p.m < 0 ? `${info.name} is weak here... roll and hope!` : 'Roll the dragon dice! Every star is a hit.';
-    btns.push(`<button class="act roll" data-act="roll">${ICON.die_star}<span>Roll ${p.dice} ${info.name} dice!</span></button>`);
+    say = 'Throw the dragon dice! Stars hit, sparks wake Ember.';
+    btns.push(`<button class="act roll" data-act="roll">${dragonDie(1, p.el || 'fire')}<span>Throw ${p.dice} ${info.name} dice!</span></button>`);
   }
   if (n > 0 && n < 3) {
     if (o.highfive) btns.unshift(`<button class="act" data-act="highfive">${ICON.hand}<span>High Five</span></button>`);
@@ -433,6 +442,7 @@ function renderActions() {
   bar.innerHTML = btns.join('');
   bar.classList.toggle('many', btns.length > 5);
 }
+function roarTargets() { return app.state.foes.filter(f => f.hp > 0 && !f.untargetable && !(f.lurk && app.state.fog[key(f.x, f.y)])); }
 function foeXY(uid) { const f = app.state.foes.find(x => x.uid === uid); return [f.x, f.y]; }
 function inBoard(x, y, d) { const D = { N: [0, 1], S: [0, -1], E: [1, 0], W: [-1, 0] }[d]; const nx = x + D[0], ny = y + D[1]; return nx >= 0 && ny >= 0 && nx < COLS && ny < ROWS; }
 function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
@@ -454,8 +464,11 @@ function showCard(html) {
 function howToPlayHTML() {
   return `<h2>How to play</h2>
   <p><b>Each round</b> the fastest hero goes first, then the other hero, then the Mist creatures. The Mist Clock goes up 1 every round. Finish the goal before it reaches 8!</p>
-  <p><b>On your turn:</b> 1. tap your hero · 2. move · 3. pick ONE action · 4. roll the dragon dice.</p>
-  <p><b>Attacking:</b> pick one of your 5 elements. You roll as many dice as its number. If your element beats the foe's element, roll 2 extra dice! If it is weak, roll 2 fewer. Every ★ is one heart off the foe.</p>
+  <p><b>On your turn:</b> move, then do ONE thing.</p>
+  <p><b>Attacking:</b> pick an element and throw its dice (your card shows 1 to 3). The right element gives you <b>3 more dice</b>. The wrong one takes 1 away.</p>
+  <p class="dice-key"><span>${dragonDie(1, 'fire')} 1 heart</span><span>${dragonDie(2, 'fire')} 2 hearts</span><span>${dragonDie(0, 'fire')} a spark for Ember</span></p>
+  <p><b>Ember's meter:</b> ${SPARKS_FULL} sparks fill it. Then the young hero can ROAR: ${ROAR_HEARTS} hearts off any foe.</p>
+  <p><b>Mist creatures</b> don't throw dice. The number over a foe shows how hard it will bump.</p>
   ${elementWheelSVG()}
   <p class="tiny muted">Fire melts Ice · Ice freezes Wind · Wind blows away Earth · Earth soaks up Water · Water puts out Fire</p>`;
 }
@@ -465,6 +478,7 @@ function wireUI() {
   $('chips').addEventListener('click', e => {
     if (e.target.closest('#chip-goal')) { sfx.tap(); showCard(goalsHTML()); speak('Your goal: ' + goalOf(app.state).filter(g => !g.done).map(g => g.text).join('. ')); }
     else if (e.target.closest('#chip-quest')) { sfx.tap(); showQuest(false); }
+    else if (e.target.closest('#chip-ember')) { sfx.tap(); const n = app.state.sparks; toastHint(n >= SPARKS_FULL ? 'Ember is ready! On the young hero\'s turn, tap ROAR!' : `Ember's meter: ${n} of ${SPARKS_FULL} sparks. Every spark on the dice fills it!`); }
     else if (e.target.closest('#chip-foes')) { sfx.tap(); showCard(foeRosterHTML()); speak('Here are the Mist creatures. Tap one to see its card.'); }
   });
   $('quest').addEventListener('click', () => { clearTimeout(questTimer); $('quest').hidden = true; fitBoard(); });
@@ -543,6 +557,7 @@ function tapMeans(p) {
   if (!app.selected) return heroHere === h ? 'select' : 'nothing';
   const o = options(st);
   if (app.mode === 'tile') return app.tileChoices.some(([x, y]) => x === p.x && y === p.y) ? 'tile' : 'nothing';
+  if (app.mode === 'roar') return f && roarTargets().includes(f) ? 'roar' : 'nothing';
   if (app.mode === 'target') return f && o.attacks.includes(f.uid) ? 'target' : 'nothing';
   if (app.mode === 'dir') return dist(p.x, p.y, h.x, h.y) === 1 ? 'dir' : 'nothing';
   if (f && o.attacks.includes(f.uid)) return 'attack';
@@ -564,7 +579,11 @@ function boardTapAt(p) {
     return toastHint(`Tap ${h.name} (with the gold ring) to start the turn!`);
   }
   const o = options(st);
-  if (h.stage === 'roll') return toastHint('Tap the big Roll button!');
+  if (h.stage === 'roll') return toastHint('Tap the big Throw button!');
+  if (app.mode === 'roar') {
+    if (f && roarTargets().includes(f)) { cancelArm(true); return act({ t: 'roar', uid: f.uid }); }
+    cancelArm(); return;
+  }
   if (app.mode === 'dir') {
     const d = dirFrom(h.x, h.y, p.x, p.y);
     if (!d) { cancelArm(); return; }
@@ -592,54 +611,59 @@ function boardTapAt(p) {
   else toastHint('You already moved. Pick an action, or tap Done.');
 }
 
-// attack: show the foe, pick an element, see how many dice you'd roll
-// Chance (0..1) that n dice pop a foe with hp hearts left, counting the Dragon Burst bonus.
-function popChance(n, hp) {
-  // with Dragon Burst (4+ stars hit 1 harder), hp hearts fall to hp-1 stars once that is 4 or more
-  const need = hp - 1 >= 4 ? hp - 1 : hp;
-  return chanceAtLeast(n, need);
+// attack: pick an element, see its dice, throw. No numbers to read: the dice are the odds, and the foe's
+// hearts glow when this pick will probably pop it.
+function heartsRow(hp, glow) {
+  return `<span class="pk-hearts ${glow ? 'glow' : ''}">${Array.from({ length: hp }, () => `<i>${ICON.heart}</i>`).join('')}</span>`;
 }
-function chanceWords(p) {
-  if (p <= 0) return ['Chips away hearts', 'long'];
-  return p >= 0.8 ? ['Great chance!', 'great'] : p >= 0.5 ? ['Good chance', 'good'] : p >= 0.25 ? ['Maybe!', 'maybe'] : ['Long shot', 'long'];
-}
-
-// attack: show the foe, pick an element. Every button says how many dice, WHY, and the chance to pop it,
-// like checking the odds before an attack in Risk.
-async function chooseElement(f) {
+function chooseElement(f) {
   const st = app.state, h = activeHero(st);
-  const best = bestElement(st, h, f);
   const foeEl = ELEMENT_INFO[f.el];
   const opts = ELEMENTS.map(el => {
     const d = attackDice(st, h, el, f);
-    const info = ELEMENT_INFO[el];
-    const p = popChance(d.n, f.hp), [word, cls] = chanceWords(p);
-    const why = [];
-    why.push(`<span class="why base">${d.rating - d.item} from ${info.name}</span>`);
-    if (d.item) why.push(`<span class="why item">+${d.item} treasure</span>`);
-    if (d.upgrade) why.push(`<span class="why up">+${d.upgrade} badge</span>`);
-    if (d.m > 0) why.push(`<span class="why s">+2 ${info.why.replace('!', '')}</span>`);
-    if (d.m < 0) why.push(`<span class="why w">−2 ${foeEl.why.replace('!', '')}</span>`);
-    if (d.mix) why.push(`<span class="why mix">+1 Mix it up!</span>`);
-    const dice = Array.from({ length: d.n }, () => `<i class="dpip"></i>`).join('');
-    return { el, d, p, html: `<span class="eli">${ICON['el_' + el]}</span><span class="elmain"><b>${info.name}</b>
-      ${d.m > 0 ? '<span class="tag s">Super strong!</span>' : d.m < 0 ? '<span class="tag w">Weak</span>' : ''}
-      <span class="whys">${why.join('')}</span></span>
-      <span class="odds ${cls}"><span class="dpips">${dice}</span><span class="pct"><i style="width:${Math.round(p * 100)}%"></i></span><small>${p > 0 ? `${word} ${Math.round(p * 100)}% to pop` : word}</small></span>` };
-  }).sort((a, b) => b.p - a.p || b.d.n - a.d.n);
+    return { el, n: d.n, m: d.m, own: d.m > 0 ? d.own : d.n, p: chanceAtLeast(d.n, f.hp) };
+  });
+  let pick = bestElement(st, h, f);
+  const name = FOES[f.type].name;
+  const sheet = $('scr-choice').querySelector('.sheet');
+  sheet.classList.remove('kid'); sheet.classList.add('picker');
   $('choice-kicker').textContent = `${h.name} attacks!`;
-  $('choice-prompt').textContent = `${FOES[f.type].name} is ${foeEl.name} with ${f.hp} heart${f.hp > 1 ? 's' : ''} left. Which element?`;
-  $('scr-choice').querySelector('.sheet').classList.remove('kid');
   $('choice-options').classList.add('compact');
-  $('choice-options').innerHTML = `<div class="el-help">Each die is a star or a blank. Every star takes 1 heart. 4 or more stars? <b>Dragon Burst: +1!</b>${h.lastEl ? ` Switch from ${ELEMENT_INFO[h.lastEl].name} for <b>+1 Mix it up</b>.` : ''}</div>`
-    + opts.map(o => `<button class="opt el-opt ${o.el === best ? 'best' : ''}" data-opt="${o.el}">${o.html}</button>`).join('') + '<button class="opt ghost-opt" data-opt="__cancel"><b>Not now</b></button>';
+  const draw = () => {
+    const o = opts.find(x => x.el === pick), info = ELEMENT_INFO[pick];
+    const sayTxt = o.m > 0 ? `<em>${info.why}</em> 3 more dice!` : o.m < 0 ? `<span class="w">${foeEl.why}</span> 1 die fewer.` : `${info.name}: ${o.n} ${o.n === 1 ? 'die' : 'dice'}.`;
+    $('choice-prompt').innerHTML = `<span class="pk-foe">${faceSVG(f.type, foeEl.color) || ICON.mist}<span><b>${name}</b>${heartsRow(f.hp, o.p >= 0.5)}</span><span class="pk-el">${ICON['el_' + f.el]}</span></span>`;
+    const hand = Array.from({ length: o.n }, (_, i) => `<span class="die">${dragonDie(1, pick, o.m > 0 && i >= o.own)}</span>`).join('');
+    $('choice-options').innerHTML = `<div class="pk-say">${sayTxt}</div>
+      <div class="pk-toks">${opts.map(x => `<button class="pk-tok ${x.el === pick ? 'sel' : ''} ${x.m < 0 ? 'dim' : ''}" data-el="${x.el}" aria-label="${ELEMENT_INFO[x.el].name}, ${x.n} dice">
+        <span class="ico">${ICON['el_' + x.el]}</span><span class="pips">${Array.from({ length: x.n }, (_, i) => `<i class="${x.m > 0 && i >= x.own ? 'gd' : ''}" style="background:${x.m > 0 && i >= x.own ? '' : ELEMENT_INFO[x.el].color}"></i>`).join('')}</span></button>`).join('')}</div>
+      <div class="pk-hand" id="pk-hand">${hand}</div>
+      ${st.ember !== 'egg' ? emberChip(st.sparks).replace('<button', '<div').replace('</button>', '</div>') : ''}
+      <button class="btn primary big pk-throw" data-opt="throw">Throw ${o.n} ${o.n === 1 ? 'die' : 'dice'}!</button>
+      <button class="opt ghost-opt" data-opt="__cancel"><b>Not now</b></button>`;
+  };
+  draw();
   overlay('scr-choice', true);
-  const top = opts[0];
-  speak(`Which element? ${ELEMENT_INFO[top.el].name} has the best chance: ${chanceWords(top.p)[0]}`);
+  const best = opts.find(x => x.el === pick);
+  speak(best.m > 0 ? `${ELEMENT_INFO[pick].why} ${best.n} dice!` : `Which element? ${ELEMENT_INFO[pick].name} has the most dice.`);
+  const throwIt = () => {
+    sfx.good(); overlay('scr-choice', false); sheet.classList.remove('picker'); $('choice-options').classList.remove('compact');
+    $('choice-options').onclick = null; $('choice-options').onpointerdown = null;
+    act({ t: 'attack', uid: f.uid, el: pick }).then(() => { if (activeHero(app.state).stage === 'roll') act({ t: 'roll' }); });
+  };
   $('choice-options').onclick = e => {
+    const t = e.target.closest('[data-el]');
+    if (t) { pick = t.dataset.el; sfx.tap(); draw(); const o = opts.find(x => x.el === pick); if (o.m > 0) speak(`${ELEMENT_INFO[pick].why} 3 more dice!`); return; }
     const b = e.target.closest('[data-opt]'); if (!b) return;
-    sfx.good(); overlay('scr-choice', false); $('choice-options').classList.remove('compact');
-    if (b.dataset.opt !== '__cancel') act({ t: 'attack', uid: f.uid, el: b.dataset.opt });
+    if (b.dataset.opt === '__cancel') { sfx.tap(); overlay('scr-choice', false); sheet.classList.remove('picker'); $('choice-options').classList.remove('compact'); $('choice-options').onpointerdown = null; return; }
+    throwIt();
+  };
+  // swipe up on the dice in your hand to throw them
+  $('choice-options').onpointerdown = e => {
+    if (!e.target.closest('#pk-hand')) return;
+    const y0 = e.clientY;
+    const up = ev => { window.removeEventListener('pointerup', up); if (y0 - ev.clientY > 40) throwIt(); };
+    window.addEventListener('pointerup', up);
   };
 }
 
@@ -684,6 +708,12 @@ function onAction(e) {
     return toastHint('Tap the foe with the red ring!');
   }
   if (a === 'roll') return act({ t: 'roll' });
+  if (a === 'roar') {
+    if (app.mode === 'roar') return cancelArm();
+    const ts = roarTargets();
+    if (ts.length === 1) return act({ t: 'roar', uid: ts[0].uid });
+    app.mode = 'roar'; app.armed = 'roar'; sfx.tap(); toastHint('Tap any foe for Ember to ROAR at!'); return renderActions();
+  }
   if (a === 'cards') return openCards();
   if (a === 'highfive') return act({ t: 'highfive' });
   if (a === 'rest') return act({ t: 'rest' });
@@ -714,7 +744,8 @@ function doHint() {
     rest: () => 'Hoo... Rest to get 2 hearts back.',
     highfive: () => 'Hoo! High Five your friend!',
     use: () => { const ob = st.objects.find(x => x.id === a.id); return `Hoo! Tap ${ob?.useLabel || 'Use'}!`; },
-    roll: () => 'Hoo! Roll the dice!',
+    roll: () => 'Hoo! Throw the dice!',
+    roar: () => 'Hoo! Ember is ready. ROAR!',
     end: () => `Hoo. Nothing more to do, ${h.name}. Tap Done!`,
     card: () => `Hoo! Play a Dragon Card: ${DRAGON_CARDS[a.id]?.name || ''}!`,
   };
@@ -812,7 +843,6 @@ async function playEvents(evs) {
         break;
       }
       case 'aim': break;
-      case 'luck': { sfx.good(); await bubble(`${st.heroes[e.hero].name}'s Lucky White Heather! The blank dice roll again!`, false, 1100); break; }
       case 'secret': {
         sfx.good(); sc.floatText(e.x, e.y, '✨ ?', '#e8b64a', 0.9);
         await bubble('Something sparkly is hiding here! Step on it!', false, 1200); break;
@@ -837,7 +867,8 @@ async function playEvents(evs) {
           break;
         }
         const tag = e.m > 0 ? ' <span class="strong">Super strong!</span>' : e.m < 0 ? ' <span class="weak">Weak...</span>' : '';
-        await rollTray(`${h.name}'s ${what}: ${e.faces.length} dice`, e.faces, e.stars ? `${e.stars} star${e.stars > 1 ? 's' : ''}! ${e.kind === 'firepuff' ? 'Every foe in the line is hit.' : `${e.stars} heart${e.stars > 1 ? 's' : ''} off!`}${tag}` : `No stars. Missed!${tag}`);
+        const spk = e.sparks ? ` +${e.sparks} spark${e.sparks > 1 ? 's' : ''} for Ember!` : '';
+        await rollTray(`${h.name}'s ${what}: ${e.faces.length} dice`, e.faces, e.stars ? `${e.stars} heart${e.stars > 1 ? 's' : ''} for every foe in the line!${spk}${tag}` : `No stars this time.${spk}${tag}`, false, e.el || 'fire');
         if (fo) await sc.lunge(sc.heroObjs[e.hero], Math.round(fo.position.x + (COLS - 1) / 2), Math.round(-fo.position.z + (ROWS - 1) / 2));
         else if (f) await sc.lunge(sc.heroObjs[e.hero], f.x, f.y);
         break;
@@ -886,9 +917,9 @@ async function playEvents(evs) {
       }
       case 'foephase': {
         app.scene.clearMarks(); $('actions').innerHTML = ''; renderSteps(-1);
-        $('turn-chip').innerHTML = '<span class="say">The Mist creatures\' turn: they move and roll to bump you...</span>';
+        $('turn-chip').innerHTML = '<span class="say">The Mist creatures\' turn: they move and bump you...</span>';
         $('order').querySelectorAll('.oc').forEach((c, i, all) => c.classList.toggle('now', i === all.length - 1));
-        if (st.foes.some(f => f.hp > 0 && !f.asleep && !f.lurk)) await banner('Mist creatures\' turn', 'They move, then roll to bump', '#8d96a0', 800);
+        if (st.foes.some(f => f.hp > 0 && !f.asleep && !f.lurk)) await banner('Mist creatures\' turn', 'They move, then bump', '#8d96a0', 800);
         break;
       }
       case 'foemove': {
@@ -901,11 +932,9 @@ async function playEvents(evs) {
         const f = st.foes.find(x => x.uid === e.uid);
         const name = f ? FOES[f.type].name : 'A foe';
         if (fo) { sfx.groan(); await sc.lunge(fo, h.x, h.y); }
-        let res = e.stars ? `${e.stars} star${e.stars > 1 ? 's' : ''}` : 'No stars! Missed!';
-        if (e.shield) res += `. ${h.name}'s shield blocks ${e.shield}!`;
-        if (e.m > 0) res += ` (${ELEMENT_INFO[e.el].name} is strong vs ${h.name})`;
-        if (e.m < 0) res += ` (${h.name} resists ${ELEMENT_INFO[e.el].name})`;
-        await rollTray(`${name} bumps ${h.name}: ${e.faces.length} dice`, e.faces, res, true);
+        let res = `${name} bumps ${h.name}${e.dmg ? ` for ${e.dmg}` : ''}!`;
+        if (e.shield) res += ` ${h.name}'s shield blocks ${e.shield}!`;
+        await bubble(res, false, 650);
         break;
       }
       case 'hurt': {
@@ -1081,10 +1110,13 @@ async function playEvents(evs) {
       }
       case 'use': break;
       // ---- Act 2
-      case 'spark': {
-        sfx.spark(); const h = st.heroes[e.hero];
-        sc.floatText(h.x, h.y, 'Spark ✦', '#e8b64a', 1.5);
-        await bubble(`No stars... but a Dragon Spark lets ${h.name} roll again!`, false, 1400);
+      case 'roar': {
+        const h = st.heroes[e.hero];
+        sfx.fire(); sc_shake(); flash();
+        sc.puff(e.x, e.y, ['#e0703a', '#ffc35a', '#ffffff']);
+        sc.floatText(e.x, e.y, 'ROAR!', '#e0703a', 1.6);
+        await banner('Ember ROARS!', `${ROAR_HEARTS} hearts off!`, '#e0703a', 1100);
+        renderChips();
         break;
       }
       case 'aimsnow': {
@@ -1223,38 +1255,44 @@ function banner(title, sub, color, ms = 1000, cls = '') {
   });
 }
 
-// dice tray: spin, then land on stars and blanks
-// The big moment: the two elements clash, the dice tumble and land one by one with a running count,
-// then the verdict: POP!, DRAGON BURST! or how many hearts came off.
+// The big moment: the two elements clash, the dragon dice tumble and land one by one with a running count of
+// hearts, sparks fly to Ember's meter, then the verdict: POP! or how many hearts came off.
+function dieHTML(face, el, plus, cls = '') { return `<span class="die big ${cls}">${dragonDie(face, el, plus)}</span>`; }
 async function attackRoll(e, h, f, what) {
   // the foe may already be gone from the board (popped or knocked off by the hit), so the roll carries its element
   const fel = (f && f.el) || e.foeEl;
   const tray = $('dice'), A = ELEMENT_INFO[e.el], D = fel ? ELEMENT_INFO[fel] : null;
-  const clash = e.m > 0 ? `<b class="s">${A.why}</b>` : e.m < 0 && D ? `<b class="w">${D.why} Weak...</b>` : `<b>${A.name}${D ? ` vs ${D.name}` : ''}</b>`;
+  const clash = e.m > 0 ? `<b class="s">${A.why}</b>` : e.m < 0 && D ? `<b class="w">${D.why}</b>` : `<b>${A.name}${D ? ` vs ${D.name}` : ''}</b>`;
   $('dice-title').innerHTML = `<span class="clash ${e.m > 0 ? 'strong' : e.m < 0 ? 'weak' : ''}"><span class="ce a">${ICON['el_' + e.el]}</span><span class="vs">VS</span>${D ? `<span class="ce d">${ICON['el_' + fel]}</span>` : ''}</span><span class="clash-say">${h.name}'s ${what}! ${clash}</span>`;
   $('dice-result').innerHTML = '';
-  $('dice-row').innerHTML = e.faces.map(() => `<span class="die big spin">${ICON.die_blank}</span>`).join('');
+  const extra = e.m > 0 ? Math.min(3, e.faces.length) : 0, firstPlus = e.faces.length - extra;
+  $('dice-row').innerHTML = e.faces.map((_, i) => dieHTML(1, e.el, i >= firstPlus, 'spin')).join('');
   tray.hidden = false; tray.classList.add('drama'); tray.style.transform = 'translate(-50%, -50%) scale(1)';
   sfx.tap();
   await app.scene.wait(0.85);
   const dice = $('dice-row').children;
-  let n = 0;
+  let hearts = 0, sparks = 0;
+  const tally = () => `<span class="count">${hearts ? `${ICON.star}<b>${hearts}</b>` : ''}${sparks ? `<span class="spk">${SPARK_ICON}<b>${sparks}</b></span>` : ''}</span>`;
   for (let i = 0; i < e.faces.length; i++) {
-    dice[i].classList.remove('spin');
-    dice[i].innerHTML = e.faces[i] ? ICON.die_star : ICON.die_blank;
-    if (e.faces[i]) { n++; dice[i].classList.add('star'); sfx.good(); $('dice-result').innerHTML = `<span class="count">★ ${n}</span>`; }
-    else { dice[i].classList.add('blank'); sfx.tap(); }
-    await app.scene.wait(0.22);
+    const v = e.faces[i];
+    dice[i].outerHTML = dieHTML(v, e.el, i >= firstPlus, v ? 'star' : 'spark');
+    if (v) { hearts += v; sfx.good(); } else { sparks++; sfx.spark ? sfx.spark() : sfx.tap(); }
+    $('dice-result').innerHTML = tally();
+    await app.scene.wait(0.24);
   }
   const popped = f && e.stars >= e.hpBefore;
-  let verdict;
-  if (e.burst) { verdict = `<span class="verdict burst">DRAGON BURST! +1</span>`; sc_shake(); confetti(30); }
-  if (popped) verdict = (verdict || '') + `<span class="verdict pop">POP!</span>`;
-  else if (e.stars) verdict = (verdict || '') + `<span class="verdict">${e.stars} heart${e.stars > 1 ? 's' : ''} off! ${Math.max(0, e.hpBefore - e.stars)} left</span>`;
-  else verdict = `<span class="verdict miss">No stars! Whoops!</span>`;
+  const left = Math.max(0, e.hpBefore - e.stars);
+  const sparkTxt = e.sparks ? ` +${e.sparks} spark${e.sparks > 1 ? 's' : ''} for Ember!` : '';
+  let verdict, line;
+  if (popped) { verdict = `<span class="verdict pop">POP!</span>`; line = 'POP!'; confetti(24); }
+  else if (e.stars) { line = `${e.stars} heart${e.stars > 1 ? 's' : ''} off! ${left} left.`; verdict = `<span class="verdict">${line}</span>`; }
+  else { line = e.sparks ? 'No stars this time...' : 'No stars! Whoops!'; verdict = `<span class="verdict miss">${line}</span>`; }
+  if (sparkTxt) verdict += `<span class="verdict spark">${sparkTxt.trim()}</span>`;
+  if (e.meter >= SPARKS_FULL && e.sparks) verdict += `<span class="verdict roar">Ember is ready to ROAR!</span>`;
   $('dice-result').innerHTML = verdict;
-  speak([e.burst ? 'DRAGON BURST!' : '', popped ? 'POP!' : e.stars ? `${e.stars} heart${e.stars > 1 ? 's' : ''} off! ${Math.max(0, e.hpBefore - e.stars)} left` : 'No stars! Whoops!'].filter(Boolean).join(' '));
-  await app.scene.wait(e.burst || popped ? 1.6 : 1.3);
+  speak([line, sparkTxt.trim(), e.meter >= SPARKS_FULL && e.sparks ? 'Ember is ready to roar!' : ''].filter(Boolean).join(' '));
+  renderChips();
+  await app.scene.wait(popped ? 1.6 : 1.4);
   tray.hidden = true; tray.classList.remove('drama');
 }
 function sc_shake() { if (!app.save.settings.calm) app.scene.shakeCam(0.15); }
@@ -1271,23 +1309,23 @@ async function treasureReveal(h, it, secret) {
   t.hidden = true;
 }
 
-async function rollTray(title, faces, result, small = false) {
+async function rollTray(title, faces, result, small = false, el = 'fire') {
   const tray = $('dice');
   $('dice-title').textContent = title;
   $('dice-result').innerHTML = '';
-  $('dice-row').innerHTML = faces.map(() => `<span class="die spin">${ICON.die_blank}</span>`).join('');
+  $('dice-row').innerHTML = faces.map(() => `<span class="die spin">${dragonDie(1, el)}</span>`).join('');
   tray.hidden = false; tray.style.transform = `translate(-50%, -50%) scale(${small ? 0.85 : 1})`;
   sfx.tap();
   await app.scene.wait(small ? 0.45 : 0.7);
   const dice = $('dice-row').children;
   for (let i = 0; i < faces.length; i++) {
-    dice[i].classList.remove('spin');
-    dice[i].innerHTML = faces[i] ? ICON.die_star : ICON.die_blank;
-    if (faces[i]) { dice[i].classList.add('star'); sfx.good(); } else sfx.tap();
+    dice[i].outerHTML = `<span class="die ${faces[i] ? 'star' : 'spark'}">${dragonDie(faces[i], el)}</span>`;
+    if (faces[i]) sfx.good(); else sfx.tap();
     await app.scene.wait(small ? 0.08 : 0.14);
   }
   $('dice-result').innerHTML = result;
   if (!small) speak($('dice-result').textContent);
+  renderChips();
   await app.scene.wait(small ? 0.9 : 1.4);
   tray.hidden = true;
 }
@@ -1334,7 +1372,7 @@ async function showOutcome() {
     $('outcome-title').textContent = 'Great try!';
     $('outcome-text').textContent = RETREAT_TEXT;
     // even a Retreat is progress: treasures and a Brave Try sticker are kept
-    const kept = [`<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>Helper Spark card</div>`];
+    const kept = [`<div class="sticker-wrap"><div class="sticker">${ICON.card}</div>Helper: 2 sparks for Ember</div>`];
     for (const sid of res.stickers) { const d = stickerDef(sid); kept.push(`<div class="sticker-wrap"><div class="sticker">${ICON[d.icon] || ICON.star}</div>${d.name}</div>`); }
     for (const t of res.items || []) kept.push(`<div class="sticker-wrap"><div class="sticker">${ICON['item_' + t.item] || ICON.star}</div>${ITEMS[t.item].name}</div>`);
     $('outcome-stickers').innerHTML = `<div class="kept-title">You keep</div>` + kept.join('');
