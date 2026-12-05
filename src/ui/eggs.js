@@ -6,6 +6,7 @@ import { THREE } from './models.js';
 import { COLS, ROWS, key } from '../engine/grid.js';
 import { audioCtx } from './audio.js';
 import { burst } from './celebrate.js';
+import { hasArt, makeStandee } from './art.js';
 
 export const HAGGIS_TOTAL = 12;
 
@@ -143,6 +144,14 @@ export function haggisSpot(state) {
 }
 
 function makeHaggis() {
+  // the painted haggis, once its picture is in (tools/art batch "haggis"); until then a little toy one
+  if (hasArt('haggis')) {
+    const st = makeStandee('haggis', { kind: 'friend', bare: true, scale: 0.75 });
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(0.3, 8, 6), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
+    hit.position.y = 0.2; st.add(hit);
+    st.userData.hit = hit;
+    return st;
+  }
   const g = new THREE.Group();
   const fur = new THREE.MeshStandardMaterial({ color: '#8a5a32', roughness: 1, flatShading: true });
   const furD = new THREE.MeshStandardMaterial({ color: '#6b4226', roughness: 1, flatShading: true });
@@ -186,14 +195,16 @@ export function placeHaggis(scene, state, found) {
   const h = makeHaggis();
   const p = scene.w(x, y);
   h.position.set(p.x + cx * 0.42, scene.baseY(x, y), p.z - cy * 0.42);
-  h.scale.setScalar(1.5);
+  if (!h.userData.standee) h.scale.setScalar(1.5);
   h.rotation.y = -cx * 0.5;
   scene.fx.add(h);
   scene.haggis = h;
   // mostly hiding in the grass; now and then it pops up for a look around
   const body = h.userData.body;
   let t0 = 2 + Math.random() * 3;
+  const own = h.userData.update;
   h.userData.update = t => {
+    if (own) own(t);
     if (h.userData.gone) return;
     const k = (t + t0) % 7;
     const up = k < 1.4 ? Math.sin(Math.min(1, k / 0.25) * Math.PI / 2) * (k > 1.15 ? (1.4 - k) / 0.25 : 1) : 0;
