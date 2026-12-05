@@ -27,11 +27,11 @@ export const BATCHES = [
 // size = standing height on the board in tiles (a tile is 1). maxW caps very wide pictures.
 export const CHARACTERS = [
   // ---- batch 1: heroes
-  { id: 'rory', batch: 1, name: 'Rory, the Dragon Rider', size: 1.35, bg: 'white',
+  { id: 'rory', batch: 1, name: 'Rory, the Dragon Rider', size: 1.22, bg: 'white',
     desc: 'A brave 7-year-old Scottish boy hero. Messy spiky copper-red hair, freckles, a big brave grin. Brown leather aviator goggles pushed up on his forehead. A burnt-orange (#d9643a) hooded adventurer\'s cloak over a cream tunic, a brown belt and small brown boots. One fist raised happily, ready for adventure.' },
   { id: 'isla', batch: 1, name: 'Isla, the Sky Pathfinder', size: 1.35, bg: 'white',
     desc: 'A curious, quick 7-year-old Scottish girl hero. Two long dark-brown braids, rosy cheeks, a bright excited smile. A teal (#2f9c8f) hooded cloak that flutters in the wind over a cream shirt and brown leggings. A shiny brass compass hangs on a cord around her neck and a rolled parchment map is tucked under one arm. She points ahead with her other hand.' },
-  { id: 'hamish', batch: 1, name: 'Hamish, Shield of the Glen', size: 1.6, bg: 'white',
+  { id: 'hamish', batch: 1, name: 'Hamish, Shield of the Glen', size: 1.76, bg: 'white',
     desc: 'A big, broad, friendly Highland strongman (the grown-up hero). A bushy ginger beard and hair, kind twinkly eyes, a warm smile. A red-and-green tartan kilt, a moss-green (#3f7d4e) cloak pinned with a round brass brooch, chunky boots. He rests a long wooden caber log on one shoulder and a round wooden shield is strapped to his back.' },
   { id: 'morag', batch: 1, name: 'Morag, the Frost Rune-Weaver', size: 1.45, bg: 'white',
     desc: 'A kind, clever grown-up frost witch hero. Long silver-white hair, rosy cheeks, a gentle knowing smile. A tall soft pointed hat and a long cloak in violet (#6a5acd), both stitched with glowing pale-blue snowflake runes. She holds a wooden staff topped with a glowing icy-lilac crystal orb, with a few tiny snowflakes floating around it.' },
