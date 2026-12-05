@@ -1,0 +1,18 @@
+{
+  "id": "haggis",
+  "kind": "character",
+  "mode": "make",
+  "change": "-",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/prop_heather.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/haggis/20261205-162105-take1.png",
+    "../../../../../tmp/review/haggis/20261205-162105-take2.png",
+    "../../../../../tmp/review/haggis/20261205-162105-take3.png"
+  ]
+}
