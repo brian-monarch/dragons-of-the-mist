@@ -6,6 +6,7 @@ import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
 import { castGalleryHTML, castCardHTML, castName, castMet, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
+import { victoryShow, animateVictoryCard } from './celebrate.js';
 import { ICON, heroFace as plainFace, dragonDie, SPARK_ICON } from './icons.js';
 import { faceSVG, hasArt, artURL } from './art.js';
 const artURLFor = id => (hasArt(id) ? artURL(id) : null);
@@ -1496,12 +1497,9 @@ async function showOutcome() {
     speak($('outcome-text').textContent);
     return;
   }
-  // victory: the dragon wakes, everyone dances
-  confetti(90);
+  // victory (already saved above): the Victory Show on the board, then the card. A tap skips to the card.
   sfx.victory();
-  await app.scene.wakeDragon();
-  app.scene.heroObjs.forEach((o, i) => app.scene.dance(o, i ? 'wiggle' : 'spin'));
-  await app.scene.wait(1.1);
+  await victoryShow(app.scene, { dragon: sc.dragon, calm: app.save.settings.calm });
   const full = r === 'full';
   $('outcome-badge').innerHTML = ICON[res.medal === 'gold' ? 'medalGold' : res.medal === 'silver' ? 'medalSilver' : 'medalBronze'];
   $('outcome-title').textContent = full ? 'Full Victory!' : 'Misty Victory!';
@@ -1522,6 +1520,7 @@ async function showOutcome() {
   $('btn-outcome-next').textContent = 'Onward!';
   $('btn-outcome-next').onclick = () => { sfx.good(); overlay('scr-outcome', false); nextAfter(sc.id, res); };
   overlay('scr-outcome', true);
+  animateVictoryCard($('scr-outcome').querySelector('.sheet'), $('outcome-badge'), [...$('outcome-stickers').querySelectorAll('.sticker-wrap')], { calm: app.save.settings.calm });
   let say = `${$('outcome-title').textContent} ${$('outcome-text').textContent}`;
   if (res.token) say += ` You found the ${res.token.name}. ${res.token.help}`;
   const tz = $('outcome-tease').querySelector('.tz-q');

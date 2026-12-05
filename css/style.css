@@ -717,3 +717,27 @@ body.calm .gold-sq, body.calm .ht-row.tumble .hdie { animation: none; }
 .locked-sil { position: relative; height: clamp(120px, 22vh, 190px); margin: 8px 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(ellipse at 50% 70%, var(--heather-soft), transparent 70%); }
 .locked-sil img { height: 92%; width: auto; max-width: 100%; object-fit: contain; filter: brightness(0) drop-shadow(0 0 6px #8a6bb8) drop-shadow(0 0 14px rgba(138,107,184,.8)); }
 .locked-sil .cast-q { font-size: 64px; }
+
+/* ---------------- Victory Show (src/ui/celebrate.js) */
+#fxlayer { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+#fxlayer .cannon-bit { position: absolute; left: 0; top: 0; width: 9px; height: 13px; border-radius: 2px; will-change: transform; }
+#fxlayer .cannon-bit.long { width: 6px; height: 18px; }
+.sunrays { position: absolute; inset: -40%; opacity: 0; animation: sunrays 3.4s ease forwards;
+  background: repeating-conic-gradient(from 0deg at 22% 18%, rgba(255,226,160,.28) 0deg 6deg, rgba(255,226,160,0) 6deg 16deg);
+  -webkit-mask-image: radial-gradient(circle at 22% 18%, #000 0, transparent 55%); mask-image: radial-gradient(circle at 22% 18%, #000 0, transparent 55%); }
+@keyframes sunrays { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(6deg); } }
+.roar-word { position: absolute; left: 50%; top: 30%; font-size: 64px; font-weight: 900; color: #ffb347; -webkit-text-stroke: 3px #7a2a0a; letter-spacing: 2px; animation: roarword 1.3s cubic-bezier(.2,1.6,.4,1) forwards; }
+@keyframes roarword { 0% { transform: translate(-50%,-50%) scale(.2) rotate(-10deg); opacity: 0; } 25% { transform: translate(-50%,-50%) scale(1.15) rotate(3deg); opacity: 1; } 70% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 100% { transform: translate(-50%,-62%) scale(.9); opacity: 0; } }
+.outcome-badge.pre { opacity: 0; animation: none; }
+.outcome-badge.stamp { animation: stamp .45s cubic-bezier(.2,1.5,.4,1) forwards; }
+@keyframes stamp { 0% { opacity: 0; transform: scale(3) rotate(-25deg); } 60% { opacity: 1; transform: scale(.9) rotate(4deg); } 100% { opacity: 1; transform: none; } }
+.sticker-wrap.stk-wait { opacity: 0; }
+.sticker-wrap.stk-wait .sticker, .sticker-wrap.stk-in .sticker { animation: none; }
+.sticker-wrap.stk-in { animation: stickin .5s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes stickin { 0% { opacity: 0; transform: translateY(30px) scale(.4) rotate(-12deg); } 60% { opacity: 1; transform: translateY(-4px) scale(1.12) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+.sticker-wrap.stk-in .sticker { position: relative; overflow: hidden; }
+.sticker-wrap.stk-in .sticker::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.85) 48%, transparent 62%); transform: translateX(-120%); animation: stkshine .8s .25s ease forwards; }
+@keyframes stkshine { to { transform: translateX(120%); } }
+.outcome-score:empty { display: none; }
+body.calm .sunrays, body.calm .roar-word { display: none; }
+@media (prefers-reduced-motion: reduce) { .sunrays, .roar-word { display: none; } }
