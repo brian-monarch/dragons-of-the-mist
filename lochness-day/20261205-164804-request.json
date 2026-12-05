@@ -1,0 +1,14 @@
+{
+  "id": "lochness-day",
+  "kind": "backdrop",
+  "mode": "restyle",
+  "change": "Turn this dusk picture of Loch Ness into a bright, clear summer morning after a storm has passed: blue sky with a few round white clouds, a faint rainbow over the far hills, sparkling blue water, fresh green hills and purple heather on the near shore. Keep the same place, layout, camera angle and painted style, with Urquhart Castle's ruined tower on its point. Keep the calm open water in the middle with gentle ripples where something has just dived. Keep it a tall 9:16 portrait picture, keep the bottom quarter simple and a little darker for captions, and nothing important near the left and right edges. Do not add any people, animals, dragons, creatures, text or signs.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [],
+  "source": "art-source/story/lochness-dusk.png",
+  "takes": [
+    "../../../../../tmp/review/lochness-day/20261205-164804-take1.png",
+    "../../../../../tmp/review/lochness-day/20261205-164804-take2.png"
+  ]
+}
