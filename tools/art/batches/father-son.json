@@ -1,0 +1,20 @@
+[
+ {
+  "id": "rory",
+  "change": "Small edit only: this boy is the son of the man in the second picture (Hamish). Make him look like he belongs in the same game as his dad: tone the cartoon down a little, so his head is a bit smaller (about one fifth of his height), his eyes a little less huge, and his skin, hair, wool and leather painted with the same texture detail and lighting as his dad. Still clearly a cute, brave 7-year-old boy with a big grin and his raised fist. They are father and son in the same animated film: same copper-ginger hair colour, the same freckles, the same nose and eye shape, the same warm cheeky grin, and the same painted rendering, texture detail and soft lighting. Keep the pose, outfit, colours and props exactly as they are. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "tweak",
+  "refs": "art-source/hamish.png",
+  "takes": 3,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "hamish",
+  "change": "Small edit only: this man is the father of the boy in the second picture (Rory). Make him look like he belongs in the same game as his son: make him a touch more stylised and friendly, with a slightly larger head, bigger brighter eyes, rosy cheeks, light freckles across his nose and a big open grin like his son's, and the same copper-ginger hair colour. Still a big, strong, broad Highland strongman, a gentle giant. They are father and son in the same animated film: same copper-ginger hair colour, the same freckles, the same nose and eye shape, the same warm cheeky grin, and the same painted rendering, texture detail and soft lighting. Keep the pose, outfit, colours and props exactly as they are. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "tweak",
+  "refs": "art-source/rory.png",
+  "takes": 3,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ }
+]
