@@ -1,0 +1,17 @@
+{
+  "id": "rory",
+  "kind": "character",
+  "mode": "tweak",
+  "change": "Small edit only: this boy is the son of the man in the second picture (Hamish). Make him look like he belongs in the same game as his dad: tone the cartoon down a little, so his head is a bit smaller (about one fifth of his height), his eyes a little less huge, and his skin, hair, wool and leather painted with the same texture detail and lighting as his dad. Still clearly a cute, brave 7-year-old boy with a big grin and his raised fist. They are father and son in the same animated film: same copper-ginger hair colour, the same freckles, the same nose and eye shape, the same warm cheeky grin, and the same painted rendering, texture detail and soft lighting. Keep the pose, outfit, colours and props exactly as they are. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "art-source/hamish.png"
+  ],
+  "source": "art-source/rory.png",
+  "takes": [
+    "../../../../../tmp/review/rory/20261205-012539-take1.png",
+    "../../../../../tmp/review/rory/20261205-012539-take2.png",
+    "../../../../../tmp/review/rory/20261205-012539-take3.png"
+  ]
+}
