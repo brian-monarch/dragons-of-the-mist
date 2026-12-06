@@ -13,7 +13,7 @@ import { faceSVG, hasArt, artURL } from './art.js';
 const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
-import { speak, setVoice, stop as stopVoice, preload } from './narrator.js';
+import { speak, setVoice, stop as stopVoice, preload, voiceOn } from './narrator.js';
 import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, FOE_SHORT, foeTurnLine, foeAttackLine } from './script.js';
 import { loadSave, writeSave } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
@@ -25,7 +25,7 @@ import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
-export const VERSION = '0.8.0 · Mist Die';
+export const VERSION = '0.8.1 · Playtest fixes';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -67,7 +67,7 @@ async function boot() {
   $('btn-menu').innerHTML = ICON.menu;
   $('version-line').textContent = 'Version ' + VERSION;
   wireUI();
-  if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, startScenario, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate, showOutcome, openPack, openRecord, showMap };
+  if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, buildGame, startScenario, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate, showOutcome, openPack, openRecord, showMap };
   initSync(app).then(updateSignin).catch(() => {});
   show('scr-title');
   updateTitle();
@@ -489,6 +489,7 @@ function renderActions() {
       if (app.questAnswer) app.scene.markTiles([app.questAnswer], 'hint');
       // the finale's hunt: where the ripples came back warm or cold
       for (const t of q.taps || []) app.scene.markTiles([[t.x, t.y]], t.clue);
+      if (q.splashAt) app.scene.markTiles([q.splashAt], 'hint');
     }
     return;
   }
@@ -498,8 +499,8 @@ function renderActions() {
   renderSteps(n);
   app.scene.setFocus(st.active, n === 1);
   const mini = `<button class="mini" data-card="hero${h.slot}">${heroFace(h.cloak, h.id)}<span>${h.name}</span>${heartsMini(h)}<span class="elm">${ICON['el_' + h.main]}</span></button>`;
-  const tools = `<button class="icon-btn" id="btn-hint" aria-label="Hint">${ICON.owl}</button>` +
-    (app.undo && h.moved && h.stage === 'action' ? `<button class="icon-btn" id="btn-undo" aria-label="Undo move">${ICON.undo}</button>` : '');
+  const tools = `<button class="icon-btn" id="btn-hint" aria-label="Hint">${ICON.owl}</button>`;
+  const canUndo = !!(app.undo && !h.acted && h.stage === 'action');
   const btns = [];
   let say = '';
   if (n === 0) {
@@ -524,13 +525,15 @@ function renderActions() {
     if (o.attacks.length) btns.push(`<button class="act hot" data-act="attack">${ICON.bonk}<span>Attack</span></button>`);
     for (const id of o.uses) {
       const ob = st.objects.find(x => x.id === id);
-      btns.push(`<button class="act hot" data-use="${id}">${ICON[USE_ICON[ob.type] || ob.type] || ICON.hand}<span>${ob.useLabel || 'Use'}</span></button>`);
+      btns.push(`<button class="act hot" data-use="${id}">${ICON[USE_ICON[ob.type] || ob.type] || ICON.hand}<span>${ob.useLabel || 'Use'}</span>${ob.free ? '<i class="free-tag">free</i>' : ''}</button>`);
     }
     for (const p of o.powers) {
       const def = POWERS[p.power];
       btns.push(`<button class="act team ${app.armed === p.power ? 'armed' : ''}" data-power="${p.power}" ${p.ok ? '' : 'data-why="' + esc(p.why) + '" style="opacity:.45"'}>${ICON[def.icon] || ICON.star}<span>${def.name}</span></button>`);
     }
     if (o.rest) btns.push(`<button class="act" data-act="rest">${ICON.rest}<span>Rest +2♥</span></button>`);
+    // changed your mind about the move? walk back before doing anything else
+    if (canUndo) btns.push(`<button class="act undo" data-act="undo">${ICON.undo}<span>Undo move</span></button>`);
     btns.push(`<button class="act go" data-act="end">${ICON.check}<span>Done</span></button>`);
   } else {
     const p = h.pending;
@@ -860,7 +863,7 @@ function boardTapAt(p) {
   const chest = st.objects.find(x => !x.gone && x.type === 'treasure' && !x.hidden && x.x === p.x && x.y === p.y);
   if (chest) return toastHint(h.stage === 'move' ? `Walk onto the chest to open it! It is ${dist(h.x, h.y, chest.x, chest.y)} steps away.` : 'Next turn, walk onto the chest to open it!');
   const near = st.objects.find(x => !x.gone && x.use && x.x === p.x && x.y === p.y);
-  if (near) return toastHint(`Walk next to it first, then tap ${near.useLabel || 'Use'}!`);
+  if (near) return toastHint(near.useRange > 1 ? `Get within ${near.useRange} squares of it, then tap ${near.useLabel || 'Use'}!` : `Walk next to it first, then tap ${near.useLabel || 'Use'}!`);
   if (h.stage === 'move') toastHint('Too far! Tap one of the glowing circles, or Stay here.');
   else toastHint('You already moved. Pick an action, or tap Done.');
 }
@@ -971,15 +974,31 @@ function onAction(e) {
   if (a === 'cards') return openCards();
   if (a === 'highfive') return act({ t: 'highfive' });
   if (a === 'rest') return act({ t: 'rest' });
-  if (a === 'end') return act({ t: 'end' });
+  if (a === 'undo') return doUndo();
+  if (a === 'end') return confirmDone();
+}
+
+// "Done" ends the whole turn. If the hero still has an action to use, check first: it is easy to think
+// Done means "OK, I moved there".
+async function confirmDone() {
+  const st = app.state, h = activeHero(st), o = options(st);
+  const unused = !h.acted && (o.attacks.length || o.uses.length || o.powers.some(p => p.ok) || o.rest || o.roar);
+  if (!unused) return act({ t: 'end' });
+  const opts = [{ id: 'back', label: 'Go back', help: 'Pick an action first, like Attack.' }];
+  if (app.undo && h.stage === 'action') opts.push({ id: 'undo', label: 'Undo my move', help: 'Walk back and move again.' });
+  opts.push({ id: 'end', label: 'End my turn', help: 'Skip my action this time.', cls: 'ghost-opt' });
+  const pick = await pickSheet(`${h.name} still has an action! End the turn anyway?`, opts, { kicker: 'Wait a moment!', speakIt: true });
+  if (pick === 'end') return act({ t: 'end' });
+  if (pick === 'undo') return doUndo();
+  renderActions();
 }
 
 function doUndo() {
   if (!app.undo || app.busy) return;
   sfx.tap();
   app.state = app.undo; app.undo = null;
-  app.scene.sync(app.state);
-  app.state.heroes.forEach((h, i) => app.scene.heroObjs[i].position.copy(app.scene.w(h.x, h.y)));
+  app.scene.sync(app.state); // puts the hero back where they started the turn
+  bubbleQuick('Back you go! Move again.');
   renderHUD();
 }
 
@@ -1011,11 +1030,15 @@ async function act(a) {
   const st = app.state;
   if (app.busy) return;
   const h = st.phase === 'hero' ? activeHero(st) : null;
-  // snapshot for undo at the start of a hero's turn (before their first move)
-  if (a.t === 'move' && h && !h.moved) app.undo = Object.assign(clone(st), {});
+  // snapshot for undo at the start of a hero's turn (before they move or choose to stay)
+  const undoable = h && h.stage === 'move' && !h.moved && (a.t === 'move' || (a.t === 'stay' && options(st).moves.length));
+  const snap = undoable ? clone(st) : null;
+  if (snap) app.undo = snap;
   else if (a.t !== 'highfive' && a.t !== 'card') app.undo = null;
   const ev = apply(st, a);
-  if (!ev.length) { sfx.nope(); return; }
+  if (!ev.length) { sfx.nope(); if (snap) app.undo = null; return; }
+  // a move that found something (a treasure, a hidden foe, a puzzle piece) can't be taken back
+  if (snap && !ev.every(e => e.e === 'move' || e.e === 'stay' || e.e === 'unfogmany')) app.undo = null;
   app.busy = true; app.mode = null; app.armed = null;
   renderActions();
   await safePlay(ev);
@@ -1044,8 +1067,11 @@ function afterEvents() {
   if (st.phase === 'choice') return showChoice();
   if (st.phase === 'dash') return showDash();
   if (st.phase === 'over') return showOutcome();
-  if (st.phase === 'quest') speak(st.quest.prompts[st.quest.progress || 0]);
-  else app.questAnswer = null;
+  if (st.phase === 'quest') {
+    // read the puzzle out once per step (a wrong tap or a ripple must not start it all over again)
+    const k = `${app.scenarioId}#${st.quest.progress || 0}`;
+    if (app.questSpoken !== k) { app.questSpoken = k; speak(st.quest.prompts[st.quest.progress || 0]); }
+  } else { app.questAnswer = null; app.questSpoken = null; }
 }
 
 // ---------------------------------------------------------------- the Mist Die and Dash
@@ -1119,14 +1145,33 @@ function showChoice() {
 // will walk and who it will bump, then plays it out at a pace you can follow. 'quick' is the old brisk version.
 const slowFoes = () => (app.save.settings.foes || 'slow') === 'slow';
 const FOE_EVENTS = new Set(['foeturn', 'foemove', 'foeattack', 'hurt', 'block', 'tired', 'foehit', 'pop', 'defeat', 'say', 'spawn', 'shove', 'heal']);
+const FOE_CHIP = `<span class="say foe-say">${ICON.mist}<span><b>Mist creatures' turn</b> Watch them move and bump.</span></span>`;
 async function endFoeSpot() {
   if (!app.scene.spotObj) return;
   app.scene.spotlight(null); app.scene.showIntents(null);
-  $('turn-chip').innerHTML = '<span class="say">The Mist creatures\' turn: they move and bump you...</span>';
+  $('turn-chip').innerHTML = ''; // their go is over: don't leave the "creatures' turn" line hanging around
   if (slowFoes()) await app.scene.wait(0.35);
 }
 
+// A newcomer's story line comes first ("Stomp, stomp! More of Bogroot's army..."), then it appears on the board.
+function narrateFirst(evs) {
+  const out = evs.slice();
+  for (let i = 0; i < out.length; i++) {
+    if (out[i].e !== 'spawn') continue;
+    let j = i; while (j < out.length && out[j].e === 'spawn') j++;
+    if (out[j] && out[j].e === 'say') out.splice(i, 0, out.splice(j, 1)[0]);
+    i = j;
+  }
+  return out;
+}
 async function playEvents(evs) {
+  const sc = app.scene;
+  evs = narrateFirst(evs);
+  // the rules have already added every newcomer: keep each one off the board until its own arrival plays
+  for (const e of evs) if (e.e === 'spawn') sc.pendingSpawn.add(e.uid);
+  try { await playEventList(evs); } finally { sc.pendingSpawn.clear(); }
+}
+async function playEventList(evs) {
   const sc = app.scene, st = app.state;
   for (const e of evs) {
     if (sc.spotObj && !FOE_EVENTS.has(e.e)) await endFoeSpot();
@@ -1237,7 +1282,7 @@ async function playEvents(evs) {
       }
       case 'foephase': {
         app.scene.clearMarks(); app.scene.showIntents(null); $('actions').innerHTML = ''; renderSteps(-1);
-        $('turn-chip').innerHTML = '<span class="say">The Mist creatures\' turn: they move and bump you...</span>';
+        $('turn-chip').innerHTML = FOE_CHIP;
         $('order').querySelectorAll('.oc').forEach(c => c.classList.toggle('now', c.getAttribute('aria-label') === 'Mist creatures'));
         if (st.foes.some(f => f.hp > 0 && !f.asleep && !f.lurk)) {
           if (slowFoes()) { sfx.mist(); await banner('Mist creatures\' turn', 'Watch closely: one at a time!', '#8d96a0', 1500); }
@@ -1319,6 +1364,7 @@ async function playEvents(evs) {
         break;
       }
       case 'spawn': {
+        sc.pendingSpawn.delete(e.uid);
         app.scene.sync(st);
         const fo = sc.foeObjs.get(e.uid);
         if (fo && sc.train && st.phase !== 'quest') { if (e.type === 'ogre') sfx.boom(); else sfx.groan(); await sc.climbAboard(e.uid, e.x, e.y, e.type === 'ogre'); break; }
@@ -1360,7 +1406,7 @@ async function playEvents(evs) {
         app.scene.clearMarks();
         app.scene.markTiles([[e.x, e.y]], 'quest');
         app.scene.floatText(e.x, e.y, '✓', '#5d8159', 0.8);
-        if (e.step < e.of) { renderHUD(); app.scene.markTiles([[e.x, e.y]], 'quest'); speak(st.quest.prompts[e.step]); }
+        if (e.step < e.of) { renderHUD(); app.scene.markTiles([[e.x, e.y]], 'quest'); app.questSpoken = `${app.scenarioId}#${st.quest.progress || 0}`; speak(st.quest.prompts[Math.min(e.step, st.quest.prompts.length - 1)]); }
         await sc.wait(0.4);
         break;
       }
@@ -1499,6 +1545,13 @@ async function playEvents(evs) {
         if (pf) sc.puff(pf.x, pf.y, ['#ffffff', '#e8eef2', '#c9d6df']);
         renderHUD();
         await banner(`Chug ${e.n}!`, e.n >= e.of ? 'Full steam to Glenfinnan!' : `${e.of - e.n} more to go`, '#e0703a', 900);
+        break;
+      }
+      case 'lampneed': {
+        sfx.tap();
+        sc.markTiles([[e.x, e.y]], 'hint');
+        sc.floatText(e.x, e.y, 'The lamp!', '#e8b64a', 2.2);
+        await sc.wait(0.5);
         break;
       }
       case 'lamp': { sfx.fire(); sc.puff(e.x, e.y, ['#ffd27a', '#ffffff']); await bubble('The lamp is lit! Puffer can see the track!', false, 1300); break; }
@@ -1659,11 +1712,15 @@ function bubble(text, foe = false, ms = null) {
     b.classList.toggle('foe', foe);
     b.hidden = false; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
     const p = speak(text);
-    const wait = (ms ?? Math.min(4200, 900 + text.length * 38)) * (app.fast ?? 1);
+    const k = app.fast ?? 1;
+    const wait = (ms ?? Math.min(4200, 900 + text.length * 38)) * k;
     let done = false;
     const fin = () => { if (done) return; done = true; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, 1600); res(); };
-    setTimeout(fin, wait);
-    b.onclick = fin;
+    // the next thing waits until the narrator has finished the line (a tap on the bubble skips ahead),
+    // so a line is never cut off in the middle by the next pop-up
+    const spoken = voiceOn() && k >= 1 ? Promise.race([p, new Promise(r => setTimeout(r, 12000))]) : null;
+    Promise.all([new Promise(r => setTimeout(r, wait)), spoken]).then(fin);
+    b.onclick = () => { stopVoice(); fin(); };
   });
 }
 function bubbleQuick(text) { const b = $('bubble'); $('bubble-text').textContent = text; b.classList.remove('foe'); b.hidden = false; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, 1100); }

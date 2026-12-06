@@ -5,7 +5,7 @@
 //      Three splashes and she rises. Every 5 taps the Mist creeps 1 closer.
 //   2. The Gloom Tentacles: 3 of them with 4 hearts (one fewer for the Star Pebble gift at Skye or for pressing on
 //      at Urquhart; never fewer than 2), plus a little one (1 heart) when the World Mist is 3 or more. Each grabs a hero up
-//      to 2 squares away; the water ones and the wind ones take turns, so every hero has a good element for some.
+//      to 2 squares away. They are all loch water, so Earth is the element to use.
 //   3. The Pearl: once the last tentacle is gone, Nessie's crown opens. The Pearl only cracks when BOTH heroes
 //      strike it in the same round (Old Fergus's clue). 2 cracks free her (1 if the stones at Clava were kept lit).
 //      The Dragon Mother's Flame (from Ailsa) is a sure strike, once.
@@ -71,7 +71,7 @@ export default {
       ],
       answer: [],
       taps: [],
-      chip: 'Find Nessie! The young hero taps a loch square. Warm is close, cold is far.',
+      chip: huntChip(0, 0),
       hint: 'Tap a square near the warm ripples. Cold ripples mean she is far from there.',
       progress: 0,
     };
@@ -92,6 +92,7 @@ export default {
       f.splashes++;
       q.progress = Math.min(q.prompts.length - 1, f.splashes);
       q.taps = [];
+      q.splashAt = [x, y]; // she dived away from here: the next hiding spot is 2 or 3 squares off
       ev.push({ e: 'questok', x, y, step: f.splashes, of: TUNE.splashes, splash: true });
       if (f.splashes >= TUNE.splashes) { rise(state, x, y, ev); return true; }
       f.hide = hideSpot(state, [x, y]);
@@ -101,6 +102,7 @@ export default {
       ev.push({ e: 'ripple', x, y, clue });
       say(ev, clue === 'warm' ? `${name} is warm! Nessie is close.` : `${name} is cold. Nessie is far away.`);
     }
+    q.chip = huntChip(f.taps, f.splashes);
     if (f.taps % TUNE.tapsPerMist === 0) {
       pushMist(state, 1, ev, 'search');
       say(ev, 'The Mist creeps a little closer while you search...');
@@ -216,7 +218,11 @@ export default {
 
   goal(state) {
     const f = state.flags;
-    if (!f.risen) return [{ icon: 'compass', text: `Find Nessie: splashes ${f.splashes}/${TUNE.splashes}`, done: false, meter: f.splashes / TUNE.splashes }];
+    if (!f.risen) {
+      const left = TUNE.tapsPerMist - (f.taps % TUNE.tapsPerMist);
+      return [{ icon: 'compass', text: `Find Nessie: splashes ${f.splashes}/${TUNE.splashes}`, done: false, meter: f.splashes / TUNE.splashes },
+        { icon: 'mist', text: `Ripples sent: ${f.taps}. The Mist creeps closer in ${left} more.`, done: false }];
+    }
     const arms = state.foes.filter(x => x.type === 'tentacle' && x.hp > 0).length;
     const out = [{ icon: 'compass', text: 'Nessie found!', done: true }];
     out.push({ icon: 'fire', text: arms ? `Gloom Tentacles left: ${arms}` : 'Every tentacle is gone!', done: !arms && f.open });
@@ -251,6 +257,12 @@ export default {
   aiChoice() { return null; },
 };
 
+// the line under the board while hunting: how many ripples so far, and how many splashes
+function huntChip(taps, splashes) {
+  if (!taps) return 'Find Nessie! The young hero taps a loch square. Warm is close, cold is far.';
+  return `Ripples: ${taps} · Splashes: ${splashes} of ${TUNE.splashes}. Orange is warm, blue is cold. Every ${TUNE.tapsPerMist} ripples, the Mist creeps closer.`;
+}
+
 function around(x, y) { return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]; }
 function nessie(state) { return state.foes.find(f => f.type === 'nessie' && f.hp > 0); }
 function bestEl(h) { return Object.entries(h.elements).sort((a, b) => b[1] - a[1])[0][0]; }
@@ -277,7 +289,7 @@ function rise(state, x, y, ev) {
   for (let i = 0; i < f.arms + f.little; i++) {
     const [ax, ay] = ARMS[i];
     const hp = i < f.arms ? TUNE.tentacleHp : TUNE.littleHp;
-    const t = addFoe(state, 'tentacle', ax, ay, { hp, heavy: true, el: i % 2 ? 'wind' : 'water' }, ev);
+    const t = addFoe(state, 'tentacle', ax, ay, { hp, heavy: true, el: 'water' }, ev);
     if (t) t.maxHp = hp;
   }
   say(ev, 'Gloooom... Gloom Tentacles curl up around her!', 'tentacle');

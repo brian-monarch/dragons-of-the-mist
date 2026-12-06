@@ -14,6 +14,7 @@ import { isWaterBoard, isWet, buildWater, dressBridge, makeFord, makeFalls, tick
 export class BoardScene {
   constructor(canvas) {
     this.canvas = canvas;
+    this.pendingSpawn = new Set(); // foes the rules added that have not appeared on the board yet
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -366,6 +367,7 @@ export class BoardScene {
       if (f.hp <= 0) continue;
       alive.add(f.uid);
       let o = this.foeObjs.get(f.uid);
+      if (!o && this.pendingSpawn.has(f.uid)) continue; // arrives later in the events being played
       if (!o) {
         o = makeFoe(f.type);
         o.position.copy(this.w(f.x, f.y));
@@ -532,10 +534,10 @@ export class BoardScene {
   clearMarks() { while (this.marks.children.length) this.marks.remove(this.marks.children[0]); }
 
   markTiles(list, kind = 'move') {
-    const colors = { danger: '#5fb3ff', move: '#ffffff', quest: '#c8b4ff', attack: '#e2506b', target: '#e8b64a', hint: '#e8b64a', path: '#e8b64a', warm: '#ff8a3a', cold: '#9fc6e8' };
+    const colors = { danger: '#5fb3ff', move: '#ffffff', quest: '#c8b4ff', attack: '#e2506b', target: '#e8b64a', hint: '#e8b64a', path: '#e8b64a', warm: '#ff6a1a', cold: '#2f86e0' };
     // geometry and one material per kind are shared, so redrawing the marks every tap allocates nothing on the GPU
     if (!MARK_GEO.disc) { MARK_GEO.disc = new THREE.CircleGeometry(0.33, 28); MARK_GEO.ring = new THREE.RingGeometry(0.28, 0.4, 28); }
-    const g = kind === 'move' || kind === 'danger' ? MARK_GEO.disc : MARK_GEO.ring;
+    const g = kind === 'move' || kind === 'danger' || kind === 'warm' || kind === 'cold' ? MARK_GEO.disc : MARK_GEO.ring; // ripples: solid, easy to see
     const mm = MARK_MAT[kind] || (MARK_MAT[kind] = new THREE.MeshBasicMaterial({ color: colors[kind], transparent: true, opacity: kind === 'move' ? 0.62 : 0.9, depthWrite: false, depthTest: false }));
     for (const [x, y] of list) {
       const m = new THREE.Mesh(g, mm);

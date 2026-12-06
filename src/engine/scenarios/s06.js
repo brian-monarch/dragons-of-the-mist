@@ -137,8 +137,8 @@ export default {
       ev.push({ e: 'chug', n: state.flags.chugs, of: state.flags.need });
       say(ev, state.flags.chugs >= state.flags.need ? 'CHUFF CHUFF CHUFF! The Dragon Express makes it across the bridge!' : `Chuff chuff! The train rolls on. ${state.flags.need - state.flags.chugs} more to go!`);
     } else if (!fed) say(ev, 'Nobody fed the fire! The train slows down... Feed the coal next round!');
-    else if (bothered) say(ev, 'A Mistwalker blew mist at Puffer! Puffer yawns and the train slows down. Keep them away from Puffer!');
-    else say(ev, 'The train can\'t see the track in the Mist! Light Puffer\'s lamp at the front!');
+    else if (bothered) say(ev, 'You fed the fire, but a Mistwalker blew mist at Puffer! Puffer yawns, so no chug this round. Keep them away from Puffer!');
+    else say(ev, 'You fed the fire, but the train can\'t see the track in the Mist! No chug until you light Puffer\'s lamp at the front!');
     if (!fed && TUNE.slowMist) pushMist(state, TUNE.slowMist, ev, 'slow'); // a cold engine lets the Mist catch up
     if (bothered) {
       // Puffer sneezes the pests away, so one Mistwalker can only slow the train once
@@ -152,6 +152,7 @@ export default {
   onTwist(state, ev) {
     const lamp = state.objects.find(o => o.type === 'lamp');
     if (lamp) lamp.use = true;
+    ev.push({ e: 'lampneed', x: LAMP[0], y: LAMP[1] }); // point at the lamp, so nobody mixes it up with the coal
     say(ev, 'Oh no! The track ahead is lost in thick Mist. The train can\'t see where to go! Light Puffer\'s lamp at the front of the engine. A puff of dragon fire works too!');
   },
 
@@ -159,9 +160,12 @@ export default {
 
   goal(state) {
     const f = state.flags;
-    const out = [{ icon: 'fire', text: `Chugs ${f.chugs}/${f.need}${f.fedRound === state.round ? ' · fire fed!' : ' · feed the coal'}`, done: f.chugs >= f.need, meter: f.chugs / f.need }];
-    if (state.twisted && !f.lamp) out.push({ icon: 'star', text: 'Light Puffer\'s lamp!', done: false });
-    const bothered = state.foes.some(x => x.hp > 0 && NEAR_PUFFER.some(([a, b]) => x.x === a && x.y === b));
+    const bothered = state.foes.some(x => x.hp > 0 && !x.heavy && NEAR_PUFFER.some(([a, b]) => x.x === a && x.y === b));
+    const dark = state.twisted && !f.lamp;
+    // a chug needs all three at the end of the round: fire fed, nobody at Puffer's nose, and the lamp lit once it's dark
+    const why = f.fedRound !== state.round ? ' · feed the coal' : bothered ? ' · fed, but a Mistwalker is at Puffer!' : dark ? ' · fed, but light the lamp!' : ' · fire fed!';
+    const out = [{ icon: 'fire', text: `Chugs ${f.chugs}/${f.need}${why}`, done: f.chugs >= f.need, meter: f.chugs / f.need }];
+    if (dark) out.push({ icon: 'star', text: 'Light Puffer\'s lamp at D9, the front of the engine!', done: false });
     out.push({ icon: 'dragon', text: bothered ? 'A Mistwalker is bothering Puffer!' : 'Keep Mistwalkers away from Puffer', done: false });
     return out;
   },

@@ -30,7 +30,7 @@ export function packHTML(progress, heroes, pack) {
   const dTiles = dragons.map(id => {
     const on = pack.dragons.includes(id);
     return `<button class="pk-tile pk-dragon${on ? ' on' : ''}" data-dragon="${id}" aria-pressed="${on}">
-      <span class="pk-pic">${pic(id)}</span><b>${dragonName(id)}</b><small>${DRAGON_CARDS[id] ? DRAGON_CARDS[id].help : ''}</small>
+      <span class="pk-pic">${pic(id)}</span><b>${id === 'ember' ? "Ember's Warm Puff" : dragonName(id)}</b><small>${id === 'ember' ? emberNote(heroes) : DRAGON_CARDS[id] ? DRAGON_CARDS[id].help : ''}</small>
       ${on ? `<span class="pk-tick">${ICON.check}</span>` : ''}</button>`;
   }).join('');
   const slots = (n, list) => Array.from({ length: n }, (_, i) => `<span class="pk-slot${list[i] ? ' full' : ''}"></span>`).join('');
@@ -48,15 +48,18 @@ export function packHTML(progress, heroes, pack) {
     ${dragons.length ? `<div class="pk-grid">${dTiles}</div>` : '<p class="muted">No dragons awake yet.</p>'}</div>${bags}`;
 }
 
+// Ember always flies with the young hero (her sparks and Roar come every time). This tile is only her extra card.
+const emberNote = heroes => `Ember always comes with ${(heroes[0] && heroes[0].name) || 'you'}. Pack this for her card: ${DRAGON_CARDS.ember.help.replace(/^P/, 'p')}`;
+
 // Apply one tap to the pack. Returns { pack, say, nope }.
 export function packTap(progress, heroes, pack, el) {
   const p = JSON.parse(JSON.stringify(pack));
   if (el.dataset.dragon) {
     const id = el.dataset.dragon, i = p.dragons.indexOf(id), card = DRAGON_CARDS[id];
-    if (i >= 0) { p.dragons.splice(i, 1); return { pack: p, say: `${dragonName(id)} stays home.` }; }
+    if (i >= 0) { p.dragons.splice(i, 1); return { pack: p, say: id === 'ember' ? `Ember's Warm Puff card stays home. Ember still flies with ${heroes[0].name}!` : `${dragonName(id)} stays home.` }; }
     if (p.dragons.length >= PACK_DRAGONS) return { pack, nope: true, say: `Three dragons is the most. Tap a dragon with a tick to leave it home first.` };
     p.dragons.push(id);
-    return { pack: validPack(progress, p), say: `${dragonName(id)} is coming! ${card ? card.help : ''}` };
+    return { pack: validPack(progress, p), say: id === 'ember' ? `Ember's Warm Puff card is coming! ${card.help}` : `${dragonName(id)} is coming! ${card ? card.help : ''}` };
   }
   if (el.dataset.item) {
     const id = el.dataset.item, s = +el.dataset.slot, it = ITEMS[id], who = heroes[s].name;

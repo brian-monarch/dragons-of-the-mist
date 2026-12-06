@@ -168,6 +168,6 @@ export function demoThrow() {
   const faces = Array.from({ length: 6 }, () => DIE_FACES[Math.floor(Math.random() * 6)]);
   const hearts = faces.reduce((a, f) => a + (f === 2 ? 2 : f === 1 ? 1 : 0), 0);
   const sparks = faces.filter(f => f === 0).length;
-  const say = `${hearts} ${hearts === 1 ? 'heart' : 'hearts'} off the foe${sparks ? `, and ${sparks} ${sparks === 1 ? 'spark' : 'sparks'} for Ember` : ''}!`;
+  const say = `${hearts} ${hearts === 1 ? 'heart' : 'hearts'} off the foe!${sparks ? ` And ${sparks} ${sparks === 1 ? 'spark' : 'sparks'} for Ember!` : ''}`;
   return { html: dice(faces, 'fire', 3), say };
 }

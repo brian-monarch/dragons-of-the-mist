@@ -161,6 +161,8 @@ button { font-family: inherit; }
 .act.hot { background: var(--ember-soft); border-color: var(--ember); }
 .act.team { background: linear-gradient(135deg, #fff3cf, #ffe2b3); border-color: var(--gold); }
 .act.go { background: var(--sage-600); border-color: var(--sage-600); color: #fff; }
+.act.undo { background: #fff; border-style: dashed; }
+.act .free-tag { font-style: normal; font-size: 9.5px; font-weight: 800; line-height: 1; padding: 2px 6px; border-radius: 99px; background: #fff; color: var(--ember, #e0703a); border: 1px solid currentColor; }
 .act.armed { box-shadow: 0 0 0 3px var(--gold); }
 .act:disabled { opacity: .38; }
 .act.wiggle { animation: wiggle .35s ease; }
@@ -300,6 +302,9 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 .turn-chip .mini svg { width: 30px; height: 30px; }
 .turn-chip .mini .elm svg { width: 20px; height: 20px; }
 .turn-chip .say { flex: 1; font-size: 14px; font-weight: 800; color: var(--sage-800); line-height: 1.15; }
+.turn-chip .foe-say { display: flex; align-items: center; gap: 8px; background: rgba(141,150,160,.18); border-radius: 14px; padding: 6px 10px; }
+.turn-chip .foe-say svg { width: 30px; height: 30px; flex: none; }
+.turn-chip .foe-say b { display: block; font-size: 16px; }
 .act.roll { background: var(--gold); border-color: #c48d1d; color: #3a2a00; font-size: 15px; flex: 3; }
 .act.roll svg { width: 34px; height: 34px; }
 .act.start { background: var(--gold); border-color: #c48d1d; color: #3a2a00; font-size: 16px; flex: 3; }

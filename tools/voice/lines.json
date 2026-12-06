@@ -1158,6 +1158,264 @@
   "from": "bubble"
  },
  {
+  "key": "c80odbbb5g",
+  "text": "Ailsa the Dragon Mother.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1io9zk976nq",
+  "text": "Bog Mistwalker.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1na4javkvrm",
+  "text": "Bramble.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1r3md6mckzj",
+  "text": "Captain Rattlebones.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "13xa9i6p7eh",
+  "text": "Corrie.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1da45tlus4z",
+  "text": "Ember.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1bg8tvwluq6",
+  "text": "Frost.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1ubiip5k1re",
+  "text": "Fudge.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1lsyxeubshg",
+  "text": "Gloom Tentacle.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "ol8trozf84",
+  "text": "Gorm the Giant.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "i9yke0iefj",
+  "text": "Granite.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "11tsjisz9y2",
+  "text": "Grumbleguts the Troll.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "14keecrqj4k",
+  "text": "Hamish.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1cfr0s3wl91",
+  "text": "Isla.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "24mbzrgnhup",
+  "text": "Lost Villagers.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "knmwnxyeme",
+  "text": "Mistwalker.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1fh8xa320pn",
+  "text": "Morag.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1bmp49jvjrw",
+  "text": "Mudge.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "27g3uy8w4uf",
+  "text": "Nessie, Queen of the Loch.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1egzg8pnurk",
+  "text": "Ogre Grunt.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1irxx32qgz",
+  "text": "Ogre King Bogroot.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1gxexwegn5i",
+  "text": "Old Fergus.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "11qrgjfoelr",
+  "text": "Puffer.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2clr2cthl4r",
+  "text": "Rory.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "14e4otmyi8j",
+  "text": "Selkie.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "16ch3wvp2gx",
+  "text": "Snow Troll.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "jx5j8byp2a",
+  "text": "Snowy Mistwalker.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1m2udtup21c",
+  "text": "Sorcha the Unicorn.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1phcm13p8c8",
+  "text": "Stonewing.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1skpktmyush",
+  "text": "The Castle Guards.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1qxhrz8cmg4",
+  "text": "Thistle.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1gknz1q11mv",
+  "text": "You will meet them in Scenario 1, The Sleeping Castle!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "25c6quycefh",
+  "text": "You will meet them in Scenario 10, The Ring of Standing Stones!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "vuze1mkytq",
+  "text": "You will meet them in Scenario 2, The Troll's Toll!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "242do5uffk8",
+  "text": "You will meet them in Scenario 3, Rescue the Unicorn!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2dp4yb7l3st",
+  "text": "You will meet them in Scenario 4, Ogre Fog in Glencoe!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1nggn9e0uq9",
+  "text": "You will meet them in Scenario 5, The Giant of Ben Nevis!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1u6pd62kdwx",
+  "text": "You will meet them in Scenario 6, The Dragon Express!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "r6sbkijnif",
+  "text": "You will meet them in Scenario 7, The Fairy Pools of Skye!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "144cdrxjtdb",
+  "text": "You will meet them in Scenario 8, Siege of the Island Castle!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1laiobwgt65",
+  "text": "You will meet them in Scenario 9, The Dragon Mother!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "43iq8acnma",
+  "text": "You will meet them in Scenario NaN, !",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "m2g1dv2uje",
+  "text": "You will meet them in the Finale!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "17q541p3ylx",
   "text": "East!",
   "kind": "chatter",
@@ -1602,6 +1860,12 @@
   "from": "dice"
  },
  {
+  "key": "6tqv92zwy9",
+  "text": "Ember is ready to roar!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1v588d5rbq1",
   "text": "Every foe in the line is hit.",
   "kind": "chatter",
@@ -1648,6 +1912,186 @@
   "text": "Whoops!",
   "kind": "chatter",
   "from": "dice"
+ },
+ {
+  "key": "fcgdbjbk98",
+  "text": "Chris still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "40u3ayulu4",
+  "text": "Hamish still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "1ypavtze3h6",
+  "text": "Isla still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "16b9dfcmfbz",
+  "text": "Jess still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "11cmsxp23g5",
+  "text": "Julia still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "8jko2wq8cq",
+  "text": "Lydia still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "1119pzbdk0n",
+  "text": "Morag still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "1gwe4skjmm3",
+  "text": "Nolan still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "21ypjjht0k4",
+  "text": "Rory still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "e7crvrvrvl",
+  "text": "Sarah still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "ef82smeqpp",
+  "text": "1 dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1habh2wt0yj",
+  "text": "2 dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "v7timdk1p5",
+  "text": "3 dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "9jmveiewmj",
+  "text": "3 more dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "wod5iofmbm",
+  "text": "4 dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1jrfgb6wq0t",
+  "text": "5 dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "ejel1k4nlq",
+  "text": "6 dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "2aalcf3i111",
+  "text": "7 dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "mjcw1aerqc",
+  "text": "8 dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "jb52mu547h",
+  "text": "9 dice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "18xyp15bmg0",
+  "text": "Earth has the most dice.",
+  "kind": "prompt",
+  "from": "element"
+ },
+ {
+  "key": "111rl9bn5mi",
+  "text": "Earth soaks up water!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "xtps8pioys",
+  "text": "Fire has the most dice.",
+  "kind": "prompt",
+  "from": "element"
+ },
+ {
+  "key": "je328u4dmk",
+  "text": "Fire melts ice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1gdm4gt6mne",
+  "text": "Ice freezes the wind!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "2a5mjnp0vqo",
+  "text": "Ice has the most dice.",
+  "kind": "prompt",
+  "from": "element"
+ },
+ {
+  "key": "1cnuypr0kmm",
+  "text": "Water has the most dice.",
+  "kind": "prompt",
+  "from": "element"
+ },
+ {
+  "key": "1jaeig4cbz3",
+  "text": "Water puts out fire!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1vgly8vgfk3",
+  "text": "Wind blows the dirt away!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "27xth5nyspa",
+  "text": "Wind has the most dice.",
+  "kind": "prompt",
+  "from": "element"
  },
  {
   "key": "1parz22l5ik",
@@ -3018,6 +3462,168 @@
   "from": "helper reel"
  },
  {
+  "key": "1fko4wak2rd",
+  "text": "0 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "68a3g9fsn8",
+  "text": "1 heart off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "s2g9h05kh",
+  "text": "10 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "1j00qxpc27",
+  "text": "11 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "15q3hbd87",
+  "text": "12 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "2btb0ij1js3",
+  "text": "2 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "kogucgu7i6",
+  "text": "3 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "215ispzq17q",
+  "text": "4 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "2bduj24lgvj",
+  "text": "5 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "1xldm9kkhf4",
+  "text": "6 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "1ql8a9qijvg",
+  "text": "7 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "22etox081xi",
+  "text": "8 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "1jbvq5noxp2",
+  "text": "9 hearts off the foe!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "10mk819mkur",
+  "text": "And 1 spark for Ember!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "encsrojgsd",
+  "text": "And 2 sparks for Ember!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "1jkiyq2fno7",
+  "text": "And 3 sparks for Ember!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "1du6ihgpyz7",
+  "text": "And 4 sparks for Ember!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "12sc5381y4t",
+  "text": "And 5 sparks for Ember!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "wmxy6qm79f",
+  "text": "And 6 sparks for Ember!",
+  "kind": "chatter",
+  "from": "how to play"
+ },
+ {
+  "key": "hods728vbk",
+  "text": "Every die has six sides. Two stars, one double star, and three sparks. A star takes 1 heart off the foe. A double star takes 2!",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "29il9eumg4p",
+  "text": "Every spark fills Ember's meter. 6 sparks fill it. Then, on the young hero's turn, tap ROAR instead of attacking. 3 hearts off any foe!",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "12qr588202p",
+  "text": "Mist creatures never throw dice. The number over a foe shows how many hearts its bump takes. When only one thing is left to do, the finish square turns gold!",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "4rwj7295ej",
+  "text": "On your turn, move, then do one thing. Each round the Mist Die says when the Mist creatures go: first, in the middle, or last. If they go before you, you can Dash to the front!",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "cj6418bcq",
+  "text": "Tap Throw, or swipe up, to throw your dice. Count the stars. That is how many hearts the foe loses. Try it!",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "1mm9tt0v0n3",
+  "text": "The right element adds 3 gold dice! The wrong one takes 1 away. Fire melts ice, so Rory throws fire at a snowy foe.",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "eha796k27",
+  "text": "Try it! Tap Throw.",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "ntjdha3hhg",
+  "text": "Your hero card shows 1, 2 or 3 dice for each element. Pick the element you want to throw.",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
   "key": "1s56lfdoaik",
   "text": "A new path glows on the map.",
   "kind": "prompt",
@@ -4164,8 +4770,20 @@
   "from": "outcome"
  },
  {
+  "key": "o6f2l9pifx",
+  "text": "The treasure hops back in its chest.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "1qxe7s9y8oh",
   "text": "The water gate of Urquhart Castle swings open, and every dragon you woke swoops down for the Dragon Roll Call!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1hd7uz0mhyq",
+  "text": "Win the adventure to keep it!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4914,6 +5532,1080 @@
   "from": "owl"
  },
  {
+  "key": "1szmwxvdlja",
+  "text": "Ailsa is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "cub3zjfel",
+  "text": "Ailsa stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1m51xv9dwto",
+  "text": "All foes skip their next move.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "8r6ce8tfgx",
+  "text": "Blow away every foe within 2 squares.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "i6em7s3pyr",
+  "text": "Bog Boots goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "fyll4thcbl",
+  "text": "Both heroes heal 3 and may swim this round.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1zmvgs61qaf",
+  "text": "Both heroes heal 3 and the Mist goes back 1.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "9um78upmy2",
+  "text": "Bramble is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1wj8h5fs9au",
+  "text": "Bramble stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1qp68u5w9nw",
+  "text": "Chris can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1e0uu1tzqly",
+  "text": "Chris packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1onurtw57d5",
+  "text": "Chris packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "tnybtzg8rt",
+  "text": "Chris packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1eodl06ykz",
+  "text": "Chris packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "fta072ku04",
+  "text": "Chris packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "15hsipzimgj",
+  "text": "Chris packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1rtvhldvnoj",
+  "text": "Chris packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1lg9cawbd66",
+  "text": "Chris packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1w0xpo3yp22",
+  "text": "Chris packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1kjgdzo6q8f",
+  "text": "Chris packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1m9qjvay41r",
+  "text": "Chris packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "121py8s3v43",
+  "text": "Chris packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "14sk63y2fbp",
+  "text": "Corrie is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1g60d8fgzaa",
+  "text": "Corrie stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1ztffdoldwc",
+  "text": "Ember Stone goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2gb1wf21n59",
+  "text": "Ember's Warm Puff card is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1mbrgyun01a",
+  "text": "Ember's Warm Puff card stays home. Ember still flies with Isla!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1e6r4kmgw44",
+  "text": "Ember's Warm Puff card stays home. Ember still flies with Julia!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2bf5z6q6lxg",
+  "text": "Ember's Warm Puff card stays home. Ember still flies with Lydia!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1u9ofzt66s4",
+  "text": "Ember's Warm Puff card stays home. Ember still flies with Nolan!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "5vvagxkbfl",
+  "text": "Ember's Warm Puff card stays home. Ember still flies with Rory!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "xyhu17wx7n",
+  "text": "Foes lose track of you for a round.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "ll2ohe1ucx",
+  "text": "Foes next to you are stuck for a round.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "17071n4q8uy",
+  "text": "Frost Crystal goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1wlzfulhg5l",
+  "text": "Frost is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1luiejstfw0",
+  "text": "Frost stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1i3z4zf1xxb",
+  "text": "Golden Acorn goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "zvgpdf87bl",
+  "text": "Golden Eagle Feather goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "b28g2w4c5o",
+  "text": "Granite is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "j6ugacwull",
+  "text": "Granite stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "14sm6072lm0",
+  "text": "Grannie's Bannock goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2cvzltwato6",
+  "text": "Hamish can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "gs5cqg7zpn",
+  "text": "Hamish packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "zt6qeixvde",
+  "text": "Hamish packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2ci5fm5m08",
+  "text": "Hamish packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1aq61qsng8v",
+  "text": "Hamish packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "11j0yo9z4ge",
+  "text": "Hamish packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "b02so8nmez",
+  "text": "Hamish packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "vo881fq1l5",
+  "text": "Hamish packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2919uzt6sqh",
+  "text": "Hamish packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "13ee1y8k5td",
+  "text": "Hamish packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "inf6xd7dq9",
+  "text": "Hamish packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "wl9aoi8mtq",
+  "text": "Hamish packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "km7dtmn79q",
+  "text": "Hamish packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "7ml9gwagtr",
+  "text": "Isla can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "124kj20n6s5",
+  "text": "Isla packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1d4enj2zayf",
+  "text": "Isla packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1ja71aaalz5",
+  "text": "Isla packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1aqmkkkhig7",
+  "text": "Isla packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "282k95j541r",
+  "text": "Isla packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "12u0ytj6knj",
+  "text": "Isla packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1zrrjl52mjh",
+  "text": "Isla packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "17p2it0twa",
+  "text": "Isla packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "lvfi6upezt",
+  "text": "Isla packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1dzqbjarpcc",
+  "text": "Isla packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1ese9exy95t",
+  "text": "Isla packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2b4qyakc1o6",
+  "text": "Isla packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1skrrt4tzb5",
+  "text": "Jess can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "apnbrnvded",
+  "text": "Jess packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "obd3rp8c9l",
+  "text": "Jess packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "27ujogbl6p4",
+  "text": "Jess packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1pl9w3p2um0",
+  "text": "Jess packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "25iclhnixdo",
+  "text": "Jess packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "5hkdeh8rsa",
+  "text": "Jess packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "173kr92rhx7",
+  "text": "Jess packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "8zlcotugpb",
+  "text": "Jess packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "249mm7phetc",
+  "text": "Jess packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "gwky64rrup",
+  "text": "Jess packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "26id44suop4",
+  "text": "Jess packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "cyb3at4ua4",
+  "text": "Jess packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1gfdveulnc6",
+  "text": "Julia can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "vgbezvicys",
+  "text": "Julia packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "ri18qc8t1u",
+  "text": "Julia packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2bzszsjtwl7",
+  "text": "Julia packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "bpvsgufifz",
+  "text": "Julia packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "g0wrmhnge9",
+  "text": "Julia packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "247crvezvlm",
+  "text": "Julia packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "10hrkl1saka",
+  "text": "Julia packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "18j3298exzl",
+  "text": "Julia packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1qy2izv98om",
+  "text": "Julia packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "83j7mwk2co",
+  "text": "Julia packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1xkz2a9qvqo",
+  "text": "Julia packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "ikmphrwmr",
+  "text": "Julia packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1rxz9gw3096",
+  "text": "Knotwork Pebble goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "rqixqh8n5j",
+  "text": "Lucky White Heather goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1su6q407e8p",
+  "text": "Lydia can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "mtfkn7m7g9",
+  "text": "Lydia packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "v7tx0nfcne",
+  "text": "Lydia packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "clhub39axh",
+  "text": "Lydia packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1cb7jill9qw",
+  "text": "Lydia packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1813k5tfokq",
+  "text": "Lydia packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1us42djrt54",
+  "text": "Lydia packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "tq2kor3rmc",
+  "text": "Lydia packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "14d048uwdgk",
+  "text": "Lydia packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "z294mzirq5",
+  "text": "Lydia packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1792c01142q",
+  "text": "Lydia packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "vzjjhcghim",
+  "text": "Lydia packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "fmkzxivp1l",
+  "text": "Lydia packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1vl3ya9t49v",
+  "text": "Morag can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "pwgej28nrl",
+  "text": "Morag packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2g1vcp3lmt2",
+  "text": "Morag packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "16hkhf7nc1f",
+  "text": "Morag packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "t14ashcp5g",
+  "text": "Morag packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "lf0nc6qoh",
+  "text": "Morag packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1lyfj0amojs",
+  "text": "Morag packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "8h9k5xenvr",
+  "text": "Morag packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1m6288cnrgh",
+  "text": "Morag packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "z9orjk710o",
+  "text": "Morag packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1sszspgrpdr",
+  "text": "Morag packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "9v6amez05f",
+  "text": "Morag packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "hl69wtx2uw",
+  "text": "Morag packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "27fl9yh7xu3",
+  "text": "Nolan can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1xd1epaibhh",
+  "text": "Nolan packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1ou5lzr59b4",
+  "text": "Nolan packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "13nryq16r31",
+  "text": "Nolan packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1zfklkxlvbx",
+  "text": "Nolan packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "jz28flrdgv",
+  "text": "Nolan packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "dzhrk138ud",
+  "text": "Nolan packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "295eqjcexv9",
+  "text": "Nolan packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "fj6es4qjm",
+  "text": "Nolan packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "22iu9ggo4m7",
+  "text": "Nolan packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2f2cjols8wy",
+  "text": "Nolan packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2997141d35u",
+  "text": "Nolan packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "24rnxi4du6z",
+  "text": "Nolan packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1ll96cfz3pl",
+  "text": "Pack your bag! Pick 3 dragons to bring, and 2 treasures for each hero. Then tap Go!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "14sm3yfclx1",
+  "text": "Puffer is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1u0k5wmx9g",
+  "text": "Puffer stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "72qvfygsy7",
+  "text": "Push every foe next to a hero 2 squares away.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1q38cr1h26n",
+  "text": "Push the Mist Clock back 1.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "207ig2m2508",
+  "text": "Recharge every power.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "k01w30d1ay",
+  "text": "Rory can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "b4js4alyf4",
+  "text": "Rory packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "unybzwzmt1",
+  "text": "Rory packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1vesea6vjip",
+  "text": "Rory packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2g0kxxnsfem",
+  "text": "Rory packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "3pytnbjsdl",
+  "text": "Rory packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "i3f8fd43ry",
+  "text": "Rory packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "jg52fh1jx4",
+  "text": "Rory packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "25wvevcwsj5",
+  "text": "Rory packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "15ye1a30lu7",
+  "text": "Rory packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "bn11is7ybp",
+  "text": "Rory packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "7yzm9slf2x",
+  "text": "Rory packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "18gys52nssq",
+  "text": "Rory packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1ogsx8mbdwp",
+  "text": "Sarah can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1d5ker0l7e9",
+  "text": "Sarah packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1cl42au895m",
+  "text": "Sarah packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "18v5ibxqz41",
+  "text": "Sarah packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "vlgksxl68u",
+  "text": "Sarah packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "ge8vw58u1j",
+  "text": "Sarah packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2dgcknzk8w7",
+  "text": "Sarah packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "266bn79440z",
+  "text": "Sarah packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "jibwkzrmm5",
+  "text": "Sarah packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "6y1vglurq5",
+  "text": "Sarah packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "q8y6wmkimi",
+  "text": "Sarah packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "5gzapzoxc9",
+  "text": "Sarah packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1q224jgxucc",
+  "text": "Sarah packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "f75ka59ic9",
+  "text": "Selkie is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "9d5phb3648",
+  "text": "Selkie Shell goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1f3vml907x0",
+  "text": "Selkie stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1kgzrhipbwr",
+  "text": "Silver Quaich goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "6x0sv7inb4",
+  "text": "Stonewing is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1z78nc47iz6",
+  "text": "Stonewing stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "91kv4qh3s2",
+  "text": "Tap one with a tick to put it back first.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1i5d41hjxqt",
+  "text": "Tartan Shield goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "tkekssxncl",
+  "text": "This round, foes that bump you take 1.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "13w4r45chr6",
+  "text": "Thistle Brooch goes back in the bag.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2fi8bz3j2tx",
+  "text": "Thistle is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1tf602z631c",
+  "text": "Thistle stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "jt4eg9zn94",
+  "text": "Three dragons is the most. Tap a dragon with a tick to leave it home first.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
   "key": "2cnxxp2aoil",
   "text": "Ember has not hatched yet!",
   "kind": "hint",
@@ -5178,6 +6870,270 @@
   "from": "prologue"
  },
  {
+  "key": "y3i0e2ongy",
+  "text": "Act 1 Champion!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "15w3pneeavn",
+  "text": "Act 2 Champion!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "10qipxs4s3d",
+  "text": "Attack with 4 different elements in one adventure.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "cj5n6zdzpg",
+  "text": "Beat your best score on a replay.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "h2j6cvp27o",
+  "text": "Better Than Ever!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1hgz44dlmu4",
+  "text": "Call Ember's Roar twice in one adventure.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1lk9pj1woqu",
+  "text": "Double Roar!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "144hbz2xldt",
+  "text": "Dragon Friends!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "44bj9d1ei7",
+  "text": "Element Expert!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1qpykw01rgc",
+  "text": "Element Rainbow!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1ijp1pew90n",
+  "text": "Every Chest!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1qqo3elwamd",
+  "text": "Gold medals on scenarios 1 to 4.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "w7qpbtwg59",
+  "text": "Gold medals on scenarios 5 to 8.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "b2f34jj77h",
+  "text": "Gold Rush!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "10es81o709w",
+  "text": "High five 3 times in one adventure.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "sawayat29f",
+  "text": "High Five Friends!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "i9uxlol053",
+  "text": "It gives the Bog Boots.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1soe5qs6r23",
+  "text": "It gives the Golden Acorn.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "px3w29pu1k",
+  "text": "It gives the Silver Quaich.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "292m2mpxtep",
+  "text": "It gives the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "14bz3s22elz",
+  "text": "Just Us Two!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "opc8xqqhlb",
+  "text": "Keep 4 treasures.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "27yqx9upuni",
+  "text": "Keep all 8 treasures.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "vw27kyol6m",
+  "text": "Mighty Throw!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "51z3d04kiq",
+  "text": "Mist Buster!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "d8hgdy7p10",
+  "text": "Mist Popper!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "9fyse1j1r9",
+  "text": "Never Give Up!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "23h8wekdfev",
+  "text": "Play 3 Dragon Cards in one adventure.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "17ne8e3ujja",
+  "text": "Pop 6 foes in one adventure.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "gayvqjleek",
+  "text": "Quick as the Wind!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "uj6rrs3em0",
+  "text": "Take 6 hearts off with one throw.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1u61y8j3g4a",
+  "text": "Throw 3 double stars at once.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1gvbbj79y5h",
+  "text": "Tough as Granite!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1f96hczonj5",
+  "text": "Treasure Hunter!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1ozaykk42b3",
+  "text": "Triple Double!!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1jbe36vefv9",
+  "text": "Use the element that beats the foe 6 times.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "dg8tc9rlo5",
+  "text": "Win 5 gold medals.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "160q5mki1gy",
+  "text": "Win after a hero got tired.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "14qmum5vh7l",
+  "text": "Win and lose 3 hearts or fewer.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1qlkqpwdjxp",
+  "text": "Win faster than usual.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "e1wqhj1anh",
+  "text": "Win with Dragon Cards packed but none played.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1iu7tikz52v",
+  "text": "Win with the Mist Clock at 2 or lower.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1jc248z8s57",
+  "text": "You earned it!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1rqvah4j3gd",
+  "text": "Your Record Book! Medals, best scores, badges and treasure. Tap anything to hear about it.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
   "key": "24hxxoqkyh2",
   "text": "The Mist was too thick this time, so the heroes went back to camp for cocoa. The dragons are sending a helper. Try again!",
   "kind": "story",
@@ -5424,14 +7380,20 @@
   "from": "s10 goal"
  },
  {
-  "key": "hlj5beh2qo",
-  "text": "Next: the glowing stone at B3",
+  "key": "1uk5z463zkg",
+  "text": "Light it from up to 3 squares away",
   "kind": "prompt",
   "from": "s10 goal"
  },
  {
-  "key": "k9hw1v3w3b",
-  "text": "Next: the glowing stone at B6",
+  "key": "229h0yrgoir",
+  "text": "Light it from up to 3 squares away.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "1s93yogmtk7",
+  "text": "Next: the glowing stone at B3.",
   "kind": "prompt",
   "from": "s10 goal"
  },
@@ -5442,32 +7404,14 @@
   "from": "s10 goal"
  },
  {
-  "key": "k44wbkiwqo",
-  "text": "Next: the glowing stone at D8",
-  "kind": "prompt",
-  "from": "s10 goal"
- },
- {
   "key": "13vvnjc4i7r",
   "text": "Next: the glowing stone at D8.",
   "kind": "prompt",
   "from": "s10 goal"
  },
  {
-  "key": "247qkh0lztn",
-  "text": "Next: the glowing stone at F3",
-  "kind": "prompt",
-  "from": "s10 goal"
- },
- {
   "key": "1gpibr8lecj",
   "text": "Next: the glowing stone at F3.",
-  "kind": "prompt",
-  "from": "s10 goal"
- },
- {
-  "key": "1tqhd18ygr5",
-  "text": "Next: the glowing stone at F6",
   "kind": "prompt",
   "from": "s10 goal"
  },
@@ -5616,8 +7560,8 @@
   "from": "s10 say"
  },
  {
-  "key": "2c5cmk4de4x",
-  "text": "The first stone glows a little, waiting for fire. Stand next to it and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!",
+  "key": "1gza6qik2p",
+  "text": "The first stone glows a little, waiting for fire. Get close to it, 3 squares away or nearer, and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!",
   "kind": "story",
   "from": "s10 say"
  },
@@ -5934,20 +7878,314 @@
   "from": "s12 arrive"
  },
  {
-  "key": "1wihufx5h0f",
-  "text": "Your goal: Find Nessie: splashes 0 of 3",
+  "key": "vcda7p4qhb",
+  "text": "Ripples sent: 0.",
   "kind": "prompt",
   "from": "s12 goal"
  },
  {
-  "key": "r51egc973a",
-  "text": "Your goal: Find Nessie: splashes 1 of 3",
+  "key": "2bk9u5n7oyl",
+  "text": "Ripples sent: 1.",
   "kind": "prompt",
   "from": "s12 goal"
  },
  {
-  "key": "q9rkycz0g6",
-  "text": "Your goal: Find Nessie: splashes 2 of 3",
+  "key": "1guezcwbvl9",
+  "text": "Ripples sent: 10.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "27dux76atis",
+  "text": "Ripples sent: 11.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1thnq3jq8f",
+  "text": "Ripples sent: 12.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "wmwhejav0w",
+  "text": "Ripples sent: 13.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "pj08424937",
+  "text": "Ripples sent: 14.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "6iwfb0mr0s",
+  "text": "Ripples sent: 15.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "j1d3bnn41j",
+  "text": "Ripples sent: 16.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "2a59pkyp816",
+  "text": "Ripples sent: 17.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "2bv0pm67qit",
+  "text": "Ripples sent: 18.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "4a16clono6",
+  "text": "Ripples sent: 19.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "vsleen6qjy",
+  "text": "Ripples sent: 2.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1nmqtsy1idt",
+  "text": "Ripples sent: 20.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "28uyn2dmodf",
+  "text": "Ripples sent: 21.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "29p9yfe3oos",
+  "text": "Ripples sent: 22.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "fbdpwwetw1",
+  "text": "Ripples sent: 23.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "sc8hlkxptw",
+  "text": "Ripples sent: 24.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "2fq5l7q3fe9",
+  "text": "Ripples sent: 25.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "2656krzvexr",
+  "text": "Ripples sent: 26.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "ezfm95849h",
+  "text": "Ripples sent: 27.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "20qy3fen1om",
+  "text": "Ripples sent: 28.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1onq961n7od",
+  "text": "Ripples sent: 29.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1ot1p838q47",
+  "text": "Ripples sent: 3.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "258y07dqnrv",
+  "text": "Ripples sent: 30.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "16kk6asni2w",
+  "text": "Ripples sent: 31.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "11mrt4pq9z7",
+  "text": "Ripples sent: 32.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "11mw8vs7xub",
+  "text": "Ripples sent: 33.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1i973dz0vk6",
+  "text": "Ripples sent: 34.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "2cml54mghkz",
+  "text": "Ripples sent: 35.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "5ee53q777n",
+  "text": "Ripples sent: 36.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1xex5c7momm",
+  "text": "Ripples sent: 37.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "138sk2ac2hk",
+  "text": "Ripples sent: 38.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1w3j93lrwuz",
+  "text": "Ripples sent: 39.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "21aquel47vh",
+  "text": "Ripples sent: 4.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "109qktf4d8t",
+  "text": "Ripples sent: 40.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1q0m6kkg2sj",
+  "text": "Ripples sent: 41.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "29lumvkmxet",
+  "text": "Ripples sent: 42.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "257qsx426t0",
+  "text": "Ripples sent: 43.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1vmbiz40gd5",
+  "text": "Ripples sent: 5.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1dbnjdtbofv",
+  "text": "Ripples sent: 6.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "3glrxqtdvc",
+  "text": "Ripples sent: 7.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "5inl6sty0a",
+  "text": "Ripples sent: 8.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1zusrql6h4e",
+  "text": "Ripples sent: 9.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "goyoaknnwo",
+  "text": "The Mist creeps closer in 1 more.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "pzaixs0wji",
+  "text": "The Mist creeps closer in 2 more.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "2emgeyyyp20",
+  "text": "The Mist creeps closer in 3 more.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "1ynm33uehfi",
+  "text": "The Mist creeps closer in 4 more.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "xb3n6hemoo",
+  "text": "The Mist creeps closer in 5 more.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "u2qkd7yk23",
+  "text": "Your goal: Find Nessie: splashes 0 of 3.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "a7ha4pdacw",
+  "text": "Your goal: Find Nessie: splashes 1 of 3.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "f38l69n70f",
+  "text": "Your goal: Find Nessie: splashes 2 of 3.",
   "kind": "prompt",
   "from": "s12 goal"
  },
@@ -7812,8 +10050,20 @@
   "from": "s6 goal"
  },
  {
-  "key": "12przzbp079",
-  "text": "Light Puffer's lamp!",
+  "key": "21pdq80qfgk",
+  "text": "Light Puffer's lamp at D9, the front of the engine!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "1i0ytjyeqrh",
+  "text": "Your goal: Chugs 0 of 5 · fed, but a Mistwalker is at Puffer!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "yw328rdtca",
+  "text": "Your goal: Chugs 0 of 5 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
@@ -7830,6 +10080,18 @@
   "from": "s6 goal"
  },
  {
+  "key": "zkgu20k1wt",
+  "text": "Your goal: Chugs 1 of 5 · fed, but a Mistwalker is at Puffer!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "1ff8mmi6rvx",
+  "text": "Your goal: Chugs 1 of 5 · fed, but light the lamp!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
   "key": "8wb4xng9x9",
   "text": "Your goal: Chugs 1 of 5 · feed the coal.",
   "kind": "prompt",
@@ -7838,6 +10100,18 @@
  {
   "key": "1nvqmwnxso5",
   "text": "Your goal: Chugs 1 of 5 · fire fed!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "2cq9t7iu6qo",
+  "text": "Your goal: Chugs 2 of 5 · fed, but a Mistwalker is at Puffer!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "4dlk8mv4ht",
+  "text": "Your goal: Chugs 2 of 5 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
@@ -7854,6 +10128,18 @@
   "from": "s6 goal"
  },
  {
+  "key": "1e1r6hqjgcb",
+  "text": "Your goal: Chugs 3 of 5 · fed, but a Mistwalker is at Puffer!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "dkj3ujnq76",
+  "text": "Your goal: Chugs 3 of 5 · fed, but light the lamp!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
   "key": "27wxxt98rd3",
   "text": "Your goal: Chugs 3 of 5 · feed the coal.",
   "kind": "prompt",
@@ -7862,6 +10148,18 @@
  {
   "key": "e1dd31rab7",
   "text": "Your goal: Chugs 3 of 5 · fire fed!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "2e8l0i6zxhh",
+  "text": "Your goal: Chugs 4 of 5 · fed, but a Mistwalker is at Puffer!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "10gces4id41",
+  "text": "Your goal: Chugs 4 of 5 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
@@ -7942,12 +10240,6 @@
   "text": "Your quest: help Puffer chug five times. Shovel coal into the fire every round, and keep the Mistwalkers away from Puffer's nose!",
   "kind": "story",
   "from": "s6 reel"
- },
- {
-  "key": "c9ay2lo43",
-  "text": "A Mistwalker blew mist at Puffer! Puffer yawns and the train slows down. Keep them away from Puffer!",
-  "kind": "story",
-  "from": "s6 say"
  },
  {
   "key": "1fjeuho022u",
@@ -8034,12 +10326,6 @@
   "from": "s6 say"
  },
  {
-  "key": "2fyk7ty01ed",
-  "text": "The train can't see the track in the Mist! Light Puffer's lamp at the front!",
-  "kind": "story",
-  "from": "s6 say"
- },
- {
   "key": "c5wj4ltl49",
   "text": "THUD! An Ogre Grunt jumps onto the engine from a tree. \"Ogre King Bogroot says STOP THIS TRAIN!\"",
   "kind": "foe",
@@ -8048,6 +10334,18 @@
  {
   "key": "1ym8gal0u87",
   "text": "We keep the treasure! The chest is at the very back of the train. Walk onto it to open it, but don't forget the coal!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "14vhzjdp9d9",
+  "text": "You fed the fire, but a Mistwalker blew mist at Puffer! Puffer yawns, so no chug this round. Keep them away from Puffer!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "14779i1d9qf",
+  "text": "You fed the fire, but the train can't see the track in the Mist! No chug until you light Puffer's lamp at the front!",
   "kind": "story",
   "from": "s6 say"
  },
@@ -10260,6 +12558,12 @@
   "from": "ui"
  },
  {
+  "key": "14lql4r5rbj",
+  "text": "Get within 3 squares of it, then tap Light!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "2y2peljffu",
   "text": "Here it is, glowing gold.",
   "kind": "hint",
@@ -10444,5 +12748,11 @@
   "text": "You already moved.",
   "kind": "hint",
   "from": "ui"
+ },
+ {
+  "key": "1yli31m1ylj",
+  "text": "Back you go! Move again.",
+  "kind": "chatter",
+  "from": "undo"
  }
 ]

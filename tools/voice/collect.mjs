@@ -15,7 +15,10 @@ import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, foeTurnLi
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
 import { awardInfo, awardSay } from '../../src/ui/record.js';
-import { BADGES } from '../../src/engine/index.js';
+import { BADGES, DRAGONS } from '../../src/engine/index.js';
+import { HOWTO_PAGES, castName, castIntroSay } from '../../src/ui/extras.js';
+import { CAST } from '../../src/ui/cast.js';
+import { PACK_SAY } from '../../src/ui/record.js';
 
 const here = new URL('.', import.meta.url);
 const cast = JSON.parse(readFileSync(new URL('cast.json', here), 'utf8'));
@@ -146,6 +149,7 @@ for (const t of ['Tap the big Roll button!', 'Too far! Tap one of the glowing ci
   'Tap a foe next to you!', 'Tap where to glide!', 'Tap where Sorcha should gallop to!', 'Tap the foe with the red ring!',
   'Here it is, glowing gold. Tap it!', 'Which element? Look for super strong!', 'High Five! +1 heart each',
   'Hoo! Stay where you are this time.', 'Hoo... Rest to get 2 hearts back.', 'Hoo! High Five your friend!', 'Hoo! Roll the dice!', 'Hoo?']) S(t, 'hint', 'ui');
+S('Get within 3 squares of it, then tap Light!', 'hint', 'ui');
 for (const l of useLabels) { S(`Walk next to it first, then tap ${l}!`, 'hint', 'ui'); S(`Hoo! Tap ${l}!`, 'hint', 'owl'); }
 // the finale's hunt for Nessie: every loch square can come back warm or cold
 for (let x = 0; x < 6; x++) for (let y = 0; y < 6; y++) {
@@ -212,6 +216,43 @@ for (const l of Object.values(HAGGIS_HELLO)) add(l, 'chatter', 'haggis');
   for (const sc of SCENARIO_LIST) if (sc.dragon && DRAGON_CARDS[sc.dragon]) say('dragon', sc.dragon, { scenario: sc.name });
   for (const t of Object.values(PAIR_TOKENS)) say('token', t.id, t);
   say('ember', 'ember'); say('helper');
+}
+
+// ---------------------------------------------------------------- menus: How to Play, Characters, Pack your bag, Record Book
+// (these used to fall back to the device voice, so one narrator voice is heard everywhere)
+{
+  for (const p of HOWTO_PAGES) add(p.say, 'prompt', 'how to play');
+  add('Try it! Tap Throw.', 'prompt', 'how to play');
+  for (let hearts = 0; hearts <= 12; hearts++) S(`${hearts} ${hearts === 1 ? 'heart' : 'hearts'} off the foe!`, 'chatter', 'how to play');
+  for (let sparks = 1; sparks <= 6; sparks++) S(`And ${sparks} ${sparks === 1 ? 'spark' : 'sparks'} for Ember!`, 'chatter', 'how to play');
+  for (const c of CAST) { S(castName(c) + '.', 'prompt', 'characters'); add(castIntroSay(c), 'prompt', 'characters'); }
+  add(PACK_SAY, 'prompt', 'pack');
+  add('Three dragons is the most. Tap a dragon with a tick to leave it home first.', 'prompt', 'pack');
+  for (const d of Object.values(DRAGONS)) {
+    const card = DRAGON_CARDS[d.id];
+    if (d.id === 'ember') { S(`Ember's Warm Puff card is coming! ${card.help}`, 'prompt', 'pack'); continue; }
+    add(`${d.name} stays home.`, 'prompt', 'pack'); S(`${d.name} is coming! ${card ? card.help : ''}`, 'prompt', 'pack');
+  }
+  const names = new Set(cast.pairs.flat().map(h => h.name));
+  for (const pair of cast.pairs) add(`Ember's Warm Puff card stays home. Ember still flies with ${pair[0].name}!`, 'prompt', 'pack');
+  for (const n of names) {
+    S(`${n} can carry 2 things. Tap one with a tick to put it back first.`, 'prompt', 'pack');
+    for (const it of Object.values(ITEMS)) { S(`${it.name} goes back in the bag.`, 'prompt', 'pack'); S(`${n} packs the ${it.name}. ${it.help}`, 'prompt', 'pack'); }
+    // "Done" with an action still unused, and undo
+    add(`${n} still has an action! End the turn anyway?`, 'prompt', 'done check');
+  }
+  add('Back you go! Move again.', 'chatter', 'undo');
+  add('Your Record Book! Medals, best scores, badges and treasure. Tap anything to hear about it.', 'prompt', 'record');
+  for (const b of BADGES) for (const got of [true, false]) S(`${b.name}! ${got ? 'You earned it!' : b.how}${b.reward ? ` It gives the ${ITEMS[b.reward].name}.` : ''}`, 'prompt', 'record');
+  for (const it of Object.values(ITEMS)) S(`${it.name}. ${it.help}`, 'prompt', 'record');
+  // picking an element to attack with
+  for (const el of Object.values(ELEMENT_INFO)) {
+    for (let n = 1; n <= 9; n++) S(`${el.why} ${n} dice!`, 'chatter', 'element');
+    S(`Which element? ${el.name} has the most dice.`, 'prompt', 'element');
+    S(`${el.why} 3 more dice!`, 'chatter', 'element');
+  }
+  S('Ember is ready to roar!', 'chatter', 'dice');
+  S('The treasure hops back in its chest. Win the adventure to keep it!', 'story', 'outcome');
 }
 
 // ---------------------------------------------------------------- write

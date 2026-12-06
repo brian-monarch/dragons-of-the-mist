@@ -1,5 +1,5 @@
 // Scenario 10 · The Ring of Standing Stones (Clava Cairns). Target 66%. Act 3 (paired with 9).
-// Five cold standing stones in a ring. Light them in order (the next one glows): stand next to it and tap Light,
+// Five cold standing stones in a ring. Light them in order (the next one glows): get within 3 squares of it and tap Light,
 // or puff dragon fire at it. A Mistwalker next to the newest flame at the end of a round blows it out,
 // unless as many heroes stand guard beside it. Old Fergus sleeps inside the centre stone under a spell.
 // Twist: the lit stones shine the Living Map into the sky and Fergus wakes up with the clue for the finale.
@@ -65,7 +65,7 @@ export default {
   },
 
   onQuestSolved(state, ev) {
-    say(ev, 'The first stone glows a little, waiting for fire. Stand next to it and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!');
+    say(ev, 'The first stone glows a little, waiting for fire. Get close to it, 3 squares away or nearer, and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!');
   },
 
   onChoice(state, id, opt, ev) {
@@ -158,7 +158,7 @@ export default {
     const f = state.flags;
     const next = nextStone(state);
     const out = [{ icon: 'fire', text: `Stones lit ${f.lit}/${TUNE.stones}`, done: f.lit >= TUNE.stones, meter: f.lit / TUNE.stones }];
-    if (next) out.push({ icon: 'star', text: `Next: the glowing stone at ${'ABCDEFG'[next.x]}${next.y + 1}`, done: false });
+    if (next) out.push({ icon: 'star', text: `Next: the glowing stone at ${'ABCDEFG'[next.x]}${next.y + 1}. Light it from up to ${TUNE.reach} squares away`, done: false });
     if (f.lit > f.safe) out.push({ icon: 'mist', text: 'Guard the newest flame', done: false });
     return out;
   },

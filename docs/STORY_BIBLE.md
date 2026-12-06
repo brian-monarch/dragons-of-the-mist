@@ -159,7 +159,7 @@ Every outcome screen ends with **Next time...**: the next scenario's creature as
 | **Ogre King Bogroot** | Big belly, wonky crown, egg sack | 12 | 2 | 2 | Summons a Grunt every 3 rounds. | Beaten in 8, 9 or 11 depending on choices. |
 | **Gorm the Giant** | Snoring mountain of a man in a nightcap | 12 | 0 | 2 | Sleep-throws a snowball each round at the nearest hero within 5. | Fight him, or bring 3 heather for a pillow and win a friend. |
 | **Snow Troll** | Fluffy white, icicle beard | 4 | 1 | 1 | Chases. | Any hits. |
-| **Gloom Tentacle** | Grey-teal, curling up out of the loch floor | 4 | 0 | 1 | Grabs any hero within 2 squares. Water or wind. | Any hits. |
+| **Gloom Tentacle** | Grey-teal, curling up out of the loch floor | 4 | 0 | 1 | Grabs any hero within 2 squares. Water (loch water: Earth soaks it up). | Any hits. |
 | **Nessie, Queen of the Loch** | Teal, long-necked, sad eyes, Gloom Pearl on her crown | — | — | — | Three-phase finale (§8). | Both heroes strike the Pearl in the same round; she is freed, never destroyed. |
 
 ---
@@ -337,7 +337,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 #### 10 · The Ring of Standing Stones — Clava Cairns · travel North-West · target 66% (built: 68%)
 - **Arrive:** "Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark."
 - **Map Quest:** Grid squares, in lighting order round the ring: B3, B6, D8, F6, F3.
-- **Goal:** Light all 5 stones in order (the next one glows). Tap Light from up to 2 squares away, or puff dragon fire at it. A Mistwalker next to the **newest** flame at round end blows it out, unless as many heroes stand guard beside it.
+- **Goal:** Light all 5 stones in order (the next one glows). Tap Light from up to 3 squares away, or puff dragon fire at it. A Mistwalker next to the **newest** flame at round end blows it out, unless as many heroes stand guard beside it.
 - **Foes:** A Mistwalker creeps out of the trees every round (two on rounds 2, 4, 5, 6 and 7). They head for the newest flame. **Captain Rattlebones' last stand** at the twist.
 - **Twist:** The lit stones shine the Living Map into the sky; the centre stone cracks open and **Old Fergus** steps out ("Grandpa!" if Isla plays: Isla's hook): "The Gloom Pearl falls only when two heroes strike it together."
 - **Choice:** **Chase the fleeing Mistwalkers** (free villagers: sticker; both heroes move +1) or **Keep the stones lit** (the flames lit now can't be blown out; finale: the Pearl needs 1 fewer hit). About 74% vs 65%.
@@ -363,7 +363,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "The water of Loch Ness is dark and deep. Somewhere below, a Pearl is glowing, and a great shape is moving. All your dragons are with you. Dive!"
 - **Board:** The muddy, weedy floor of the loch with a few round boulders; bubbles drift up. The heroes start at the top (C9, E9).
 - **Phase 1: Find Nessie (the Map Quest).** Nessie hides under one of the squares A1–F6. The young hero taps a square and the ripples answer: **warm** (2 squares away or closer, an orange ring), **cold** (a blue ring) or **SPLASH** (found her: she dives off to a new spot 2–3 squares away). Three splashes and she rises. Every 5 taps the Mist creeps 1 closer.
-- **Phase 2: The Gloom Tentacles.** Nessie settles at D4 with **3 Gloom Tentacles** (4 hearts each) around her; kindness removes one each (the Star Pebble gift at Skye, Press On at Urquhart), never fewer than 2. A World Mist of 3 or more adds a little one (1 heart). Tentacles never move, but grab any hero within 2 squares (1 heart, 2 if their element beats the hero's). Water and wind tentacles take turns, so every hero has a good element for some. A Bog Mistwalker drifts in every round from round 2.
+- **Phase 2: The Gloom Tentacles.** Nessie settles at D4 with **3 Gloom Tentacles** (4 hearts each) around her; kindness removes one each (the Star Pebble gift at Skye, Press On at Urquhart), never fewer than 2. A World Mist of 3 or more adds a little one (1 heart). Tentacles never move, but grab any hero within 2 squares (1 heart, 2 if their element beats the hero's). All tentacles are loch water, so Earth is the element to use. A Bog Mistwalker drifts in every round from round 2.
 - **Phase 3: The Pearl.** When the last tentacle is gone, Nessie's crown opens. The Pearl only cracks when **both heroes strike it in the same round** (any throw with a star, Fire Puff or a Roar counts; Old Fergus's clue). It needs **2 cracks** (1 if the stones at Clava were kept lit). The **Dragon Mother's Flame** (Ailsa's gift) is a sure strike, once, for a hero next to Nessie.
 - **Twist (Mist 4):** the Pearl pulses: one more tentacle grows (if the crown is still shut) and Nessie's tail starts sweeping a row each round (shown a round ahead).
 - **Win:** The Pearl cracks before Mist step 8. "The Gloom Pearl breaks into twelve little lights, and they zoom away to the twelve dragons. Nessie blinks, and smiles a shy smile."

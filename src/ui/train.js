@@ -334,8 +334,8 @@ export function makeFireStation() {
   shovel.add(mesh(CYL(), wood, [0, 0.3, 0], [0.025, 0.5, 0.025]));
   shovel.add(mesh(BOX(), steel, [0, 0.0, 0], [0.16, 0.14, 0.03]));
   shovel.add(mesh(BOX(), wood, [0, 0.56, 0], [0.12, 0.03, 0.03]));
-  // a gold ring when the fire needs feeding this round
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.47, 40), new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }));
+  // an orange ring when the fire needs feeding this round (the lamp's ring is gold: two different jobs)
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.47, 40), new THREE.MeshBasicMaterial({ color: '#ff7a2a', transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }));
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.05; g.add(ring);
   g.userData.update = (t) => {
     const ud = g.userData;
