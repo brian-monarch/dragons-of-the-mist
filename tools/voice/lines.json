@@ -1,7 +1,7 @@
 [
  {
-  "key": "1n2opjqtb2t",
-  "text": "\"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey mist has crept out of the loch.\"",
+  "key": "1azh5xg3nvh",
+  "text": "\"Deep in Loch Ness lives Nessie. She borrowed the dragons' Pearl to light up her lonely loch, but it went cold, and ever since, the grey Mist has crept out.\"",
   "kind": "story",
   "from": "act 1 reel"
  },
@@ -70,12 +70,6 @@
   "text": "The last piece of the map is the Pearl itself. Take a deep breath, heroes. It is time to dive.",
   "kind": "story",
   "from": "act 3 reel"
- },
- {
-  "key": "239y5nvtdmr",
-  "text": "\"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey Mist has crept out of the loch.\"",
-  "kind": "story",
-  "from": "act reveal"
  },
  {
   "key": "3c76zwsqtj",
@@ -948,8 +942,20 @@
   "from": "award"
  },
  {
+  "key": "onmqjmqiq7",
+  "text": "Angus, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "1l50h5s34nk",
   "text": "Bonk foes a little harder.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1nf6bql8513",
+  "text": "Callum, pick your upgrade.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -962,6 +968,18 @@
  {
   "key": "15tyskk0oow",
   "text": "Clan Badge!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "ovanz726rg",
+  "text": "Effie, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "27ms3yiy24e",
+  "text": "Flora, pick your upgrade.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -1038,14 +1056,86 @@
   "from": "bubble"
  },
  {
+  "key": "1j16y4p9qgx",
+  "text": "Angus is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "zah81359zq",
+  "text": "Angus plays a rousing tune!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1pxyj6bysk8",
+  "text": "Angus rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "24xy034ibqg",
+  "text": "Callum gets a move and 1 more die!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "19ipq366ant",
+  "text": "Callum is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1dket2aoi47",
+  "text": "Callum rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
   "key": "19cp65absic",
   "text": "Chris is busy waking the guards!",
   "kind": "chatter",
   "from": "bubble"
  },
  {
+  "key": "6ikkz1erwr",
+  "text": "Chris plays a rousing tune!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
   "key": "1n2jl9pl0jk",
   "text": "Chris rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1u8bmh4yi2g",
+  "text": "Effie is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "7p0nrfg26x",
+  "text": "Effie rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "16jd2m7qz7n",
+  "text": "Flora gets a move and 1 more die!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "r9k0t3g49l",
+  "text": "Flora is busy waking the guards!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "7lie6sqi0u",
+  "text": "Flora rests.",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -1058,6 +1148,12 @@
  {
   "key": "26a8m3013u9",
   "text": "Hamish rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1ckram7dqq8",
+  "text": "Isla gets a move and 1 more die!",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -1086,6 +1182,12 @@
   "from": "bubble"
  },
  {
+  "key": "pp24hc3tgb",
+  "text": "Julia gets a move and 1 more die!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
   "key": "nlzo5til4b",
   "text": "Julia is busy waking the guards!",
   "kind": "chatter",
@@ -1094,6 +1196,12 @@
  {
   "key": "1zd9gn1qtch",
   "text": "Julia rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "i3rq9m9wiq",
+  "text": "Lydia gets a move and 1 more die!",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -1122,6 +1230,12 @@
   "from": "bubble"
  },
  {
+  "key": "15x0ph583xf",
+  "text": "Nolan gets a move and 1 more die!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
   "key": "1vatntjg6oa",
   "text": "Nolan is busy waking the guards!",
   "kind": "chatter",
@@ -1130,6 +1244,12 @@
  {
   "key": "r0ruvionsj",
   "text": "Nolan rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "1psdv2bt2e8",
+  "text": "Rory gets a move and 1 more die!",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -1164,6 +1284,12 @@
   "from": "characters"
  },
  {
+  "key": "syfl73mgjs",
+  "text": "Angus.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1io9zk976nq",
   "text": "Bog Mistwalker.",
   "kind": "prompt",
@@ -1172,6 +1298,18 @@
  {
   "key": "1na4javkvrm",
   "text": "Bramble.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1vvfvep7p4l",
+  "text": "Cairnie.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1whxn8omrdq",
+  "text": "Callum.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1188,8 +1326,20 @@
   "from": "characters"
  },
  {
+  "key": "7r3zdeyw9g",
+  "text": "Effie.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1da45tlus4z",
   "text": "Ember.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2a5uzoedxvo",
+  "text": "Flora.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1344,6 +1494,12 @@
   "from": "characters"
  },
  {
+  "key": "4m9muhybzm",
+  "text": "Wisp.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1gknz1q11mv",
   "text": "You will meet them in Scenario 1, The Sleeping Castle!",
   "kind": "prompt",
@@ -1470,8 +1626,26 @@
   "from": "dance"
  },
  {
+  "key": "1yb33d2yvss",
+  "text": "A wee tune!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "19w3v7ybdks",
+  "text": "Clang clang!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
   "key": "19148wdayjo",
   "text": "Compass spin!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "1ewwyhwy6eo",
+  "text": "Dance along!",
   "kind": "chatter",
   "from": "dance"
  },
@@ -1494,6 +1668,30 @@
   "from": "dance"
  },
  {
+  "key": "17n8k0bptq4",
+  "text": "Grow, little bramble!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "1vwynzctev8",
+  "text": "Hammer time!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "ndu9mux2lk",
+  "text": "Heather hop!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "1kmk9z1ocw8",
+  "text": "Hello, flowers!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
   "key": "1rff3aiuzjz",
   "text": "Highland fling!",
   "kind": "chatter",
@@ -1502,6 +1700,12 @@
  {
   "key": "g2iyq2vqkq",
   "text": "Hooch!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "ivlwtadg96",
+  "text": "Hot coals, happy feet!",
   "kind": "chatter",
   "from": "dance"
  },
@@ -1524,8 +1728,26 @@
   "from": "dance"
  },
  {
+  "key": "spcwxhbgd0",
+  "text": "Pipes up!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "265xbi6lbqx",
+  "text": "Race you!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
   "key": "27p2mxopvol",
   "text": "Rawr!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
+  "key": "1nob1xl5cp0",
+  "text": "Skip, skip, skip!",
   "kind": "chatter",
   "from": "dance"
  },
@@ -1536,14 +1758,44 @@
   "from": "dance"
  },
  {
+  "key": "1d7oddyizhj",
+  "text": "Splish splash!",
+  "kind": "chatter",
+  "from": "dance"
+ },
+ {
   "key": "13ovbatwbe3",
   "text": "That means hello.",
   "kind": "chatter",
   "from": "dance"
  },
  {
+  "key": "2bfeueugcvc",
+  "text": "Angus dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "18fjk0gv3fg",
+  "text": "Callum dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
   "key": "tgkfstajxh",
   "text": "Chris dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "1fejdh5o2zv",
+  "text": "Effie dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "1z7j1k83rj8",
+  "text": "Flora dashes to the front!",
   "kind": "chatter",
   "from": "dash"
  },
@@ -1602,8 +1854,32 @@
   "from": "dash"
  },
  {
+  "key": "2dq9agys0l0",
+  "text": "The Mist creatures go before you, Angus! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "11wiwmjdm7v",
+  "text": "The Mist creatures go before you, Callum! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
   "key": "e7qzy9j2hc",
   "text": "The Mist creatures go before you, Chris! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "895jc3ydej",
+  "text": "The Mist creatures go before you, Effie! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "8mmy3j8vqr",
+  "text": "The Mist creatures go before you, Flora! Dash to the front?",
   "kind": "prompt",
   "from": "dash"
  },
@@ -1914,8 +2190,32 @@
   "from": "dice"
  },
  {
+  "key": "e2iuc0ajwr",
+  "text": "Angus still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "m239r155qg",
+  "text": "Callum still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
   "key": "fcgdbjbk98",
   "text": "Chris still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "lya1b1p55p",
+  "text": "Effie still has an action! End the turn anyway?",
+  "kind": "prompt",
+  "from": "done check"
+ },
+ {
+  "key": "25ozhng5h4w",
+  "text": "Flora still has an action! End the turn anyway?",
   "kind": "prompt",
   "from": "done check"
  },
@@ -2094,14 +2394,8 @@
   "from": "element"
  },
  {
-  "key": "1parz22l5ik",
-  "text": "Back in Edinburgh, the villagers line the Royal Mile and the dragons light a great bonfire on the castle.",
-  "kind": "story",
-  "from": "epilogue"
- },
- {
-  "key": "13pva61obm5",
-  "text": "Back in Edinburgh, the villagers line the Royal Mile and the dragons light a great bonfire on the castle. All the friends you made are dancing too!",
+  "key": "12x836g7n7m",
+  "text": "Back in Edinburgh, the villagers line the Royal Mile. Chief Bogroot builds the biggest bonfire Scotland has ever seen, Mudge and Fudge cook a feast, and everyone the Mist let go is dancing!",
   "kind": "story",
   "from": "epilogue"
  },
@@ -2112,8 +2406,110 @@
   "from": "epilogue"
  },
  {
+  "key": "23bqxf5x071",
+  "text": "Callum and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "ejoamrim37",
+  "text": "Callum and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "ryw45wqtyb",
+  "text": "Callum and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1hl94pj879v",
+  "text": "Callum and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1viowdbuk2s",
+  "text": "Callum and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1ybgludjucu",
+  "text": "Callum and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "2z7jelrtg1",
+  "text": "Callum and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1r49sqzna8u",
+  "text": "Flora and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "6jk8glvyuv",
+  "text": "Flora and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "fytsg5ggrp",
+  "text": "Flora and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "3u3fbant5z",
+  "text": "Flora and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "173te3tb3ll",
+  "text": "Flora and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "2eyct9couan",
+  "text": "Flora and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "n70q9phsr4",
+  "text": "Flora and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "14nztt2dxca",
+  "text": "Gorm the Gentle gives rides over the mountains, Grumbleguts mends every bridge, and the Glimmers float along the roads at night to light the way home.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1gf3lxkhx9u",
+  "text": "Isla and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
   "key": "8qpf05ko2f",
   "text": "Isla and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "174u1ieac8w",
+  "text": "Isla and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
@@ -2142,8 +2538,20 @@
   "from": "epilogue"
  },
  {
+  "key": "2ayikxxpm8p",
+  "text": "Julia and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
   "key": "5ephfda0jq",
   "text": "Julia and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "tjj1ccna2l",
+  "text": "Julia and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
@@ -2172,8 +2580,20 @@
   "from": "epilogue"
  },
  {
+  "key": "1vj85o9q4lx",
+  "text": "Lydia and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
   "key": "ndwpcx667n",
   "text": "Lydia and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "2djg6m5up2e",
+  "text": "Lydia and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
@@ -2202,14 +2622,26 @@
   "from": "epilogue"
  },
  {
-  "key": "1mx5ilketvo",
-  "text": "Nessie blinks her big eyes. \"I found the Pearl so long ago,\" she says softly. \"It whispered that I should keep all the magic for myself. Thank you for being brave together.\"",
+  "key": "zvha3d20e9",
+  "text": "Nessie gives the Heart of Alba back, and the dragons carry it home to the Ring of Stones at Clava, where it glows warm and bright once more.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "grz57yyhso",
+  "text": "Nolan and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
   "key": "nxw4ywasj1",
   "text": "Nolan and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1enwf5cuoxq",
+  "text": "Nolan and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
@@ -2238,8 +2670,20 @@
   "from": "epilogue"
  },
  {
+  "key": "24xvcyk9tgj",
+  "text": "Rory and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
   "key": "32f6tknlgo",
   "text": "Rory and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "v6i1mvyvaa",
+  "text": "Rory and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
@@ -2268,8 +2712,8 @@
   "from": "epilogue"
  },
  {
-  "key": "28equ7r1udk",
-  "text": "She gives you one of her shining scales, waves her flipper, and slips back down into the loch. And that is why, to this very day, Nessie is so hard to find.",
+  "key": "27ns2dbotbh",
+  "text": "She gives you one of her shining scales. Captain Rab promises to sail out and visit her every single day, so Nessie will never be lonely again.",
   "kind": "story",
   "from": "epilogue"
  },
@@ -2280,8 +2724,50 @@
   "from": "epilogue"
  },
  {
+  "key": "vxoq0yam99",
+  "text": "The Pearl shines gold again. Nessie blinks her big eyes. \"I only wanted to light up my loch so somebody would come and see me,\" she says softly. \"I'm sorry. Thank you for being brave together.\"",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "21jo20xyulp",
+  "text": "Angus's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1mrdz9gzfgx",
+  "text": "Angus's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "l2756d3tsl",
+  "text": "Bog Mistwalker bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "26u9nive358",
+  "text": "Bog Mistwalker bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "ttinc9offi",
   "text": "Bog Mistwalker bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "mf1fwrwh54",
+  "text": "Bog Mistwalker bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2go29o3vcjj",
+  "text": "Bog Mistwalker bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2340,8 +2826,128 @@
   "from": "foe bump"
  },
  {
+  "key": "1uqmrg18gya",
+  "text": "Cairnie bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "pwh0mrlsn8",
+  "text": "Cairnie bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1tx5gaeb9id",
+  "text": "Cairnie bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "btkpmqt5jg",
+  "text": "Cairnie bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "w3ct3vn1lf",
+  "text": "Cairnie bumps Flora!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "4i68xptru2",
+  "text": "Cairnie bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2ft7i2jhuif",
+  "text": "Cairnie bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2dmdj6qo5ao",
+  "text": "Cairnie bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2c7q4fs9fjp",
+  "text": "Cairnie bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2afq4mldf36",
+  "text": "Cairnie bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "7epnfnzj38",
+  "text": "Cairnie bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "bwwd8txfmp",
+  "text": "Cairnie bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "m9lwt7qeo8",
+  "text": "Cairnie bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1mzs3ncwf52",
+  "text": "Cairnie bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2e0rr60a31n",
+  "text": "Callum's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "s9rexiwf8y",
+  "text": "Callum's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2616ngebuev",
+  "text": "Captain Rattlebones bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2fdooxhz4vd",
+  "text": "Captain Rattlebones bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "2xfp5qgvxq",
   "text": "Captain Rattlebones bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1dh3nhj1wjd",
+  "text": "Captain Rattlebones bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1giy5zso69b",
+  "text": "Captain Rattlebones bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2412,8 +3018,56 @@
   "from": "foe bump"
  },
  {
+  "key": "1slzmn5agsi",
+  "text": "Effie's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "11ymossmp27",
+  "text": "Effie's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1hra5ck1ll5",
+  "text": "Flora's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "18gyhnmof9v",
+  "text": "Flora's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ngd8ft861b",
+  "text": "Fudge bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1alfqv7ey0j",
+  "text": "Fudge bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "1htwc7ogsen",
   "text": "Fudge bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ah5pdzu3wy",
+  "text": "Fudge bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1cjkmretxgg",
+  "text": "Fudge bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2472,8 +3126,32 @@
   "from": "foe bump"
  },
  {
+  "key": "4gxu8urkzw",
+  "text": "Gloom Tentacle grabs Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "gj4fm8a3ht",
+  "text": "Gloom Tentacle grabs Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "19yyaepjp9x",
   "text": "Gloom Tentacle grabs Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2g6ajbux39e",
+  "text": "Gloom Tentacle grabs Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "159krywkprc",
+  "text": "Gloom Tentacle grabs Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2532,8 +3210,32 @@
   "from": "foe bump"
  },
  {
+  "key": "l96c7xgeig",
+  "text": "Gorm the Giant throws a snowball at Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "22zfxtagnks",
+  "text": "Gorm the Giant throws a snowball at Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "2bz9poaqrcn",
   "text": "Gorm the Giant throws a snowball at Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1w0uslw5n9w",
+  "text": "Gorm the Giant throws a snowball at Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1xceebttzws",
+  "text": "Gorm the Giant throws a snowball at Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2592,8 +3294,32 @@
   "from": "foe bump"
  },
  {
+  "key": "i2h5tdfi0q",
+  "text": "Grumbleguts bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2a4hjgnbnjf",
+  "text": "Grumbleguts bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "5b0o40udt4",
   "text": "Grumbleguts bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "10xzgsbv1uc",
+  "text": "Grumbleguts bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "60myptr9u9",
+  "text": "Grumbleguts bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2700,8 +3426,32 @@
   "from": "foe bump"
  },
  {
+  "key": "21uahn0q24z",
+  "text": "King Bogroot bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "22l3204r42d",
+  "text": "King Bogroot bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "1cs2zsjua5e",
   "text": "King Bogroot bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2cdwbm27m6j",
+  "text": "King Bogroot bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1c806skxjm6",
+  "text": "King Bogroot bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2772,8 +3522,32 @@
   "from": "foe bump"
  },
  {
+  "key": "28zozpv9r9z",
+  "text": "Mistwalker bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "29khlc3lczh",
+  "text": "Mistwalker bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "dxho5cbint",
   "text": "Mistwalker bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1jvvsup8b1r",
+  "text": "Mistwalker bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1zc1551jsuz",
+  "text": "Mistwalker bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2844,8 +3618,32 @@
   "from": "foe bump"
  },
  {
+  "key": "233f3ixvhdc",
+  "text": "Mudge bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "20v2wohl4tm",
+  "text": "Mudge bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "8cc60a058c",
   "text": "Mudge bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "16z9emqz3xs",
+  "text": "Mudge bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1po9aau0r0c",
+  "text": "Mudge bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2904,8 +3702,32 @@
   "from": "foe bump"
  },
  {
+  "key": "1gwf2je2g4l",
+  "text": "Nessie's tail swats Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "34gxnun36h",
+  "text": "Nessie's tail swats Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "hq73rf7b4v",
   "text": "Nessie's tail swats Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "lma49fu5ez",
+  "text": "Nessie's tail swats Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1i33k06g2a1",
+  "text": "Nessie's tail swats Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -2982,8 +3804,32 @@
   "from": "foe bump"
  },
  {
+  "key": "ey3f5d80tq",
+  "text": "Ogre Grunt bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ehcpnemo53",
+  "text": "Ogre Grunt bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "1jj4t1gnfp7",
   "text": "Ogre Grunt bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2e3s2u54ao6",
+  "text": "Ogre Grunt bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "21aqa02wgot",
+  "text": "Ogre Grunt bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -3090,8 +3936,32 @@
   "from": "foe bump"
  },
  {
+  "key": "n2bibnjn59",
+  "text": "Snow Troll bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ppmzhd0usw",
+  "text": "Snow Troll bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "1pg8gp543e0",
   "text": "Snow Troll bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1jchbz88s7x",
+  "text": "Snow Troll bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1a8ek29yakd",
+  "text": "Snow Troll bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -3150,8 +4020,32 @@
   "from": "foe bump"
  },
  {
+  "key": "2061snuhz31",
+  "text": "Snowy Mistwalker bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "3tpd4eknnq",
+  "text": "Snowy Mistwalker bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "1z23e0n43tp",
   "text": "Snowy Mistwalker bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ownpbcvyuy",
+  "text": "Snowy Mistwalker bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "16tn22olrqe",
+  "text": "Snowy Mistwalker bumps Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -3210,8 +4104,98 @@
   "from": "foe bump"
  },
  {
+  "key": "1sqzbh3m9lc",
+  "text": "Wisp bumps Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "cnozdutrra",
+  "text": "Wisp bumps Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "18hfyvyacvt",
+  "text": "Wisp bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "gfb5jns306",
+  "text": "Wisp bumps Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "211dqp0tue8",
+  "text": "Wisp bumps Flora!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1zzh8kxmwoq",
+  "text": "Wisp bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "twhq5onpji",
+  "text": "Wisp bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1b3lau37jqv",
+  "text": "Wisp bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1v7xes52d6z",
+  "text": "Wisp bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "19jm8np076f",
+  "text": "Wisp bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1k23but7yk",
+  "text": "Wisp bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "196mgrsnw2g",
+  "text": "Wisp bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1emamgyp9go",
+  "text": "Wisp bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2f4rbmb0l07",
+  "text": "Wisp bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "g4xmup2c20",
   "text": "Bog Mistwalker's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "1am5s6n2tnz",
+  "text": "Cairnie's turn!",
   "kind": "foe",
   "from": "foe turn"
  },
@@ -3278,6 +4262,12 @@
  {
   "key": "13kwr9spupw",
   "text": "Snowy Mistwalker's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "26p1dnl8v49",
+  "text": "Wisp's turn!",
   "kind": "foe",
   "from": "foe turn"
  },
@@ -4098,6 +5088,18 @@
   "from": "mist die"
  },
  {
+  "key": "21alqut546g",
+  "text": "The Mist creatures go in the middle, after Callum!",
+  "kind": "prompt",
+  "from": "mist die"
+ },
+ {
+  "key": "6nu2b821id",
+  "text": "The Mist creatures go in the middle, after Flora!",
+  "kind": "prompt",
+  "from": "mist die"
+ },
+ {
   "key": "20nl5jsx9ne",
   "text": "The Mist creatures go in the middle, after Isla!",
   "kind": "prompt",
@@ -4338,8 +5340,98 @@
   "from": "outcome"
  },
  {
+  "key": "10rimx1lvn2",
+  "text": "Bogroot and his ogres blink and smile: the Mist has let them go.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "178brn08kr9",
   "text": "But the Mist crept a little closer.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "204eqrn31fp",
+  "text": "Callum and Angus did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1mvd8twkgry",
+  "text": "Callum and Angus did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "14ys6b6oo76",
+  "text": "Callum and Chris did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "mghgjxly9m",
+  "text": "Callum and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "15cvdvlq1g5",
+  "text": "Callum and Effie did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "pnh4j69c07",
+  "text": "Callum and Effie did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "49yndgjf7l",
+  "text": "Callum and Hamish did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "wr3cczf2gn",
+  "text": "Callum and Hamish did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "30uo54bysd",
+  "text": "Callum and Jess did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "rpnaiajyol",
+  "text": "Callum and Jess did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "r3zqqiyemr",
+  "text": "Callum and Morag did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1ue3pf37la6",
+  "text": "Callum and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "y5608o54zj",
+  "text": "Callum and Sarah did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2c8x7c7wznp",
+  "text": "Callum and Sarah did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4358,6 +5450,96 @@
  {
   "key": "zl3jemf961",
   "text": "Every villager is home, and Corrie the cloud dragon floats out from behind the waterfall!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "3vqfi5vhda",
+  "text": "Flora and Angus did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "208zzw0igid",
+  "text": "Flora and Angus did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "28afmp7q1gl",
+  "text": "Flora and Chris did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "10tv0pi3qb",
+  "text": "Flora and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "rwn88r2b8y",
+  "text": "Flora and Effie did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "rneb9knyfe",
+  "text": "Flora and Effie did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "4elb05t6hy",
+  "text": "Flora and Hamish did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "glqey7e4iz",
+  "text": "Flora and Hamish did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "7uhlazxzgj",
+  "text": "Flora and Jess did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1pb5fwpz20u",
+  "text": "Flora and Jess did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2euzya3ipq9",
+  "text": "Flora and Morag did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "cjphdg1n9v",
+  "text": "Flora and Morag did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1h0w8d05ysf",
+  "text": "Flora and Sarah did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "godavms5r2",
+  "text": "Flora and Sarah did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1ovezl0473x",
+  "text": "Flowers bloom in Grumbleguts' moss: the Mist has let him go.",
   "kind": "story",
   "from": "outcome"
  },
@@ -4386,14 +5568,38 @@
   "from": "outcome"
  },
  {
+  "key": "28pddsqq8xi",
+  "text": "Gorm wakes up properly at last, rested and smiling.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "1wvzkrilix",
   "text": "Grumbleguts will take it as his toll, for free!",
   "kind": "story",
   "from": "outcome"
  },
  {
+  "key": "2217yezr2dq",
+  "text": "Her warm wings melt the Mist off Mudge, Fudge and the Snow Trolls.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "cbexe11jwy",
   "text": "In the Cairngorms, the Frost Rune-Weaver's rune never needs to rest.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "o1tsso9m1j",
+  "text": "Isla and Angus did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1f5y0azgwyt",
+  "text": "Isla and Angus did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4406,6 +5612,18 @@
  {
   "key": "1xp97356ynv",
   "text": "Isla and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "212nart48ng",
+  "text": "Isla and Effie did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "muc0sq0wvl",
+  "text": "Isla and Effie did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4458,6 +5676,18 @@
   "from": "outcome"
  },
  {
+  "key": "2aubq8onfph",
+  "text": "Julia and Angus did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2ga72aag41y",
+  "text": "Julia and Angus did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "15acg0h6eca",
   "text": "Julia and Chris did it together!",
   "kind": "story",
@@ -4466,6 +5696,18 @@
  {
   "key": "y3jn4grsjx",
   "text": "Julia and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "toex8js053",
+  "text": "Julia and Effie did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2b1gmbupfy1",
+  "text": "Julia and Effie did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4518,6 +5760,18 @@
   "from": "outcome"
  },
  {
+  "key": "29te7c3vr40",
+  "text": "Lydia and Angus did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1pjwuozudqf",
+  "text": "Lydia and Angus did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "v22r6bl53k",
   "text": "Lydia and Chris did it together!",
   "kind": "story",
@@ -4526,6 +5780,18 @@
  {
   "key": "if77v68tzs",
   "text": "Lydia and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "zjqdjw208j",
+  "text": "Lydia and Effie did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "2g5thajvjf5",
+  "text": "Lydia and Effie did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4584,14 +5850,14 @@
   "from": "outcome"
  },
  {
-  "key": "1n5qyflr873",
-  "text": "Nessie gives you one of her shining scales: you are Friends of the Loch!",
+  "key": "1vfmu3xfrli",
+  "text": "Nolan and Angus did it together!",
   "kind": "story",
   "from": "outcome"
  },
  {
-  "key": "1ta09611gyn",
-  "text": "Nessie is free!",
+  "key": "ppze1entwy",
+  "text": "Nolan and Angus did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4604,6 +5870,18 @@
  {
   "key": "1oylc8elmxq",
   "text": "Nolan and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1v23uzhs994",
+  "text": "Nolan and Effie did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1a8q5emcwx3",
+  "text": "Nolan and Effie did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4668,6 +5946,18 @@
   "from": "outcome"
  },
  {
+  "key": "rxpm7evak2",
+  "text": "Rory and Angus did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1cmluhh3peo",
+  "text": "Rory and Angus did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "new6axjnbq",
   "text": "Rory and Chris did it together!",
   "kind": "story",
@@ -4676,6 +5966,18 @@
  {
   "key": "71lpy71017",
   "text": "Rory and Chris did it, just in time!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1yshqpl46vy",
+  "text": "Rory and Effie did it together!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "17e893sp3fq",
+  "text": "Rory and Effie did it, just in time!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4734,6 +6036,12 @@
   "from": "outcome"
  },
  {
+  "key": "1137w5t9wwk",
+  "text": "She gives the Pearl back, the Mist lifts from the whole of Scotland, and every dragon is awake.",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
   "key": "1imsyovfazo",
   "text": "She sails away with you, and Thistle the prickly dragon pops out of the heather.",
   "kind": "story",
@@ -4758,14 +6066,20 @@
   "from": "outcome"
  },
  {
-  "key": "1d3pkak1fh7",
-  "text": "The Living Map shows the way to Loch Ness!",
+  "key": "8e7g3p9mp7",
+  "text": "The Mist falls off Captain Rattlebones: he is Captain Rab, Nessie's oldest friend, and he will sail you to her!",
   "kind": "story",
   "from": "outcome"
  },
  {
-  "key": "1sbyk7la4eh",
-  "text": "The Mist lifts from the whole of Scotland, and every dragon is awake.",
+  "key": "mxexcsj0ox",
+  "text": "The Mistwalkers turn back into villagers, and the cold Wisps glow warm and gold!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "7nrlrn1fa3",
+  "text": "The Pearl shines gold, and Nessie is free!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4784,6 +6098,12 @@
  {
   "key": "1hd7uz0mhyq",
   "text": "Win the adventure to keep it!",
+  "kind": "story",
+  "from": "outcome"
+ },
+ {
+  "key": "1hd692ac02z",
+  "text": "You are Friends of the Loch!",
   "kind": "story",
   "from": "outcome"
  },
@@ -4878,8 +6198,32 @@
   "from": "owl"
  },
  {
+  "key": "i19q7fnw5i",
+  "text": "Nothing more to do, Angus.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1ttuwrddw5l",
+  "text": "Nothing more to do, Callum.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "1val8plqb9x",
   "text": "Nothing more to do, Chris.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1zx6jjkjmrq",
+  "text": "Nothing more to do, Effie.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "1wfpsb4q1i1",
+  "text": "Nothing more to do, Flora.",
   "kind": "hint",
   "from": "owl"
  },
@@ -4998,6 +6342,18 @@
   "from": "owl"
  },
  {
+  "key": "2fcgf7sne9u",
+  "text": "Tap Angus to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2acc2at1785",
+  "text": "Tap Callum to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "1jq3u5rqw4q",
   "text": "Tap Chris to start the turn.",
   "kind": "hint",
@@ -5016,8 +6372,20 @@
   "from": "owl"
  },
  {
+  "key": "6joiav0jq4",
+  "text": "Tap Effie to start the turn.",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "faaybxj7d2",
   "text": "Tap Feed!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "lv0ocu8ayw",
+  "text": "Tap Flora to start the turn.",
   "kind": "hint",
   "from": "owl"
  },
@@ -5118,6 +6486,18 @@
   "from": "owl"
  },
  {
+  "key": "25sbe54b8mf",
+  "text": "Try Anvil Smash!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "22sznzcc6qw",
+  "text": "Try Bramble Snare!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "3ebff2khji",
   "text": "Try Caber Toss!",
   "kind": "hint",
@@ -5144,6 +6524,18 @@
  {
   "key": "1eveeyjzm3u",
   "text": "Try Map Read!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "14dlg3te9kj",
+  "text": "Try Rousing Tune!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
+  "key": "2bcdnhq1ej6",
+  "text": "Try Skimming Stone!",
   "kind": "hint",
   "from": "owl"
  },
@@ -5550,6 +6942,84 @@
   "from": "pack"
  },
  {
+  "key": "2gkuoo5s84c",
+  "text": "Angus can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1uirzlrvruf",
+  "text": "Angus packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "ek0allx9ux",
+  "text": "Angus packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "tgp129h0uw",
+  "text": "Angus packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "mz9yh7esuy",
+  "text": "Angus packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2598rqm4ewp",
+  "text": "Angus packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "hwnldsn56f",
+  "text": "Angus packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2f7aaoaa4qj",
+  "text": "Angus packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "srr2k8uk9b",
+  "text": "Angus packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1are3djbfeq",
+  "text": "Angus packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "20ev3j16f0x",
+  "text": "Angus packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2dadcobx2tl",
+  "text": "Angus packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "letvsxiddl",
+  "text": "Angus packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
   "key": "8r6ce8tfgx",
   "text": "Blow away every foe within 2 squares.",
   "kind": "prompt",
@@ -5582,6 +7052,84 @@
  {
   "key": "1wj8h5fs9au",
   "text": "Bramble stays home.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2bqtyil4mcz",
+  "text": "Callum can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1k1zu9g9mdn",
+  "text": "Callum packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1oj1bg2jlid",
+  "text": "Callum packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "29trmjpdlmm",
+  "text": "Callum packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "208togefnff",
+  "text": "Callum packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2ak1qkk1fcg",
+  "text": "Callum packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "18z5a5zm2i8",
+  "text": "Callum packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "260wdg9vy7m",
+  "text": "Callum packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1u3akk8em34",
+  "text": "Callum packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1d361lkhde5",
+  "text": "Callum packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "26smnzbb41o",
+  "text": "Callum packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "hb2tyk18vf",
+  "text": "Callum packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "gaa445lu90",
+  "text": "Callum packs the Thistle Brooch.",
   "kind": "prompt",
   "from": "pack"
  },
@@ -5676,6 +7224,84 @@
   "from": "pack"
  },
  {
+  "key": "a2lgwag5yk",
+  "text": "Effie can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "pj8zk8sd9l",
+  "text": "Effie packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "155zudur5yd",
+  "text": "Effie packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1jyjo3b3ouo",
+  "text": "Effie packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2cq3fc2z2ct",
+  "text": "Effie packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "70ge613ph",
+  "text": "Effie packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "27yeb6tvqd2",
+  "text": "Effie packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1kfmw9gbrtm",
+  "text": "Effie packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1u14gf4p25c",
+  "text": "Effie packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1284hzbm6qe",
+  "text": "Effie packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "tz7646k5sf",
+  "text": "Effie packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1g6yw7cuxvi",
+  "text": "Effie packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "vwnlfe8lg0",
+  "text": "Effie packs the Thistle Brooch.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
   "key": "1ztffdoldwc",
   "text": "Ember Stone goes back in the bag.",
   "kind": "prompt",
@@ -5684,6 +7310,18 @@
  {
   "key": "2gb1wf21n59",
   "text": "Ember's Warm Puff card is coming!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "2cyl1az57er",
+  "text": "Ember's Warm Puff card stays home. Ember still flies with Callum!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "hjje3a1hmi",
+  "text": "Ember's Warm Puff card stays home. Ember still flies with Flora!",
   "kind": "prompt",
   "from": "pack"
  },
@@ -5714,6 +7352,84 @@
  {
   "key": "5vvagxkbfl",
   "text": "Ember's Warm Puff card stays home. Ember still flies with Rory!",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "183s0f9odca",
+  "text": "Flora can carry 2 things.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1bvkks1lpcu",
+  "text": "Flora packs the Bog Boots.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "uc1uuvda46",
+  "text": "Flora packs the Ember Stone.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1tj0ai0gplc",
+  "text": "Flora packs the Frost Crystal.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "opb1sv6w4d",
+  "text": "Flora packs the Golden Acorn.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "zwm3a12lpo",
+  "text": "Flora packs the Golden Eagle Feather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "12799lzzabs",
+  "text": "Flora packs the Grannie's Bannock.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "wzhdmsms3x",
+  "text": "Flora packs the Knotwork Pebble.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "1c3x7kt4ou2",
+  "text": "Flora packs the Lucky White Heather.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "10zjxovaou2",
+  "text": "Flora packs the Selkie Shell.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "f84zhavlbh",
+  "text": "Flora packs the Silver Quaich.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "19vrfvwuz5b",
+  "text": "Flora packs the Tartan Shield.",
+  "kind": "prompt",
+  "from": "pack"
+ },
+ {
+  "key": "ugw8v6emji",
+  "text": "Flora packs the Thistle Brooch.",
   "kind": "prompt",
   "from": "pack"
  },
@@ -6606,6 +8322,60 @@
   "from": "pack"
  },
  {
+  "key": "1b6cj1w7usa",
+  "text": "Both heroes get 3 hearts back.",
+  "kind": "hint",
+  "from": "power"
+ },
+ {
+  "key": "1m3lpn1p2kd",
+  "text": "Fly up to 4 more squares, over water, walls and foes!",
+  "kind": "hint",
+  "from": "power"
+ },
+ {
+  "key": "qrnn5794aa",
+  "text": "Read the map to clear the fog nearby.",
+  "kind": "hint",
+  "from": "power"
+ },
+ {
+  "key": "1y9ul3v4ne8",
+  "text": "Roll Earth dice +2 and knock the foe back 2 squares!",
+  "kind": "hint",
+  "from": "power"
+ },
+ {
+  "key": "1ytixbgbep0",
+  "text": "Skim a stone at a foe up to 3 squares away in a straight line!",
+  "kind": "hint",
+  "from": "power"
+ },
+ {
+  "key": "od48ktg2i0",
+  "text": "Sorcha carries a hero far away and heals 1.",
+  "kind": "hint",
+  "from": "power"
+ },
+ {
+  "key": "9ubvnx87di",
+  "text": "Throw Fire dice at every foe next to you at once!",
+  "kind": "hint",
+  "from": "power"
+ },
+ {
+  "key": "1e3uc1mest0",
+  "text": "Vines grab a foe up to 3 squares away: it skips its next move and bump.",
+  "kind": "hint",
+  "from": "power"
+ },
+ {
+  "key": "u5j9e9rbsp",
+  "text": "Your partner moves right now, and gets 1 more die on their next throw!",
+  "kind": "hint",
+  "from": "power"
+ },
+ {
   "key": "2cnxxp2aoil",
   "text": "Ember has not hatched yet!",
   "kind": "hint",
@@ -6614,6 +8384,18 @@
  {
   "key": "iyx2c7msvs",
   "text": "Everyone has full hearts!",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "qg926nw0we",
+  "text": "No foe 3 squares or closer.",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "23lhq5hurum",
+  "text": "No foe in a straight line, 3 squares or closer.",
   "kind": "hint",
   "from": "power why"
  },
@@ -6648,10 +8430,28 @@
   "from": "power why"
  },
  {
+  "key": "qnbh7770aj",
+  "text": "Stand next to a foe to swing your hammer.",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
   "key": "2czkurfwklj",
   "text": "Stand next to a foe to toss your caber.",
   "kind": "hint",
   "from": "power why"
+ },
+ {
+  "key": "cqc3ebptcn",
+  "text": "Your partner has nowhere to go.",
+  "kind": "hint",
+  "from": "power why"
+ },
+ {
+  "key": "243bg4l4qrh",
+  "text": "But far from the dragons' fire, the Pearl went cold and grey. It became the Gloom Pearl, and out of Loch Ness it sighed a thick, sleepy, grey Mist.",
+  "kind": "story",
+  "from": "prologue"
  },
  {
   "key": "qsabytfdtj",
@@ -6660,8 +8460,8 @@
   "from": "prologue"
  },
  {
-  "key": "1tmabbh3k5m",
-  "text": "Deep at the bottom of Loch Ness lived shy, gentle Nessie. One day she found a pearl that glowed a strange grey. It whispered to her: keep all the magic for yourself.",
+  "key": "158u9dms0n0",
+  "text": "Deep in dark Loch Ness lived shy Nessie. People said she was not real, and nobody ever came to visit. So one night she swam to Clava and borrowed the Pearl, just to light up her lonely loch.",
   "kind": "story",
   "from": "prologue"
  },
@@ -6678,14 +8478,20 @@
   "from": "prologue"
  },
  {
-  "key": "1j0xusno9dq",
-  "text": "Long, long ago, in a land of castles, lochs and purple heather called Alba, the sky was full of dragons.",
+  "key": "23f5qw21qip",
+  "text": "Everyone the Mist touched went grey, grumpy and muddled. Villagers became Mistwalkers, groaning \"Mmmisty...\". Trolls, ogres, giants and even a kazoo-playing captain got misty too. They are not bad. The Mist is whispering to them.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "2e7oxeq3iav",
-  "text": "Nessie held the Gloom Pearl tight. And out of Loch Ness rolled a thick, sleepy, grey mist.",
+  "key": "26hoec5n02y",
+  "text": "In the Ring of Standing Stones at Clava, the dragons kept a shining Pearl called the Heart of Alba. Every year they breathed their fire on it, and it kept the whole land warm and bright.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1j0xusno9dq",
+  "text": "Long, long ago, in a land of castles, lochs and purple heather called Alba, the sky was full of dragons.",
   "kind": "story",
   "from": "prologue"
  },
@@ -6696,152 +8502,296 @@
   "from": "prologue"
  },
  {
-  "key": "1o94qyrywiz",
-  "text": "That is you! Isla and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "2eyu5aji4ta",
+  "text": "That is you! Callum and Angus. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "13o4ylaocbm",
-  "text": "That is you! Isla and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "w5ge2fu9sk",
+  "text": "That is you! Callum and Chris. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "s7o2n2vw3a",
-  "text": "That is you! Isla and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "2eaghdqemir",
+  "text": "That is you! Callum and Effie. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "1vmzu7w50rt",
-  "text": "That is you! Isla and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "2c4cnt55fyv",
+  "text": "That is you! Callum and Hamish. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "hjh2xsttks",
-  "text": "That is you! Isla and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "1jnjxpezzbr",
+  "text": "That is you! Callum and Jess. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "wjvkovuu0o",
-  "text": "That is you! Julia and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "es649l2ldo",
+  "text": "That is you! Callum and Morag. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "68uanxhq54",
-  "text": "That is you! Julia and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "24kgp9kck4z",
+  "text": "That is you! Callum and Sarah. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "1dxvnl42q9u",
-  "text": "That is you! Julia and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "27r1j33t5x8",
+  "text": "That is you! Flora and Angus. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "27a9kbib82b",
-  "text": "That is you! Julia and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "1wjvoxvlzbp",
+  "text": "That is you! Flora and Chris. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "1rxbkv3tzsl",
-  "text": "That is you! Julia and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "1ojowz0p502",
+  "text": "That is you! Flora and Effie. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "u1llo8n95v",
-  "text": "That is you! Lydia and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "1xtwoxphiip",
+  "text": "That is you! Flora and Hamish. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "gzs0vzrthc",
-  "text": "That is you! Lydia and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "1zz50797sa2",
+  "text": "That is you! Flora and Jess. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "2dgo829ki63",
-  "text": "That is you! Lydia and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "kjf5tgdhh",
+  "text": "That is you! Flora and Morag. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "fd6kk6f63x",
-  "text": "That is you! Lydia and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "2u2xlzol8a",
+  "text": "That is you! Flora and Sarah. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "2407nfjxd7n",
-  "text": "That is you! Lydia and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "3tw300u46h",
+  "text": "That is you! Isla and Angus. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "3b4pyhecs3",
-  "text": "That is you! Nolan and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "2578uh8q0wb",
+  "text": "That is you! Isla and Chris. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "exe4l2htny",
-  "text": "That is you! Nolan and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "961kqoth68",
+  "text": "That is you! Isla and Effie. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "2fbkn7er5me",
-  "text": "That is you! Nolan and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "1gk27depo7u",
+  "text": "That is you! Isla and Hamish. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "k05qw77w8j",
-  "text": "That is you! Nolan and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "jdi0j8h2lb",
+  "text": "That is you! Isla and Jess. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "tianheyd95",
-  "text": "That is you! Nolan and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "2ccld42ttmt",
+  "text": "That is you! Isla and Morag. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "18jd6tk9gv6",
-  "text": "That is you! Rory and Chris. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "1rao9w5phtq",
+  "text": "That is you! Isla and Sarah. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "158ty77orcz",
-  "text": "That is you! Rory and Hamish. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "o7nfbd5os2",
+  "text": "That is you! Julia and Angus. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "ah5mr9m0x9",
-  "text": "That is you! Rory and Jess. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "1dzhs4to3tj",
+  "text": "That is you! Julia and Chris. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "1bfydekjazn",
-  "text": "That is you! Rory and Morag. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "26byy6blc6b",
+  "text": "That is you! Julia and Effie. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
  {
-  "key": "1u3dieql7ch",
-  "text": "That is you! Rory and Sarah. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.",
+  "key": "1zik7qy4dfy",
+  "text": "That is you! Julia and Hamish. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "20jdidl4ueb",
+  "text": "That is you! Julia and Jess. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "242f80qu7ks",
+  "text": "That is you! Julia and Morag. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1lq230l3doi",
+  "text": "That is you! Julia and Sarah. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "23g63a6zjc4",
+  "text": "That is you! Lydia and Angus. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1pfwqgamuil",
+  "text": "That is you! Lydia and Chris. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1aop12w5fsp",
+  "text": "That is you! Lydia and Effie. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1au3yyrr92g",
+  "text": "That is you! Lydia and Hamish. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1vwbqdk01zo",
+  "text": "That is you! Lydia and Jess. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "91x8xw458e",
+  "text": "That is you! Lydia and Morag. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "ump6o1f5qh",
+  "text": "That is you! Lydia and Sarah. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "27s8bvjjhil",
+  "text": "That is you! Nolan and Angus. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1so3fbm8480",
+  "text": "That is you! Nolan and Chris. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1wbmphfbhvt",
+  "text": "That is you! Nolan and Effie. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1yjsdiu1kdq",
+  "text": "That is you! Nolan and Hamish. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "16o9zertsqb",
+  "text": "That is you! Nolan and Jess. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "222v9sewvz2",
+  "text": "That is you! Nolan and Morag. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1z4fd0hs0ml",
+  "text": "That is you! Nolan and Sarah. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "14h7ds4x5cf",
+  "text": "That is you! Rory and Angus. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "11l6rhrvx7f",
+  "text": "That is you! Rory and Chris. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "rgj6daro03",
+  "text": "That is you! Rory and Effie. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "nueurwl366",
+  "text": "That is you! Rory and Hamish. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "1qudfeyg2sq",
+  "text": "That is you! Rory and Jess. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "hevop2w2kg",
+  "text": "That is you! Rory and Morag. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
+  "kind": "story",
+  "from": "prologue"
+ },
+ {
+  "key": "tnpt8td6e1",
+  "text": "That is you! Rory and Sarah. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.",
   "kind": "story",
   "from": "prologue"
  },
@@ -6858,14 +8808,8 @@
   "from": "prologue"
  },
  {
-  "key": "24u0j9yddth",
-  "text": "Then out of the mist came the Mistwalkers, groaning \"Mmmisty...\". Trolls, ogres and even a kazoo-playing captain got misty and muddled too.",
-  "kind": "story",
-  "from": "prologue"
- },
- {
-  "key": "1ccbsndg7gm",
-  "text": "Wherever the mist went, the dragons yawned... curled up... and fell fast asleep. One by one their fires went out, and the colour drained out of the land.",
+  "key": "1srurkr6w88",
+  "text": "Wherever the Mist went, the dragons yawned... curled up... and fell fast asleep. Their fires went out, so nobody could warm the Pearl again, and the colour drained out of the land.",
   "kind": "story",
   "from": "prologue"
  },
@@ -7248,8 +9192,8 @@
   "from": "s1 reel"
  },
  {
-  "key": "1vjdk0f1e9v",
-  "text": "Edinburgh Castle sits on a giant rock. Tonight its dragons are snoring on the walls, and Mistwalkers are climbing up the Castle Rock!",
+  "key": "fobf2kfujx",
+  "text": "Edinburgh Castle sits on a giant rock. Tonight its dragons are snoring on the walls, and Mistwalkers are climbing the Castle Rock. The Mist wants the very last warm dragon egg to go cold!",
   "kind": "story",
   "from": "s1 reel"
  },
@@ -7260,8 +9204,20 @@
   "from": "s1 reel"
  },
  {
-  "key": "6s9ik3i76",
-  "text": "The castle guards are fast asleep. Somewhere inside the Great Hall, the last dragon egg is wobbling.",
+  "key": "1nx65h6n1t7",
+  "text": "The castle guards are fast asleep, and cold little Wisps flicker in the braziers. Somewhere inside the Great Hall, the last dragon egg is wobbling.",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "1rrthw283u",
+  "text": "The castle guards are fast asleep, and cold little Wisps flicker in the braziers. Somewhere inside the Great Hall, the last dragon egg is wobbling. Angus is the castle piper. He knows just the tune to wake the guards!",
+  "kind": "story",
+  "from": "s1 reel"
+ },
+ {
+  "key": "vdavq3lves",
+  "text": "The castle guards are fast asleep, and cold little Wisps flicker in the braziers. Somewhere inside the Great Hall, the last dragon egg is wobbling. Chris is the castle piper. He knows just the tune to wake the guards!",
   "kind": "story",
   "from": "s1 reel"
  },
@@ -7299,6 +9255,12 @@
   "key": "n7opepo5rw",
   "text": "Crack... crack... POP! A baby dragon! Meet Ember! Ember can puff fire now!",
   "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "z0yzzwo6u3",
+  "text": "Flicker-flicker! A Wisp floats out of a cold castle brazier. Water puts it out!",
+  "kind": "foe",
   "from": "s1 say"
  },
  {
@@ -7362,8 +9324,8 @@
   "from": "s1 say"
  },
  {
-  "key": "17iea5c7ea0",
-  "text": "Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark.",
+  "key": "1o41fx8yleq",
+  "text": "This is Clava, where the dragons kept the Heart of Alba. Once the stones glowed like candles. Now every stone is cold and dark.",
   "kind": "story",
   "from": "s10 arrive"
  },
@@ -7380,14 +9342,14 @@
   "from": "s10 goal"
  },
  {
-  "key": "1uk5z463zkg",
-  "text": "Light it from up to 3 squares away",
+  "key": "1xj0rdfxzfd",
+  "text": "Light it from up to 2 squares away",
   "kind": "prompt",
   "from": "s10 goal"
  },
  {
-  "key": "229h0yrgoir",
-  "text": "Light it from up to 3 squares away.",
+  "key": "1nvyorn3mfe",
+  "text": "Light it from up to 2 squares away.",
   "kind": "prompt",
   "from": "s10 goal"
  },
@@ -7488,8 +9450,8 @@
   "from": "s10 reel"
  },
  {
-  "key": "u6r31qtdfa",
-  "text": "And Captain Rattlebones is here for his last stand, kazoo and all.",
+  "key": "ju98icfxe3",
+  "text": "And Captain Rattlebones is here for his last stand. He thinks you want to hurt Nessie, so he guards her secret, kazoo and all.",
   "kind": "story",
   "from": "s10 reel"
  },
@@ -7518,14 +9480,20 @@
   "from": "s10 reel"
  },
  {
+  "key": "17p5xjf7swv",
+  "text": "This is Clava, where the dragons kept the Heart of Alba before Nessie borrowed it. Once the stones glowed like candles. Now every stone is cold and dark.",
+  "kind": "story",
+  "from": "s10 reel"
+ },
+ {
   "key": "1he2e0vixss",
   "text": "Your quest: light all five standing stones, in order round the ring, and guard the newest flame from the Mistwalkers!",
   "kind": "story",
   "from": "s10 reel"
  },
  {
-  "key": "298n9vtqlqn",
-  "text": "\"Thank you, heroes! Listen: the Gloom Pearl falls only when two heroes strike it together.\"",
+  "key": "df5u9s36oz",
+  "text": "\"Thank you, heroes! Listen: the Pearl only warms up when two heroes give it dragon fire together. Then it can come home.\"",
   "kind": "foe",
   "from": "s10 say"
  },
@@ -7542,8 +9510,14 @@
   "from": "s10 say"
  },
  {
-  "key": "76hktuh47n",
-  "text": "Captain Rattlebones drops his kazoo. \"Fine, fine! I'm retiring to the seaside!\" He rattles off into the night.",
+  "key": "21nz39oj2qp",
+  "text": "Captain Rattlebones drops his kazoo, and the Mist puffs off his coat. \"You want to HELP Nessie? Why didn't you say so! Captain Rab, at your service. I'll sail you to her myself!\"",
+  "kind": "foe",
+  "from": "s10 say"
+ },
+ {
+  "key": "1uhbxrwj8z4",
+  "text": "Flicker-flicker! A Wisp floats in to blow out the flames!",
   "kind": "foe",
   "from": "s10 say"
  },
@@ -7554,14 +9528,14 @@
   "from": "s10 say"
  },
  {
-  "key": "1ynbcb0sspa",
-  "text": "Rattle rattle, TOOOT! Captain Rattlebones marches in for his last stand. \"Blow out those candles, lads!\"",
+  "key": "22nx1070tpf",
+  "text": "Rattle rattle, TOOOT! Captain Rattlebones marches in for his last stand. \"Nobody touches Nessie's secret! Blow out those candles, lads!\"",
   "kind": "foe",
   "from": "s10 say"
  },
  {
-  "key": "1gza6qik2p",
-  "text": "The first stone glows a little, waiting for fire. Get close to it, 3 squares away or nearer, and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!",
+  "key": "cpu28mjvak",
+  "text": "The first stone glows a little, waiting for fire. Get close to it, 2 squares away or nearer, and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!",
   "kind": "story",
   "from": "s10 say"
  },
@@ -7628,6 +9602,12 @@
  {
   "key": "1ib8z9zwvi",
   "text": "You cup your hands around the flames. The lit stones burn bright and strong now: no Mistwalker can blow them out!",
+  "kind": "story",
+  "from": "s10 say"
+ },
+ {
+  "key": "1pj4hvec2gg",
+  "text": "You guard the ring. The Pearl will be a little weaker in the finale!",
   "kind": "story",
   "from": "s10 say"
  },
@@ -7872,8 +9852,8 @@
   "from": "s11 say"
  },
  {
-  "key": "1r2zy7npxq9",
-  "text": "The water of Loch Ness is dark and deep. Somewhere below, a Pearl is glowing, and a great shape is moving. All your dragons are with you. Dive!",
+  "key": "1y7wof15l7h",
+  "text": "The water of Loch Ness is dark and deep. Somewhere below, a cold grey Pearl is glowing, and a great shape is moving. All your dragons are with you. Dive!",
   "kind": "story",
   "from": "s12 arrive"
  },
@@ -8232,20 +10212,20 @@
   "from": "s12 goal"
  },
  {
-  "key": "1uzibh5w1yd",
-  "text": "Your goal: Strike the Pearl together: 0 of 2",
+  "key": "a9o8xqfccs",
+  "text": "Your goal: Warm the Pearl together: 0 of 2",
   "kind": "prompt",
   "from": "s12 goal"
  },
  {
-  "key": "1094cslacne",
-  "text": "Your goal: Strike the Pearl together: 0 of 2.",
+  "key": "x3gte4a0jl",
+  "text": "Your goal: Warm the Pearl together: 0 of 2.",
   "kind": "prompt",
   "from": "s12 goal"
  },
  {
-  "key": "175t5agqvk6",
-  "text": "Your goal: Strike the Pearl together: 1 of 2.",
+  "key": "22bygm0rpwl",
+  "text": "Your goal: Warm the Pearl together: 1 of 2.",
   "kind": "prompt",
   "from": "s12 goal"
  },
@@ -8274,8 +10254,14 @@
   "from": "s12 quest hint"
  },
  {
-  "key": "t9wv7fqwp",
-  "text": "Somewhere below, the Gloom Pearl is glowing on Nessie's crown. She is not bad. She is trapped, and she needs friends.",
+  "key": "27r0cpw9m7a",
+  "text": "Captain Rab, the jolly ferry captain who used to be Rattlebones, steers you to the deepest spot. \"Warm it together, heroes,\" he says. \"Then she can give it back.\"",
+  "kind": "story",
+  "from": "s12 reel"
+ },
+ {
+  "key": "u6fuwywzwn",
+  "text": "Somewhere below, the cold grey Pearl is stuck on Nessie's crown. She is not bad. She is trapped, and she needs friends.",
   "kind": "story",
   "from": "s12 reel"
  },
@@ -8286,16 +10272,10 @@
   "from": "s12 reel"
  },
  {
-  "key": "1ua3ablywnp",
-  "text": "Your quest: find Nessie with the ripples, clear the Gloom Tentacles, then both strike the Pearl in the same round!",
+  "key": "1fmwqvwpika",
+  "text": "Your quest: find Nessie with the ripples, clear the Gloom Tentacles, then both heroes warm the Pearl with dragon fire in the same round!",
   "kind": "story",
   "from": "s12 reel"
- },
- {
-  "key": "pbmm717t71",
-  "text": "A strike on the Pearl! Now the other hero must strike it too, this round!",
-  "kind": "story",
-  "from": "s12 say"
  },
  {
   "key": "1tt3xnoc7pa",
@@ -8520,18 +10500,6 @@
   "from": "s12 say"
  },
  {
-  "key": "mds2kknfo",
-  "text": "CRACK! The Gloom Pearl breaks into twelve little lights, and they zoom away to the twelve dragons. Nessie blinks, and smiles a shy smile.",
-  "kind": "foe",
-  "from": "s12 say"
- },
- {
-  "key": "17fiewfuc2l",
-  "text": "CRACK! Together! A big crack runs across the Gloom Pearl. One more strike together!",
-  "kind": "story",
-  "from": "s12 say"
- },
- {
   "key": "2fjge186lx",
   "text": "D1 is cold. Nessie is far away.",
   "kind": "story",
@@ -8600,6 +10568,12 @@
  {
   "key": "tpucfo6k1w",
   "text": "D6 is warm! Nessie is close.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "22h1x0a6y4i",
+  "text": "Dragon fire on the Pearl! Now the other hero must warm it too, this round!",
   "kind": "story",
   "from": "s12 say"
  },
@@ -8676,8 +10650,8 @@
   "from": "s12 say"
  },
  {
-  "key": "thrs010ax",
-  "text": "Ember dives with the Dragon Mother's Flame! WHOOSH! A sure strike on the Pearl!",
+  "key": "2b0k7etbnp9",
+  "text": "Ember dives with the Dragon Mother's Flame! WHOOSH! A sure blast of warm fire on the Pearl!",
   "kind": "story",
   "from": "s12 say"
  },
@@ -8754,6 +10728,12 @@
   "from": "s12 say"
  },
  {
+  "key": "h4b8l8zyh4",
+  "text": "Flicker-flicker! A cold Wisp drifts over the dark water. Water puts it out!",
+  "kind": "foe",
+  "from": "s12 say"
+ },
+ {
   "key": "jskd1imalz",
   "text": "Glooom... and one more Gloom Tentacle grows!",
   "kind": "foe",
@@ -8772,8 +10752,8 @@
   "from": "s12 say"
  },
  {
-  "key": "gbrwvwm010",
-  "text": "Only one hero struck the Pearl this round. Strike it together next time!",
+  "key": "buqjlar3b7",
+  "text": "Only one hero warmed the Pearl this round. Warm it together next time!",
   "kind": "story",
   "from": "s12 say"
  },
@@ -8790,8 +10770,8 @@
   "from": "s12 say"
  },
  {
-  "key": "18s3cssidlt",
-  "text": "The last tentacle is gone! Nessie's crown opens, and there is the Gloom Pearl. Remember Old Fergus: both heroes must strike it in the same round! It needs two strikes together.",
+  "key": "1t6qr4kn6u",
+  "text": "The last tentacle is gone! Nessie's crown opens, and there is the Gloom Pearl. Remember Old Fergus: both heroes must warm it with dragon fire in the same round! It needs two goes together.",
   "kind": "story",
   "from": "s12 say"
  },
@@ -8799,6 +10779,12 @@
   "key": "456uy9fl2y",
   "text": "The Mist creeps a little closer while you search...",
   "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "1ya649m4kge",
+  "text": "The Pearl blazes warm and gold again! The grey melts away like snow in the sun. Nessie blinks, and smiles a shy smile.",
+  "kind": "foe",
   "from": "s12 say"
  },
  {
@@ -8816,6 +10802,12 @@
  {
   "key": "2ebkxl3tdzk",
   "text": "The tentacle melts away into bubbles! One more to go.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "8xhv0f2ufw",
+  "text": "WHOOSH! Together! The grey Pearl glows a little gold. Once more, together!",
   "kind": "story",
   "from": "s12 say"
  },
@@ -8964,8 +10956,8 @@
   "from": "s2 reel"
  },
  {
-  "key": "1z5fgh1brxp",
-  "text": "The Living Map shows a road to Stirling Bridge. But nobody crosses this bridge without paying Grumbleguts the Troll.",
+  "key": "g29c72lufm",
+  "text": "The Living Map shows a road to Stirling Bridge. Grumbleguts the Troll guards it. The Mist took all the colour away, so now he grabs every shiny thing he can find.",
   "kind": "story",
   "from": "s2 reel"
  },
@@ -9032,6 +11024,12 @@
  {
   "key": "tt4kqha6fx",
   "text": "Ooh, SHINY! Grumbleguts says thank you and steps aside. \"Friends?\"",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "122oxcsa7kw",
+  "text": "Rrrumble...",
   "kind": "foe",
   "from": "s2 say"
  },
@@ -9210,8 +11208,26 @@
   "from": "s3 reel"
  },
  {
-  "key": "6iex4z0rvn",
-  "text": "The ogre twins, Mudge and Fudge, are fast asleep beside her. Too much noise and they will wake up. Shhh!",
+  "key": "8nsidlwg05",
+  "text": "On the bonnie banks of Loch Lomond, Sorcha the unicorn is tangled in a big ogre net. Flora grew up right here. She knows Sorcha, and she knows a prickly purple dragon hides in this heather!",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "i4he7o97e2",
+  "text": "On the bonnie banks of Loch Lomond, Sorcha the unicorn is tangled in a big ogre net. Julia grew up right here. She knows Sorcha, and she knows a prickly purple dragon hides in this heather!",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "tojdnumd5l",
+  "text": "On the bonnie banks of Loch Lomond, Sorcha the unicorn is tangled in a big ogre net. Lydia grew up right here. She knows Sorcha, and she knows a prickly purple dragon hides in this heather!",
+  "kind": "story",
+  "from": "s3 reel"
+ },
+ {
+  "key": "1rbnkaq79g1",
+  "text": "The ogre twins, Mudge and Fudge, are asleep beside her. Grey Mist soup never fills them up, so they are always hungry. Too much noise and they will wake up. Shhh!",
   "kind": "story",
   "from": "s3 reel"
  },
@@ -9224,6 +11240,12 @@
  {
   "key": "2co306px5ir",
   "text": "Mmmisty... a Mistwalker squelches out of the reeds!",
+  "kind": "foe",
+  "from": "s3 say"
+ },
+ {
+  "key": "18r0veyamba",
+  "text": "Mmmsquelch... a Bog Mistwalker rises out of the loch. Earth soaks up water!",
   "kind": "foe",
   "from": "s3 say"
  },
@@ -9456,8 +11478,8 @@
   "from": "s4 reel"
  },
  {
-  "key": "wlqlyjew4h",
-  "text": "Ogre Grunts in saucepan helmets patrol the valley. And behind the waterfall, a cloud dragon called Corrie is dreaming.",
+  "key": "1dx8gv1ycz",
+  "text": "Ogre Grunts in saucepan helmets and grumbly rock piles called Cairnies hide in the fog. And behind the waterfall, a cloud dragon called Corrie is dreaming.",
   "kind": "story",
   "from": "s4 reel"
  },
@@ -9540,6 +11562,18 @@
   "from": "s5 choice"
  },
  {
+  "key": "shjq8shr5i",
+  "text": "Bonk Gorm: 1 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1ut6p000r1m",
+  "text": "Bonk Gorm: 1 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "h8ymcthyp8",
   "text": "Bonk Gorm: 10 hearts left",
   "kind": "prompt",
@@ -9564,6 +11598,12 @@
   "from": "s5 goal"
  },
  {
+  "key": "2fd3pw9nglc",
+  "text": "Bonk Gorm: 3 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "1y68scy6c0c",
   "text": "Bonk Gorm: 3 hearts left.",
   "kind": "prompt",
@@ -9572,6 +11612,12 @@
  {
   "key": "57uke6k7pi",
   "text": "Bonk Gorm: 4 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1s019rvc9r9",
+  "text": "Bonk Gorm: 4 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -9846,6 +11892,12 @@
   "from": "s5 goal"
  },
  {
+  "key": "ab3jvikhbd",
+  "text": "Your goal: Pick heather 1 of 3.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "bik3xiia8f",
   "text": "Your goal: Pick heather 2 of 3",
   "kind": "prompt",
@@ -9936,8 +11988,8 @@
   "from": "s5 reel"
  },
  {
-  "key": "md5f4u4r8e",
-  "text": "Snoring on the very top is Gorm the Giant. When he rolls over in his sleep, he throws GIANT snowballs!",
+  "key": "k1tzdff7w6",
+  "text": "Snoring on the very top is Gorm the Giant. The Mist gives him bad dreams, and when he rolls over in his sleep, he throws GIANT snowballs!",
   "kind": "story",
   "from": "s5 reel"
  },
@@ -10230,8 +12282,26 @@
   "from": "s6 reel"
  },
  {
-  "key": "1b3xdpmpkmn",
-  "text": "Mistwalkers are climbing onto the carriage roofs, and Bogroot's ogres are hiding in the trees. All aboard the Dragon Express!",
+  "key": "1tf7s3hofbu",
+  "text": "A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon, Puffer, is getting sleepy in the Mist! That's Effie's engine! She shovels his coal every day, and she is not letting him fall asleep.",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "2bj6vxfr3s4",
+  "text": "A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon, Puffer, is getting sleepy in the Mist! That's Jess's engine! She shovels his coal every day, and she is not letting him fall asleep.",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "21sjj4nn6h",
+  "text": "A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon, Puffer, is getting sleepy in the Mist! That's Sarah's engine! She shovels his coal every day, and she is not letting him fall asleep.",
+  "kind": "story",
+  "from": "s6 reel"
+ },
+ {
+  "key": "lrzvy0swkq",
+  "text": "Mistwalkers are climbing onto the carriage roofs, cold Wisps are jumping out of the coal, and Bogroot's ogres are hiding in the trees. All aboard the Dragon Express!",
   "kind": "story",
   "from": "s6 reel"
  },
@@ -10293,6 +12363,12 @@
   "key": "167camhp186",
   "text": "Clunk! The treasure carriage rolls away down the track. The train feels lighter already!",
   "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "xwaldbmona",
+  "text": "Flicker-flicker! A Wisp jumps out of the coal sparks. Water puts it out!",
+  "kind": "foe",
   "from": "s6 say"
  },
  {
@@ -10428,6 +12504,12 @@
   "from": "s7 goal"
  },
  {
+  "key": "1da9gqbx5ps",
+  "text": "Your goal: Find the fish stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
   "key": "1lh2smyoqho",
   "text": "Your goal: Find the heart stone by a pool",
   "kind": "prompt",
@@ -10436,6 +12518,12 @@
  {
   "key": "1yw81mwvzrp",
   "text": "Your goal: Find the moon stone by a pool",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1y6e8scryp7",
+  "text": "Your goal: Find the seashell stone by a pool",
   "kind": "prompt",
   "from": "s7 goal"
  },
@@ -10544,6 +12632,18 @@
  {
   "key": "18pvau7q05v",
   "text": "Selkie the sea dragon is asleep in one of the pools. But which one? Greedy Bog Mistwalkers have gobbled up the magic Star Pebbles.",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
+  "key": "jrjub8zo7b",
+  "text": "Selkie the sea dragon is asleep in one of the pools. But which one? Greedy Bog Mistwalkers have gobbled up the magic Star Pebbles. Callum gasps. His gran always said a silver sea dragon slept in these pools. Gran was right!",
+  "kind": "story",
+  "from": "s7 reel"
+ },
+ {
+  "key": "171uj9ztinm",
+  "text": "Selkie the sea dragon is asleep in one of the pools. But which one? Greedy Bog Mistwalkers have gobbled up the magic Star Pebbles. Nolan gasps. His gran always said a silver sea dragon slept in these pools. Gran was right!",
   "kind": "story",
   "from": "s7 reel"
  },
@@ -11118,6 +13218,18 @@
   "from": "s9 goal"
  },
  {
+  "key": "2fykmeaaaat",
+  "text": "Bonk Bogroot: 4 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "d0o02sh5zv",
+  "text": "Bonk Bogroot: 5 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
   "key": "eegrsb0ds1",
   "text": "Bonk Bogroot: 6 hearts left",
   "kind": "prompt",
@@ -11126,6 +13238,12 @@
  {
   "key": "r1vaqcpiio",
   "text": "Carrying an egg: 1 square slower",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "ac4q1fq7ya",
+  "text": "Your goal: Babies home 0 of 2.",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -11262,12 +13380,6 @@
   "from": "s9 reel"
  },
  {
-  "key": "5qwrmep8lk",
-  "text": "Bogroot ran away east with a big sack. Inside were dragon eggs, stolen from the highest mountains of all: the Cairngorms.",
-  "kind": "story",
-  "from": "s9 reel"
- },
- {
   "key": "d5i5rl7c57",
   "text": "Ember sniffs the air and does a happy loop. This smells like home! Ember was born from one of these eggs, long ago.",
   "kind": "story",
@@ -11282,6 +13394,12 @@
  {
   "key": "2hz3p87ht6",
   "text": "Ember sniffs the air and does a happy loop. This smells like home! Rory grins: a Dragon Rider always helps a dragon find its family.",
+  "kind": "story",
+  "from": "s9 reel"
+ },
+ {
+  "key": "1cq0wfqg939",
+  "text": "The Mist made Ogre King Bogroot cold to his bones, and dragon eggs are warm. So he stole them, all the way from the highest mountains of all: the Cairngorms.",
   "kind": "story",
   "from": "s9 reel"
  },
@@ -11406,14 +13524,14 @@
   "from": "tease"
  },
  {
-  "key": "1cxehf29r77",
-  "text": "Can friendship set her free?",
+  "key": "1sixrcpup6n",
+  "text": "Can two heroes warm it together?",
   "kind": "story",
   "from": "tease"
  },
  {
-  "key": "wfpe02fwyp",
-  "text": "Deep under Loch Ness, the Gloom Pearl is glowing.",
+  "key": "dlmiwqiazt",
+  "text": "Deep under Loch Ness, the cold Pearl is stuck on Nessie's crown.",
   "kind": "story",
   "from": "tease"
  },
@@ -11598,8 +13716,152 @@
   "from": "treasure"
  },
  {
+  "key": "114u9316q8a",
+  "text": "Angus found the Bog Boots!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1ql8btmb4y7",
+  "text": "Angus found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "xlrt01mjo",
+  "text": "Angus found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "18v45eem8yo",
+  "text": "Angus found the Golden Acorn!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "k8n1l2ytvx",
+  "text": "Angus found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "9rrgf1urdz",
+  "text": "Angus found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1z4876mwa0s",
+  "text": "Angus found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1zzs7n6qqq8",
+  "text": "Angus found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "9s4oql8xku",
+  "text": "Angus found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "26u4rctzx4o",
+  "text": "Angus found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1ietmk3szr9",
+  "text": "Angus found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "kus97lk5h2",
+  "text": "Angus found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "1vtc32roe75",
   "text": "Blocks 1 heart of the first bump each round.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "dv1fwcpioh",
+  "text": "Callum found the Bog Boots!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "f5ifzcee33",
+  "text": "Callum found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "xsesr1j9x7",
+  "text": "Callum found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2abzc0witoc",
+  "text": "Callum found the Golden Acorn!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "o5lrxvpqi6",
+  "text": "Callum found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1dmw6ctytno",
+  "text": "Callum found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1ve708x2tqj",
+  "text": "Callum found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "cnaiedqt6u",
+  "text": "Callum found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1v1ybt8xc5s",
+  "text": "Callum found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "14w2riee4i",
+  "text": "Callum found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "bnqobq3i0u",
+  "text": "Callum found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "4h0fkyfezn",
+  "text": "Callum found the Thistle Brooch!",
   "kind": "story",
   "from": "treasure"
  },
@@ -11676,8 +13938,152 @@
   "from": "treasure"
  },
  {
+  "key": "1pxzzkft7z0",
+  "text": "Effie found the Bog Boots!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "28x5rt917fi",
+  "text": "Effie found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1u7f7n9pjh5",
+  "text": "Effie found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "200ruvadh2l",
+  "text": "Effie found the Golden Acorn!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "pkfzur3e2b",
+  "text": "Effie found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2kg00dib9s",
+  "text": "Effie found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "rjte55m9zu",
+  "text": "Effie found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "5j0txpioy0",
+  "text": "Effie found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "r4i4t4gi1h",
+  "text": "Effie found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1w66crgmvfs",
+  "text": "Effie found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "rj6bl7wxzo",
+  "text": "Effie found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "wypoeda4ic",
+  "text": "Effie found the Thistle Brooch!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
   "key": "f0otig6ip7",
   "text": "Ember's meter starts with 2 sparks.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "g9w4hhta40",
+  "text": "Flora found the Bog Boots!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "24i1drdb9oj",
+  "text": "Flora found the Ember Stone!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1e8vsnxsm1b",
+  "text": "Flora found the Frost Crystal!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "yan95cbny1",
+  "text": "Flora found the Golden Acorn!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "263e5cd27m6",
+  "text": "Flora found the Golden Eagle Feather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "24ckk4tsopu",
+  "text": "Flora found the Grannie's Bannock!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1jn1uffghcp",
+  "text": "Flora found the Knotwork Pebble!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "1nhao9m58ux",
+  "text": "Flora found the Lucky White Heather!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "26jqcmhiuwl",
+  "text": "Flora found the Selkie Shell!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "xjb198kdz6",
+  "text": "Flora found the Silver Quaich!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "8qi0gp360v",
+  "text": "Flora found the Tartan Shield!",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "2a9xh7gatui",
+  "text": "Flora found the Thistle Brooch!",
   "kind": "story",
   "from": "treasure"
  },
@@ -12366,8 +14772,32 @@
   "from": "treasure"
  },
  {
+  "key": "24lixsw3fc1",
+  "text": "It's Angus's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "1a1d5nbhbbn",
+  "text": "It's Callum's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
   "key": "13jja2metky",
   "text": "It's Chris's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "17gm9gexgo4",
+  "text": "It's Effie's turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "240t3y6rpzf",
+  "text": "It's Flora's turn!",
   "kind": "hint",
   "from": "turn hint"
  },
@@ -12426,6 +14856,30 @@
   "from": "turn hint"
  },
  {
+  "key": "27l45ihttwd",
+  "text": "Tap Angus (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "fpswou0qd7",
+  "text": "Tap Angus to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "17gctxxw72q",
+  "text": "Tap Callum (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "242y2v36jir",
+  "text": "Tap Callum to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
   "key": "rjoi48odat",
   "text": "Tap Chris (with the gold ring) to start the turn!",
   "kind": "hint",
@@ -12434,6 +14888,30 @@
  {
   "key": "kenxt9zlfz",
   "text": "Tap Chris to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "1auu3elc937",
+  "text": "Tap Effie (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "2eexspg70df",
+  "text": "Tap Effie to start.",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "1g8925i98pt",
+  "text": "Tap Flora (with the gold ring) to start the turn!",
+  "kind": "hint",
+  "from": "turn hint"
+ },
+ {
+  "key": "ufejh0us3d",
+  "text": "Tap Flora to start.",
   "kind": "hint",
   "from": "turn hint"
  },
@@ -12552,8 +15030,20 @@
   "from": "ui"
  },
  {
+  "key": "184itl38qm3",
+  "text": "Brambles grab it!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "24e6skf6qix",
   "text": "Ember puffs fire down a line of 3 squares.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "31vvuo2az1",
+  "text": "Get within 2 squares of it, then tap Light!",
   "kind": "hint",
   "from": "ui"
  },
@@ -12594,6 +15084,12 @@
   "from": "ui"
  },
  {
+  "key": "1dakpnooh3t",
+  "text": "It can't move or bump next turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "e26k5rh3e3",
   "text": "Look for super strong!",
   "kind": "hint",
@@ -12630,6 +15126,18 @@
   "from": "ui"
  },
  {
+  "key": "j9scqr6nkx",
+  "text": "Tap a foe for the brambles to grab!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "22go72priae",
+  "text": "Tap a foe in a straight line to skim a stone at!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "vxrm68e201",
   "text": "Tap a foe next to you!",
   "kind": "hint",
@@ -12662,6 +15170,48 @@
  {
   "key": "a9whxvl02i",
   "text": "Tap the foe with the red ring!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1pc42q0qkql",
+  "text": "Tap where Callum should go!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "10cflzv6rgu",
+  "text": "Tap where Flora should go!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1mgn4nvnw7j",
+  "text": "Tap where Isla should go!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "26f0jol05tk",
+  "text": "Tap where Julia should go!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1yb01rmrht3",
+  "text": "Tap where Lydia should go!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "kycebamzkb",
+  "text": "Tap where Nolan should go!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "2go5bq8jr64",
+  "text": "Tap where Rory should go!",
   "kind": "hint",
   "from": "ui"
  },

@@ -1,5 +1,5 @@
 {
-  "_note": "Hero pairs to record lines for: every combination of the names a player can pick (Rory or Nolan; Isla, Lydia or Julia; Hamish or Chris; Morag, Sarah or Jess). Keep in step with names in src/engine/data.js.",
+  "_note": "Hero pairs to record lines for: every combination of the names a player can pick (Rory or Nolan; Isla, Lydia or Julia; Callum or Nolan; Flora, Julia or Lydia; Hamish or Chris; Morag, Sarah or Jess; Angus or Chris; Effie, Sarah or Jess). Keep in step with names in src/engine/data.js.",
   "pairs": [
     [
       {
@@ -54,6 +54,56 @@
     [
       {
         "id": "rory",
+        "name": "Rory"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Rory"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Rory"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Rory"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Rory"
+      },
+      {
+        "id": "effie",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "rory",
         "name": "Nolan"
       },
       {
@@ -98,6 +148,56 @@
       },
       {
         "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "rory",
+        "name": "Nolan"
+      },
+      {
+        "id": "effie",
         "name": "Jess"
       }
     ],
@@ -154,6 +254,56 @@
     [
       {
         "id": "isla",
+        "name": "Isla"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Isla"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Isla"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Isla"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Isla"
+      },
+      {
+        "id": "effie",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "isla",
         "name": "Lydia"
       },
       {
@@ -204,6 +354,56 @@
     [
       {
         "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Lydia"
+      },
+      {
+        "id": "effie",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "isla",
         "name": "Julia"
       },
       {
@@ -248,6 +448,556 @@
       },
       {
         "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "isla",
+        "name": "Julia"
+      },
+      {
+        "id": "effie",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "hamish",
+        "name": "Hamish"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "hamish",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "morag",
+        "name": "Morag"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Callum"
+      },
+      {
+        "id": "effie",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "hamish",
+        "name": "Hamish"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "hamish",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "morag",
+        "name": "Morag"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "callum",
+        "name": "Nolan"
+      },
+      {
+        "id": "effie",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "hamish",
+        "name": "Hamish"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "hamish",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "morag",
+        "name": "Morag"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Flora"
+      },
+      {
+        "id": "effie",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "hamish",
+        "name": "Hamish"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "hamish",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "morag",
+        "name": "Morag"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Julia"
+      },
+      {
+        "id": "effie",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "hamish",
+        "name": "Hamish"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "hamish",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "morag",
+        "name": "Morag"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "morag",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "morag",
+        "name": "Jess"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "angus",
+        "name": "Angus"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "angus",
+        "name": "Chris"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "effie",
+        "name": "Effie"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "effie",
+        "name": "Sarah"
+      }
+    ],
+    [
+      {
+        "id": "flora",
+        "name": "Lydia"
+      },
+      {
+        "id": "effie",
         "name": "Jess"
       }
     ]

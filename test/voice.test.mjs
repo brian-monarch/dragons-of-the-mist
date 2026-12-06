@@ -24,7 +24,8 @@ test('the narrator has recorded every pair of names a player can pick', async ()
   const { readFileSync } = await import('node:fs');
   const cast = JSON.parse(readFileSync(new URL('../tools/voice/cast.json', import.meta.url), 'utf8'));
   const have = new Set(cast.pairs.map(p => p.map(h => `${h.id}:${h.name}`).join('+')));
-  for (const k of ['rory', 'isla']) for (const kn of HEROES[k].names)
-    for (const a of ['hamish', 'morag']) for (const an of HEROES[a].names)
+  const { KID_HEROES, GROWN_HEROES } = await import('../src/engine/data.js');
+  for (const k of KID_HEROES) for (const kn of HEROES[k].names)
+    for (const a of GROWN_HEROES) for (const an of HEROES[a].names)
       assert.ok(have.has(`${k}:${kn}+${a}:${an}`), `cast.json is missing ${kn} + ${an}`);
 });

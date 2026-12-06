@@ -117,7 +117,7 @@ for (const pair of cast.pairs) {
     for (const act of Object.keys(ACT_REELS)) for (const p of ACT_REELS[act]({ ...ctx, progress })) add(p.text, 'story', `act ${act} reel`);
   }
   // the epilogue, with and without the friends who come to the bonfire; the Urquhart reel with and without Bogroot
-  for (const friends of [{}, { gorm: true }]) for (const p of epilogueReel({ ...ctx, progress: { ...newProgress(), friends } })) add(p.text, 'story', 'epilogue');
+  for (const friends of [{}]) for (const p of epilogueReel({ ...ctx, progress: { ...newProgress(), friends } })) add(p.text, 'story', 'epilogue');
   for (const flags of [{}, { 's9.chase': true }]) for (const sc of SCENARIO_LIST.filter(s => s.id === 11)) for (const p of scenarioReel(sc, { ...ctx, progress: { ...newProgress(), flags } })) add(p.text, 'story', 's11 reel');
 }
 for (const t of Object.values(PAIR_TOKENS)) add(`You brought the ${t.name}! ${t.help}`, 'story', 'token reel');
@@ -150,6 +150,7 @@ for (const t of ['Tap the big Roll button!', 'Too far! Tap one of the glowing ci
   'Here it is, glowing gold. Tap it!', 'Which element? Look for super strong!', 'High Five! +1 heart each',
   'Hoo! Stay where you are this time.', 'Hoo... Rest to get 2 hearts back.', 'Hoo! High Five your friend!', 'Hoo! Roll the dice!', 'Hoo?']) S(t, 'hint', 'ui');
 S('Get within 3 squares of it, then tap Light!', 'hint', 'ui');
+S('Get within 2 squares of it, then tap Light!', 'hint', 'ui');
 for (const l of useLabels) { S(`Walk next to it first, then tap ${l}!`, 'hint', 'ui'); S(`Hoo! Tap ${l}!`, 'hint', 'owl'); }
 // the finale's hunt for Nessie: every loch square can come back warm or cold
 for (let x = 0; x < 6; x++) for (let y = 0; y < 6; y++) {
@@ -195,7 +196,16 @@ for (const it of Object.values(ITEMS)) for (const pair of cast.pairs) for (const
 }
 for (const t of Object.values(TEASE)) S(`Next time... ${t.q}`, 'story', 'tease');
 for (const l of ['Ember, wings out!', 'Dragon flap!', 'Rawr! That means hello.', 'Compass spin!', 'North, south, east, WHEE!', 'Follow me!',
-  'Highland fling!', 'Hooch!', 'Mind the caber!', 'Moon twirl!', 'Snowflakes, dance with me!', 'A little frost magic!']) S(l, 'chatter', 'dance');
+  'Highland fling!', 'Hooch!', 'Mind the caber!', 'Moon twirl!', 'Snowflakes, dance with me!', 'A little frost magic!',
+  'Splish splash!', 'Skip, skip, skip!', 'Race you!', 'Heather hop!', 'Grow, little bramble!', 'Hello, flowers!',
+  'A wee tune!', 'Pipes up!', 'Dance along!', 'Clang clang!', 'Hammer time!', 'Hot coals, happy feet!']) S(l, 'chatter', 'dance');
+// the new heroes' powers (main.js TARGET_SAY, tune and snare bubbles)
+for (const t of ['Tap a foe in a straight line to skim a stone at!', 'Tap a foe for the brambles to grab!', "Brambles grab it! It can't move or bump next turn."]) S(t, 'hint', 'ui');
+for (const pair of cast.pairs) {
+  const [a, b] = pair.map(h => h.name);
+  if (pair[1].id === 'angus') { S(`${b} plays a rousing tune! ${a} gets a move and 1 more die!`, 'chatter', 'bubble'); S(`Tap where ${a} should go!`, 'hint', 'ui'); }
+}
+for (const def of Object.values(POWERS)) S(def.help, 'hint', 'power');
 for (const g of GROUPS) if (g.length === 2) for (const [x, y] of [g, [...g].reverse()]) S(`Tap ${PLACES[x].name} or ${PLACES[y].name}.`, 'prompt', 'map');
 for (const u of UPGRADES) S(u.help, 'prompt', 'badge');
 
