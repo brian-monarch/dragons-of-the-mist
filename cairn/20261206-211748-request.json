@@ -1,0 +1,16 @@
+{
+  "id": "cairn",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. A friendly little trail cairn: the same heap of round mossy stones as the Cairnie, freed from the Mist. Warm sunny grey stones with bright green moss and a tiny white heather flower, a happy mossy smile, kind eyes, one stubby stone arm pointing the way along a path. No mist at all. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/cairnie.png",
+  "takes": [
+    "../../../../../tmp/review/cairn/20261206-211748-take1.png",
+    "../../../../../tmp/review/cairn/20261206-211748-take2.png"
+  ]
+}
