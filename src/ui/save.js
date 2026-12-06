@@ -5,7 +5,7 @@ const DEFAULTS = () => ({
   heroes: null,
   progress: null,
   run: null,
-  settings: { sound: true, voice: true, calm: false },
+  settings: { sound: true, voice: true, calm: false, foes: 'slow' },
   updatedAt: 0,
 });
 

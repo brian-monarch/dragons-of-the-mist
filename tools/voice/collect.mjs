@@ -11,7 +11,7 @@ import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENAR
   HEROES, POWERS, ELEMENT_INFO, DRAGON_CARDS, DIR_WORDS, coordName, COLS, ROWS,
   PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
 import { prologueReel, scenarioReel, ACT_REELS, epilogueReel } from '../../src/ui/reels.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO } from '../../src/ui/script.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, foeTurnLine, foeAttackLine } from '../../src/ui/script.js';
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
 import { awardInfo, awardSay } from '../../src/ui/record.js';
@@ -37,6 +37,7 @@ const S = (t, kind, from) => add(t, kind, from, 'sentence');
 // ---------------------------------------------------------------- 1. scenarios, played by the bot
 const VEHICLES = { 1: 'Highland cow cart', 2: 'Dragon Express train', 3: 'little red biplane', 4: 'boat' }; // mirrors livingmap.js VEHICLE
 const useLabels = new Set(['Use']);
+const foeAttacks = new Set(); // "type|what" of every Mist creature bump seen in play (recorded below for every name)
 for (const sc of SCENARIO_LIST) {
   add(sc.arrive, 'story', `s${sc.id} arrive`);
   for (const pair of cast.pairs) {
@@ -48,6 +49,8 @@ for (const sc of SCENARIO_LIST) {
         for (const e of ev) {
           if (e.e === 'say') add(e.text, e.who === 'narrator' ? 'story' : 'foe', `s${sc.id} say`);
           if (e.e === 'questmiss') add(e.hint, 'hint', `s${sc.id} quest hint`);
+          if (e.e === 'foeturn') { S(foeTurnLine(e.type), 'foe', 'foe turn'); seen.type = e.type; }
+          if (e.e === 'foeattack') foeAttacks.add(`${e.what === 'tail' ? 'nessie' : seen.type}|${e.what || ''}`);
         }
       };
       seen(state.introEvents || []);
@@ -70,6 +73,16 @@ for (const sc of SCENARIO_LIST) {
       }
     }
   }
+}
+
+// the Mist creatures' bumps, for every hero name (main.js foeattack)
+{
+  const names = new Set(cast.pairs.flat().map(h => h.name));
+  for (const k of foeAttacks) {
+    const [type, what] = k.split('|');
+    for (const n of names) for (let dmg = 0; dmg <= 4; dmg++) S(foeAttackLine(type, what, n, dmg, 0), 'foe', 'foe bump');
+  }
+  for (const n of names) for (const b of [1, 2]) S(`${n}'s shield blocks ${b}!`, 'foe', 'foe bump');
 }
 
 // ---------------------------------------------------------------- 2. story reels and story cards

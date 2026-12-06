@@ -430,19 +430,41 @@ function foePhase(state, ev) {
   const sc = scenarioOf(state);
   for (const f of state.foes) {
     if (f.hp <= 0) continue;
+    const at = ev.length, from = [f.x, f.y];
+    foeAct(state, sc, f, ev);
+    // a foe that did something gets a 'foeturn' event first, so the UI can spotlight it and show what is coming
+    if (ev.length > at) ev.splice(at, 0, foeTurnEvent(f, from, ev.slice(at)));
+    if (state.phase === 'over') return;
+  }
+  state.foes = state.foes.filter(f => f.hp > 0);
+}
+
+function foeTurnEvent(f, from, evs) {
+  const path = [];
+  let target = null, dmg = 0, bump = 0;
+  for (const e of evs) {
+    if (e.e === 'foemove' && e.uid === f.uid) path.push(...e.path);
+    if (e.e === 'foeattack' && (e.uid === f.uid || e.uid === 0) && target === null) { target = e.hero; dmg = e.dmg; bump = e.bump; }
+  }
+  return { e: 'foeturn', uid: f.uid, type: f.type, from, path, target, dmg, bump };
+}
+
+// One Mist creature's go: maybe call a friend, walk, then bump a hero next to it.
+function foeAct(state, sc, f, ev) {
+  {
     f.age++;
-    if (sc.foeTurn && sc.foeTurn(state, f, ev) === true) continue; // scenario handled it
-    if (f.asleep || f.lurk) continue;
+    if (sc.foeTurn && sc.foeTurn(state, f, ev) === true) return; // scenario handled it
+    if (f.asleep || f.lurk) return;
     const def = FOES[f.type];
     if (def.summonEvery && f.age % def.summonEvery === 0) {
       const s = addFoe(state, f.type === 'bogroot' ? 'ogre' : 'mistwalker', f.x, f.y, {}, ev);
       if (s) say(ev, def.says, f.type);
     }
     if (!state.shield.frozen && !state.shield.hidden && f.move > 0) foeMove(state, f, ev);
-    if (state.shield.hidden) continue;
+    if (state.shield.hidden) return;
     const target = state.heroes.filter(h => dist(h.x, h.y, f.x, f.y) === 1).sort((a, b) => a.hearts - b.hearts)[0];
     if (target) {
-      if (state.shield.dragon) { ev.push({ e: 'block', hero: target.slot, by: 'dragonshield', from: f.uid }); continue; }
+      if (state.shield.dragon) { ev.push({ e: 'block', hero: target.slot, by: 'dragonshield', from: f.uid }); return; }
       const { n, m } = foeBump(state, f, target);
       const stars = n;
       const p = partnerOf(state, target);
@@ -457,10 +479,8 @@ function foePhase(state, ev) {
       if (dmg > 0) hurtHero(state, target, dmg, ev, f.uid);
       else ev.push({ e: 'block', hero: target.slot, by: shield ? 'shield' : 'miss', from: f.uid });
       if (state.shield.prickles) damageFoe(state, f, 1, ev, 'prickles');
-      if (state.phase === 'over') return;
     }
   }
-  state.foes = state.foes.filter(f => f.hp > 0);
 }
 
 export function foeMove(state, f, ev, goalTiles = null) {

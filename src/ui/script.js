@@ -54,3 +54,21 @@ export const HAGGIS_HELLO = {
   11: "Hi! I've been hiding here since breakfast. Is it lunchtime yet?",
   12: "Hullo! Nessie is my best pal. She's the biggest, and I'm the roundest!",
 };
+
+// The Mist creatures' turn, one creature at a time (Settings: "Slow and exciting"). Short names keep the lines
+// quick to say; every line here and in foeAttackLine is recorded by the narrator (tools/voice/collect.mjs).
+export const FOE_SHORT = {
+  mistwalker: 'Mistwalker', snowwalker: 'Snowy Mistwalker', bogwalker: 'Bog Mistwalker', rattlebones: 'Captain Rattlebones',
+  grumbleguts: 'Grumbleguts', ogre: 'Ogre Grunt', mudge: 'Mudge', fudge: 'Fudge', bogroot: 'King Bogroot', gorm: 'Gorm the Giant',
+  snowtroll: 'Snow Troll', tentacle: 'Gloom Tentacle', ruinwall: 'Crumbly Wall', nessie: 'Nessie',
+};
+export const foeTurnLine = type => `${FOE_SHORT[type] || 'A Mist creature'}'s turn!`;
+const VERB = { grab: 'grabs', tail: 'swats', snowball: 'throws a snowball at' };
+// "Bog Mistwalker bumps Nolan! Chris's shield blocks 1! Ouch, 2 hearts." (three recorded sentences)
+export function foeAttackLine(type, what, hero, dmg, shield) {
+  const who = what === 'tail' ? "Nessie's tail" : (FOE_SHORT[type] || 'A Mist creature');
+  let s = `${who} ${VERB[what] || 'bumps'} ${hero}!`;
+  if (shield) s += ` ${hero}'s shield blocks ${shield}!`;
+  s += dmg ? ` Ouch, ${dmg} heart${dmg > 1 ? 's' : ''}.` : ' No hearts lost!';
+  return s;
+}

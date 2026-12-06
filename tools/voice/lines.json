@@ -1716,6 +1716,1008 @@
   "from": "epilogue"
  },
  {
+  "key": "ttinc9offi",
+  "text": "Bog Mistwalker bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "zv0am1ceta",
+  "text": "Bog Mistwalker bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2ehomfkg7sp",
+  "text": "Bog Mistwalker bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "11f9r4w9krx",
+  "text": "Bog Mistwalker bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "z8l5fb9lrz",
+  "text": "Bog Mistwalker bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "25h2aj6r2x",
+  "text": "Bog Mistwalker bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1og820hy12f",
+  "text": "Bog Mistwalker bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "27hrybnmq4f",
+  "text": "Bog Mistwalker bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2cq2uh6488e",
+  "text": "Bog Mistwalker bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "kjwn2fyo2o",
+  "text": "Bog Mistwalker bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2xfp5qgvxq",
+  "text": "Captain Rattlebones bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2ef2o1e15jw",
+  "text": "Captain Rattlebones bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "15qtnd94lf7",
+  "text": "Captain Rattlebones bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "jlphjy4aim",
+  "text": "Captain Rattlebones bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "l3tol4n59e",
+  "text": "Captain Rattlebones bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "j794fpd7gt",
+  "text": "Captain Rattlebones bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1tbego6oupb",
+  "text": "Captain Rattlebones bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1u1t87k8gqu",
+  "text": "Captain Rattlebones bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1biac6tgqm9",
+  "text": "Captain Rattlebones bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "up6fnnqnsc",
+  "text": "Captain Rattlebones bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "24etn01tle2",
+  "text": "Chris's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "p3zlpmdxor",
+  "text": "Chris's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1htwc7ogsen",
+  "text": "Fudge bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1msgq7e5r84",
+  "text": "Fudge bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "214tcp9ley4",
+  "text": "Fudge bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "w58ohr95jq",
+  "text": "Fudge bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1bsx39q0k58",
+  "text": "Fudge bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1gr3mvaaa8e",
+  "text": "Fudge bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1puw40uxrup",
+  "text": "Fudge bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "cwp489t1su",
+  "text": "Fudge bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "138h5libecl",
+  "text": "Fudge bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "148pzhs6c5i",
+  "text": "Fudge bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "19yyaepjp9x",
+  "text": "Gloom Tentacle grabs Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "stp8yzkq8c",
+  "text": "Gloom Tentacle grabs Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "18l8xctpea3",
+  "text": "Gloom Tentacle grabs Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1651ztrcyo",
+  "text": "Gloom Tentacle grabs Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "br5b5lrkzc",
+  "text": "Gloom Tentacle grabs Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "47mvpavyli",
+  "text": "Gloom Tentacle grabs Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "nbdil8l7w",
+  "text": "Gloom Tentacle grabs Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1gcg5wckjny",
+  "text": "Gloom Tentacle grabs Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "f9udoajjke",
+  "text": "Gloom Tentacle grabs Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "21k8b1glatf",
+  "text": "Gloom Tentacle grabs Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2bz9poaqrcn",
+  "text": "Gorm the Giant throws a snowball at Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "12oz2b2vak1",
+  "text": "Gorm the Giant throws a snowball at Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "jkjy7fniht",
+  "text": "Gorm the Giant throws a snowball at Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ht82asismk",
+  "text": "Gorm the Giant throws a snowball at Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1wxg4y0p0rq",
+  "text": "Gorm the Giant throws a snowball at Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1zk8xknod8s",
+  "text": "Gorm the Giant throws a snowball at Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "293xazyjt2w",
+  "text": "Gorm the Giant throws a snowball at Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2b25ie1znru",
+  "text": "Gorm the Giant throws a snowball at Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "13b3ggx5li",
+  "text": "Gorm the Giant throws a snowball at Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1vs5m2x9y1n",
+  "text": "Gorm the Giant throws a snowball at Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "5b0o40udt4",
+  "text": "Grumbleguts bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1nl1b6sm4xx",
+  "text": "Grumbleguts bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1l2itofqlqs",
+  "text": "Grumbleguts bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "k9n1briqe0",
+  "text": "Grumbleguts bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1mcbl5mwsha",
+  "text": "Grumbleguts bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ljf8uxpu9c",
+  "text": "Grumbleguts bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1d6zncyfdaw",
+  "text": "Grumbleguts bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2ej7n6art52",
+  "text": "Grumbleguts bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2436tb9dedy",
+  "text": "Grumbleguts bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "s0f4bdf3r6",
+  "text": "Grumbleguts bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2d4538oxtkj",
+  "text": "Hamish's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "15wdl68geqf",
+  "text": "Hamish's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "y98tfvy5ne",
+  "text": "Isla's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "irafi45823",
+  "text": "Isla's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1nod21fare1",
+  "text": "Jess's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "27ny5cyk8st",
+  "text": "Jess's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "23aguaylmp5",
+  "text": "Julia's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ag9agk7p3i",
+  "text": "Julia's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1cs2zsjua5e",
+  "text": "King Bogroot bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ikgtnvvknv",
+  "text": "King Bogroot bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "16m85yzevz8",
+  "text": "King Bogroot bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1z2rp7xbuq1",
+  "text": "King Bogroot bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1pr7cdk9qen",
+  "text": "King Bogroot bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1wwa5nowqgk",
+  "text": "King Bogroot bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1lytb80z2d8",
+  "text": "King Bogroot bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1k9trgn7s4s",
+  "text": "King Bogroot bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "v2x1kvitf",
+  "text": "King Bogroot bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2cpuabfzbse",
+  "text": "King Bogroot bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "6gll4juavi",
+  "text": "Lydia's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "skslenjviq",
+  "text": "Lydia's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "dxho5cbint",
+  "text": "Mistwalker bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1180x1p5alp",
+  "text": "Mistwalker bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "tjmyou2qxa",
+  "text": "Mistwalker bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1n1nl73u11d",
+  "text": "Mistwalker bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "m5dh7737ru",
+  "text": "Mistwalker bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1zrix72ujz9",
+  "text": "Mistwalker bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "12m1lm6s8pu",
+  "text": "Mistwalker bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1uju2mru7u5",
+  "text": "Mistwalker bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ofroq761a8",
+  "text": "Mistwalker bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1fwj6bh1t43",
+  "text": "Mistwalker bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ef9g05ovng",
+  "text": "Morag's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "33r6ybfg2f",
+  "text": "Morag's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "8cc60a058c",
+  "text": "Mudge bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "t72s1o7jx4",
+  "text": "Mudge bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "bbog745c9y",
+  "text": "Mudge bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1389sxpz3u2",
+  "text": "Mudge bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2ee5eu1ln4f",
+  "text": "Mudge bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "232bagai4eu",
+  "text": "Mudge bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "j7smscjvch",
+  "text": "Mudge bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1dmhznfydpo",
+  "text": "Mudge bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2fxygbyx68y",
+  "text": "Mudge bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1wrs4d6q6ya",
+  "text": "Mudge bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "hq73rf7b4v",
+  "text": "Nessie's tail swats Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1954f0p9c3u",
+  "text": "Nessie's tail swats Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1q7mhypzf0r",
+  "text": "Nessie's tail swats Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "16cuo05c6k1",
+  "text": "Nessie's tail swats Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "v2h85j83ev",
+  "text": "Nessie's tail swats Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1njyrc1usho",
+  "text": "Nessie's tail swats Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "le0jp950z7",
+  "text": "Nessie's tail swats Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1qp3w97w8o6",
+  "text": "Nessie's tail swats Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "z8rmiw6091",
+  "text": "Nessie's tail swats Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2f6oujnm6pr",
+  "text": "Nessie's tail swats Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "j79gfiw4w",
+  "text": "No hearts lost!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1sgbt6a5qbq",
+  "text": "Nolan's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "qyjescxv8d",
+  "text": "Nolan's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1jj4t1gnfp7",
+  "text": "Ogre Grunt bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1oiroufhutt",
+  "text": "Ogre Grunt bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "24jvf0l7h71",
+  "text": "Ogre Grunt bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "t23w15obv9",
+  "text": "Ogre Grunt bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "nkztmzkp60",
+  "text": "Ogre Grunt bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "19x6c2cllfd",
+  "text": "Ogre Grunt bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "mmme6z2uep",
+  "text": "Ogre Grunt bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1sjvnm7e0of",
+  "text": "Ogre Grunt bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "d6ihvu1qh9",
+  "text": "Ogre Grunt bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ph5df164rl",
+  "text": "Ogre Grunt bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "13xgrnqzdoa",
+  "text": "Ouch, 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "124xy6179gg",
+  "text": "Ouch, 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1s17iiqjy9n",
+  "text": "Ouch, 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "13tqdx1hd0m",
+  "text": "Ouch, 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "gmnhsbven1",
+  "text": "Rory's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "x3n3iwws7g",
+  "text": "Rory's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "iz4zn8nty1",
+  "text": "Sarah's shield blocks 1!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1z24lg88a4t",
+  "text": "Sarah's shield blocks 2!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1pg8gp543e0",
+  "text": "Snow Troll bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1zmyv9jefhq",
+  "text": "Snow Troll bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2e2vyqzcyqc",
+  "text": "Snow Troll bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "15dnmn1hcmn",
+  "text": "Snow Troll bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1nz8ypuolj",
+  "text": "Snow Troll bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "d5q8n7s49t",
+  "text": "Snow Troll bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2awpvq8czm",
+  "text": "Snow Troll bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "b82kn5bumy",
+  "text": "Snow Troll bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "s0wqgbnbm3",
+  "text": "Snow Troll bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2c96p9fa79i",
+  "text": "Snow Troll bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1z23e0n43tp",
+  "text": "Snowy Mistwalker bumps Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1bpozx964p3",
+  "text": "Snowy Mistwalker bumps Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "222t6hh4zdb",
+  "text": "Snowy Mistwalker bumps Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1qsf9dvqpny",
+  "text": "Snowy Mistwalker bumps Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1wxfc2mukgs",
+  "text": "Snowy Mistwalker bumps Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "4rarkleme3",
+  "text": "Snowy Mistwalker bumps Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ga05zcokmi",
+  "text": "Snowy Mistwalker bumps Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "17ws6vghbom",
+  "text": "Snowy Mistwalker bumps Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "26lkjgik2nb",
+  "text": "Snowy Mistwalker bumps Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1o8fy7wvnfa",
+  "text": "Snowy Mistwalker bumps Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "g4xmup2c20",
+  "text": "Bog Mistwalker's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "1lxaov4otz4",
+  "text": "Captain Rattlebones's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "bbzus07qi4",
+  "text": "Fudge's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "1xcb0yyjx6w",
+  "text": "Gloom Tentacle's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "2937mmtpf2e",
+  "text": "Gorm the Giant's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "1il09mlnohk",
+  "text": "Grumbleguts's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "2fwxljhqm1z",
+  "text": "King Bogroot's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "1xctx58xbmm",
+  "text": "Mistwalker's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "25yhkqhj5ii",
+  "text": "Mudge's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "je39b8fuwd",
+  "text": "Ogre Grunt's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "24vfimmalcx",
+  "text": "Snow Troll's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "13kwr9spupw",
+  "text": "Snowy Mistwalker's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
   "key": "9dch6ign7",
   "text": "Here are the Mist creatures.",
   "kind": "hint",

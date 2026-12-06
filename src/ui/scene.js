@@ -610,6 +610,27 @@ export class BoardScene {
     }
   }
 
+  // The Mist creature whose turn it is: a glowing red ring that follows it around the board. null clears it.
+  spotlight(obj) {
+    if (!this.spot) {
+      const g = new THREE.Group();
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(0.46, 36), new THREE.MeshBasicMaterial({ color: '#ff5a3c', transparent: true, opacity: 0.28, depthWrite: false }));
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.44, 0.56, 40), new THREE.MeshBasicMaterial({ color: '#ff5a3c', transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
+      for (const m of [disc, ring]) { m.rotation.x = -Math.PI / 2; m.renderOrder = 19; g.add(m); }
+      g.userData.ring = ring;
+      this.spot = g; this.scene.add(g);
+    }
+    this.spotObj = obj || null;
+    this.spot.visible = !!obj;
+  }
+  _spotFrame(t) {
+    if (!this.spot || !this.spotObj) return;
+    const o = this.spotObj, gx = Math.round(o.position.x + (COLS - 1) / 2), gy = Math.round(-o.position.z + (ROWS - 1) / 2);
+    this.spot.position.set(o.position.x, this.baseY(gx, gy) + 0.06, o.position.z);
+    this.spot.userData.ring.scale.setScalar(1 + Math.sin(t * 6) * 0.08);
+    this.spot.visible = o.visible !== false && !!o.parent;
+  }
+
   // ---------------------------------------------------------------- picking
   screenOf(x, y) {
     const p = this.w(x, y).project(this.camera);
@@ -846,6 +867,7 @@ export class BoardScene {
     if (this.peek && this.peek.visible) this.peek.userData.update(t);
     if (this.ember && this.ember.userData.update) this.ember.userData.update(t);
     for (const m of this.marks.children) if (m.userData.pulse) m.material.opacity = 0.6 + Math.sin(t * 5) * 0.3;
+    this._spotFrame(t);
     if (this.goalG.children.length && !this.calm) { const k = Math.sin(t * 2.4); MARK_MAT.goldTop.emissiveIntensity = 0.28 + k * 0.14; MARK_MAT.goldSide.emissiveIntensity = 0.28 + k * 0.14; }
     for (const s of this.mistPuffs) {
       s.userData.a += s.userData.speed * 0.01;

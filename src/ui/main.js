@@ -14,7 +14,7 @@ const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
 import { speak, setVoice, stop as stopVoice, preload } from './narrator.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO } from './script.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, FOE_SHORT, foeTurnLine, foeAttackLine } from './script.js';
 import { loadSave, writeSave } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
 import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
@@ -25,7 +25,7 @@ import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
-export const VERSION = '0.7.0 · Record Book';
+export const VERSION = '0.7.1 · Dramatic foes';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -115,6 +115,7 @@ function applySettings() {
   setSound(st.sound); setVoice(st.voice);
   document.body.classList.toggle('calm', st.calm);
   $('set-sound').checked = st.sound; $('set-voice').checked = st.voice; $('set-calm').checked = st.calm;
+  for (const b of document.querySelectorAll('#set-foes button')) b.classList.toggle('on', b.dataset.v === (st.foes || 'slow'));
 }
 
 // ---------------------------------------------------------------- hero creation
@@ -581,6 +582,10 @@ function wireUI() {
   for (const [id, k] of [['set-sound', 'sound'], ['set-voice', 'voice'], ['set-calm', 'calm']]) {
     $(id).onchange = e => { app.save.settings[k] = e.target.checked; applySettings(); app.scene.calm = app.save.settings.calm; persist(); };
   }
+  $('set-foes').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    sfx.tap(); app.save.settings.foes = b.dataset.v; applySettings(); persist();
+  });
   $('banner').addEventListener('click', () => { if (app.bannerDone) app.bannerDone(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopVoice(); });
 }
@@ -1028,9 +1033,21 @@ function showChoice() {
 }
 
 // ---------------------------------------------------------------- event playback
+// Mist creatures' turns: 'slow' (the default) spotlights each creature, says whose turn it is, shows where it
+// will walk and who it will bump, then plays it out at a pace you can follow. 'quick' is the old brisk version.
+const slowFoes = () => (app.save.settings.foes || 'slow') === 'slow';
+const FOE_EVENTS = new Set(['foeturn', 'foemove', 'foeattack', 'hurt', 'block', 'tired', 'foehit', 'pop', 'defeat', 'say', 'spawn', 'shove', 'heal']);
+async function endFoeSpot() {
+  if (!app.scene.spotObj) return;
+  app.scene.spotlight(null); app.scene.showIntents(null);
+  $('turn-chip').innerHTML = '<span class="say">The Mist creatures\' turn: they move and bump you...</span>';
+  if (slowFoes()) await app.scene.wait(0.35);
+}
+
 async function playEvents(evs) {
   const sc = app.scene, st = app.state;
   for (const e of evs) {
+    if (sc.spotObj && !FOE_EVENTS.has(e.e)) await endFoeSpot();
     switch (e.e) {
       case 'say': {
         await bubble(e.text, e.who !== 'narrator');
@@ -1136,25 +1153,55 @@ async function playEvents(evs) {
         break;
       }
       case 'foephase': {
-        app.scene.clearMarks(); $('actions').innerHTML = ''; renderSteps(-1);
+        app.scene.clearMarks(); app.scene.showIntents(null); $('actions').innerHTML = ''; renderSteps(-1);
         $('turn-chip').innerHTML = '<span class="say">The Mist creatures\' turn: they move and bump you...</span>';
         $('order').querySelectorAll('.oc').forEach((c, i, all) => c.classList.toggle('now', i === all.length - 1));
-        if (st.foes.some(f => f.hp > 0 && !f.asleep && !f.lurk)) await banner('Mist creatures\' turn', 'They move, then bump', '#8d96a0', 800);
+        if (st.foes.some(f => f.hp > 0 && !f.asleep && !f.lurk)) {
+          if (slowFoes()) { sfx.mist(); await banner('Mist creatures\' turn', 'Watch closely: one at a time!', '#8d96a0', 1500); }
+          else await banner('Mist creatures\' turn', 'They move, then bump', '#8d96a0', 800);
+        }
+        break;
+      }
+      case 'foeturn': {
+        await endFoeSpot();
+        const fo = sc.foeObjs.get(e.uid);
+        const name = FOE_SHORT[e.type] || 'A Mist creature';
+        $('turn-chip').innerHTML = `<span class="say"><b>${name}'s turn!</b>${e.target != null ? ` Watch out, ${st.heroes[e.target].name}!` : ''}</span>`;
+        if (!fo || fo.visible === false) break;
+        sc.spotlight(fo);
+        if (!slowFoes()) break;
+        // who it is, where it will walk and who it will bump, before it does it
+        sc.showIntents([{ from: e.from, path: e.path, target: e.target, dmg: e.dmg }]);
+        sfx.groan();
+        sc.floatText(e.from[0], e.from[1], name, '#c2334f', 1.6);
+        sc.hop(fo, 1, 0.35);
+        await Promise.all([bubble(foeTurnLine(e.type), false, 1300), sc.wait(1.1)]);
         break;
       }
       case 'foemove': {
         const fo = sc.foeObjs.get(e.uid);
-        if (fo) await sc.walk(fo, e.path, 0.22);
+        if (fo && slowFoes()) {
+          // one heavy step at a time, with a footstep for each
+          for (const p of e.path) { sfx.step(); await sc.walk(fo, [p], 0.34); }
+          sc.showIntents(null);
+          await sc.wait(0.25);
+        } else if (fo) await sc.walk(fo, e.path, 0.22);
         break;
       }
       case 'foeattack': {
         const fo = sc.foeObjs.get(e.uid), h = st.heroes[e.hero];
         const f = st.foes.find(x => x.uid === e.uid);
-        const name = e.what === 'tail' ? "Nessie's tail" : f ? FOES[f.type].name : 'A foe';
+        const slow = slowFoes();
+        if (fo && slow) {
+          // wind up... then bump
+          sc.floatText(f ? f.x : h.x, f ? f.y : h.y, '!', '#ff5a3c', 1.9);
+          await sc.tween(0.35, k => { const b = fo.userData.body || fo; b.scale.set(1 + k * 0.12, 1 + k * 0.12, 1 + k * 0.12); });
+          const b = fo.userData.body || fo; b.scale.set(1, 1, 1);
+        }
         if (fo) { sfx.groan(); await sc.lunge(fo, h.x, h.y); }
-        let res = `${name} ${e.what === 'grab' ? 'grabs' : e.what === 'tail' ? 'swats' : 'bumps'} ${h.name}${e.dmg ? ` for ${e.dmg}` : ''}!`;
-        if (e.shield) res += ` ${h.name}'s shield blocks ${e.shield}!`;
-        await bubble(res, false, 650);
+        if (slow) sc.showIntents(null);
+        const res = foeAttackLine(f && f.type, e.what, h.name, e.dmg, e.shield);
+        await bubble(res, false, slow ? null : 650);
         break;
       }
       case 'hurt': {
@@ -1501,6 +1548,7 @@ async function playEvents(evs) {
       default: break;
     }
   }
+  await endFoeSpot();
 }
 
 // make anything sitting on a newly cleared fog tile visible (without snapping positions mid-animation)
