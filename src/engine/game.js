@@ -543,7 +543,7 @@ function foeAct(state, sc, f, ev) {
     }
     if (f.asleep || f.lurk) return;
     const def = FOES[f.type];
-    if (def.summonEvery && f.age % def.summonEvery === 0) {
+    if (def.summonEvery && !f.noSummon && f.age % def.summonEvery === 0) {
       const s = addFoe(state, f.type === 'bogroot' ? 'ogre' : 'mistwalker', f.x, f.y, {}, ev);
       if (s) say(ev, def.says, f.type);
     }
@@ -702,7 +702,12 @@ export function adjacentFoes(state, hero) {
 
 export function usableObjects(state, hero) {
   return state.objects.filter(o => !o.gone && o.use && (o.useRange != null ? dist(o.x, o.y, hero.x, hero.y) <= o.useRange : dist(o.x, o.y, hero.x, hero.y) <= 1)
-    && (!o.canUse || o.canUse(state, hero)));
+    && !guardedNow(state, o));
+}
+
+// a guarded object (heather a Snowy Mistwalker is napping in...) can't be used while a Mist creature stands next to it
+export function guardedNow(state, o) {
+  return !!o.guarded && state.foes.some(f => f.hp > 0 && !f.untargetable && dist(f.x, f.y, o.x, o.y) <= 1);
 }
 
 export function canHighFive(state) {
@@ -997,14 +1002,17 @@ function resolveRoll(state, h, ev) {
       if (state.fog[key(x, y)]) { state.fog[key(x, y)] = false; ev.push({ e: 'unfog', x, y }); }
       const f = foeAt(state, x, y);
       if (f && !f.untargetable) {
-        const m = matchup('fire', f.el);
-        damageFoe(state, f, Math.max(0, stars + m), ev, 'fire');
+        // fire melts ice: double hearts; water puts it out: one heart fewer
+        const dmg = puffHit(stars, f);
+        if (dmg > 0) damageFoe(state, f, dmg, ev, 'fire'); else if (stars) ev.push({ e: 'whoops', uid: f.uid });
       }
     }
     wakeUncovered(state, ev);
     if (sc.onFire) sc.onFire(state, h, p.tiles, ev);
   }
 }
+
+export function puffHit(stars, f) { const m = matchup('fire', f.el); return m > 0 ? stars * 2 : Math.max(0, stars + m); }
 
 // Effie's Smith's Strength: double damage to things (a crumbly wall, a gate)
 function smithHit(h, f, dmg) { return h.smith && FOES[f.type] && FOES[f.type].thing ? dmg * 2 : dmg; }
@@ -1016,7 +1024,8 @@ function usePower(state, h, a, ev) {
       if (!ORTHO.includes(a.dir)) return false;
       const em = EMBER[state.ember];
       const tiles = lineTiles(state, h.x, h.y, a.dir, em.puffLen + h.powerUp);
-      const dice = Math.max(1, elementDice(h, 'fire').n - 1 + em.puffDice + h.bonusDice);
+      // Ember's whole fire: Rory's full Fire dice (+1 once Ember is Small, +2 when Big), at every foe in the line
+      const dice = Math.max(1, elementDice(h, 'fire').n + em.puffDice + h.bonusDice + (h.tuneDie || 0));
       h.pending = { kind: 'firepuff', dir: a.dir, tiles, dice, el: 'fire', m: 0 };
       h.cd.firepuff = Math.max(1, POWERS.firepuff.cooldown + 1 - (h.coolUp || 0));
       ev.push({ e: 'aim', hero: h.slot, kind: 'firepuff', dir: a.dir, tiles, el: 'fire', dice, m: 0 });

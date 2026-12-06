@@ -6444,6 +6444,12 @@
   "from": "owl"
  },
  {
+  "key": "kozuutdyu8",
+  "text": "Tap Pick!",
+  "kind": "hint",
+  "from": "owl"
+ },
+ {
   "key": "bdieyyj9iy",
   "text": "Tap Pillow!",
   "kind": "hint",
@@ -9096,6 +9102,24 @@
   "from": "s1 choice"
  },
  {
+  "key": "5nvz2jix8u",
+  "text": "Catch the Living Map",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "d0kbjshp8r",
+  "text": "Each round: a hero next to the egg, and no Mist creature next to it",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "mlujkr4c81",
+  "text": "Each round: a hero next to the egg, and no Mist creature next to it.",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
   "key": "1mwx1zad6xr",
   "text": "Your goal:",
   "kind": "prompt",
@@ -9114,20 +9138,20 @@
   "from": "s1 goal"
  },
  {
-  "key": "ey5881cu9a",
-  "text": "Your goal: Guard the egg 0 of 3",
+  "key": "1tsp4u0q7u",
+  "text": "Your goal: Hatch the egg 0 of 3.",
   "kind": "prompt",
   "from": "s1 goal"
  },
  {
-  "key": "2ehfffv61b",
-  "text": "Your goal: Guard the egg 1 of 3",
+  "key": "1qpzlu12zrx",
+  "text": "Your goal: Hatch the egg 1 of 3.",
   "kind": "prompt",
   "from": "s1 goal"
  },
  {
-  "key": "2adaynolivd",
-  "text": "Your goal: Guard the egg 2 of 3",
+  "key": "f72hgq3dz5",
+  "text": "Your goal: Hatch the egg 2 of 3.",
   "kind": "prompt",
   "from": "s1 goal"
  },
@@ -9222,8 +9246,8 @@
   "from": "s1 reel"
  },
  {
-  "key": "wpz2v3euk9",
-  "text": "Your quest: find the egg, keep a hero next to it while it hatches, and catch the Living Map if it blows away!",
+  "key": "1j2jszcqz6b",
+  "text": "Your quest: find the egg and keep a hero next to it while it hatches. A Mist creature next to the egg makes it too cold, so bonk them away! And catch the Living Map if it blows away!",
   "kind": "story",
   "from": "s1 reel"
  },
@@ -9242,6 +9266,12 @@
  {
   "key": "m2y9t29ic3",
   "text": "Both heroes hug the egg! It glows twice as bright!",
+  "kind": "story",
+  "from": "s1 say"
+ },
+ {
+  "key": "26f2wx3pljk",
+  "text": "Brrr! A Mist creature is breathing cold on the egg, so it can not hatch this round. Bonk it away!",
   "kind": "story",
   "from": "s1 say"
  },
@@ -9282,12 +9312,6 @@
   "from": "s1 say"
  },
  {
-  "key": "28c5ml94q5f",
-  "text": "Rattle rattle! Toot!",
-  "kind": "foe",
-  "from": "s1 say"
- },
- {
   "key": "22e9re6cng1",
   "text": "The egg is wobbling!",
   "kind": "story",
@@ -9306,8 +9330,8 @@
   "from": "s1 say"
  },
  {
-  "key": "lh8m70bddu",
-  "text": "There it is! The last dragon egg, wobbling in the Great Hall. Get to it and keep it safe while it hatches!",
+  "key": "ba70whec78",
+  "text": "There it is! The last dragon egg, wobbling in the Great Hall. Get to it and keep the Mist creatures away while it hatches!",
   "kind": "story",
   "from": "s1 say"
  },
@@ -9318,8 +9342,8 @@
   "from": "s1 say"
  },
  {
-  "key": "25qfd8gchri",
-  "text": "You found the egg! Stay next to it so it can hatch.",
+  "key": "14m7s2fnwnr",
+  "text": "You found the egg! Stay next to it, and keep the Mist creatures away from it, so it can hatch.",
   "kind": "story",
   "from": "s1 say"
  },
@@ -9336,14 +9360,20 @@
   "from": "s10 choice"
  },
  {
-  "key": "xoquabrwv0",
-  "text": "Guard the newest flame",
+  "key": "yuvqehkwqa",
+  "text": "A stone will not light with a Mist creature next to it",
   "kind": "prompt",
   "from": "s10 goal"
  },
  {
-  "key": "1xj0rdfxzfd",
-  "text": "Light it from up to 2 squares away",
+  "key": "1aphmbe7dxt",
+  "text": "A stone will not light with a Mist creature next to it.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "xoquabrwv0",
+  "text": "Guard the newest flame",
   "kind": "prompt",
   "from": "s10 goal"
  },
@@ -9486,8 +9516,8 @@
   "from": "s10 reel"
  },
  {
-  "key": "1he2e0vixss",
-  "text": "Your quest: light all five standing stones, in order round the ring, and guard the newest flame from the Mistwalkers!",
+  "key": "2cygrvffs7",
+  "text": "Your quest: light all five standing stones, in order round the ring. A stone will not light with a Mist creature next to it, so bonk them away, and guard the newest flame!",
   "kind": "story",
   "from": "s10 reel"
  },
@@ -9534,8 +9564,8 @@
   "from": "s10 say"
  },
  {
-  "key": "cpu28mjvak",
-  "text": "The first stone glows a little, waiting for fire. Get close to it, 2 squares away or nearer, and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!",
+  "key": "1jbhli92trw",
+  "text": "The first stone glows a little, waiting for fire. Get close to it, 2 squares away or nearer, and tap Light, or puff dragon fire at it. A stone will not light while a Mist creature is next to it: bonk it away first. Mist creatures also try to blow out the newest flame: stand guard next to it.",
   "kind": "story",
   "from": "s10 say"
  },
@@ -10830,32 +10860,56 @@
   "from": "s2 choice"
  },
  {
+  "key": "1om07mt35u1",
+  "text": "Riddle me this! What gets wetter and wetter the more it dries?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
   "key": "18squbr9tn9",
   "text": "Riddle me this! What has lots of keys but cannot open a single door?",
   "kind": "prompt",
   "from": "s2 choice"
  },
  {
-  "key": "k770vm9whv",
-  "text": "Get past Grumbleguts",
+  "key": "293hv4uljpe",
+  "text": "Bonk a Cairnie out of the town gate.",
   "kind": "prompt",
   "from": "s2 goal"
  },
  {
-  "key": "1pook824cjm",
-  "text": "Your goal: Cross the river 0 of 2",
+  "key": "hjkhwdesdz",
+  "text": "Both heroes into the town 0 of 2",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "v62ovh523q",
+  "text": "Get past Grumbleguts (or use the stepping stones).",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "27zq8shm3k6",
+  "text": "Your goal: Bonk a Cairnie out of the town gate.",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "2bajo9g6yqt",
+  "text": "Your goal: Both heroes into the town 0 of 2",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "1xuikxabv5z",
+  "text": "Your goal: Both heroes into the town 1 of 2",
   "kind": "prompt",
   "from": "s2 goal"
  },
  {
   "key": "2ck4dyuuuc7",
   "text": "Your goal: Cross the river 0 of 2.",
-  "kind": "prompt",
-  "from": "s2 goal"
- },
- {
-  "key": "1cy0u9uber0",
-  "text": "Your goal: Cross the river 1 of 2",
   "kind": "prompt",
   "from": "s2 goal"
  },
@@ -10884,8 +10938,8 @@
   "from": "s2 quest"
  },
  {
-  "key": "28voh339tvl",
-  "text": "Only some stepping stones are safe! Tap the glowing stone to wake it.",
+  "key": "1cgup27e700",
+  "text": "Only some stepping stones are safe. Find them, and you have a secret way across if the troll will not let you pass! Tap the glowing stone.",
   "kind": "prompt",
   "from": "s2 quest"
  },
@@ -10968,8 +11022,8 @@
   "from": "s2 reel"
  },
  {
-  "key": "bp2skx9ea6",
-  "text": "Your quest: get past Grumbleguts and bring both heroes to the far bank. Pay his toll, answer his riddle, or be brave!",
+  "key": "ygcc4oww3f",
+  "text": "Your quest: cross the river, bonk a Cairnie out of the town gate, and bring both heroes into Stirling town. Pay the troll his toll, answer his riddle, or be brave!",
   "kind": "story",
   "from": "s2 reel"
  },
@@ -10992,6 +11046,18 @@
   "from": "s2 say"
  },
  {
+  "key": "1aqc9sqvrua",
+  "text": "Grrr... that's RIGHT! A towel! Grumbleguts laughs so hard his nose wobbles. \"You can cross, clever friends!\"",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "1k1xnljez1w",
+  "text": "Grumbleguts is a big, slow troll. He will be off the bridge at the end of this round.",
+  "kind": "story",
+  "from": "s2 say"
+ },
+ {
   "key": "1cku3dagsi9",
   "text": "Grumbleguts rolls up his sleeves. \"Nobody beats Grumbleguts!\"",
   "kind": "foe",
@@ -11001,6 +11067,12 @@
   "key": "2dx8frx2oo0",
   "text": "Grumbleguts sits down with a big BUMP. \"Fine! Cross my silly bridge!\" He sulks off.",
   "kind": "story",
+  "from": "s2 say"
+ },
+ {
+  "key": "250hahk38lx",
+  "text": "Grumbleguts stomps off the bridge and waves. The way is clear!",
+  "kind": "foe",
   "from": "s2 say"
  },
  {
@@ -11040,8 +11112,8 @@
   "from": "s2 say"
  },
  {
-  "key": "1p12etaz51q",
-  "text": "The safe stones rise out of the river! Now cross to the far bank, both of you!",
+  "key": "78zp12xfge",
+  "text": "The safe stones rise out of the river: your secret way across! Now get both heroes through the town gate at the top. Two sleepy Cairnies are sitting in it: bonk one out of the way.",
   "kind": "story",
   "from": "s2 say"
  },
@@ -11232,8 +11304,8 @@
   "from": "s3 reel"
  },
  {
-  "key": "162kiu39caj",
-  "text": "Your quest: untie the three knots of the net, then get a hero to the boat. Tiptoe!",
+  "key": "12xf1058zoj",
+  "text": "Your quest: untie the three knots of the net, then get a hero down to the boat before the loch floods. Tiptoe! Fighting near the sleeping ogres makes noise.",
   "kind": "story",
   "from": "s3 reel"
  },
@@ -11562,14 +11634,20 @@
   "from": "s5 choice"
  },
  {
-  "key": "shjq8shr5i",
-  "text": "Bonk Gorm: 1 hearts left",
+  "key": "2e3r0zu9q4z",
+  "text": "Bonk any Mist creature beside it first",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
-  "key": "1ut6p000r1m",
-  "text": "Bonk Gorm: 1 hearts left.",
+  "key": "pa2r1ry4o9",
+  "text": "Bonk any Mist creature beside it first.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "shjq8shr5i",
+  "text": "Bonk Gorm: 1 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -11598,6 +11676,30 @@
   "from": "s5 goal"
  },
  {
+  "key": "1c3iorp4azd",
+  "text": "Bonk Gorm: 12 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "80r3zh6io0",
+  "text": "Bonk Gorm: 12 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "17z3e33mnip",
+  "text": "Bonk Gorm: 2 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "eq1gvces5x",
+  "text": "Bonk Gorm: 2 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "2fd3pw9nglc",
   "text": "Bonk Gorm: 3 hearts left",
   "kind": "prompt",
@@ -11612,12 +11714,6 @@
  {
   "key": "57uke6k7pi",
   "text": "Bonk Gorm: 4 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "1s019rvc9r9",
-  "text": "Bonk Gorm: 4 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -11700,26 +11796,20 @@
   "from": "s5 goal"
  },
  {
-  "key": "s4ih2rdht4",
-  "text": "Pick heather 0 of 3",
+  "key": "25zdje72ef1",
+  "text": "Pick = stand next to a patch and tap Pick (your action).",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
-  "key": "h9ereheo52",
-  "text": "Pick heather 1 of 3",
+  "key": "1br6h8ywyk7",
+  "text": "Pick heather 0 of 3.",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
   "key": "1fsrz4wsjcz",
   "text": "Pick heather 1 of 3.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "b0bdlf9gxl",
-  "text": "Pick heather 2 of 3",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -11768,6 +11858,18 @@
  {
   "key": "1vzr1tt69z8",
   "text": "Your goal: Bonk Gorm: 11 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1psyblkojfw",
+  "text": "Your goal: Bonk Gorm: 12 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "2kyzly0p95",
+  "text": "Your goal: Bonk Gorm: 12 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -11898,12 +12000,6 @@
   "from": "s5 goal"
  },
  {
-  "key": "bik3xiia8f",
-  "text": "Your goal: Pick heather 2 of 3",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
   "key": "8hrpngiu7w",
   "text": "Your goal: Pick heather 2 of 3.",
   "kind": "prompt",
@@ -12012,6 +12108,12 @@
   "from": "s5 say"
  },
  {
+  "key": "25vlodb7qa9",
+  "text": "Find the 3 purple heather patches. Stand next to one and tap Pick. A Snowy Mistwalker is napping by the top one: bonk it first. Fire melts ice!",
+  "kind": "story",
+  "from": "s5 say"
+ },
+ {
   "key": "1ogjwopg9t3",
   "text": "Gorm hugs the heather pillow and opens one sleepy eye. \"Ooh... soft. Nobody ever made me a pillow before.\" He smiles a giant smile. You have a new friend!",
   "kind": "foe",
@@ -12027,12 +12129,6 @@
   "key": "1qv6aan7vfk",
   "text": "Gorm sits down with a THUMP that shakes the mountain. \"All right, all right! You win! Ow.\"",
   "kind": "foe",
-  "from": "s5 say"
- },
- {
-  "key": "pwlmgn6n6t",
-  "text": "Look for the glowing purple heather. Walk up to a patch to pick it. Shhh, let the giant sleep!",
-  "kind": "story",
   "from": "s5 say"
  },
  {
@@ -12108,122 +12204,98 @@
   "from": "s6 goal"
  },
  {
-  "key": "1i0ytjyeqrh",
-  "text": "Your goal: Chugs 0 of 5 · fed, but a Mistwalker is at Puffer!",
+  "key": "20d7sfctedr",
+  "text": "Your goal: Chugs 0 of 4 · fed, but a Mistwalker is at Puffer!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "yw328rdtca",
-  "text": "Your goal: Chugs 0 of 5 · fed, but light the lamp!",
+  "key": "h0fkd7ghbg",
+  "text": "Your goal: Chugs 0 of 4 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "3psaov71eb",
-  "text": "Your goal: Chugs 0 of 5 · feed the coal.",
+  "key": "1uu29vksgny",
+  "text": "Your goal: Chugs 0 of 4 · feed the coal.",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "ykto386dar",
-  "text": "Your goal: Chugs 0 of 5 · fire fed!",
+  "key": "22242vom2ot",
+  "text": "Your goal: Chugs 0 of 4 · fire fed!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "zkgu20k1wt",
-  "text": "Your goal: Chugs 1 of 5 · fed, but a Mistwalker is at Puffer!",
+  "key": "1op4gk5j2v8",
+  "text": "Your goal: Chugs 1 of 4 · fed, but a Mistwalker is at Puffer!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "1ff8mmi6rvx",
-  "text": "Your goal: Chugs 1 of 5 · fed, but light the lamp!",
+  "key": "150ged274zt",
+  "text": "Your goal: Chugs 1 of 4 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "8wb4xng9x9",
-  "text": "Your goal: Chugs 1 of 5 · feed the coal.",
+  "key": "1kef9adyxb3",
+  "text": "Your goal: Chugs 1 of 4 · feed the coal.",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "1nvqmwnxso5",
-  "text": "Your goal: Chugs 1 of 5 · fire fed!",
+  "key": "2b8k9i1d31h",
+  "text": "Your goal: Chugs 1 of 4 · fire fed!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "2cq9t7iu6qo",
-  "text": "Your goal: Chugs 2 of 5 · fed, but a Mistwalker is at Puffer!",
+  "key": "7l07caivas",
+  "text": "Your goal: Chugs 2 of 4 · fed, but a Mistwalker is at Puffer!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "4dlk8mv4ht",
-  "text": "Your goal: Chugs 2 of 5 · fed, but light the lamp!",
+  "key": "xe4t6064t4",
+  "text": "Your goal: Chugs 2 of 4 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "1cn23pil0h2",
-  "text": "Your goal: Chugs 2 of 5 · feed the coal.",
+  "key": "8z3p8fsw14",
+  "text": "Your goal: Chugs 2 of 4 · feed the coal.",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "p14vzdkrcj",
-  "text": "Your goal: Chugs 2 of 5 · fire fed!",
+  "key": "kjwaq2bgln",
+  "text": "Your goal: Chugs 2 of 4 · fire fed!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "1e1r6hqjgcb",
-  "text": "Your goal: Chugs 3 of 5 · fed, but a Mistwalker is at Puffer!",
+  "key": "1e30mahhdtq",
+  "text": "Your goal: Chugs 3 of 4 · fed, but a Mistwalker is at Puffer!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "dkj3ujnq76",
-  "text": "Your goal: Chugs 3 of 5 · fed, but light the lamp!",
+  "key": "1s6jlrs9crq",
+  "text": "Your goal: Chugs 3 of 4 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "27wxxt98rd3",
-  "text": "Your goal: Chugs 3 of 5 · feed the coal.",
+  "key": "7pnrg4084v",
+  "text": "Your goal: Chugs 3 of 4 · feed the coal.",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "e1dd31rab7",
-  "text": "Your goal: Chugs 3 of 5 · fire fed!",
-  "kind": "prompt",
-  "from": "s6 goal"
- },
- {
-  "key": "2e8l0i6zxhh",
-  "text": "Your goal: Chugs 4 of 5 · fed, but a Mistwalker is at Puffer!",
-  "kind": "prompt",
-  "from": "s6 goal"
- },
- {
-  "key": "10gces4id41",
-  "text": "Your goal: Chugs 4 of 5 · fed, but light the lamp!",
-  "kind": "prompt",
-  "from": "s6 goal"
- },
- {
-  "key": "bu5tda5c2d",
-  "text": "Your goal: Chugs 4 of 5 · feed the coal.",
-  "kind": "prompt",
-  "from": "s6 goal"
- },
- {
-  "key": "2eb6q4atz2t",
-  "text": "Your goal: Chugs 4 of 5 · fire fed!",
+  "key": "2769b9t4y0i",
+  "text": "Your goal: Chugs 3 of 4 · fire fed!",
   "kind": "prompt",
   "from": "s6 goal"
  },
@@ -12306,8 +12378,8 @@
   "from": "s6 reel"
  },
  {
-  "key": "1wgke2vbcus",
-  "text": "Your quest: help Puffer chug five times. Shovel coal into the fire every round, and keep the Mistwalkers away from Puffer's nose!",
+  "key": "20ksuvccio4",
+  "text": "Your quest: help Puffer chug four times. Every round one hero shovels coal into the fire, and that is their action. Keep the Mistwalkers away from Puffer's nose!",
   "kind": "story",
   "from": "s6 reel"
  },
@@ -12318,8 +12390,8 @@
   "from": "s6 say"
  },
  {
-  "key": "5qrs6m23mh",
-  "text": "All aboard the Dragon Express! Shovel coal into the fire every round to keep the train chugging, and keep the Mistwalkers away from Puffer.",
+  "key": "akp8yjyleq",
+  "text": "All aboard the Dragon Express! Every round, one hero shovels coal into the fire (that is their action), and the other keeps the Mist creatures away from Puffer.",
   "kind": "story",
   "from": "s6 say"
  },
@@ -12350,12 +12422,6 @@
  {
   "key": "1watwcm953d",
   "text": "Chuff chuff! The train rolls on. 3 more to go!",
-  "kind": "story",
-  "from": "s6 say"
- },
- {
-  "key": "21ti2zsr7tg",
-  "text": "Chuff chuff! The train rolls on. 4 more to go!",
   "kind": "story",
   "from": "s6 say"
  },
@@ -12756,6 +12822,12 @@
   "from": "s7 say"
  },
  {
+  "key": "28c5ml94q5f",
+  "text": "Rattle rattle! Toot!",
+  "kind": "foe",
+  "from": "s7 say"
+ },
+ {
   "key": "w6ox5i9tm0",
   "text": "Sarah hears a sad song in the water. Is Nessie bad... or is she trapped?",
   "kind": "story",
@@ -12918,6 +12990,30 @@
   "from": "s8 goal"
  },
  {
+  "key": "1kxc93t1j88",
+  "text": "Bonk it away",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "x00wn2a7i0",
+  "text": "Bonk it away.",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "tdmrjixuzr",
+  "text": "Each round with no foe next to the banner, it flies",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
+  "key": "16h2ymyt7ni",
+  "text": "Each round with no foe next to the banner, it flies.",
+  "kind": "prompt",
+  "from": "s8 goal"
+ },
+ {
   "key": "1ansgmybivg",
   "text": "Pull the lever at E5 to drop the gate",
   "kind": "prompt",
@@ -12930,20 +13026,8 @@
   "from": "s8 goal"
  },
  {
-  "key": "10k7zv7jlew",
-  "text": "Your goal: Banner flying 0 of 6",
-  "kind": "prompt",
-  "from": "s8 goal"
- },
- {
   "key": "e7p3ic449k",
   "text": "Your goal: Banner flying 0 of 6.",
-  "kind": "prompt",
-  "from": "s8 goal"
- },
- {
-  "key": "261irbzjb5e",
-  "text": "Your goal: Banner flying 1 of 6",
   "kind": "prompt",
   "from": "s8 goal"
  },
@@ -12954,20 +13038,8 @@
   "from": "s8 goal"
  },
  {
-  "key": "25up6ihdc00",
-  "text": "Your goal: Banner flying 2 of 6",
-  "kind": "prompt",
-  "from": "s8 goal"
- },
- {
   "key": "mn2dv34akd",
   "text": "Your goal: Banner flying 2 of 6.",
-  "kind": "prompt",
-  "from": "s8 goal"
- },
- {
-  "key": "290bdgoy1e6",
-  "text": "Your goal: Banner flying 3 of 6",
   "kind": "prompt",
   "from": "s8 goal"
  },
@@ -12978,20 +13050,8 @@
   "from": "s8 goal"
  },
  {
-  "key": "5tmwlpn20t",
-  "text": "Your goal: Banner flying 4 of 6",
-  "kind": "prompt",
-  "from": "s8 goal"
- },
- {
   "key": "64xobdb8ti",
   "text": "Your goal: Banner flying 4 of 6.",
-  "kind": "prompt",
-  "from": "s8 goal"
- },
- {
-  "key": "i3tn23ixpr",
-  "text": "Your goal: Banner flying 5 of 6",
   "kind": "prompt",
   "from": "s8 goal"
  },
@@ -13068,8 +13128,8 @@
   "from": "s8 reel"
  },
  {
-  "key": "24clhniezf7",
-  "text": "Your quest: protect the Clan Banner until it has flown for six rounds. Stand guard next to it, and pull the lever to drop the big gate on the army!",
+  "key": "apedqczlc1",
+  "text": "Your quest: protect the Clan Banner until it has flown for six rounds. It only flies in a round when no foe is next to it, so bonk them away, and pull the lever to drop the big gate on the army!",
   "kind": "story",
   "from": "s8 reel"
  },
@@ -13086,14 +13146,14 @@
   "from": "s8 say"
  },
  {
-  "key": "zzo0rl4p5z",
-  "text": "A Mistwalker is tugging at the banner! It can't fly this round. Stand guard next to it, or bonk the foe away!",
+  "key": "c5xdutjg9u",
+  "text": "A Mistwalker is tugging at the banner! It can't fly this round. Bonk the foe away from the banner!",
   "kind": "story",
   "from": "s8 say"
  },
  {
-  "key": "1polex2fgy3",
-  "text": "An ogre is tugging at the banner! It can't fly this round. Stand guard next to it, or bonk the foe away!",
+  "key": "ijm201p510",
+  "text": "An ogre is tugging at the banner! It can't fly this round. Bonk the foe away from the banner!",
   "kind": "story",
   "from": "s8 say"
  },
@@ -15042,6 +15102,12 @@
   "from": "ui"
  },
  {
+  "key": "1t3sdvqaj3v",
+  "text": "Every foe in it loses the stars you throw, and ice foes lose double!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "31vvuo2az1",
   "text": "Get within 2 squares of it, then tap Light!",
   "kind": "hint",
@@ -15104,12 +15170,6 @@
  {
   "key": "13e7z9flabs",
   "text": "Rest to get 2 hearts back.",
-  "kind": "hint",
-  "from": "ui"
- },
- {
-  "key": "7xtxmvjxbe",
-  "text": "Roll Fire dice against every foe in it!",
   "kind": "hint",
   "from": "ui"
  },
@@ -15254,6 +15314,12 @@
  {
   "key": "1pultrzvu3h",
   "text": "Walk next to it first, then tap Mother's Flame!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "18i0pkofbmg",
+  "text": "Walk next to it first, then tap Pick!",
   "kind": "hint",
   "from": "ui"
  },

@@ -1,7 +1,7 @@
 // Scenario 10 · The Ring of Standing Stones (Clava Cairns). Target 66%. Act 3 (paired with 9).
 // Five cold standing stones in a ring. Light them in order (the next one glows): get within 3 squares of it and tap Light,
-// or puff dragon fire at it. A Mistwalker next to the newest flame at the end of a round blows it out,
-// unless as many heroes stand guard beside it. Old Fergus sleeps inside the centre stone under a spell.
+// or puff dragon fire at it. Not while a Mist creature stands next to it. Mist creatures next to the newest flame
+// after their turn blow it out, unless as many heroes stand guard beside it. Old Fergus sleeps inside the centre stone under a spell.
 // Twist: the lit stones shine the Living Map into the sky and Fergus wakes up with the clue for the finale.
 // Captain Rattlebones makes his last stand. Choice: chase the fleeing Mistwalkers (free more villagers,
 // sticker, and a spring in your step) or keep the stones lit (the flames burning now can't be blown out,
@@ -9,7 +9,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, ROWS } from '../grid.js';
 
-export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 6, double: [2, 3, 4, 6, 8], reach: 2 };
+export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 6, double: [], reach: 2 };
 
 const STONES = [[1, 2], [1, 5], [3, 7], [5, 5], [5, 2]]; // B3, B6, D8, F6, F3: once round the ring
 const CENTRE = [3, 4];                                    // D5, Fergus asleep in the centre stone
@@ -43,11 +43,10 @@ export default {
   setup(state) {
     placeHero(state, 0, 2, 0);
     placeHero(state, 1, 4, 0);
-    STONES.forEach(([x, y], i) => addObject(state, { type: 'ringstone', x, y, n: i, block: true, lit: false, use: i === 0, useLabel: 'Light', useRange: TUNE.reach }));
+    STONES.forEach(([x, y], i) => addObject(state, { type: 'ringstone', x, y, n: i, block: true, lit: false, use: i === 0, useLabel: 'Light', useRange: TUNE.reach, guarded: true })); // no lighting with a Mist creature next to it
     addObject(state, { type: 'fergusstone', x: CENTRE[0], y: CENTRE[1], block: true });
     addObject(state, { type: 'sleepdragon', dragon: 'stonewing', x: STONEWING[0], y: STONEWING[1], color: '#6c7b70', block: true });
     addFoe(state, 'mistwalker', 0, 7);
-    addFoe(state, 'mistwalker', 6, 6);
     addFoe(state, 'wisp', 6, 8); // a cold Wisp, drawn to the dark stones
     state.flags.lit = 0;
     state.flags.safe = 0;
@@ -66,7 +65,7 @@ export default {
   },
 
   onQuestSolved(state, ev) {
-    say(ev, 'The first stone glows a little, waiting for fire. Get close to it, 2 squares away or nearer, and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!');
+    say(ev, 'The first stone glows a little, waiting for fire. Get close to it, 2 squares away or nearer, and tap Light, or puff dragon fire at it. A stone will not light while a Mist creature is next to it: bonk it away first. Mist creatures also try to blow out the newest flame: stand guard next to it.');
   },
 
   onChoice(state, id, opt, ev) {
@@ -93,8 +92,8 @@ export default {
     if (next && tiles.some(([x, y]) => x === next.x && y === next.y)) lightStone(state, next, ev);
   },
 
-  // right after the Mist creatures' go: a Mistwalker next to the newest flame blows it out, unless a hero is
-  // standing guard beside it too
+  // right after the Mist creatures' go: Mist creatures next to the newest flame blow it out, unless as many heroes
+  // stand guard beside it
   onFoesDone(state, ev) {
     const newest = newestFlame(state);
     if (newest) {
@@ -161,6 +160,7 @@ export default {
     const next = nextStone(state);
     const out = [{ icon: 'fire', text: `Stones lit ${f.lit}/${TUNE.stones}`, done: f.lit >= TUNE.stones, meter: f.lit / TUNE.stones }];
     if (next) out.push({ icon: 'star', text: `Next: the glowing stone at ${'ABCDEFG'[next.x]}${next.y + 1}. Light it from up to ${TUNE.reach} squares away`, done: false });
+    if (next) out.push({ icon: 'bonk', text: 'A stone will not light with a Mist creature next to it', done: false, rule: true });
     if (f.lit > f.safe) out.push({ icon: 'mist', text: 'Guard the newest flame', done: false });
     return out;
   },
@@ -172,6 +172,9 @@ export default {
     const threats = nf ? state.foes.filter(f => f.hp > 0 && dist(nf.x, nf.y, f.x, f.y) <= 2) : [];
     const nearer = next && dist(hero.x, hero.y, next.x, next.y) <= dist(p.x, p.y, next.x, next.y);
     if (threats.length && (!nearer || p.stage === 'done')) return threats.flatMap(f => around(f.x, f.y));
+    // a Mist creature sitting by the next stone: bonk it first
+    const sitters = next ? state.foes.filter(f => f.hp > 0 && !f.untargetable && dist(next.x, next.y, f.x, f.y) <= 1) : [];
+    if (sitters.length) return sitters.flatMap(f => around(f.x, f.y));
     if (next) return around(next.x, next.y);
     return null;
   },

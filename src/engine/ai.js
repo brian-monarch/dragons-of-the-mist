@@ -35,7 +35,10 @@ export function chooseAction(state, cfg = {}) {
   const h = activeHero(state);
   if (h.stage === 'roll') return { t: 'roll' };
   const p = partnerOf(state, h);
-  const o = options(state);
+  let o = options(state);
+  // sim styles: 'pacifist' never attacks (can the goal be reached without a fight?), 'rush' plays its best and skips chests
+  if (cfg.style === 'pacifist') o = { ...o, attacks: [], roar: false, powers: o.powers.filter(x => !OFFENSIVE.includes(x.power)) };
+  if (cfg.style === 'rush') bot.chest = bot.glint = false;
   const targets = sc.aiTargets ? sc.aiTargets(state, h) : null;
   const goalField = targets ? fieldTo(state, h, targets) : null;
   const distGoal = (x, y) => goalField ? goalField[key(x, y)] : 0;
@@ -68,12 +71,15 @@ export function chooseAction(state, cfg = {}) {
       if (best) return { t: 'move', x: best.x, y: best.y };
     }
     // 2. action
-    const act = pickAction(state, h, o, targets, distGoal, bot, mistake);
+    let act = pickAction(state, h, o, targets, distGoal, bot, mistake);
+    if (act && cfg.style === 'pacifist' && (act.t === 'attack' || act.t === 'roar' || (act.t === 'power' && OFFENSIVE.includes(act.power)))) act = null;
     if (act) return act;
     if (h.stage === 'move') return { t: 'stay' };
   }
   return { t: 'end' };
 }
+
+const OFFENSIVE = ['firepuff', 'smash', 'caber', 'skim'];
 
 function fieldTo(state, h, targets) {
   const pass = (x, y) => canEnterTerrain(state, x, y, h);
@@ -130,7 +136,8 @@ function pickAction(state, h, o, targets, distGoal, bot, mistake) {
     const len = EMBER[state.ember].puffLen + h.powerUp;
     let bestDir = null, bestN = 0;
     for (const d of ORTHO) {
-      const n = lineTiles(state, h.x, h.y, d, len).filter(([x, y]) => { const f = foeAt(state, x, y); return f && !f.untargetable; }).length;
+      // an ice foe counts double: the puff melts it
+      const n = lineTiles(state, h.x, h.y, d, len).map(([x, y]) => foeAt(state, x, y)).filter(f => f && !f.untargetable).reduce((s, f) => s + (f.el === 'ice' ? 2 : 1), 0);
       if (n > bestN) { bestN = n; bestDir = d; }
     }
     if (bestN >= 2 || (bestN === 1 && !o.attacks.length)) return { t: 'power', power: 'firepuff', dir: bestDir };

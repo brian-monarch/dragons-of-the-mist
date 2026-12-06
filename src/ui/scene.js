@@ -414,10 +414,11 @@ export class BoardScene {
       if (ob.type === 'poolstone') { o.userData.flipped = !!ob.flipped; o.userData.ready = !!ob.use; }
       if (ob.type === 'banner') {
         const near = (u) => Math.abs(u.x - ob.x) + Math.abs(u.y - ob.y) === 1;
-        o.userData.tug = state.foes.filter(f => f.hp > 0 && near(f)).length > state.heroes.filter(near).length;
+        o.userData.tug = state.foes.some(f => f.hp > 0 && near(f)); // any foe next to it stops it flying
       }
       if (ob.type === 'lever') { o.userData.ready = !!ob.use; o.userData.down = !!(state.objects.find(x => x.type === 'portcullis') || {}).closed; }
       if (ob.type === 'portcullis') o.userData.closed = !!ob.closed;
+      if (ob.type === 'heatherpatch' || ob.type === 'knot') o.userData.ready = !!ob.use; // things to pick or untie wear the gold ring
       if (ob.type === 'ringstone') { o.userData.lit = !!ob.lit; o.userData.next = !!ob.use; }
       if (ob.type === 'egg' && state.scenarioId === 9) {
         // a carried egg rides in the hero's arms
@@ -608,7 +609,8 @@ export class BoardScene {
     const active = slot >= 0 ? this.heroObjs[slot] : null;
     for (const o of this.ents.children) {
       o.userData.active = o === active;
-      o.userData.dim = dimOthers && o !== active && !o.userData.treasure; // a treasure chest always shines
+      // a treasure chest, and the thing to use next (it has a gold ring), always shine
+      o.userData.dim = dimOthers && o !== active && !o.userData.treasure && !o.userData.ready && !o.userData.next;
     }
   }
 

@@ -7,7 +7,7 @@
 import { addFoe, addObject, placeHero, say, setChoice, knockOff, pushMist } from '../game.js';
 import { dist, cheb, key, terrainAt, inBounds, ROWS } from '../grid.js';
 
-export const TUNE = { need: 5, needUnhooked: 5, unhookMist: 1, spawnFrom: 1, ogreAt: 3, walkerHp: 2, doubleAt: [4], slowMist: 1, ogreHp: 4 };
+export const TUNE = { need: 4, needUnhooked: 4, unhookMist: 1, spawnFrom: 1, ogreAt: 3, walkerHp: 2, doubleAt: [], slowMist: 1, ogreHp: 4 };
 
 const PUFFER = [3, 7];   // D8
 const LAMP = [3, 8];     // D9, the very front of the engine
@@ -44,8 +44,9 @@ export default {
     placeHero(state, 0, 2, 3);
     placeHero(state, 1, 4, 3); // the grown-up can reach the coal on the very first turn
     addObject(state, { type: 'sleepdragon', dragon: 'puffer', x: PUFFER[0], y: PUFFER[1], color: '#3a3f4a', block: true, awakeOnBoard: true });
-    addObject(state, { type: 'lamp', x: LAMP[0], y: LAMP[1], block: true, use: false, useLabel: 'Light', free: true }); // a quick flick: you still get your action
-    addObject(state, { type: 'coal', x: COAL[0], y: COAL[1], block: true, use: true, useLabel: 'Feed', free: true }); // one quick shovel: you still get your action
+    // feeding the fire and lighting the lamp are each a hero's action for the turn, like an attack (playtest: clearer, and harder)
+    addObject(state, { type: 'lamp', x: LAMP[0], y: LAMP[1], block: true, use: false, useLabel: 'Light' });
+    addObject(state, { type: 'coal', x: COAL[0], y: COAL[1], block: true, use: true, useLabel: 'Feed' });
     addFoe(state, 'mistwalker', 1, 6, { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp });
     addFoe(state, 'mistwalker', 5, 3, { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp });
     state.flags.chugs = 0;
@@ -65,7 +66,7 @@ export default {
   },
 
   onQuestSolved(state, ev) {
-    say(ev, 'All aboard the Dragon Express! Shovel coal into the fire every round to keep the train chugging, and keep the Mistwalkers away from Puffer.');
+    say(ev, 'All aboard the Dragon Express! Every round, one hero shovels coal into the fire (that is their action), and the other keeps the Mist creatures away from Puffer.');
     setChoice(state, {
       id: 'treasure',
       prompt: 'The treasure carriage is heavy. Unhook it so the train goes faster?',

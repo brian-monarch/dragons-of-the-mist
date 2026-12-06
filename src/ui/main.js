@@ -1,5 +1,5 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
-import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, goalOf, scenarioDef,
+import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, goalOf, scenarioDef, guardedNow,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist,
   attackDice, bestElement, finishSquares, glideTiles, lineTiles, EMBER, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
@@ -25,7 +25,7 @@ import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
-export const VERSION = '0.9.0 · New heroes and the Mist story';
+export const VERSION = '0.9.1 · Clearer goals and slower, fightier scenarios';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -333,7 +333,7 @@ function renderHUD() {
 
 // Goals and the map puzzle live in small chips; a tap opens the full text. Space on the board matters most.
 function renderChips() {
-  const st = app.state, goals = goalOf(st);
+  const st = app.state, goals = goalOf(st).filter(g => !g.rule); // rule lines only show in the full goal card
   const left = goals.filter(g => !g.done), first = left[0] || goals[goals.length - 1];
   const alert = goals.some(g => g.meter >= 0.6 || /scared/.test(g.text));
   let h = `<button class="chip goal-chip ${alert ? 'alert' : ''}" id="chip-goal" aria-label="Goals">${ICON[first.icon] || ICON.star}<span class="t">${first.text}</span>` +
@@ -386,7 +386,7 @@ function foeRosterHTML() {
 
 function goalsHTML() {
   const st = app.state, sc = scenarioDef(st);
-  return `<h2>${sc.name}</h2><div class="goal-list">${goalOf(st).map(g => `<div class="goal ${g.done ? 'done' : ''} ${g.meter >= 0.6 || /scared/.test(g.text) ? 'alert' : ''}">${ICON[g.done ? 'check' : g.icon] || ''}<span>${g.text}</span>${g.meter != null ? `<span class="meter"><i style="width:${Math.round(g.meter * 100)}%"></i></span>` : ''}</div>`).join('')}</div>` +
+  return `<h2>${sc.name}</h2><div class="goal-list">${goalOf(st).map(g => `<div class="goal ${g.done ? 'done' : ''} ${g.rule ? 'rule' : ''} ${g.meter >= 0.6 || /scared/.test(g.text) ? 'alert' : ''}">${ICON[g.done ? 'check' : g.icon] || ''}<span>${g.text}</span>${g.meter != null ? `<span class="meter"><i style="width:${Math.round(g.meter * 100)}%"></i></span>` : ''}</div>`).join('')}</div>` +
     `<p class="muted">Finish every goal before the Mist Clock fills up. Tap a hero or a foe on the board to see their card.</p>`;
 }
 
@@ -579,7 +579,7 @@ function showCard(html) {
 function howToPlayHTML() {
   return `<h2>How to play</h2>
   <p><b>Each round</b> the Mist Die says when the Mist creatures go: first, in the middle, or last. The young hero goes before the grown-up. If the creatures go before you, spend a <b>Dash</b> to jump to the front (your Speed is how many Dashes you get). The Mist Clock goes up 1 every round. Finish the goal before it reaches 8!</p>
-  <p><b>On your turn:</b> move, then do ONE thing.</p>
+  <p><b>On your turn:</b> move, then do ONE thing: attack, use your power, rest, or use something next to you (feed the fire, light a lamp, untie a knot, pick heather). <b>Free</b> any time: High Five, Dragon Cards, and opening a chest you walk onto.</p>
   <p><b>Attacking:</b> pick an element and throw its dice (your card shows 1 to 3). The right element gives you <b>3 more dice</b>. The wrong one takes 1 away.</p>
   <p class="dice-key"><span>${dragonDie(1, 'fire')} 1 heart</span><span>${dragonDie(2, 'fire')} 2 hearts</span><span>${dragonDie(0, 'fire')} a spark for Ember</span></p>
   <p><b>Ember's meter:</b> ${SPARKS_FULL} sparks fill it. Then the young hero can ROAR: ${ROAR_HEARTS} hearts off any foe.</p>
@@ -873,6 +873,7 @@ function boardTapAt(p) {
   const chest = st.objects.find(x => !x.gone && x.type === 'treasure' && !x.hidden && x.x === p.x && x.y === p.y);
   if (chest) return toastHint(h.stage === 'move' ? `Walk onto the chest to open it! It is ${dist(h.x, h.y, chest.x, chest.y)} steps away.` : 'Next turn, walk onto the chest to open it!');
   const near = st.objects.find(x => !x.gone && x.use && x.x === p.x && x.y === p.y);
+  if (near && guardedNow(st, near)) return toastHint('A Mist creature is right next to it. Bonk it away first!');
   if (near) return toastHint(near.useRange > 1 ? `Get within ${near.useRange} squares of it, then tap ${near.useLabel || 'Use'}!` : `Walk next to it first, then tap ${near.useLabel || 'Use'}!`);
   if (h.stage === 'move') toastHint('Too far! Tap one of the glowing circles, or Stay here.');
   else toastHint('You already moved. Pick an action, or tap Done.');
@@ -1250,7 +1251,7 @@ async function playEventList(evs) {
         }
         const tag = e.m > 0 ? ' <span class="strong">Super strong!</span>' : e.m < 0 ? ' <span class="weak">Weak...</span>' : '';
         const spk = e.sparks ? ` +${e.sparks} spark${e.sparks > 1 ? 's' : ''} for Ember!` : '';
-        await rollTray(`${h.name}'s ${what}: ${e.faces.length} dice`, e.faces, e.stars ? `${e.stars} heart${e.stars > 1 ? 's' : ''} for every foe ${e.kind === 'smash' ? 'around her' : 'in the line'}!${spk}${tag}` : `No stars this time.${spk}${tag}`, false, e.el || 'fire');
+        await rollTray(`${h.name}'s ${what}: ${e.faces.length} dice`, e.faces, e.stars ? `${e.stars} heart${e.stars > 1 ? 's' : ''} for every foe ${e.kind === 'smash' ? 'around her' : 'in the line'}!${e.kind === 'firepuff' ? ' Ice foes melt: double!' : ''}${spk}${tag}` : `No stars this time.${spk}${tag}`, false, e.el || 'fire');
         if (fo) await sc.lunge(sc.heroObjs[e.hero], Math.round(fo.position.x + (COLS - 1) / 2), Math.round(-fo.position.z + (ROWS - 1) / 2));
         else if (f) await sc.lunge(sc.heroObjs[e.hero], f.x, f.y);
         break;

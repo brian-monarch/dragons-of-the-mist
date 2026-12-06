@@ -6,12 +6,13 @@
 import { addFoe, addObject, placeHero, say, setChoice, hurtHero, foeDice, rollDice, partnerOf } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, terrainAt, ROWS } from '../grid.js';
 
-export const TUNE = { gormHp: 11, throwRange: 6, snowDice: 2, startWalkers: 1, slide: 1, bigAfterTwist: true, avalancheWalkers: 1 };
+export const TUNE = { gormHp: 12, throwRange: 6, snowDice: 2, startWalkers: 1, slide: 1, bigAfterTwist: true, avalancheWalkers: 1 };
 
 const GORM = [3, 8];           // D9, on the summit
 const CAIRN = [5, 8];          // F9, Frost frozen in the cairn
 const HEATHER = [[0, 3], [5, 3], [1, 7]];   // A4, F4, B8: a step or two off the zig-zag path
 const PATH = [[1, 1], [1, 3], [3, 3], [3, 5], [4, 6]]; // B2 → B4 → D4 → D6 → E7
+const NAPPERS = [[2, 7]];                    // C8, by the B8 heather near the summit
 
 export default {
   id: 5,
@@ -68,7 +69,7 @@ export default {
       id: 'gorm',
       prompt: 'How will you get past Gorm the Giant?',
       options: [
-        { id: 'heather', label: 'Make him a pillow', help: 'Walk to the 3 purple heather patches to pick them, then give Gorm a soft pillow. He might become a friend!' },
+        { id: 'heather', label: 'Make him a pillow', help: 'Pick the 3 purple heather patches (each one is your action for a turn), then give Gorm a soft pillow. He might become a friend!' },
         { id: 'fight', label: 'Be brave and bonk him', help: 'Gorm is made of snow and ice, so fire is super strong against him!' },
       ],
     });
@@ -79,8 +80,10 @@ export default {
     const g = gorm(state);
     if (opt === 'heather') {
       state.flags.pillow = true;
-      HEATHER.forEach(([x, y]) => addObject(state, { type: 'heatherpatch', x, y }));
-      say(ev, 'Look for the glowing purple heather. Walk up to a patch to pick it. Shhh, let the giant sleep!');
+      HEATHER.forEach(([x, y]) => addObject(state, { type: 'heatherpatch', x, y, use: true, useLabel: 'Pick', guarded: true }));
+      // Snowy Mistwalkers are napping in two of the patches: shoo them before you can pick
+      for (const [x, y] of NAPPERS) addFoe(state, 'snowwalker', x, y, {}, ev);
+      say(ev, 'Find the 3 purple heather patches. Stand next to one and tap Pick. A Snowy Mistwalker is napping by the top one: bonk it first. Fire melts ice!');
     } else {
       state.flags.brave = true;
       if (g) { g.untargetable = false; g.deepSleep = false; }
@@ -88,9 +91,11 @@ export default {
     }
   },
 
-  onEnter(state, hero, ev) {
-    // stand on a patch or right next to it to pick it
-    for (const patch of state.objects.filter(o => o.type === 'heatherpatch' && !o.gone && dist(o.x, o.y, hero.x, hero.y) <= 1)) {
+  onUse(state, hero, obj, ev) {
+    if (obj.type === 'pillowspot') { obj.gone = true; befriendGorm(state, ev); return; }
+    if (obj.type !== 'heatherpatch') return;
+    // picking heather is your action for the turn
+    for (const patch of [obj]) {
       patch.gone = true;
       state.flags.heather++;
       ev.push({ e: 'pickup', id: patch.id, type: 'heather', hero: hero.slot });
@@ -101,11 +106,6 @@ export default {
     }
   },
 
-  onUse(state, hero, obj, ev) {
-    if (obj.type !== 'pillowspot') return;
-    obj.gone = true;
-    befriendGorm(state, ev);
-  },
 
   // Gorm stays put. Each foe phase: the snowball he aimed last round lands, then he aims a new one.
   foeTurn(state, f, ev) {
@@ -140,7 +140,7 @@ export default {
   },
 
   onMist(state, step, ev) {
-    const spawn = { 2: [5, 7, 'mistwalker'], 3: [1, 7, 'snowwalker'], 5: [4, 7, 'mistwalker'] }[step];
+    const spawn = { 2: [5, 7, 'mistwalker'], 3: [1, 7, 'snowwalker'] }[step];
     if (!spawn) return;
     addFoe(state, spawn[2], spawn[0], spawn[1], {}, ev);
     if (spawn[2] === 'snowwalker') say(ev, 'Mmmbrrr... a Snowy Mistwalker slides down from the top!', 'snowwalker');
@@ -189,6 +189,7 @@ export default {
     const top = state.heroes.some(h => h.y >= 7);
     out.push({ icon: 'boot', text: top ? 'At the summit!' : 'Climb to the summit', done: top });
     if (f.pillow) out.push({ icon: 'rest', text: f.gormFriend ? 'Gorm is a friend!' : f.heather >= 3 ? 'Give Gorm the pillow' : `Pick heather ${f.heather}/3`, done: !!f.gormFriend });
+    if (f.pillow && f.heather < 3) out.push({ icon: 'hand', text: 'Pick = stand next to a patch and tap Pick (your action). Bonk any Mist creature beside it first', done: false, rule: true });
     else if (f.brave) { const g = gorm(state); out.push({ icon: 'bonk', text: f.gormBeaten ? 'Gorm gives up!' : `Bonk Gorm: ${g ? g.hp : 0} hearts left`, done: !!f.gormBeaten }); }
     if (state.danger.length) out.push({ icon: 'mist', text: 'Snowball coming! Dodge the blue squares', done: false });
     return out;

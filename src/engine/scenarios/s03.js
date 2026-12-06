@@ -6,7 +6,8 @@ export const TUNE = { quietRange: 3, wakeAt: 4, lunchCost: 2, startWalkers: 3, o
 
 const SORCHA = [2, 6];                      // C7
 const KNOTS = [[2, 5], [2, 7], [3, 6]];     // C6 C8 D7
-const BOAT = [0, 4];                        // A5 (on the water)
+const NK = KNOTS.length;
+const BOAT = [0, 0];                        // A1 (on the water), back down the shore: a dash before the loch floods
 const HOOVES = [[4, 1], [4, 2], [3, 3], [3, 4], [3, 5]];
 const FLOOD = [[1, 2], [2, 1], [1, 1], [2, 2], [1, 3]];
 
@@ -72,7 +73,7 @@ export default {
       prompt: 'The ogres are snoring. Leave them your packed lunch so they stay asleep?',
       options: [
         { id: 'lunch', label: 'Leave our lunch', help: `Each hero loses ${TUNE.lunchCost} hearts (hungry tummies!), but Mudge and Fudge sleep all day and remember your kindness.` },
-        { id: 'sneak', label: 'Sneak past', help: 'Keep your hearts. But shhh! Noisy fighting will wake them.' },
+        { id: 'sneak', label: 'Sneak past', help: 'Keep your hearts. But shhh! Fighting near the ogres makes noise, and 4 noises wake them. Sneak all the way for a sticker!' },
       ],
     });
   },
@@ -96,8 +97,8 @@ export default {
       obj.gone = true;
       state.flags.knots++;
       ev.push({ e: 'untie', id: obj.id, n: state.flags.knots });
-      say(ev, state.flags.knots >= 3 ? 'The net falls away! Sorcha is free! Get one hero to the boat, and Sorcha will gallop back for the other!' : `Untied! ${3 - state.flags.knots} more knot${state.flags.knots === 2 ? '' : 's'}!`);
-      if (state.flags.knots >= 3) {
+      say(ev, state.flags.knots >= NK ? 'The net falls away! Sorcha is free! Get one hero to the boat, and Sorcha will gallop back for the other!' : `Untied! ${NK - state.flags.knots} more knot${state.flags.knots === NK - 1 ? '' : 's'}!`);
+      if (state.flags.knots >= NK) {
         const s = state.objects.find(o => o.type === 'sorcha');
         if (s) { s.free = true; s.block = false; }
         ev.push({ e: 'sorchafree' });
@@ -114,7 +115,6 @@ export default {
   },
 
   onRoundEnd(state, ev) {
-    noise(state, 1, ev);
     if (state.twisted) {
       const slow = state.campaign.tokens.includes('riverpebble');
       if (!slow || state.round % 2 === 0) flood(state, ev);
@@ -134,17 +134,20 @@ export default {
 
   checkWin(state) {
     // Sorcha's Ride: once she is free, one hero at the boat is enough. Sorcha gallops back for the other one.
-    return state.flags.knots >= 3 && state.heroes.some(h => cheb(h.x, h.y, BOAT[0], BOAT[1]) <= TUNE.boatRange);
+    const won = state.flags.knots >= NK && state.heroes.some(h => cheb(h.x, h.y, BOAT[0], BOAT[1]) <= TUNE.boatRange);
+    // the sneaky way: no lunch, and the ogres never woke up
+    if (won && !state.flags.lunch && state.flags.noise < TUNE.wakeAt && !state.stickers.includes('s3.quiet')) state.stickers.push('s3.quiet');
+    return won;
   },
 
   // gold square: the boat, once Sorcha is free
   finishSay: 'Sorcha is free! The gold square is the boat. One hero there wins!',
-  finishSquares(state) { return state.flags.knots >= 3 ? [BOAT] : null; },
+  finishSquares(state) { return state.flags.knots >= NK ? [BOAT] : null; },
 
   goal(state) {
     const f = state.flags;
-    const out = [{ icon: 'knot', text: f.knots >= 3 ? 'Sorcha is free!' : `Untie the knots ${f.knots}/3`, done: f.knots >= 3 }];
-    if (f.knots >= 3) out.push({ icon: 'boat', text: 'One hero to the boat!', done: false });
+    const out = [{ icon: 'knot', text: f.knots >= NK ? 'Sorcha is free!' : `Untie the knots ${f.knots}/${NK}`, done: f.knots >= NK }];
+    if (f.knots >= NK) out.push({ icon: 'boat', text: 'One hero to the boat!', done: false });
     if (!f.lunch && state.foes.some(x => (x.type === 'mudge' || x.type === 'fudge') && x.asleep)) out.push({ icon: 'noise', text: `Noise ${f.noise}/${TUNE.wakeAt}`, done: false, meter: f.noise / TUNE.wakeAt });
     return out;
   },
@@ -157,7 +160,7 @@ export default {
       return [[k.x + 1, k.y], [k.x - 1, k.y], [k.x, k.y + 1], [k.x, k.y - 1]];
     }
     const out = [];
-    for (let x = 0; x < 3; x++) for (let y = 2; y < 7; y++) if (cheb(x, y, BOAT[0], BOAT[1]) <= TUNE.boatRange) out.push([x, y]);
+    for (let x = 0; x < 7; x++) for (let y = 0; y < 9; y++) if (cheb(x, y, BOAT[0], BOAT[1]) <= TUNE.boatRange) out.push([x, y]);
     return out;
   },
 

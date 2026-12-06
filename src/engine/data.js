@@ -139,7 +139,7 @@ export const KID_HEROES = ['rory', 'isla', 'callum', 'flora'];
 export const GROWN_HEROES = ['hamish', 'morag', 'angus', 'effie'];
 
 export const POWERS = {
-  firepuff: { name: 'Fire Puff', icon: 'fire', el: 'fire', needsDir: true, cooldown: 2, help: 'Ember puffs fire down a line of 3 squares. Roll Fire dice against every foe in it!' },
+  firepuff: { name: 'Fire Puff', icon: 'fire', el: 'fire', needsDir: true, cooldown: 2, help: 'Ember puffs fire down a line of 3 squares. Every foe in it loses the stars you throw, and ice foes lose double!' },
   glide: { name: 'Glide', icon: 'wind', el: 'wind', needsTile: true, cooldown: 2, help: 'Fly up to 4 more squares, over water, walls and foes!' },
   mapread: { name: 'Map Read', icon: 'map', cooldown: 0, help: 'Read the map to clear the fog nearby.' },
   caber: { name: 'Caber Toss', icon: 'caber', el: 'earth', needsTarget: true, cooldown: 2, help: 'Roll Earth dice +2 and knock the foe back 2 squares!' },

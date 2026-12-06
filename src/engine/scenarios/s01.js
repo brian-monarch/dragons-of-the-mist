@@ -1,10 +1,10 @@
 // Scenario 1 · The Sleeping Castle (Edinburgh Castle). Tutorial. Target win rate 95%+.
-import { addFoe, addObject, placeHero, say, setChoice, heal } from '../game.js';
+import { addFoe, addObject, placeHero, say, setChoice, heal, bestElement } from '../game.js';
 import { dist, cheb, coordName } from '../grid.js';
 
 export const TUNE = {
   startWalkers: 2,
-  rattleHp: 5,
+  rattleHp: 3,
   hatchRounds: 3,
 };
 
@@ -55,7 +55,7 @@ export default {
 
   onQuestSolved(state, ev) {
     addObject(state, { type: 'egg', x: EGG[0], y: EGG[1], foeBlock: true, use: true, useLabel: 'Warm' });
-    say(ev, 'There it is! The last dragon egg, wobbling in the Great Hall. Get to it and keep it safe while it hatches!');
+    say(ev, 'There it is! The last dragon egg, wobbling in the Great Hall. Get to it and keep the Mist creatures away while it hatches!');
     setChoice(state, {
       id: 'guards',
       prompt: 'Wake the sleepy castle guards first? They will hold the gate, but it takes a turn.',
@@ -92,7 +92,7 @@ export default {
     if (egg && !state.flags.eggFound && cheb(hero.x, hero.y, egg.x, egg.y) <= 1) {
       state.flags.eggFound = true;
       ev.push({ e: 'eggfound' });
-      say(ev, 'You found the egg! Stay next to it so it can hatch.');
+      say(ev, 'You found the egg! Stay next to it, and keep the Mist creatures away from it, so it can hatch.');
     }
   },
 
@@ -108,6 +108,13 @@ export default {
 
   onRoundEnd(state, ev) {
     const egg = state.objects.find(o => o.type === 'egg' && !o.gone);
+    // a Mist creature next to the egg breathes cold on it: no hatching this round (shoo it away first)
+    const chilly = egg && state.foes.some(f => f.hp > 0 && dist(f.x, f.y, egg.x, egg.y) === 1);
+    if (egg && chilly && state.heroes.some(h => cheb(h.x, h.y, egg.x, egg.y) <= 1)) {
+      ev.push({ e: 'hatchtick', n: state.flags.hatch, of: TUNE.hatchRounds, cold: true });
+      say(ev, 'Brrr! A Mist creature is breathing cold on the egg, so it can not hatch this round. Bonk it away!');
+      return;
+    }
     if (egg && state.heroes.some(h => cheb(h.x, h.y, egg.x, egg.y) <= 1)) {
       state.flags.hatch += (state.flags.warmRound === state.round && state.flags.warm >= 2) ? 2 : 1;
       ev.push({ e: 'hatchtick', n: state.flags.hatch, of: TUNE.hatchRounds });
@@ -125,7 +132,7 @@ export default {
 
   onMist(state, step, ev) {
     // Mistwalkers climb the Castle Rock at certain steps. South climbers are stopped by the guards.
-    const climbs = { 2: { at: [6, 1], south: true }, 3: { at: [0, 5], wisp: true }, 5: { at: [0, 1], south: true }, 6: { at: [6, 7], wisp: true } };
+    const climbs = { 2: { at: [6, 1], south: true }, 3: { at: [0, 5], wisp: true } };
     const c = climbs[step];
     if (!c) return;
     if (c.south && state.flags.guards) { say(ev, 'A Mistwalker tries to climb in, but the guards shoo it away!'); ev.push({ e: 'guardblock' }); return; }
@@ -137,18 +144,18 @@ export default {
   onTwist(state, ev) {
     ev.push({ e: 'boom' });
     say(ev, "BOOM! The castle's One O'Clock Gun! The Living Map flies out of your hands and flutters away! Catch it!");
-    // the map lands about 4 squares from the nearest hero
+    // the map lands about 3 squares from the nearest hero
     const cands = [[0, 7], [6, 7], [6, 4], [0, 3], [2, 8], [6, 2]];
     let best = null, bestScore = Infinity;
     for (const [x, y] of cands) {
       if (state.foes.some(f => f.hp > 0 && f.x === x && f.y === y)) continue;
       const near = Math.min(...state.heroes.map(h => dist(h.x, h.y, x, y)));
-      const score = Math.abs(near - 4);
+      const score = Math.abs(near - 3);
       if (score < bestScore) { bestScore = score; best = [x, y]; }
     }
     addObject(state, { type: 'livingmap', x: best[0], y: best[1], foeBlock: true });
     ev.push({ e: 'mapflies', x: best[0], y: best[1] });
-    const r = addFoe(state, 'rattlebones', 3, 8, { hp: TUNE.rattleHp }, ev);
+    const r = addFoe(state, 'rattlebones', 0, 8, { hp: TUNE.rattleHp, noSummon: true }, ev); // first visit: he only marches, no kazoo friends yet
     if (r) say(ev, 'Toot toot! Captain Rattlebones marches in with his kazoo!', 'rattlebones');
   },
 
@@ -166,9 +173,20 @@ export default {
   goal(state) {
     const f = state.flags;
     const steps = [];
-    steps.push({ icon: 'egg', text: f.hatched ? 'Ember hatched!' : f.eggFound ? `Guard the egg ${f.hatch}/${TUNE.hatchRounds}` : 'Find the egg', done: !!f.hatched });
+    steps.push({ icon: 'egg', text: f.hatched ? 'Ember hatched!' : f.eggFound ? `Hatch the egg ${f.hatch}/${TUNE.hatchRounds}` : 'Find the egg', done: !!f.hatched });
+    // the rule for a hatching round, as its own line (a round only counts when it is true)
+    if (f.eggFound && !f.hatched) steps.push({ icon: 'mist', text: 'Each round: a hero next to the egg, and no Mist creature next to it', done: false, rule: true });
     if (state.twisted) steps.push({ icon: 'map', text: f.mapCaught ? 'Map caught!' : 'Catch the Living Map', done: !!f.mapCaught });
     return steps;
+  },
+
+  // a Mist creature beside the egg stops the hatching: bonk it before warming
+  aiAction(state, h, o) {
+    const egg = state.objects.find(x => x.type === 'egg' && !x.gone);
+    if (!egg) return null;
+    const cold = o.attacks.map(u => state.foes.find(f => f.uid === u)).filter(f => dist(f.x, f.y, egg.x, egg.y) === 1).sort((a, b) => a.hp - b.hp)[0];
+    if (cold) return { t: 'attack', uid: cold.uid, el: bestElement(state, h, cold) };
+    return null;
   },
 
   aiTargets(state, hero) {
@@ -182,7 +200,12 @@ export default {
       if (!egg || hero === chaser) return [[map.x, map.y]];
       return eggTiles;
     }
-    if (egg) return eggTiles;
+    if (egg) {
+      // a Mist creature is chilling the egg: stand where you can bonk it and still be beside the egg
+      const cold = state.foes.filter(f => f.hp > 0 && dist(f.x, f.y, egg.x, egg.y) === 1);
+      const spots = eggTiles.filter(([x, y]) => cold.some(f => dist(f.x, f.y, x, y) === 1));
+      return spots.length ? spots : eggTiles;
+    }
     return null;
   },
 };

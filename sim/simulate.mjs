@@ -16,13 +16,13 @@ import { KID_HEROES, GROWN_HEROES } from '../src/engine/index.js';
 // every young hero with every grown-up (16 pairs)
 const PAIRS = KID_HEROES.flatMap(k => GROWN_HEROES.map(g => [k, g]));
 
-export function playOne(sc, pair, seed, campaign = null, mistake = MISTAKE) {
+export function playOne(sc, pair, seed, campaign = null, mistake = MISTAKE, style = null) {
   campaign = campaign || typicalCampaign(sc.id);
   const state = createGame({ scenario: sc, heroes: [{ id: pair[0] }, { id: pair[1] }], seed, campaign });
   const bot = { s: (seed * 7919) & 0x7fffffff };
   let guard = 0;
   while (state.phase !== 'over' && guard++ < 2000) {
-    const a = chooseAction(state, { bot, mistake });
+    const a = chooseAction(state, { bot, mistake, style });
     if (!a) throw new Error('bot had no action in phase ' + state.phase);
     const before = JSON.stringify([state.phase, state.active, state.round, state.heroes.map(h => [h.x, h.y, h.acted, h.moved, h.stage, h.hearts])]);
     const evs = apply(state, a);

@@ -8,7 +8,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, ROWS } from '../grid.js';
 
-export const TUNE = { need: 6, towerBonus: 1, gateRounds: 2, gateRest: 2, bogrootAt: 2, bogrootHp: 15, ogreEvery: 1, backFrom: 0, bridgeBonk: 2, ogreHp: 6 };
+export const TUNE = { need: 6, towerBonus: 1, gateRounds: 2, gateRest: 2, bogrootAt: 2, bogrootHp: 12, ogreEvery: 1, backFrom: 0, bridgeBonk: 2, ogreHp: 3 };
 
 const BANNER = [3, 6];       // D7, in the middle of the courtyard
 const LEVER = [4, 4];        // E5, just inside the gate
@@ -113,15 +113,14 @@ export default {
 
   onRoundEnd(state, ev) {
     const pests = state.foes.filter(f => f.hp > 0 && (NEAR_BANNER.some(([x, y]) => f.x === x && f.y === y)));
-    const guards = state.heroes.filter(h => NEAR_BANNER.some(([x, y]) => h.x === x && h.y === y));
-    // the banner flies when nobody is tugging it, or when heroes standing guard match the foes tugging it
-    if (pests.length <= guards.length) {
+    // one simple rule (playtest): the banner flies in a round that ends with no foe next to it
+    if (!pests.length) {
       state.flags.banner++;
       ev.push({ e: 'bannerfly', n: state.flags.banner, of: state.flags.need });
       if (state.flags.banner < state.flags.need) say(ev, `The Clan Banner flies! ${state.flags.need - state.flags.banner} more round${state.flags.need - state.flags.banner === 1 ? '' : 's'} to go.`);
     } else {
       ev.push({ e: 'bannertug', uid: pests[0].uid });
-      say(ev, `${pests[0].type === 'ogre' || pests[0].type === 'bogroot' ? 'An ogre' : 'A Mistwalker'} is tugging at the banner! It can't fly this round. Stand guard next to it, or bonk the foe away!`);
+      say(ev, `${pests[0].type === 'ogre' || pests[0].type === 'bogroot' ? 'An ogre' : 'A Mistwalker'} is tugging at the banner! It can't fly this round. Bonk the foe away from the banner!`);
     }
     // the gate creaks back up after a while
     if (state.flags.gateUntil && state.round >= state.flags.gateUntil) openGate(state, ev, false);
@@ -156,7 +155,7 @@ export default {
     const f = state.flags;
     const out = [{ icon: 'shield', text: `Banner flying ${Math.min(f.banner, f.need)}/${f.need}`, done: f.banner >= f.need, meter: f.banner / f.need }];
     const pest = state.foes.some(x => x.hp > 0 && NEAR_BANNER.some(([a, b]) => x.x === a && x.y === b));
-    if (pest) out.push({ icon: 'bonk', text: 'A foe is at the banner!', done: false });
+    out.push({ icon: 'bonk', text: pest ? 'A foe is at the banner! Bonk it away' : 'Each round with no foe next to the banner, it flies', done: false, rule: !pest });
     out.push({ icon: 'star', text: f.gateUntil ? 'The gate is down!' : f.gateReady > state.round ? 'The gate is going back up' : 'Pull the lever at E5 to drop the gate', done: !!f.gateUntil });
     return out;
   },

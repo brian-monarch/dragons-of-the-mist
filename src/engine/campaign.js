@@ -163,6 +163,7 @@ const STICKER_DEFS = {
   's2.toll': { name: 'Toll Paid', icon: 'coin', how: "Pay the troll's toll at the troll bridge." },
   's3': { name: 'Unicorn Rescue', icon: 'unicorn' },
   's3.lunch': { name: 'Kind to Ogres', icon: 'heart', how: 'Leave your lunch for the sleepy ogres at Loch Lomond.' },
+  's3.quiet': { name: 'Quiet as a Mouse', icon: 'noise', how: 'Sneak Sorcha out at Loch Lomond without leaving lunch and without waking the ogres.' },
   's4': { name: 'Through the Fog', icon: 'mist' },
   's4.together': { name: 'Stronger Together', icon: 'hug', how: 'Choose to stay together in the Glencoe fog.' },
   's5': { name: 'Up Ben Nevis', icon: 'boot' },

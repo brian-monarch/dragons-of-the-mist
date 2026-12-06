@@ -52,7 +52,7 @@ Every hero has a **character card** (shown when picking heroes and any time in p
 
 | Hero (role) | Main element | Hearts | Move | Speed | Fire | Water | Earth | Wind | Ice | Power | Weakness |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **Rory** (Dragon Rider) | Fire | 7 | 4 | 3 | 5 | 1 | 3 | 2 | 2 | **Fire Puff:** roll Fire dice against every foe in a line of 3 (needs Ember hatched). Recharges in 2 turns. | Water foes hit harder. |
+| **Rory** (Dragon Rider) | Fire | 7 | 4 | 3 | 5 | 1 | 3 | 2 | 2 | **Fire Puff:** throw his full Fire dice; every foe in a line of 3 loses the stars, ice foes double, water foes 1 fewer (needs Ember hatched). Recharges in 2 turns. | Water foes hit harder. |
 | **Isla** (Sky Pathfinder) | Wind | 6 | 4 | 4 | 2 | 2 | 1 | 5 | 3 | **Glide:** fly up to 4 more squares over water, walls and foes. **Map Read** in fog. | Ice foes hit harder; fewest hearts. |
 | **Hamish** (Shield of the Glen) | Earth | 10 | 3 | 1 | 2 | 2 | 5 | 1 | 3 | **Caber Toss:** Earth dice +2 and knock the foe back 2. **Shield:** blocks 1 heart of every bump. | Slow, goes last; wind foes hit harder. |
 | **Morag** (Frost Rune-Weaver) | Ice | 8 | 3 | 2 | 1 | 4 | 1 | 2 | 5 | **Healing Rune:** both heroes +3 hearts. **Unicorn Call** after Scenario 3. | Fire foes hit harder. |
@@ -68,9 +68,11 @@ All eight heroes are open from the start: young hero = Rory, Isla, Callum or Flo
 | Stage | When | Fire Puff | Extra |
 |---|---|---|---|
 | Egg | Scenario 1 | none | Wobbles in the Great Hall |
-| Hatchling | after Scenario 1 | line of 3, 1 damage | Rides on Rory's shoulder, aviator goggles |
-| Small Dragon | after Scenario 5 | line of 4, 2 damage | Rory can glide over 1 gap or wall per turn |
-| Big Dragon | after Scenario 9 | line of 5, 2 damage, also pushes the Mist Clock back 1 once per scenario | Rory flies: ignores water and terrain |
+| Hatchling | after Scenario 1 | line of 3, Rory's Fire dice | Rides on Rory's shoulder, aviator goggles |
+| Small Dragon | after Scenario 5 | line of 3, +1 die | Rory can glide over 1 gap or wall per turn |
+| Big Dragon | after Scenario 9 | line of 4, +2 dice | Rory flies: ignores water and terrain |
+
+Fire Puff (Dec 6, 2026 playtest: it was never worth using): one throw of Rory's whole Fire dice; every foe in the line loses the stars thrown, ice foes lose double, water foes one fewer. It also lights lamps and stones.
 
 ### Team-Ups
 
@@ -88,7 +90,11 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **A round (board-game style).** 1) Roll the **Mist Die**: the Mist creatures go **first**, in the **middle** (after the young hero, before the grown-up) or **last** (one face each). 2) The heroes go young hero, then grown-up. A hero the creatures would go before may spend a **Dash** token to jump to the very front; a hero's **Speed** is how many Dash tokens they get per adventure (Isla 4, Rory 3, Morag 2, Hamish 1), and treasures can add more. Nobody is asked when a Dash would not help. 3) On the **Mist creatures' turn** they act one at a time, strongest first: each moves and bumps an adjacent hero. Foes never roll: every foe shows its fixed bump (hearts) ahead of time. Dragon-card shields last until the creatures have had their go. 4) The **Mist Clock** goes up 1. A turn-order strip at the top of the screen always shows this round's order and each hero's Dashes left.
 
-**A turn: Move, then Act.** **1. Tap your hero** to start. **2. Move** once, up to your Move (tap a glowing circle) or **Stay here**. **3. Pick ONE action:** Attack (tap an adjacent foe), Power, Use (an object next to you), **Rest** (+2 hearts), **ROAR** (young hero, when Ember's meter is full) or Done. An attack ends with throwing the dragon dice (tap Throw or swipe up). Free any time: Dragon Card, High Five.
+**A turn: Move, then Act.** **1. Tap your hero** to start. **2. Move** once, up to your Move (tap a glowing circle) or **Stay here**. **3. Pick ONE action:** Attack (tap an adjacent foe), Power, Use (an object next to you), **Rest** (+2 hearts), **ROAR** (young hero, when Ember's meter is full) or Done. An attack ends with throwing the dragon dice (tap Throw or swipe up). Free any time: Dragon Card, High Five, opening a chest you walk onto.
+
+**What counts as your action (Dec 6, 2026 playtest).** Everything you *do* to a thing on the board is your one action: feed the fire, light a lamp, untie a knot, pick heather, warm the egg, pull a lever, light a stone. Nothing is a hidden "quick" action any more. Some goal objects are **guarded**: you can't use them while a Mist creature stands next to them (bonk it first).
+
+**Pacing rules (Brian, Dec 6, 2026).** No scenario can be won in 3 rounds; round 4 only with perfect play and luck; about 90% of wins take rounds 5–8 (a few run to 9 when the Mist is pushed back). Fighting is needed everywhere except Scenario 3, the sneaking level. `npm run pacing` checks this (rounds to win, fastest win with best play, and a never-fight bot).
 
 **Elements (the 5-way wheel).** Fire melts **Ice** · Ice freezes **Wind** · Wind blows away **Earth** · Earth soaks up **Water** · Water puts out **Fire**. Every element beats one, is weak to one and is neutral to two. Every foe has one element (Mistwalkers are Wind, trolls and ogres Earth, Bogroot Water, Rattlebones Ice).
 
@@ -243,8 +249,8 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "The castle dragons are snoring on the walls, and Mistwalkers are climbing the Castle Rock! Somewhere inside, the last dragon egg is wobbling."
 - **Map Quest:** "Something is wiggling inside the castle!" The kid taps the glowing square and finds the egg.
 - **Board:** Castle Gate at C1, Great Hall around E4, castle walls, the half-moon battery on the east.
-- **Goal:** Reach the egg, then keep a hero next to it for 3 rounds while it hatches. **Warm the egg** (Use): +1 heart and a happy wiggle; if both heroes warm it in the same round it counts double (Stronger Together).
-- **Foes:** 3 Mistwalkers to start; 1 more climbs the rock at Mist steps 2, 3 and 5 (6 in all). Captain Rattlebones arrives at the twist.
+- **Goal:** Reach the egg, then hatch it: a round counts when a hero is next to the egg **and no Mist creature is next to it** ("Brrr! Too cold!"). 3 rounds hatch it. **Warm the egg** (Use): +1 heart and a happy wiggle; if both heroes warm it in the same round it counts double (Stronger Together).
+- **Foes:** 2 Mistwalkers to start; a Mistwalker climbs in at Mist step 2 (stopped by the guards) and a Wisp at step 3. Captain Rattlebones (3 hearts, no kazoo friends yet) marches in from the far corner at the twist.
 - **Twist (step 4):** "BOOM! The One O'Clock Gun! The Living Map flies out of Isla's hands!" The map flutters to a far corner. A hero must step on it to catch it.
 - **Choice (after the Map Quest):** **Wake the castle guards** (the grown-up hero spends their first turn; two guards hold the gate, so no Mistwalkers climb from the south) or **Run for the egg** (no delay).
 - **Win:** Egg hatched **and** map caught.
@@ -254,9 +260,10 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 
 #### 2 · The Troll's Toll — Stirling Bridge · travel West · target 90%
 - **Arrive:** "Nobody crosses Stirling Bridge without paying Grumbleguts the Troll. Today he wants something shiny, and he is very stubborn."
-- **Map Quest:** "Only some stepping stones are safe!" Kid taps each glowing stone in turn.
-- **Goal:** Get both heroes to the far bank (north side).
-- **Foes:** Grumbleguts on the bridge middle; 5 Mistwalkers on the riverbank; more come from the far bank at Mist steps 3–6 (never from behind, so a fight-happy kid keeps heading forward). Toll costs 3 hearts each.
+- **Map Quest:** "Only some stepping stones are safe. Find them, and you have a secret way across if the troll won't let you pass!" Kid taps each glowing stone in turn.
+- **Board (Dec 6, 2026):** the river in the middle, muddy banks on the far side (bog: you stop), then Stirling's town wall across row 8 with a two-square gate at D8–E8, and the town street on row 9. Chest at A8, a pocket off the far bank.
+- **Goal:** Both heroes into Stirling town (row 9). Two Cairnies sit in the town gate and never leave it: bonk one out of the way (5 hearts each; wind beats earth).
+- **Foes:** Grumbleguts on the bridge middle; 2 Mistwalkers on the far bank; one more at Mist step 3. Toll costs 3 hearts each. A befriended troll lumbers off the bridge at the end of the round.
 - **Twist:** Half the bridge crumbles into the river. The stepping stones from the Map Quest are now the only way.
 - **Choice (when a hero first reaches Grumbleguts):** **Pay the toll** (lose 1 treasure; he steps aside, friend), **Answer his riddle** (the kid answers a picture riddle; he steps aside, friend), or **Fight** (9 HP).
 - **Dragon woken:** **Bramble**, a mossy river dragon under the bridge. **Card — Bramble's Splash:** every foe next to a hero is pushed 2 squares away.
@@ -265,8 +272,9 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 #### 3 · Rescue the Unicorn — Loch Lomond · target 86%
 - **Arrive:** "Sorcha the unicorn is caught in an ogre net on the bonnie banks of Loch Lomond. Mudge and Fudge are fast asleep beside her. Shhh!"
 - **Map Quest:** Read the map key: follow the hoofprint symbols to Sorcha.
-- **Goal:** Untie 3 knots of the net (Use action on each knot), then **one** hero reaches the boat: Sorcha gallops back and carries the other (Sorcha's Ride).
-- **Foes:** Mudge & Fudge asleep (sleeping ogres can't be attacked). A **Noise meter** fills by 1 each round and by 1 for every hit within 3 squares of a sleeping ogre (fights far away are quiet); at 4 they wake. 4 Mistwalkers. Extra Mistwalkers squelch out at Mist steps 2–6.
+- **Goal:** Untie 3 knots of the net (Use action on each knot), then **one** hero reaches the boat at A1, back down the shore (before the flood cuts it off): Sorcha gallops back and carries the other (Sorcha's Ride).
+- **The sneaking level.** This is the one scenario that can be won without a fight. Sneak all the way (no lunch, ogres never wake) for the **Quiet as a Mouse** sticker.
+- **Foes:** Mudge & Fudge asleep (sleeping ogres can't be attacked). A **Noise meter** fills by 1 for every hit within 3 squares of a sleeping ogre (fights far away are quiet; the meter no longer rises by itself); at 4 they wake. 4 Mistwalkers. Extra Mistwalkers squelch out at Mist steps 2–6.
 - **Twist:** The loch rises in the Mist. One island square floods each round.
 - **Choice (at start):** **Give the ogres your packed lunch** (−2 Courage; they stay asleep the whole scenario and remember the kindness) or **Sneak past** (keep your Courage; the Noise meter is live).
 - **Dragon woken:** **Thistle**, a purple, prickly dragon hidden in the heather. **Card — Thistle's Prickles:** for one round, any foe that hits a hero takes 1 back.
@@ -291,7 +299,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Goal:** Climb to Gorm (D9) and make friends (heather pillow) or beat him (10 HP).
 - **Foes:** Snowy Mistwalkers (ice) and Mistwalkers (wind). Gorm never swats: each round he sleep-aims a snowball, shown as a **blue square** one round ahead. Step off it to dodge (neutral dice, Hamish's shield works).
 - **Twist:** **Avalanche!** Heroes slide down one row, a Snowy Mistwalker tumbles in, and Gorm's snowballs get big (they splash a plus shape).
-- **Choice (after the quest):** **Gather heather** (3 glowing patches; walk next to one to pick it; then tap Pillow at Gorm) or **Be brave** (fight Gorm).
+- **Choice (after the quest):** **Gather heather** (3 glowing patches; stand next to one and tap Pick, which is your action; a Snowy Mistwalker naps by the top patch at C8 and must be bonked first; then tap Pillow at Gorm) or **Be brave** (fight Gorm).
 - **Dragon woken:** **Frost**, asleep in the summit cairn. **Card — Frost's Freeze:** all foes skip their next move.
 - **Reward:** Shard 5. **Ember grows to Small Dragon.** Gorm hints that an old man with a glowing map (Fergus) walked east into the Mist.
 - **Spotlight:** Rory (fire beats ice).
@@ -302,8 +310,8 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Board:** The board is the roof of a moving train on the viaduct: the green engine at the top (smokestack puffing steam), the coal tender, the passenger carriage, and the wooden treasure wagon at the back, joined by plank walkways. Beside the train you look down past the spinning wheels to the track rushing by. The coal heap at E6 sits right in front of Puffer's firebox: shovel it in and the fire roars.
 - **Treasure:** The real treasure chest (Ember Stone) sits in the treasure wagon at D1: walk onto it to open it. Going back for it costs steps away from the coal and Puffer, so it is a choice between the treasure and helping your partner. Unhooking the wagon loses it.
 - **Climbing on and falling off:** A ladder and a misty Mistwalker peeking over the edge show where the next one will climb up. Knocked-off foes tumble over the side and are left behind on the track.
-- **Goal:** Help Puffer **chug 5 times**. A round chugs only if the coal was fed (Feed is a quick action: you still get your turn), no Mistwalker is next to Puffer's nose, and (after the twist) the lamp is lit. An unfed round also lets the Mist catch up (+1). A pest that spoils a chug gets sneezed off the train.
-- **Foes:** A Mistwalker climbs aboard near the engine every round (two on round 4) and creeps toward Puffer. An Ogre Grunt jumps on at round 3: "Ogre King Bogroot says STOP THIS TRAIN!" A hit on a foe at the roof edge knocks it off the train.
+- **Goal:** Help Puffer **chug 4 times**. A round chugs only if the coal was fed (Feed is the hero's action for the turn, and so is lighting the lamp), no Mistwalker is next to Puffer's nose, and (after the twist) the lamp is lit. An unfed round also lets the Mist catch up (+1). A pest that spoils a chug gets sneezed off the train.
+- **Foes:** A Mistwalker climbs aboard near the engine every round (a Wisp every third round) and creeps toward Puffer. An Ogre Grunt jumps on at round 3: "Ogre King Bogroot says STOP THIS TRAIN!" A hit on a foe at the roof edge knocks it off the train.
 - **Twist:** The track ahead vanishes in Mist. Light Puffer's lamp at D9 (a quick action) or puff dragon fire at it.
 - **Choice:** **Unhook the treasure carriage** (Mist −1, lose the treasure) or **Keep it** (sticker, +1 Spark at Eilean Donan). Unhook is the easier road today (about 81% vs 73%).
 - **Dragon woken:** **Puffer**, the steam-engine dragon. **Card — Puffer's Steam:** blow away every foe within 2 squares.
@@ -324,9 +332,9 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "The castle sits on a tiny island at the end of a stone bridge. Ogre King Bogroot's army is marching across it!" Selkie gives the heroes a ride there. If Hamish is playing, it is his family's castle.
 - **Map Quest:** Grid squares: the Clan Banner D7, the gate lever E5, the gate D4.
 - **Board:** Castle courtyard at the top, the gatehouse at D4, a one-lane stone bridge down to the shore, the loch all round.
-- **Goal:** The Clan Banner flies 6 rounds. A round counts when no foe is next to it, or when as many heroes stand guard beside it as foes are tugging it.
+- **Goal:** The Clan Banner flies 6 rounds. A round counts when it ends with no foe next to the banner (one rule; standing guard no longer cancels a foe).
 - **The lever:** Pull it (an action) and the portcullis drops: foes can't get through for 2 rounds (heroes can). It rests 2 rounds before it can drop again. Bogroot smashes it open if he reaches it.
-- **Foes:** A Mistwalker and an Ogre Grunt (5 hearts here, the castle's toughest) march up from the shore every round. Bogroot arrives on round 3 (10 hearts, calls more grunts).
+- **Foes:** A Mistwalker and an Ogre Grunt (3 hearts here) march up from the shore every round. Bogroot arrives on round 2 (12 hearts, calls more grunts).
 - **Twist:** Bog Mistwalkers wade in through the water gate at the back, one every round. Two fronts.
 - **Choice (at the twist):** **Defend the bridge** (the clan splashes everyone on the bridge into the loch, no more shore waves, Bogroot loses 3 hearts now and is bruised for Scenario 9) or **Defend the tower** (+1 banner round now). About 76% vs 71%.
 - **Dragon woken:** **Granite**, carved beside the gate. **Card — Granite's Wall:** foes next to you are stuck for a round.
@@ -347,8 +355,8 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 #### 10 · The Ring of Standing Stones — Clava Cairns · travel North-West · target 66% (built: 68%)
 - **Arrive:** "Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark."
 - **Map Quest:** Grid squares, in lighting order round the ring: B3, B6, D8, F6, F3.
-- **Goal:** Light all 5 stones in order (the next one glows). Tap Light from up to 3 squares away, or puff dragon fire at it. A Mistwalker next to the **newest** flame at round end blows it out, unless as many heroes stand guard beside it.
-- **Foes:** A Mistwalker creeps out of the trees every round (two on rounds 2, 4, 5, 6 and 7). They head for the newest flame. **Captain Rattlebones' last stand** at the twist.
+- **Goal:** Light all 5 stones in order (the next one glows). Tap Light from up to 2 squares away, or puff dragon fire at it. **A stone won't light while a Mist creature is next to it** (bonk it away first). A Mistwalker next to the **newest** flame after the creatures' turn blows it out, unless as many heroes stand guard beside it.
+- **Foes:** A Mistwalker and a Wisp to start; one more creeps out of the trees every round (a Wisp every third). They head for the newest flame. **Captain Rattlebones' last stand** at the twist.
 - **Twist:** The lit stones shine the Living Map into the sky; the centre stone cracks open and **Old Fergus** steps out ("Grandpa!" if Isla plays: Isla's hook): "The Gloom Pearl falls only when two heroes strike it together."
 - **Choice:** **Chase the fleeing Mistwalkers** (free villagers: sticker; both heroes move +1) or **Keep the stones lit** (the flames lit now can't be blown out; finale: the Pearl needs 1 fewer hit). About 74% vs 65%.
 - **Dragon woken:** **Stonewing**, the oldest dragon of all. **Card — Stonewing's Glow:** recharge every power.

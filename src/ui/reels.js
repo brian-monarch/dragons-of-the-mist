@@ -83,8 +83,8 @@ const INTRO = {
         text: (ctx) => 'The castle guards are fast asleep, and cold little Wisps flicker in the braziers. Somewhere inside the Great Hall, the last dragon egg is wobbling.'
           + (ctx.ids.includes('angus') ? ` ${nameOf(ctx, 'angus')} is the castle piper. He knows just the tune to wake the guards!` : '') },
     ],
-    quest: { title: 'Hatch the dragon egg', steps: [{ icon: 'egg', text: 'Find the egg' }, { icon: 'shield', text: 'Stay next to it for 3 rounds' }, { icon: 'map', text: 'Catch the Living Map' }] },
-    say: 'Your quest: find the egg, keep a hero next to it while it hatches, and catch the Living Map if it blows away!' },
+    quest: { title: 'Hatch the dragon egg', steps: [{ icon: 'egg', text: 'Find the egg' }, { icon: 'shield', text: 'Keep it warm 3 rounds: a hero next to it, no Mist creatures' }, { icon: 'map', text: 'Catch the Living Map' }] },
+    say: 'Your quest: find the egg and keep a hero next to it while it hatches. A Mist creature next to the egg makes it too cold, so bonk them away! And catch the Living Map if it blows away!' },
   2: { bg: 'stirling', time: 'day',
     beats: [
       { cast: [{ art: 'grumbleguts', x: 50, y: 43, h: 20, anim: 'bob' }], fx: ['sparkle'],
@@ -92,8 +92,8 @@ const INTRO = {
       { cast: [{ art: 'bramble', x: 47, y: 66, h: 14, anim: 'sleep', wade: 0.3 }], fx: ['zzz'], mist: 0.5,
         text: 'Under the bridge, a mossy river dragon called Bramble is snoring in the reeds. Grumbleguts wants something shiny, and he is VERY stubborn.' },
     ],
-    quest: { title: 'Cross the bridge', steps: [{ icon: 'troll', text: 'Get past Grumbleguts' }, { icon: 'bridge', text: 'Both heroes reach the far bank' }] },
-    say: 'Your quest: get past Grumbleguts and bring both heroes to the far bank. Pay his toll, answer his riddle, or be brave!' },
+    quest: { title: 'Into Stirling town', steps: [{ icon: 'troll', text: 'Get past Grumbleguts, or use the stepping stones' }, { icon: 'bonk', text: 'Bonk a Cairnie out of the town gate' }, { icon: 'star', text: 'Both heroes into the town' }] },
+    say: 'Your quest: cross the river, bonk a Cairnie out of the town gate, and bring both heroes into Stirling town. Pay the troll his toll, answer his riddle, or be brave!' },
   3: { bg: 'lomond', time: 'day',
     beats: [
       { cast: [{ art: 'sorcha', x: 46, y: 64, h: 27, anim: 'wobble' }],
@@ -102,8 +102,8 @@ const INTRO = {
       { cast: [{ art: 'mudge', x: 30, y: 65, h: 22, anim: 'sleep' }, { art: 'fudge', x: 70, y: 63, h: 21, anim: 'sleep', delay: 0.5, flip: true }], fx: ['zzz'],
         text: 'The ogre twins, Mudge and Fudge, are asleep beside her. Grey Mist soup never fills them up, so they are always hungry. Too much noise and they will wake up. Shhh!' },
     ],
-    quest: { title: 'Free the unicorn', steps: [{ icon: 'knot', text: 'Untie 3 knots' }, { icon: 'boat', text: 'One hero reaches the boat' }, { icon: 'noise', text: 'Stay quiet!' }] },
-    say: 'Your quest: untie the three knots of the net, then get a hero to the boat. Tiptoe!' },
+    quest: { title: 'Free the unicorn', steps: [{ icon: 'knot', text: 'Untie 3 knots' }, { icon: 'boat', text: 'One hero reaches the boat' }, { icon: 'noise', text: 'Stay quiet: no fighting near the ogres' }] },
+    say: 'Your quest: untie the three knots of the net, then get a hero down to the boat before the loch floods. Tiptoe! Fighting near the sleeping ogres makes noise.' },
   4: { bg: 'glencoe', time: 'day',
     beats: [
       { mist: 0.9, cast: [{ art: 'villager', x: 28, y: 64, h: 19, anim: 'wobble' }, { art: 'villager2', x: 72, y: 60, h: 17, anim: 'wobble', delay: 0.4, flip: true }, { art: 'villager3', x: 52, y: 54, h: 11, anim: 'wobble', delay: 0.8 }],
@@ -122,7 +122,7 @@ const INTRO = {
       { cast: [{ art: 'frost', x: 76, y: 31, h: 11, anim: 'sleep' }, { art: 'snowwalker', x: 34, y: 62, h: 22, anim: 'walk-r', wade: 0.08 }], fx: ['zzz'],
         text: 'Frost the ice dragon is fast asleep in a pile of stones by the giant. Snowy Mistwalkers are sliding down the path.' },
     ],
-    quest: { title: 'Climb Ben Nevis', steps: [{ icon: 'boot', text: 'Climb to the giant' }, { icon: 'rest', text: 'Pick 3 heather for a pillow, or be brave' }, { icon: 'mist', text: 'Dodge the blue snowball squares' }] },
+    quest: { title: 'Climb Ben Nevis', steps: [{ icon: 'boot', text: 'Climb to the giant' }, { icon: 'rest', text: 'Pick 3 heather for a pillow (each is an action), or be brave' }, { icon: 'mist', text: 'Dodge the blue snowball squares' }] },
     say: 'Your quest: climb to the top and help grumpy Gorm. Pick three heather patches to make him a soft pillow, or be brave and bonk him. Step off the blue squares to dodge snowballs!' },
   6: { bg: 'glenfinnan', time: 'day',
     beats: [
@@ -132,8 +132,8 @@ const INTRO = {
       { cast: [{ art: 'mistwalker', x: 44, y: 63, h: 21, anim: 'rise' }, { art: 'ogre', x: 22, y: 33, h: 10, anim: 'walk-r', delay: 0.4 }], mist: 0.5,
         text: 'Mistwalkers are climbing onto the carriage roofs, cold Wisps are jumping out of the coal, and Bogroot\'s ogres are hiding in the trees. All aboard the Dragon Express!' },
     ],
-    quest: { title: 'Keep the train going', steps: [{ icon: 'fire', text: 'Shovel coal every round' }, { icon: 'bonk', text: "Keep foes off Puffer's nose" }, { icon: 'star', text: 'Light the lamp if it gets dark' }] },
-    say: "Your quest: help Puffer chug five times. Shovel coal into the fire every round, and keep the Mistwalkers away from Puffer's nose!" },
+    quest: { title: 'Keep the train going', steps: [{ icon: 'fire', text: 'Shovel coal every round (that is your action)' }, { icon: 'bonk', text: "Keep foes off Puffer's nose" }, { icon: 'star', text: 'Light the lamp if it gets dark' }] },
+    say: "Your quest: help Puffer chug four times. Every round one hero shovels coal into the fire, and that is their action. Keep the Mistwalkers away from Puffer's nose!" },
   7: { bg: 'skye', time: 'day',
     beats: [
       { cast: [{ art: 'ember_small', x: 50, y: 38, h: 14, anim: 'fly' }], fx: ['sparkle'],
@@ -155,8 +155,8 @@ const INTRO = {
       { cast: [{ art: 'granite', x: 55, y: 31, h: 12, anim: 'sleep' }], fx: ['zzz'],
         text: 'Above the gate, a stone dragon called Granite is carved into the wall, fast asleep.' },
     ],
-    quest: { title: 'Hold the castle', steps: [{ icon: 'shield', text: 'Keep foes off the Clan Banner' }, { icon: 'star', text: 'Let it fly for 6 rounds' }, { icon: 'hand', text: 'Pull the lever to drop the gate' }] },
-    say: 'Your quest: protect the Clan Banner until it has flown for six rounds. Stand guard next to it, and pull the lever to drop the big gate on the army!' },
+    quest: { title: 'Hold the castle', steps: [{ icon: 'shield', text: 'No foe next to the Clan Banner' }, { icon: 'star', text: 'Let it fly for 6 rounds' }, { icon: 'hand', text: 'Pull the lever to drop the gate' }] },
+    say: 'Your quest: protect the Clan Banner until it has flown for six rounds. It only flies in a round when no foe is next to it, so bonk them away, and pull the lever to drop the big gate on the army!' },
   9: { bg: 'cairngorms', time: 'day',
     beats: [
       { cast: [{ art: 'bogroot', x: 30, y: 66, h: 28, anim: 'walk-r', wade: 0.06 }], mist: 0.4,
@@ -179,8 +179,8 @@ const INTRO = {
       { cast: [{ art: 'rattlebones', x: 58, y: 65, h: 26, anim: 'walk-l', flip: true }],
         text: 'And Captain Rattlebones is here for his last stand. He thinks you want to hurt Nessie, so he guards her secret, kazoo and all.' },
     ],
-    quest: { title: 'Light the stones', steps: [{ icon: 'fire', text: 'Light the 5 stones, in order' }, { icon: 'star', text: 'The next one glows' }, { icon: 'mist', text: 'Guard the newest flame' }] },
-    say: 'Your quest: light all five standing stones, in order round the ring, and guard the newest flame from the Mistwalkers!' },
+    quest: { title: 'Light the stones', steps: [{ icon: 'fire', text: 'Light the 5 stones, in order' }, { icon: 'bonk', text: 'Bonk Mist creatures off the next stone' }, { icon: 'mist', text: 'Guard the newest flame' }] },
+    say: 'Your quest: light all five standing stones, in order round the ring. A stone will not light with a Mist creature next to it, so bonk them away, and guard the newest flame!' },
   11: { bg: 'lochness', time: 'dusk',
     beats: [
       { cast: [{ art: 'tentacle', x: 70, y: 64, h: 27, anim: 'rise', wade: 0.15 }], mist: 0.6,

@@ -180,7 +180,8 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1, bar
       ring.scale.setScalar(1 + k * 0.08); ring.material.opacity = 0.7 + k * 0.25;
       arrow.position.y = arrowY + Math.abs(k) * 0.12;
     }
-    const op = root.userData.dim ? 0.45 : 1;
+    // painted props (banner, lever, gate, stones...) stay easy to read when the others fade for a move
+    const op = root.userData.dim ? (kind === 'prop' ? 0.78 : 0.45) : 1;
     if (matl.opacity !== op) { matl.opacity = op; matl.alphaTest = op < 1 ? 0.2 : 0.35; matl.depthWrite = op === 1; matl.needsUpdate = true; }
   };
   // Sorcha starts tangled in a net until the heroes free her
