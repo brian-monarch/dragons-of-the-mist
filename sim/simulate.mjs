@@ -1,5 +1,5 @@
 // Headless simulator: our "Ultracode overnight play-test". Plays every built scenario thousands of times
-// with the family bot, across all four hero pairings, and reports win rates against the targets.
+// with the family bot, across every hero pairing, and reports win rates against the targets.
 //   node sim/simulate.mjs                 all scenarios, 2000 games each
 //   node sim/simulate.mjs --s 1 --n 5000  one scenario
 //   node sim/simulate.mjs --mistake 0.2   sloppier players
@@ -12,7 +12,9 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, arr) =>
 const N = +(args.n || 2000);
 const MISTAKE = +(args.mistake ?? 0.12);
 const only = args.s ? [SCENARIOS[+args.s]] : SCENARIO_LIST;
-const PAIRS = [['rory', 'hamish'], ['rory', 'morag'], ['isla', 'hamish'], ['isla', 'morag']];
+import { KID_HEROES, GROWN_HEROES } from '../src/engine/index.js';
+// every young hero with every grown-up (16 pairs)
+const PAIRS = KID_HEROES.flatMap(k => GROWN_HEROES.map(g => [k, g]));
 
 export function playOne(sc, pair, seed, campaign = null, mistake = MISTAKE) {
   campaign = campaign || typicalCampaign(sc.id);
@@ -62,14 +64,18 @@ export function runScenario(sc, n = N, campaign = null, mistake = MISTAKE) {
 const pct = x => (x * 100).toFixed(1).padStart(5) + '%';
 if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`Simulating ${N} games per scenario, mistake rate ${MISTAKE}`);
-  console.log('#  Scenario                        target   win    full   rounds  tired  strong  pairs (R+H R+M I+H I+M)');
+  console.log('#  Scenario                        target   win    full   rounds  tired  strong  by hero (' + [...KID_HEROES, ...GROWN_HEROES].map(h => h.slice(0, 3)).join(' ') + ')');
   let ok = true;
   for (const sc of only) {
     const t0 = Date.now();
     const r = runScenario(sc);
     const within = sc.target >= 0.95 ? r.win >= 0.95 : Math.abs(r.win - sc.target) <= 0.05;
     if (!within) ok = false;
-    const pairs = Object.values(r.byPair).map(b => pct(b.win / b.n)).join(' ');
+    // win rate of every pairing a hero is in
+    const pairs = [...KID_HEROES, ...GROWN_HEROES].map(h => {
+      const bs = Object.entries(r.byPair).filter(([k]) => k.split('+').includes(h)).map(([, b]) => b);
+      return pct(bs.reduce((a, b) => a + b.win, 0) / Math.max(1, bs.reduce((a, b) => a + b.n, 0)));
+    }).join(' ');
     console.log(`${String(sc.id).padEnd(2)} ${sc.name.padEnd(31)} ${pct(sc.target)} ${pct(r.win)} ${pct(r.fullRate)}  ${r.avgRounds.toFixed(1).padStart(5)}  ${r.avgTired.toFixed(2)}  ${r.avgTeamups.toFixed(2).padStart(6)}   ${pairs} ${within ? 'OK' : 'TUNE'}  (${Date.now() - t0}ms)`);
   }
   process.exitCode = ok ? 0 : 1;

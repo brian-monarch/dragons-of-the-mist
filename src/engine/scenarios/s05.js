@@ -6,7 +6,7 @@
 import { addFoe, addObject, placeHero, say, setChoice, hurtHero, foeDice, rollDice, partnerOf } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, terrainAt, ROWS } from '../grid.js';
 
-export const TUNE = { gormHp: 11, throwRange: 6, snowDice: 2, startWalkers: 2, slide: 1, bigAfterTwist: true, avalancheWalkers: 1 };
+export const TUNE = { gormHp: 11, throwRange: 6, snowDice: 2, startWalkers: 1, slide: 1, bigAfterTwist: true, avalancheWalkers: 1 };
 
 const GORM = [3, 8];           // D9, on the summit
 const CAIRN = [5, 8];          // F9, Frost frozen in the cairn
@@ -44,6 +44,7 @@ export default {
     addObject(state, { type: 'sleepdragon', dragon: 'frost', x: CAIRN[0], y: CAIRN[1], color: '#9fd0ea', block: true });
     const starts = [[3, 4, 'snowwalker'], [2, 6, 'mistwalker'], [5, 4, 'snowwalker']];
     for (let i = 0; i < TUNE.startWalkers; i++) addFoe(state, starts[i][2], starts[i][0], starts[i][1]);
+    addFoe(state, 'cairnie', 4, 6); // a misty summit cairn by the path: it wakes when you come close
     state.flags.heather = 0;
     state.quest = {
       prompts: [

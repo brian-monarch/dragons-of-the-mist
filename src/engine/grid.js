@@ -80,30 +80,41 @@ export function canEnterTerrain(state, x, y, who) {
   return true;
 }
 
-// BFS of reachable tiles for a hero given step budget. Bog stops movement. Heroes may pass through partner but not end on them.
+// BFS of reachable tiles for a hero given step budget. Bog stops movement (not for Flora). Heroes may pass through
+// partner but not end on them. A wader (Callum) may cross up to `wade` water squares per move but never stops in water.
 export function reachable(state, hero, steps) {
   const res = new Map();
   const start = key(hero.x, hero.y);
   res.set(start, { x: hero.x, y: hero.y, cost: 0, path: [] });
-  const q = [{ x: hero.x, y: hero.y, cost: 0, path: [] }];
-  const bogCost = state.weather === 'drizzle' ? 2 : 1;
+  const wade = hero.swims ? 0 : (hero.wade || 0);
+  const seen = new Map([[start + ':0', 0]]);
+  const q = [{ x: hero.x, y: hero.y, cost: 0, path: [], w: 0 }];
+  const bogCost = hero.surefoot ? 1 : state.weather === 'drizzle' ? 2 : 1;
   while (q.length) {
     const cur = q.shift();
     const curT = terrainAt(state, cur.x, cur.y);
-    if (cur.cost > 0 && curT === 'bog') continue; // bog stops you
+    if (cur.cost > 0 && curT === 'bog' && !hero.surefoot) continue; // bog stops you
     for (const d of ORTHO) {
       const nx = cur.x + DIRS[d][0], ny = cur.y + DIRS[d][1];
       if (!inBounds(nx, ny)) continue;
-      if (!canEnterTerrain(state, nx, ny, hero)) continue;
+      let w = cur.w;
+      if (!canEnterTerrain(state, nx, ny, hero)) {
+        if (!(wade && terrainAt(state, nx, ny) === 'water' && !blockingObjectAt(state, nx, ny) && w < wade)) continue;
+        w++;
+      }
       if (foeAt(state, nx, ny)) continue;
       const t = terrainAt(state, nx, ny);
       const c = cur.cost + (t === 'bog' ? bogCost : 1);
       if (c > steps) continue;
       const k = key(nx, ny);
-      const prev = res.get(k);
-      if (prev && prev.cost <= c) continue;
-      const node = { x: nx, y: ny, cost: c, path: cur.path.concat([[nx, ny]]) };
-      res.set(k, node);
+      const sk = k + ':' + w;
+      if (seen.has(sk) && seen.get(sk) <= c) continue;
+      seen.set(sk, c);
+      const node = { x: nx, y: ny, cost: c, path: cur.path.concat([[nx, ny]]), w };
+      if (w === cur.w) { // a square you can stand on (not mid-wade)
+        const prev = res.get(k);
+        if (!prev || prev.cost > c) res.set(k, { x: nx, y: ny, cost: c, path: node.path });
+      }
       q.push(node);
     }
   }

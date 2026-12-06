@@ -9,7 +9,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, ROWS } from '../grid.js';
 
-export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 6, double: [1, 2, 4, 6, 8], reach: 3 };
+export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 6, double: [2, 3, 4, 6, 8], reach: 2 };
 
 const STONES = [[1, 2], [1, 5], [3, 7], [5, 5], [5, 2]]; // B3, B6, D8, F6, F3: once round the ring
 const CENTRE = [3, 4];                                    // D5, Fergus asleep in the centre stone
@@ -37,7 +37,7 @@ export default {
     '.......',
     't.....t',
   ],
-  arrive: 'Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark.',
+  arrive: 'This is Clava, where the dragons kept the Heart of Alba. Once the stones glowed like candles. Now every stone is cold and dark.',
   goalIcon: 'fire',
 
   setup(state) {
@@ -48,6 +48,7 @@ export default {
     addObject(state, { type: 'sleepdragon', dragon: 'stonewing', x: STONEWING[0], y: STONEWING[1], color: '#6c7b70', block: true });
     addFoe(state, 'mistwalker', 0, 7);
     addFoe(state, 'mistwalker', 6, 6);
+    addFoe(state, 'wisp', 6, 8); // a cold Wisp, drawn to the dark stones
     state.flags.lit = 0;
     state.flags.safe = 0;
     state.quest = {
@@ -65,7 +66,7 @@ export default {
   },
 
   onQuestSolved(state, ev) {
-    say(ev, 'The first stone glows a little, waiting for fire. Get close to it, 3 squares away or nearer, and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!');
+    say(ev, 'The first stone glows a little, waiting for fire. Get close to it, 2 squares away or nearer, and tap Light, or puff dragon fire at it. Mistwalkers will try to blow out the newest flame: stand guard next to it, or bonk them away!');
   },
 
   onChoice(state, id, opt, ev) {
@@ -116,7 +117,8 @@ export default {
     for (const f of state.foes) if (f.hp > 0 && f.type !== 'rattlebones') f.goal = nf ? around(nf.x, nf.y) : null;
     if (state.round >= TUNE.walkersFrom && state.round % TUNE.every === 0) {
       const e = EDGES[state.round % EDGES.length];
-      addFoe(state, 'mistwalker', e[0], e[1], {}, ev);
+      if (state.round % 3 === 2) { addFoe(state, 'wisp', e[0], e[1], {}, ev); say(ev, 'Flicker-flicker! A Wisp floats in to blow out the flames!', 'wisp'); }
+      else addFoe(state, 'mistwalker', e[0], e[1], {}, ev);
       if (TUNE.double.includes(state.round)) { const e2 = EDGES[(state.round + 3) % EDGES.length]; addFoe(state, 'mistwalker', e2[0], e2[1], {}, ev); }
       say(ev, 'Mmmisty... a Mistwalker creeps out of the trees!', 'mistwalker');
     }
@@ -128,9 +130,9 @@ export default {
     if (fs) { fs.gone = true; addObject(state, { type: 'fergus', x: fs.x, y: fs.y, block: true }); }
     ev.push({ e: 'fergus', x: CENTRE[0], y: CENTRE[1] });
     say(ev, `The lit stones shine the Living Map up into the sky! The centre stone cracks open, and out steps ${isla ? `Old Fergus, ${isla.name}'s grandpa!` : 'Old Fergus the mapmaker!'}`);
-    say(ev, '"Thank you, heroes! Listen: the Gloom Pearl falls only when two heroes strike it together."', 'fergus');
+    say(ev, '"Thank you, heroes! Listen: the Pearl only warms up when two heroes give it dragon fire together. Then it can come home."', 'fergus');
     const r = addFoe(state, 'rattlebones', 3, 0, { hp: TUNE.rattleHp }, ev);
-    if (r) { r.maxHp = TUNE.rattleHp; say(ev, 'Rattle rattle, TOOOT! Captain Rattlebones marches in for his last stand. "Blow out those candles, lads!"', 'rattlebones'); }
+    if (r) { r.maxHp = TUNE.rattleHp; say(ev, 'Rattle rattle, TOOOT! Captain Rattlebones marches in for his last stand. "Nobody touches Nessie\'s secret! Blow out those candles, lads!"', 'rattlebones'); }
     setChoice(state, {
       id: 'stones',
       prompt: 'Some Mistwalkers are running away. Chase them, or guard the stones?',
@@ -142,7 +144,7 @@ export default {
   },
 
   onFoeDefeated(state, foe, ev) {
-    if (foe.type === 'rattlebones') say(ev, 'Captain Rattlebones drops his kazoo. "Fine, fine! I\'m retiring to the seaside!" He rattles off into the night.', 'rattlebones');
+    if (foe.type === 'rattlebones') say(ev, 'Captain Rattlebones drops his kazoo, and the Mist puffs off his coat. "You want to HELP Nessie? Why didn\'t you say so! Captain Rab, at your service. I\'ll sail you to her myself!"', 'rattlebones');
   },
 
   checkWin(state) { return state.flags.lit >= TUNE.stones; },

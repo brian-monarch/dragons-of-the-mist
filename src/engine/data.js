@@ -92,7 +92,51 @@ export const HEROES = {
     blurb: 'Snow and water magic. Her Healing Rune gives both heroes hearts back.',
     weakness: 'Fire melts ice: fire foes hit her harder.',
   },
+  // the four heroes added in December 2026 (open from the start, same name buttons as the first four)
+  callum: {
+    id: 'callum', role: 'Loch Skimmer', slot: 0, move: 4, speed: 5, hearts: 6, main: 'water',
+    elements: { water: 5, wind: 3, fire: 2, ice: 2, earth: 1 },
+    names: ['Callum', 'Nolan'],
+    cloaks: ['#2b7fb8', '#e07b39', '#3d8f5a'],
+    power: 'skim', wade: 1,
+    trait: 'Swimmer: wades through 1 water square each move.',
+    blurb: 'A fisher boy from Skye with a pocket full of flat stones. The fastest hero, and he can wade through water!',
+    weakness: 'Earth soaks up water: earth foes hit him harder. Few hearts.',
+  },
+  flora: {
+    id: 'flora', role: 'Heather Keeper', slot: 0, move: 4, speed: 2, hearts: 8, main: 'earth',
+    elements: { earth: 5, water: 3, ice: 3, fire: 1, wind: 1 },
+    names: ['Flora', 'Julia', 'Lydia'],
+    cloaks: ['#8a5bb0', '#c9a227', '#c2573e'],
+    power: 'snare', surefoot: true,
+    trait: 'Heather-footed: bogs never slow her down.',
+    blurb: 'A wild girl from Loch Lomond who talks to plants. Her brambles hold the Mist creatures still!',
+    weakness: 'Wind wears down earth: wind foes hit her harder.',
+  },
+  angus: {
+    id: 'angus', role: 'The Piper', slot: 1, move: 3, speed: 3, hearts: 8, main: 'wind',
+    elements: { wind: 5, fire: 3, water: 2, earth: 2, ice: 1 },
+    names: ['Angus', 'Chris'],
+    cloaks: ['#2f5d9e', '#7a3b8f', '#a33a3a'],
+    power: 'tune', fiveReach: 2,
+    trait: 'Loud Pipes: can High Five from 2 squares away.',
+    blurb: 'The piper of Edinburgh Castle. His tunes make his partner faster and stronger!',
+    weakness: 'Ice freezes the wind: ice foes hit him harder.',
+  },
+  effie: {
+    id: 'effie', role: 'Dragon Smith', slot: 1, move: 3, speed: 2, hearts: 10, main: 'fire',
+    elements: { fire: 5, earth: 4, wind: 2, water: 1, ice: 1 },
+    names: ['Effie', 'Sarah', 'Jess'],
+    cloaks: ['#b5502f', '#4a6b8a', '#6b8e3a'],
+    power: 'smash', smith: true,
+    trait: "Smith's Strength: double damage to walls, gates and crates.",
+    blurb: 'The blacksmith who shovels coal for the Dragon Express. Her hammer hits every foe around her!',
+    weakness: 'Water puts out fire: water foes hit her harder.',
+  },
 };
+// which heroes each player picks from
+export const KID_HEROES = ['rory', 'isla', 'callum', 'flora'];
+export const GROWN_HEROES = ['hamish', 'morag', 'angus', 'effie'];
 
 export const POWERS = {
   firepuff: { name: 'Fire Puff', icon: 'fire', el: 'fire', needsDir: true, cooldown: 2, help: 'Ember puffs fire down a line of 3 squares. Roll Fire dice against every foe in it!' },
@@ -100,6 +144,10 @@ export const POWERS = {
   mapread: { name: 'Map Read', icon: 'map', cooldown: 0, help: 'Read the map to clear the fog nearby.' },
   caber: { name: 'Caber Toss', icon: 'caber', el: 'earth', needsTarget: true, cooldown: 2, help: 'Roll Earth dice +2 and knock the foe back 2 squares!' },
   rune: { name: 'Healing Rune', icon: 'rune', el: 'water', cooldown: 2, help: 'Both heroes get 3 hearts back.' },
+  skim: { name: 'Skimming Stone', icon: 'skim', needsRanged: true, range: 3, cooldown: 2, help: 'Skim a stone at a foe up to 3 squares away in a straight line!' },
+  snare: { name: 'Bramble Snare', icon: 'snare', needsFar: true, range: 3, cooldown: 2, help: 'Vines grab a foe up to 3 squares away: it skips its next move and bump.' },
+  tune: { name: 'Rousing Tune', icon: 'tune', needsTile: true, cooldown: 2, help: 'Your partner moves right now, and gets 1 more die on their next throw!' },
+  smash: { name: 'Anvil Smash', icon: 'smash', el: 'fire', cooldown: 2, help: 'Throw Fire dice at every foe next to you at once!' },
   unicorn: { name: 'Unicorn Call', icon: 'unicorn', needsTile: true, cooldown: 99, help: 'Sorcha carries a hero far away and heals 1.' },
 };
 
@@ -114,6 +162,8 @@ export const FOES = {
   mistwalker: { name: 'Mistwalker', el: 'wind', hp: 3, move: 2, dice: 2, says: 'Mmmisty...' },
   snowwalker: { name: 'Snowy Mistwalker', el: 'ice', hp: 3, move: 1, dice: 2, says: 'Mmmbrrr...' },
   bogwalker: { name: 'Bog Mistwalker', el: 'water', hp: 3, move: 1, dice: 2, says: 'Mmmsquelch...' },
+  wisp: { name: 'Wisp', el: 'fire', hp: 2, move: 3, dice: 2, swims: true, says: 'Flicker-flicker!' },
+  cairnie: { name: 'Cairnie', el: 'earth', hp: 4, move: 1, dice: 2, heavy: true, wakeRange: 2, says: 'Rrrumble...' },
   rattlebones: { name: 'Captain Rattlebones', el: 'ice', hp: 6, move: 2, dice: 3, boss: true, summonEvery: 2, says: 'Rattle rattle! Toot!' },
   grumbleguts: { name: 'Grumbleguts the Troll', el: 'earth', hp: 8, move: 0, dice: 3, boss: true, says: 'Pay the toll!' },
   ogre: { name: 'Ogre Grunt', el: 'earth', hp: 4, move: 2, dice: 2, says: 'Soup time!' },

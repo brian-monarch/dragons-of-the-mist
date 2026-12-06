@@ -14,6 +14,7 @@
 //   text    what the narrator says (also shown as the caption)
 import { DRAGONS } from '../engine/index.js';
 
+const nameOf = (ctx, id) => ctx.names[ctx.ids.indexOf(id)];
 const heroCast = (ctx, a = {}, b = {}) => [
   { art: ctx.ids[0], x: 29, y: 66, h: 21, anim: 'pop', ...a },
   { art: ctx.ids[1], x: 69, y: 66, h: 24, anim: 'pop', delay: 0.3, flip: true, ...b },
@@ -39,18 +40,21 @@ export function prologueReel(ctx) {
         { art: 'bramble', x: 52, y: 43, h: 9, anim: 'bob', delay: 0.8 }],
       fx: ['hearts'],
       text: 'The people of Alba loved their dragons. An old mapmaker called Fergus drew a magic Living Map. It glowed in every place where a dragon was awake.' },
+    { bg: 'clava', time: 'night', cam: 'in',
+      cast: [{ art: 'stonewing', x: 50, y: 40, h: 14, anim: 'fly' }], fx: ['pearl', 'sparkle'],
+      text: 'In the Ring of Standing Stones at Clava, the dragons kept a shining Pearl called the Heart of Alba. Every year they breathed their fire on it, and it kept the whole land warm and bright.' },
     { bg: 'deep', time: 'deep', cam: 'in',
-      cast: [{ art: 'nessie', x: 33, y: 66, h: 37, anim: 'bob' }], // the Gloom Pearl glows on her crown in the picture
-      text: 'Deep at the bottom of Loch Ness lived shy, gentle Nessie. One day she found a pearl that glowed a strange grey. It whispered to her: keep all the magic for yourself.' },
+      cast: [{ art: 'nessie', x: 33, y: 66, h: 37, anim: 'bob' }],
+      text: 'Deep in dark Loch Ness lived shy Nessie. People said she was not real, and nobody ever came to visit. So one night she swam to Clava and borrowed the Pearl, just to light up her lonely loch.' },
     { bg: 'lochness', time: 'dusk', cam: 'out', mist: 1, roll: true, grey: 0.3,
-      text: 'Nessie held the Gloom Pearl tight. And out of Loch Ness rolled a thick, sleepy, grey mist.' },
+      text: 'But far from the dragons\' fire, the Pearl went cold and grey. It became the Gloom Pearl, and out of Loch Ness it sighed a thick, sleepy, grey Mist.' },
     { bg: 'highlands', time: 'dusk', grey: 0.75, mist: 0.8, cam: 'in',
       cast: [{ art: 'frost', x: 26, y: 55, h: 12, anim: 'sleep' }, { art: 'thistle', x: 50, y: 65, h: 17, anim: 'sleep', delay: 0.5, wade: 0.1 }, { art: 'granite', x: 74, y: 51, h: 14, anim: 'sleep', delay: 1, flip: true }],
       fx: ['zzz'],
-      text: 'Wherever the mist went, the dragons yawned... curled up... and fell fast asleep. One by one their fires went out, and the colour drained out of the land.' },
+      text: 'Wherever the Mist went, the dragons yawned... curled up... and fell fast asleep. Their fires went out, so nobody could warm the Pearl again, and the colour drained out of the land.' },
     { bg: 'highlands', time: 'night', grey: 0.6, mist: 0.9, cam: 'left',
       cast: [{ art: 'mistwalker', x: 30, y: 66, h: 21, anim: 'walk-r' }, { art: 'rattlebones', x: 70, y: 63, h: 19, anim: 'walk-l', delay: 0.5, flip: true }],
-      text: 'Then out of the mist came the Mistwalkers, groaning "Mmmisty...". Trolls, ogres and even a kazoo-playing captain got misty and muddled too.' },
+      text: 'Everyone the Mist touched went grey, grumpy and muddled. Villagers became Mistwalkers, groaning "Mmmisty...". Trolls, ogres, giants and even a kazoo-playing captain got misty too. They are not bad. The Mist is whispering to them.' },
     { bg: 'map', time: 'day', cam: 'in', grey: 0.7, mist: 0.5,
       cast: [{ art: 'fergus', x: 50, y: 64, h: 27, anim: 'vanish' }],
       text: 'Even the Living Map went blank. And old Fergus vanished into the mist.' },
@@ -61,7 +65,7 @@ export function prologueReel(ctx) {
     { bg: 'edinburgh', time: 'dusk', cam: 'in',
       cast: heroCast(ctx),
       fx: ['sparkle'],
-      text: `That is you! ${both}. Together you will follow the Living Map, wake every sleeping dragon, and set Nessie free from the Gloom Pearl.` },
+      text: `That is you! ${both}. Together you will wake the dragons, free everyone from the Mist, and warm the Pearl so it can go home.` },
     { bg: 'alba', time: 'gold', cam: 'out',
       cast: heroCast(ctx, { anim: 'bob' }, { anim: 'bob' }),
       fx: ['confetti'], final: "Let's go!",
@@ -74,16 +78,17 @@ const INTRO = {
   1: { bg: 'edinburgh', time: 'night',
     beats: [
       { cast: [{ art: 'mistwalker', x: 28, y: 64, h: 19, anim: 'walk-r' }, { art: 'mistwalker', x: 73, y: 58, h: 15, anim: 'walk-l', delay: 0.6, flip: true }], mist: 0.6,
-        text: 'Edinburgh Castle sits on a giant rock. Tonight its dragons are snoring on the walls, and Mistwalkers are climbing up the Castle Rock!' },
+        text: 'Edinburgh Castle sits on a giant rock. Tonight its dragons are snoring on the walls, and Mistwalkers are climbing the Castle Rock. The Mist wants the very last warm dragon egg to go cold!' },
       { cast: [{ art: 'egg', x: 62, y: 62, h: 11, anim: 'wobble' }, { art: 'guard', x: 30, y: 66, h: 27, anim: 'sleep' }], fx: ['zzz', 'sparkle'],
-        text: 'The castle guards are fast asleep. Somewhere inside the Great Hall, the last dragon egg is wobbling.' },
+        text: (ctx) => 'The castle guards are fast asleep, and cold little Wisps flicker in the braziers. Somewhere inside the Great Hall, the last dragon egg is wobbling.'
+          + (ctx.ids.includes('angus') ? ` ${nameOf(ctx, 'angus')} is the castle piper. He knows just the tune to wake the guards!` : '') },
     ],
     quest: { title: 'Hatch the dragon egg', steps: [{ icon: 'egg', text: 'Find the egg' }, { icon: 'shield', text: 'Stay next to it for 3 rounds' }, { icon: 'map', text: 'Catch the Living Map' }] },
     say: 'Your quest: find the egg, keep a hero next to it while it hatches, and catch the Living Map if it blows away!' },
   2: { bg: 'stirling', time: 'day',
     beats: [
       { cast: [{ art: 'grumbleguts', x: 50, y: 43, h: 20, anim: 'bob' }], fx: ['sparkle'],
-        text: 'The Living Map shows a road to Stirling Bridge. But nobody crosses this bridge without paying Grumbleguts the Troll.' },
+        text: 'The Living Map shows a road to Stirling Bridge. Grumbleguts the Troll guards it. The Mist took all the colour away, so now he grabs every shiny thing he can find.' },
       { cast: [{ art: 'bramble', x: 47, y: 66, h: 14, anim: 'sleep', wade: 0.3 }], fx: ['zzz'], mist: 0.5,
         text: 'Under the bridge, a mossy river dragon called Bramble is snoring in the reeds. Grumbleguts wants something shiny, and he is VERY stubborn.' },
     ],
@@ -92,9 +97,10 @@ const INTRO = {
   3: { bg: 'lomond', time: 'day',
     beats: [
       { cast: [{ art: 'sorcha', x: 46, y: 64, h: 27, anim: 'wobble' }],
-        text: 'On the bonnie banks of Loch Lomond, Sorcha the unicorn is tangled in a big ogre net.' },
+        text: (ctx) => 'On the bonnie banks of Loch Lomond, Sorcha the unicorn is tangled in a big ogre net.'
+          + (ctx.ids.includes('flora') ? ` ${nameOf(ctx, 'flora')} grew up right here. She knows Sorcha, and she knows a prickly purple dragon hides in this heather!` : '') },
       { cast: [{ art: 'mudge', x: 30, y: 65, h: 22, anim: 'sleep' }, { art: 'fudge', x: 70, y: 63, h: 21, anim: 'sleep', delay: 0.5, flip: true }], fx: ['zzz'],
-        text: 'The ogre twins, Mudge and Fudge, are fast asleep beside her. Too much noise and they will wake up. Shhh!' },
+        text: 'The ogre twins, Mudge and Fudge, are asleep beside her. Grey Mist soup never fills them up, so they are always hungry. Too much noise and they will wake up. Shhh!' },
     ],
     quest: { title: 'Free the unicorn', steps: [{ icon: 'knot', text: 'Untie 3 knots' }, { icon: 'boat', text: 'One hero reaches the boat' }, { icon: 'noise', text: 'Stay quiet!' }] },
     say: 'Your quest: untie the three knots of the net, then get a hero to the boat. Tiptoe!' },
@@ -103,7 +109,7 @@ const INTRO = {
       { mist: 0.9, cast: [{ art: 'villager', x: 28, y: 64, h: 19, anim: 'wobble' }, { art: 'villager2', x: 72, y: 60, h: 17, anim: 'wobble', delay: 0.4, flip: true }, { art: 'villager3', x: 52, y: 54, h: 11, anim: 'wobble', delay: 0.8 }],
         text: 'In Glencoe the mountains are so tall that the fog gets stuck. Three villagers are lost in it, and they are very scared.' },
       { cast: [{ art: 'ogre', x: 62, y: 65, h: 22, anim: 'walk-r' }, { art: 'corrie', x: 30, y: 46, h: 12, anim: 'sleep', wade: 0.15 }], fx: ['zzz'], mist: 0.6,
-        text: 'Ogre Grunts in saucepan helmets patrol the valley. And behind the waterfall, a cloud dragon called Corrie is dreaming.' },
+        text: 'Ogre Grunts in saucepan helmets and grumbly rock piles called Cairnies hide in the fog. And behind the waterfall, a cloud dragon called Corrie is dreaming.' },
     ],
     quest: { title: 'Lead the villagers home', steps: [{ icon: 'villager', text: 'Find the 3 lost villagers' }, { icon: 'boot', text: 'Lead them to the exit' }] },
     say: 'Your quest: find the three lost villagers. They follow the closest hero. Lead them all out of the valley!' },
@@ -112,7 +118,7 @@ const INTRO = {
       { cast: [{ art: 'bogroot', x: 48, y: 66, h: 30, anim: 'walk-r', wade: 0.06 }], mist: 0.5,
         text: 'After Glencoe, Ogre King Bogroot stomped away north, grumbling. Now the Living Map glows on the tallest mountain in all of Britain: Ben Nevis!' },
       { cast: [{ art: 'gorm', x: 44, y: 30, h: 21, anim: 'sleep', wade: 0.06 }], fx: ['zzz'],
-        text: 'Snoring on the very top is Gorm the Giant. When he rolls over in his sleep, he throws GIANT snowballs!' },
+        text: 'Snoring on the very top is Gorm the Giant. The Mist gives him bad dreams, and when he rolls over in his sleep, he throws GIANT snowballs!' },
       { cast: [{ art: 'frost', x: 76, y: 31, h: 11, anim: 'sleep' }, { art: 'snowwalker', x: 34, y: 62, h: 22, anim: 'walk-r', wade: 0.08 }], fx: ['zzz'],
         text: 'Frost the ice dragon is fast asleep in a pile of stones by the giant. Snowy Mistwalkers are sliding down the path.' },
     ],
@@ -121,9 +127,10 @@ const INTRO = {
   6: { bg: 'glenfinnan', time: 'day',
     beats: [
       { cast: [{ art: 'puffer', x: 42, y: 33, h: 14, anim: 'sleep' }], fx: ['zzz'],
-        text: 'A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon, Puffer, is getting sleepy in the Mist!' },
+        text: (ctx) => 'A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon, Puffer, is getting sleepy in the Mist!'
+          + (ctx.ids.includes('effie') ? ` That's ${nameOf(ctx, 'effie')}'s engine! She shovels his coal every day, and she is not letting him fall asleep.` : '') },
       { cast: [{ art: 'mistwalker', x: 44, y: 63, h: 21, anim: 'rise' }, { art: 'ogre', x: 22, y: 33, h: 10, anim: 'walk-r', delay: 0.4 }], mist: 0.5,
-        text: 'Mistwalkers are climbing onto the carriage roofs, and Bogroot\'s ogres are hiding in the trees. All aboard the Dragon Express!' },
+        text: 'Mistwalkers are climbing onto the carriage roofs, cold Wisps are jumping out of the coal, and Bogroot\'s ogres are hiding in the trees. All aboard the Dragon Express!' },
     ],
     quest: { title: 'Keep the train going', steps: [{ icon: 'fire', text: 'Shovel coal every round' }, { icon: 'bonk', text: "Keep foes off Puffer's nose" }, { icon: 'star', text: 'Light the lamp if it gets dark' }] },
     say: "Your quest: help Puffer chug five times. Shovel coal into the fire every round, and keep the Mistwalkers away from Puffer's nose!" },
@@ -132,7 +139,8 @@ const INTRO = {
       { cast: [{ art: 'ember_small', x: 50, y: 38, h: 14, anim: 'fly' }], fx: ['sparkle'],
         text: 'Ember puts on aviator goggles and flies the little red biplane over the sea to the Isle of Skye, where the Fairy Pools sparkle bright blue.' },
       { cast: [{ art: 'selkie', x: 56, y: 67, h: 16, anim: 'sleep', wade: 0.3 }, { art: 'bogwalker', x: 32, y: 56, h: 17, anim: 'rise', wade: 0.25 }], fx: ['zzz'],
-        text: 'Selkie the sea dragon is asleep in one of the pools. But which one? Greedy Bog Mistwalkers have gobbled up the magic Star Pebbles.' },
+        text: (ctx) => 'Selkie the sea dragon is asleep in one of the pools. But which one? Greedy Bog Mistwalkers have gobbled up the magic Star Pebbles.'
+          + (ctx.ids.includes('callum') ? ` ${nameOf(ctx, 'callum')} gasps. His gran always said a silver sea dragon slept in these pools. Gran was right!` : '') },
     ],
     quest: { title: 'Find the sea dragon', steps: [{ icon: 'pebble', text: 'Gather 3 Star Pebbles' }, { icon: 'star', text: 'Match the picture on a pool stone' }, { icon: 'dragon', text: 'Wake Selkie' }] },
     say: 'Your quest: gather three Star Pebbles. The first one shows a secret picture. Find the pool stone with the same picture, and wake Selkie!' },
@@ -152,7 +160,7 @@ const INTRO = {
   9: { bg: 'cairngorms', time: 'day',
     beats: [
       { cast: [{ art: 'bogroot', x: 30, y: 66, h: 28, anim: 'walk-r', wade: 0.06 }], mist: 0.4,
-        text: 'Bogroot ran away east with a big sack. Inside were dragon eggs, stolen from the highest mountains of all: the Cairngorms.' },
+        text: 'The Mist made Ogre King Bogroot cold to his bones, and dragon eggs are warm. So he stole them, all the way from the highest mountains of all: the Cairngorms.' },
       { cast: [{ art: 'ailsa', x: 66, y: 63, h: 27, anim: 'sleep', wade: 0.05 }], fx: ['zzz'],
         text: 'Up here sleeps Ailsa, the great Dragon Mother, by her empty nest. She is the kindest dragon in all of Alba.' },
       { cast: [{ art: (ctx) => emberArt(ctx.progress), x: 50, y: 40, h: 15, anim: 'fly' }], fx: ['hearts'],
@@ -163,13 +171,13 @@ const INTRO = {
   10: { bg: 'clava', time: 'night',
     beats: [
       { cast: [{ art: 'stonewing', x: 50, y: 46, h: 17, anim: 'sleep' }], fx: ['zzz'],
-        text: 'Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark.' },
+        text: 'This is Clava, where the dragons kept the Heart of Alba before Nessie borrowed it. Once the stones glowed like candles. Now every stone is cold and dark.' },
       { cast: [{ art: 'fergus', x: 46, y: 47, h: 16, anim: 'sleep' }], mist: 0.5,
         text: (ctx) => ctx.ids.includes('isla')
           ? `${ctx.names[ctx.ids.indexOf('isla')]} gasps. The Living Map is pointing at the centre stone, the same way Grandpa Fergus always drew his maps. Could he be here?`
           : 'The Living Map is pointing at the centre stone. Somebody old and wise is fast asleep in there.' },
       { cast: [{ art: 'rattlebones', x: 58, y: 65, h: 26, anim: 'walk-l', flip: true }],
-        text: 'And Captain Rattlebones is here for his last stand, kazoo and all.' },
+        text: 'And Captain Rattlebones is here for his last stand. He thinks you want to hurt Nessie, so he guards her secret, kazoo and all.' },
     ],
     quest: { title: 'Light the stones', steps: [{ icon: 'fire', text: 'Light the 5 stones, in order' }, { icon: 'star', text: 'The next one glows' }, { icon: 'mist', text: 'Guard the newest flame' }] },
     say: 'Your quest: light all five standing stones, in order round the ring, and guard the newest flame from the Mistwalkers!' },
@@ -192,10 +200,12 @@ const INTRO = {
       { cast: [{ art: 'ember_big', x: 50, y: 44, h: 20, anim: 'fly' }], fx: ['sparkle'],
         text: 'The water of Loch Ness is dark and deep. All your dragons are with you. Dive!' },
       { cast: [{ art: 'nessie', x: 33, y: 66, h: 37, anim: 'bob' }],
-        text: "Somewhere below, the Gloom Pearl is glowing on Nessie's crown. She is not bad. She is trapped, and she needs friends." },
+        text: "Somewhere below, the cold grey Pearl is stuck on Nessie's crown. She is not bad. She is trapped, and she needs friends." },
+      { cast: [{ art: (ctx) => ctx.progress?.done?.[10] ? 'rab' : 'rattlebones', x: 50, y: 64, h: 24, anim: 'pop' }],
+        text: 'Captain Rab, the jolly ferry captain who used to be Rattlebones, steers you to the deepest spot. "Warm it together, heroes," he says. "Then she can give it back."' },
     ],
-    quest: { title: 'Free Nessie', steps: [{ icon: 'compass', text: 'Find Nessie: warm or cold?' }, { icon: 'fire', text: 'Clear the Gloom Tentacles' }, { icon: 'hug', text: 'Both strike the Pearl in one round' }] },
-    say: 'Your quest: find Nessie with the ripples, clear the Gloom Tentacles, then both strike the Pearl in the same round!' },
+    quest: { title: 'Free Nessie', steps: [{ icon: 'compass', text: 'Find Nessie: warm or cold?' }, { icon: 'fire', text: 'Clear the Gloom Tentacles' }, { icon: 'hug', text: 'Both warm the Pearl in one round' }] },
+    say: 'Your quest: find Nessie with the ripples, clear the Gloom Tentacles, then both heroes warm the Pearl with dragon fire in the same round!' },
 };
 
 // Where scenario `id` happens, as a story backdrop kind and time of day (the board shows it behind the play).
@@ -242,7 +252,7 @@ export const ACT_REELS = {
     { bg: 'glencoe', time: 'night', cam: 'in', cast: [{ art: 'villager2', x: 27, y: 63, h: 21, anim: 'bob' }, { art: 'villager', x: 73, y: 62, h: 19, anim: 'bob', delay: 0.4, flip: true }, { art: 'villager3', x: 60, y: 70, h: 13, anim: 'bob', delay: 0.7 }], fx: ['fire'], glow: [50, 55], kicker: 'End of Act 1',
       text: 'That night, the villagers of Glencoe light a big campfire. "We know where the mist comes from," whispers an old shepherd.' },
     { bg: 'deep', time: 'deep', cam: 'in', cast: [{ art: 'nessie', x: 33, y: 66, h: 37, anim: 'bob' }],
-      text: '"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey mist has crept out of the loch."' },
+      text: '"Deep in Loch Ness lives Nessie. She borrowed the dragons\' Pearl to light up her lonely loch, but it went cold, and ever since, the grey Mist has crept out."' },
     { bg: 'highlands', time: 'gold', cam: 'up', cast: [{ art: emberArt(ctx.progress), x: 32, y: 46, h: 15, anim: 'fly' }], fx: ['sparkle'], final: 'Onward!',
       text: 'Ember puffs a brave little smoke ring. Four dragons are awake! A new road climbs north into the Highlands...' },
   ],
@@ -262,19 +272,25 @@ export const ACT_REELS = {
 export function epilogueReel(ctx) {
   const both = `${ctx.names[0]} and ${ctx.names[1]}`;
   const f = ctx.progress?.friends || {};
-  const friends = [f.gorm && 'gorm', f.grumbleguts && 'grumbleguts', f.ogres && 'mudge'].filter(Boolean);
+  // everyone the Mist let go comes to the party, in their real, freed form
+  const friends = ['gorm_freed', 'grumbleguts_freed', 'mudge_freed', 'bogroot_freed'];
   return [
-    { bg: 'deep', time: 'deep', cam: 'in', title: 'Friend of the Loch', cast: [{ art: 'nessie', x: 33, y: 66, h: 37, anim: 'bob' }], fx: ['sparkle'],
-      text: 'Nessie blinks her big eyes. "I found the Pearl so long ago," she says softly. "It whispered that I should keep all the magic for myself. Thank you for being brave together."' },
-    { bg: 'lochness', time: 'day', cam: 'out', cast: [{ art: 'selkie', x: 26, y: 54, h: 12, anim: 'bob', wade: 0.3 }, { art: 'nessie', x: 62, y: 72, h: 26, anim: 'bob', delay: 0.6, wade: 0.4, flip: true }], fx: ['sparkle'],
-      text: 'She gives you one of her shining scales, waves her flipper, and slips back down into the loch. And that is why, to this very day, Nessie is so hard to find.' },
+    { bg: 'deep', time: 'deep', cam: 'in', title: 'Friend of the Loch', cast: [{ art: 'nessie_freed', x: 33, y: 66, h: 37, anim: 'bob' }], fx: ['sparkle', 'pearl'],
+      text: 'The Pearl shines gold again. Nessie blinks her big eyes. "I only wanted to light up my loch so somebody would come and see me," she says softly. "I\'m sorry. Thank you for being brave together."' },
+    { bg: 'clava', time: 'night', cam: 'up', cast: [{ art: 'stonewing', x: 30, y: 40, h: 13, anim: 'fly' }, { art: 'ailsa', x: 68, y: 44, h: 15, anim: 'fly', delay: 0.5, flip: true }], fx: ['pearl', 'fire'], glow: [50, 45],
+      text: 'Nessie gives the Heart of Alba back, and the dragons carry it home to the Ring of Stones at Clava, where it glows warm and bright once more.' },
+    { bg: 'lochness', time: 'day', cam: 'out', cast: [{ art: 'rab', x: 28, y: 62, h: 22, anim: 'bob' }, { art: 'nessie_freed', x: 64, y: 72, h: 26, anim: 'bob', delay: 0.6, wade: 0.4, flip: true }], fx: ['sparkle'],
+      text: 'She gives you one of her shining scales. Captain Rab promises to sail out and visit her every single day, so Nessie will never be lonely again.' },
     { bg: 'alba', time: 'gold', cam: 'right', fx: ['sparkle'],
       cast: [{ art: 'frost', x: 26, y: 34, h: 10, anim: 'fly' }, { art: 'puffer', x: 72, y: 38, h: 10, anim: 'fly', delay: 0.4, flip: true }, { art: 'thistle', x: 34, y: 64, h: 15, anim: 'bob', delay: 0.8 }, { art: 'granite', x: 66, y: 63, h: 15, anim: 'bob', delay: 1.1, flip: true }],
       text: 'The grey Mist lifts from the whole of Scotland, glen by glen. Colour floods back into the heather, and all twelve dragons wake up and stretch.' },
     { bg: 'edinburgh', time: 'night', cam: 'up', fx: ['fire', 'confetti'], glow: [50, 30],
       cast: [{ art: 'villager', x: 26, y: 66, h: 19, anim: 'bob' }, { art: 'guard', x: 74, y: 66, h: 22, anim: 'bob', delay: 0.3, flip: true },
-        ...friends.slice(0, 2).map((id, i) => ({ art: id, x: 40 + i * 22, y: 67, h: 24, anim: 'pop', delay: 0.6 + i * 0.3, flip: i === 1 }))],
-      text: `Back in Edinburgh, the villagers line the Royal Mile and the dragons light a great bonfire on the castle.${friends.length ? ' All the friends you made are dancing too!' : ''}` },
+        ...friends.slice(2, 4).map((id, i) => ({ art: id, x: 40 + i * 22, y: 67, h: 24, anim: 'pop', delay: 0.6 + i * 0.3, flip: i === 1 }))],
+      text: 'Back in Edinburgh, the villagers line the Royal Mile. Chief Bogroot builds the biggest bonfire Scotland has ever seen, Mudge and Fudge cook a feast, and everyone the Mist let go is dancing!' },
+    { bg: 'alba', time: 'gold', cam: 'in', fx: ['sparkle'],
+      cast: [{ art: 'gorm_freed', x: 28, y: 66, h: 30, anim: 'pop' }, { art: 'grumbleguts_freed', x: 72, y: 66, h: 22, anim: 'pop', delay: 0.3, flip: true }, { art: 'glimmer', x: 50, y: 40, h: 8, anim: 'fly', delay: 0.6 }],
+      text: 'Gorm the Gentle gives rides over the mountains, Grumbleguts mends every bridge, and the Glimmers float along the roads at night to light the way home.' },
     { bg: 'map', time: 'day', cam: 'in', cast: heroCast(ctx, { anim: 'bob' }, { anim: 'bob' }), fx: ['sparkle', 'hearts'],
       text: `${both}, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.` },
     { bg: 'cairngorms', time: 'day', cam: 'in', cast: [{ art: 'egg', x: 50, y: 58, h: 7, anim: 'wobble', shine: true }], fx: ['sparkle'], final: 'The End',

@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, key } from '../grid.js';
 
-export const TUNE = { trollHp: 9, startWalkers: 5, tollCost: 3, riddleOdds: 0.7 };
+export const TUNE = { trollHp: 9, startWalkers: 4, cairnies: [[2, 6]], tollCost: 3, riddleOdds: 0.7 };
 
 const STONES = [[6, 3], [5, 3], [5, 4], [4, 4], [4, 5]];   // G4 F4 F5 E5 E6
 const BRIDGE = [[3, 3], [3, 4], [3, 5]];                    // D4 D5 D6
@@ -43,6 +43,7 @@ export default {
     troll.maxHp = TUNE.trollHp;
     const starts = [[1, 7], [5, 7], [0, 1], [6, 1], [3, 8]];
     for (let i = 0; i < TUNE.startWalkers; i++) addFoe(state, 'mistwalker', starts[i][0], starts[i][1]);
+    for (const [x, y] of TUNE.cairnies) addFoe(state, 'cairnie', x, y); // sits still until a hero comes close
     for (const [x, y] of [[1, 3], [2, 5], [6, 5], [0, 4]]) addObject(state, { type: 'decoy', x, y });
     addObject(state, { type: 'sleepdragon', dragon: 'bramble', x: 1, y: 4, color: '#5d8f57' });
     state.quest = {

@@ -63,14 +63,14 @@ function shadowTexture() {
 
 // ---------------------------------------------------------------- heroes
 
-const SKIN = { rory: '#ffd2b0', isla: '#f6c9a4', hamish: '#f2c19b', morag: '#ffdcc2' };
-const HAIR = { rory: '#c4542a', isla: '#5a3a24', hamish: '#d38a3a', morag: '#e9e4d8' };
+const SKIN = { rory: '#ffd2b0', isla: '#f6c9a4', hamish: '#f2c19b', morag: '#ffdcc2', callum: '#f7cfae', flora: '#ffd9bd', angus: '#e8b48f', effie: '#f3c3a0' };
+const HAIR = { rory: '#c4542a', isla: '#5a3a24', hamish: '#d38a3a', morag: '#e9e4d8', callum: '#3b2a1e', flora: '#e0a85a', angus: '#4a3426', effie: '#a8442a' };
 
 export function makeHero(id, cloak) {
   const root = new THREE.Group();
   const body = new THREE.Group(); // bounces
   root.add(blobShadow(), body);
-  const big = id === 'hamish' ? 1.18 : 1;
+  const big = id === 'hamish' ? 1.18 : id === 'angus' || id === 'effie' ? 1.1 : 1;
   const cloakM = mat(cloak);
   // body
   const torso = mesh(CAPSULE(), cloakM, [0, 0.36 * big, 0], [0.62 * big, 0.55 * big, 0.55 * big]);
@@ -123,6 +123,31 @@ export function makeHero(id, cloak) {
     const orb = mesh(SPHERE(), mat('#c8b4ff', { emissive: '#8a6bb8', emissiveIntensity: 0.8 }), [0.32, 1.0, 0.05], 0.07);
     body.add(orb);
     root.userData.orb = orb;
+  }
+  if (id === 'callum') {
+    head.add(mesh(SPHERE(), mat(HAIR.callum), [0, 0.1, -0.03], [0.28, 0.19, 0.27]));
+    head.add(mesh(SPHERE(), mat('#f2d24a'), [0, 0.2, 0], [0.3, 0.1, 0.3])); // yellow fishing cap
+    body.add(mesh(SPHERE(), mat('#9aa3a8'), [0.25, 0.22, 0.2], [0.07, 0.03, 0.06])); // a flat skimming stone
+  }
+  if (id === 'flora') {
+    head.add(mesh(SPHERE(), mat(HAIR.flora), [0, 0.06, -0.05], [0.3, 0.24, 0.28]));
+    for (const sx of [-1, 1]) head.add(mesh(SPHERE(), mat(HAIR.flora), [sx * 0.22, -0.14, -0.08], [0.08, 0.18, 0.08]));
+    for (let i = 0; i < 4; i++) head.add(mesh(SPHERE_LO(), mat('#b86bd0'), [-0.15 + i * 0.1, 0.24, 0.06], 0.045)); // heather crown
+  }
+  if (id === 'angus') {
+    head.add(mesh(SPHERE(), mat(HAIR.angus), [0, 0.12, -0.03], [0.27, 0.15, 0.26]));
+    head.add(mesh(CYL(), mat('#2b2b38'), [0, 0.22, 0], [0.28, 0.08, 0.28])); // glengarry cap
+    const kilt = mesh(CYL(), mat('#2f5d9e'), [0, 0.2, 0], [0.34 * big, 0.18, 0.31 * big]);
+    body.add(kilt);
+    body.add(mesh(SPHERE(), mat('#6b4a8a'), [0.26, 0.56, -0.05], [0.13, 0.11, 0.1])); // bagpipe bag
+    for (let i = 0; i < 3; i++) body.add(mesh(CYL(), mat('#2b2018'), [0.22 + i * 0.07, 0.8, -0.12], [0.022, 0.3, 0.022], [0.2, 0, -0.2 + i * 0.15]));
+  }
+  if (id === 'effie') {
+    head.add(mesh(SPHERE(), mat(HAIR.effie), [0, 0.08, -0.05], [0.29, 0.21, 0.27]));
+    head.add(mesh(SPHERE(), mat(HAIR.effie), [0, 0.02, -0.26], [0.12, 0.12, 0.12])); // bun
+    body.add(mesh(BOX(), mat('#6a4a32'), [0, 0.34, 0.22], [0.46 * big, 0.42, 0.06])); // leather apron
+    body.add(mesh(CYL(), mat('#7a5230'), [0.32, 0.45, 0.05], [0.03, 0.6, 0.03])); // hammer
+    body.add(mesh(BOX(), mat('#5c6670', { metalness: 0.5, roughness: 0.4 }), [0.32, 0.78, 0.05], [0.2, 0.1, 0.12]));
   }
   // arms
   for (const sx of [-1, 1]) {
@@ -188,7 +213,7 @@ export function makeMistwalker(kind = 'mistwalker') {
   const root = new THREE.Group();
   const body = new THREE.Group();
   root.add(blobShadow(), body);
-  const tint = kind === 'snowwalker' ? '#dfe6ee' : kind === 'bogwalker' ? '#8aa07c' : '#8fa3a6';
+  const tint = kind === 'snowwalker' ? '#dfe6ee' : kind === 'bogwalker' ? '#8aa07c' : kind === 'wisp' ? '#8fb6e6' : kind === 'cairnie' ? '#8c8a78' : '#8fa3a6';
   const skin = mat(tint, { roughness: 0.9 });
   body.add(mesh(CAPSULE(), skin, [0, 0.36, 0], [0.5, 0.5, 0.45]));
   const head = new THREE.Group(); head.position.set(0, 0.72, 0.02); body.add(head);

@@ -103,6 +103,7 @@ function makeHero(h, slot, camp) {
     dash: d.speed + dashUp, // Speed on the hero card = Dash tokens per adventure
     steps: 0, stage: 'wait', acted: false, moved: false, pending: null, cd: {}, skip: false, swims: false,
     carrying: null, unicornUsed: false,
+    wade: d.wade || 0, surefoot: !!d.surefoot, fiveReach: d.fiveReach || 1, smith: !!d.smith, tuneDie: 0,
   };
 }
 
@@ -116,10 +117,16 @@ export function placeHero(state, slot, x, y) { state.heroes[slot].x = x; state.h
 
 export function addFoe(state, type, x, y, extra = {}, ev = null) {
   const d = FOES[type];
-  const spot = freeSpotNear(state, x, y, extra.swims);
+  const swims = extra.swims ?? !!d.swims;
+  const spot = freeSpotNear(state, x, y, swims);
   if (!spot) return null;
-  const f = Object.assign({ kind: 'foe', uid: state.nextUid++, type, x: spot[0], y: spot[1], hp: d.hp, maxHp: d.hp,
-    move: d.move, dice: d.dice, el: d.el, asleep: false, age: 0 }, extra);
+  // a Wisp floats over water; a Cairnie sits still (asleep) until a hero comes near, and is too heavy to push
+  const base = { kind: 'foe', uid: state.nextUid++, type, x: spot[0], y: spot[1], hp: d.hp, maxHp: d.hp,
+    move: d.move, dice: d.dice, el: d.el, asleep: false, age: 0 };
+  if (d.swims) base.swims = true;
+  if (d.heavy) base.heavy = true;
+  if (d.wakeRange) { base.asleep = true; base.wakeRange = d.wakeRange; }
+  const f = Object.assign(base, extra);
   if (extra.hp) f.maxHp = extra.hp;
   state.foes.push(f);
   if (ev) ev.push({ e: 'spawn', uid: f.uid, type, x: f.x, y: f.y });
@@ -408,7 +415,7 @@ export function elementDice(hero, el) {
 export function attackDice(state, hero, el, foe, extra = 0) {
   const { base, item } = elementDice(hero, el);
   const m = foe ? matchup(el, foe.el) : 0;
-  const own = base + item + hero.bonusDice + extra;
+  const own = base + item + hero.bonusDice + (hero.tuneDie || 0) + extra;
   const n = Math.max(1, own + (m > 0 ? STRONG_BONUS + (hero.strongUp || 0) : m < 0 ? -WEAK_PENALTY : 0));
   return { n, m, own, base, item, upgrade: hero.bonusDice + extra };
 }
@@ -530,6 +537,10 @@ function foeAct(state, sc, f, ev) {
   {
     f.age++;
     if (sc.foeTurn && sc.foeTurn(state, f, ev) === true) return; // scenario handled it
+    if (f.snared) { f.snared = false; ev.push({ e: 'snared', uid: f.uid, free: true }); return; } // Flora's brambles hold it this turn
+    if (f.asleep && f.wakeRange && !f.lurk && state.heroes.some(h => dist(h.x, h.y, f.x, f.y) <= f.wakeRange)) {
+      f.asleep = false; ev.push({ e: 'wake', uid: f.uid }); say(ev, FOES[f.type].says, f.type);
+    }
     if (f.asleep || f.lurk) return;
     const def = FOES[f.type];
     if (def.summonEvery && f.age % def.summonEvery === 0) {
@@ -641,6 +652,10 @@ export function powerStatus(state, hero, power) {
   if (power === 'rune' && state.heroes.every(h => h.hearts >= h.maxHearts)) return { ok: false, why: 'Everyone has full hearts!' };
   if (power === 'glide' && !glideTiles(state, hero).length) return { ok: false, why: 'Nowhere to glide.' };
   if (power === 'mapread' && !state.fog.some(Boolean)) return { ok: false, why: 'No fog to read here.' };
+  if (power === 'skim' && !skimTargets(state, hero).length) return { ok: false, why: 'No foe in a straight line, 3 squares or closer.' };
+  if (power === 'snare' && !snareTargets(state, hero).length) return { ok: false, why: 'No foe 3 squares or closer.' };
+  if (power === 'tune' && !tuneTiles(state, hero).length) return { ok: false, why: 'Your partner has nowhere to go.' };
+  if (power === 'smash' && !adjacentFoes(state, hero).length) return { ok: false, why: 'Stand next to a foe to swing your hammer.' };
   if (power === 'unicorn' && (!state.campaign.unicorn || hero.unicornUsed)) return { ok: false, why: 'Sorcha is resting.' };
   return { ok: true, help: p.help };
 }
@@ -659,6 +674,28 @@ export function glideTiles(state, hero) {
   return out;
 }
 
+// Callum's Skimming Stone: any foe in a straight line, up to 3 squares (walls stop the stone, water does not)
+export function skimTargets(state, hero) {
+  const out = [];
+  const r = (POWERS.skim.range || 3) + (hero.powerUp || 0);
+  for (const d of ORTHO) for (const [x, y] of lineTiles(state, hero.x, hero.y, d, r)) {
+    const f = foeAt(state, x, y);
+    if (f && !f.untargetable) { out.push(f.uid); break; }
+  }
+  return out;
+}
+// Flora's Bramble Snare: any awake foe 3 squares or closer
+export function snareTargets(state, hero) {
+  const r = (POWERS.snare.range || 3) + (hero.powerUp || 0);
+  return state.foes.filter(f => f.hp > 0 && !f.untargetable && !f.snared && !(FOES[f.type] || {}).thing && !(FOES[f.type] || {}).friend
+    && dist(f.x, f.y, hero.x, hero.y) <= r).map(f => f.uid);
+}
+// Angus's Rousing Tune: where his partner could walk to right now
+export function tuneTiles(state, hero) {
+  const p = partnerOf(state, hero);
+  return [...reachable(state, p, p.move).values()].filter(n => n.cost > 0).map(n => [n.x, n.y]);
+}
+
 export function adjacentFoes(state, hero) {
   return state.foes.filter(f => f.hp > 0 && !f.untargetable && dist(f.x, f.y, hero.x, hero.y) === 1);
 }
@@ -671,7 +708,8 @@ export function usableObjects(state, hero) {
 export function canHighFive(state) {
   if (state.phase !== 'hero') return false;
   const h = activeHero(state), p = partnerOf(state, h);
-  return state.highFived < state.round && dist(h.x, h.y, p.x, p.y) === 1 && h.stage !== 'roll';
+  const reach = Math.max(h.fiveReach || 1, p.fiveReach || 1); // Angus's pipes reach 2 squares
+  return state.highFived < state.round && dist(h.x, h.y, p.x, p.y) <= reach && dist(h.x, h.y, p.x, p.y) > 0 && h.stage !== 'roll';
 }
 
 // Ember's Roar: the young hero's action for the turn, once the meter is full.
@@ -922,7 +960,8 @@ function resolveRoll(state, h, ev) {
   if (state.ember !== 'egg') state.sparks = Math.min(SPARKS_FULL, state.sparks + sparks);
   const gained = state.sparks - before;
   state.stats.sparks = (state.stats.sparks || 0) + gained;
-  if (p.kind === 'attack' || p.kind === 'caber') {
+  h.tuneDie = 0; // the piper's extra die lasts one throw
+  if (p.kind === 'attack' || p.kind === 'caber' || p.kind === 'skim' || p.kind === 'smash') {
     h.lastEl = p.el || h.lastEl;
     state.stats.els = state.stats.els || {};
     if (p.el) state.stats.els[p.el] = (state.stats.els[p.el] || 0) + 1;
@@ -934,12 +973,22 @@ function resolveRoll(state, h, ev) {
   if (!stars) state.stats.misses++;
   if (p.m > 0) state.stats.strong++;
   if (p.m < 0) state.stats.weak++;
-  if (p.kind === 'attack' || p.kind === 'caber') {
+  if (p.kind === 'attack' || p.kind === 'caber' || p.kind === 'skim') {
     const f = state.foes.find(x => x.uid === p.uid && x.hp > 0);
     ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, stars, m: p.m, uid: p.uid, hpBefore: f ? f.hp : 0, foeEl: f ? f.el : null, sparks: gained, meter: state.sparks });
-    if (f && stars > 0) damageFoe(state, f, stars, ev, p.kind);
+    if (f && stars > 0) damageFoe(state, f, smithHit(h, f, stars), ev, p.kind);
     else if (f) ev.push({ e: 'whoops', uid: f.uid });
     if (p.kind === 'caber' && f && f.hp > 0 && !f.heavy) knockback(state, f, h.x, h.y, 2 + h.powerUp, ev);
+  }
+  if (p.kind === 'smash') {
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: 'fire', faces, stars, m: 0, sparks: gained, meter: state.sparks });
+    ev.push({ e: 'smash', hero: h.slot, uids: p.uids });
+    for (const uid of p.uids) {
+      const f = state.foes.find(x => x.uid === uid && x.hp > 0);
+      if (!f) continue;
+      const dmg = Math.max(0, stars + matchup('fire', f.el));
+      if (dmg > 0) damageFoe(state, f, smithHit(h, f, dmg), ev, 'smash'); else ev.push({ e: 'whoops', uid: f.uid });
+    }
   }
   if (p.kind === 'firepuff') {
     ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: 'fire', faces, stars, m: 0, sparks: gained, meter: state.sparks });
@@ -956,6 +1005,9 @@ function resolveRoll(state, h, ev) {
     if (sc.onFire) sc.onFire(state, h, p.tiles, ev);
   }
 }
+
+// Effie's Smith's Strength: double damage to things (a crumbly wall, a gate)
+function smithHit(h, f, dmg) { return h.smith && FOES[f.type] && FOES[f.type].thing ? dmg * 2 : dmg; }
 
 function usePower(state, h, a, ev) {
   const sc = scenarioOf(state);
@@ -987,6 +1039,48 @@ function usePower(state, h, a, ev) {
       revealAround(state, h, 1, ev);
       if (sc.onEnter) sc.onEnter(state, h, ev);
       return true;
+    }
+    case 'skim': {
+      const f = state.foes.find(x => x.uid === a.uid && x.hp > 0);
+      if (!f || !skimTargets(state, h).includes(f.uid)) return false;
+      const el = ELEMENTS.includes(a.el) ? a.el : bestElement(state, h, f);
+      const { n, m } = attackDice(state, h, el, f);
+      h.pending = { kind: 'skim', uid: f.uid, el, dice: n, m };
+      h.cd.skim = Math.max(1, POWERS.skim.cooldown + 1 - (h.coolUp || 0));
+      ev.push({ e: 'aim', hero: h.slot, kind: 'skim', uid: f.uid, el, dice: n, m });
+      return 'roll';
+    }
+    case 'snare': {
+      const f = state.foes.find(x => x.uid === a.uid && x.hp > 0);
+      if (!f || !snareTargets(state, h).includes(f.uid)) return false;
+      f.snared = true;
+      h.cd.snare = Math.max(1, POWERS.snare.cooldown + 1 - (h.coolUp || 0));
+      ev.push({ e: 'snare', hero: h.slot, uid: f.uid, x: f.x, y: f.y });
+      return true;
+    }
+    case 'tune': {
+      const p = partnerOf(state, h);
+      if (a.x == null || !tuneTiles(state, h).some(([x, y]) => x === a.x && y === a.y)) return false;
+      const r = reachable(state, p, p.move).get(key(a.x, a.y));
+      ev.push({ e: 'tune', hero: h.slot, partner: p.slot });
+      ev.push({ e: 'move', hero: p.slot, path: r.path });
+      p.x = a.x; p.y = a.y;
+      p.tuneDie = 1 + (h.powerUp || 0);
+      h.cd.tune = Math.max(1, POWERS.tune.cooldown + 1 - (h.coolUp || 0));
+      revealAround(state, p, 1, ev);
+      openTreasureAt(state, p, ev);
+      revealSecrets(state, ev);
+      if (sc.onEnter) sc.onEnter(state, p, ev);
+      return true;
+    }
+    case 'smash': {
+      const fs = adjacentFoes(state, h);
+      if (!fs.length) return false;
+      const dice = Math.max(1, elementDice(h, 'fire').n + 1 + h.bonusDice + (h.tuneDie || 0) + (h.powerUp || 0));
+      h.pending = { kind: 'smash', uids: fs.map(f => f.uid), el: 'fire', dice, m: 0 };
+      h.cd.smash = Math.max(1, POWERS.smash.cooldown + 1 - (h.coolUp || 0));
+      ev.push({ e: 'aim', hero: h.slot, kind: 'smash', uids: fs.map(f => f.uid), el: 'fire', dice, m: 0 });
+      return 'roll';
     }
     case 'rune': {
       ev.push({ e: 'rune', hero: h.slot });

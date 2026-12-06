@@ -195,7 +195,8 @@ function climbAboard(state, ev) {
   const r = state.round;
   if (r < TUNE.spawnFrom) return;
   const f = FRONT[r % FRONT.length];
-  addFoe(state, 'mistwalker', f[0], f[1], { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp }, ev);
+  if (r % 3 === 0) { addFoe(state, 'wisp', f[0], f[1], { goal: NEAR_PUFFER, move: 1 }, ev); say(ev, 'Flicker-flicker! A Wisp jumps out of the coal sparks. Water puts it out!', 'wisp'); }
+  else addFoe(state, 'mistwalker', f[0], f[1], { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp }, ev);
   if (TUNE.doubleAt.includes(r)) { const g = FRONT[(r + 1) % FRONT.length]; addFoe(state, 'mistwalker', g[0], g[1], { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp }, ev); }
   state.flags.climbAt = FRONT[(r + 1) % FRONT.length];
   say(ev, 'Mmmisty... a Mistwalker climbs up the side of the train!', 'mistwalker');

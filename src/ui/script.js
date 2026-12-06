@@ -1,23 +1,23 @@
 // Story lines that main.js speaks, kept here (no DOM) so tools/voice/collect.mjs can read them too.
 
 export const VICTORY_LINES = {
-  1: 'Ember is safe, the Living Map is found, and colour is coming back to Edinburgh.',
-  2: 'You crossed Stirling Bridge, and Bramble the river dragon wakes up with a big mossy yawn!',
+  1: 'Ember is safe, the Living Map is found, and colour is coming back to Edinburgh. The Mistwalkers turn back into villagers, and the cold Wisps glow warm and gold!',
+  2: 'You crossed Stirling Bridge, and Bramble the river dragon wakes up with a big mossy yawn! Flowers bloom in Grumbleguts\' moss: the Mist has let him go.',
   3: 'Sorcha is free! She sails away with you, and Thistle the prickly dragon pops out of the heather.',
   4: 'Every villager is home, and Corrie the cloud dragon floats out from behind the waterfall!',
-  5: 'Frost the ice dragon wakes with a frosty sneeze, and Ember grows bigger and braver! Gorm points east: "An old man with a glowing map walked into the Mist that way."',
+  5: 'Frost the ice dragon wakes with a frosty sneeze, and Ember grows bigger and braver! Gorm wakes up properly at last, rested and smiling. Gorm points east: "An old man with a glowing map walked into the Mist that way."',
   6: 'Puffer roars awake and the Dragon Express steams safely over the bridge! From the window you can see the sea, and the misty Isle of Skye.',
   7: 'Selkie splashes awake with a silver smile. "Nessie is not bad," she sings. "The Gloom Pearl has trapped her. And Bogroot\'s army is marching to Eilean Donan castle!"',
   8: 'The Clan Banner flies high over the castle, and Granite the stone dragon stretches awake above the gate with a rumbly yawn!',
-  9: 'Ailsa, the great Dragon Mother, opens her golden eyes and curls around her babies. Ember snuggles in too: Ember is home, and grows into a big, strong dragon!',
-  10: 'All five stones blaze with dragon fire, and Stonewing, the oldest dragon of all, lifts off from the ring. The Living Map shows the way to Loch Ness!',
-  11: 'The water gate of Urquhart Castle swings open, and every dragon you woke swoops down for the Dragon Roll Call! The eleventh shard glows: the Living Map shows the way down under the loch.',
-  12: 'Nessie is free! The Mist lifts from the whole of Scotland, and every dragon is awake. Nessie gives you one of her shining scales: you are Friends of the Loch!',
+  9: 'Ailsa, the great Dragon Mother, opens her golden eyes and curls around her babies. Ember snuggles in too: Ember is home, and grows into a big, strong dragon! Her warm wings melt the Mist off Mudge, Fudge and the Snow Trolls.',
+  10: 'All five stones blaze with dragon fire, and Stonewing, the oldest dragon of all, lifts off from the ring. The Mist falls off Captain Rattlebones: he is Captain Rab, Nessie\'s oldest friend, and he will sail you to her!',
+  11: 'The water gate of Urquhart Castle swings open, and every dragon you woke swoops down for the Dragon Roll Call! Bogroot and his ogres blink and smile: the Mist has let them go. The eleventh shard glows: the Living Map shows the way down under the loch.',
+  12: 'The Pearl shines gold, and Nessie is free! She gives the Pearl back, the Mist lifts from the whole of Scotland, and every dragon is awake. You are Friends of the Loch!',
 };
 
 export const ACT_REVEAL = {
   1: ['That night, the villagers of Glencoe light a big campfire. "We know where the Mist comes from," whispers an old shepherd.',
-    '"Deep in Loch Ness lives Nessie. She found a glowing Gloom Pearl, and ever since, the grey Mist has crept out of the loch."',
+    '"Deep in Loch Ness lives Nessie. She borrowed the dragons\' Pearl to light up her lonely loch, but it went cold, and ever since, the grey Mist has crept out."',
     'Ember puffs a brave little smoke ring. Four dragons are awake! The Living Map glows, and a new road climbs north into the Highlands...'],
 };
 
@@ -36,7 +36,7 @@ export const TEASE = {
   9: { art: 'ailsa', q: 'High in the Cairngorms, the biggest dragon of all is waiting for her eggs to come home.' },
   10: { art: 'stonewing', q: 'The standing stones are humming. Something very old is about to wake.' },
   11: { art: 'bogroot', q: 'The Ogre King has one last trick on the shore of Loch Ness.' },
-  12: { art: 'nessie', q: 'Deep under Loch Ness, the Gloom Pearl is glowing. Can friendship set her free?' },
+  12: { art: 'nessie', q: 'Deep under Loch Ness, the cold Pearl is stuck on Nessie\'s crown. Can two heroes warm it together?' },
 };
 
 // The wee haggis says hullo when a hero finds his hiding square (src/ui/eggs.js). One line per board.
@@ -60,7 +60,7 @@ export const HAGGIS_HELLO = {
 export const FOE_SHORT = {
   mistwalker: 'Mistwalker', snowwalker: 'Snowy Mistwalker', bogwalker: 'Bog Mistwalker', rattlebones: 'Captain Rattlebones',
   grumbleguts: 'Grumbleguts', ogre: 'Ogre Grunt', mudge: 'Mudge', fudge: 'Fudge', bogroot: 'King Bogroot', gorm: 'Gorm the Giant',
-  snowtroll: 'Snow Troll', tentacle: 'Gloom Tentacle', ruinwall: 'Crumbly Wall', nessie: 'Nessie',
+  snowtroll: 'Snow Troll', tentacle: 'Gloom Tentacle', ruinwall: 'Crumbly Wall', nessie: 'Nessie', wisp: 'Wisp', cairnie: 'Cairnie',
 };
 export const foeTurnLine = type => `${FOE_SHORT[type] || 'A Mist creature'}'s turn!`;
 const VERB = { grab: 'grabs', tail: 'swats', snowball: 'throws a snowball at' };

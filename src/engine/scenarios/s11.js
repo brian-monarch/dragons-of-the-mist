@@ -55,8 +55,9 @@ export default {
     addObject(state, { type: 'watergate', x: GATE[0], y: GATE[1], block: false });
     if (state.campaign.unicorn) addObject(state, { type: 'sorcha', x: SORCHA[0], y: SORCHA[1], block: true, free: true });
     // the army behind the walls
-    addFoe(state, 'mistwalker', 1, 3);
+    addFoe(state, 'wisp', 1, 3); // a cold Wisp over the castle ruins
     addFoe(state, 'ogre', 0, 5);
+    addFoe(state, 'cairnie', 5, 5); // misty rubble: it wakes when you come close
     if (!fl['s9.chase']) {
       const b = addFoe(state, 'bogroot', 3, 8, { hp: TUNE.bogrootHp, heavy: true, goal: [[4, 8], [5, 7], [4, 7]] });
       if (b) b.maxHp = TUNE.bogrootHp;

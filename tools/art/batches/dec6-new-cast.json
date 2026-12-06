@@ -1,0 +1,165 @@
+[
+ {
+  "id": "callum",
+  "change": "Proportions first, this matters most: a slim real 7-year-old school child, head about one sixth of total height, long legs and arms, a small natural face with normal-sized eyes. NOT a toddler, NOT a chibi, NOT a big-headed toy. Match the realistic proportions of the child in the second style picture. Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it warm, friendly and heroic, clearly one of the good guys, not scary. A quick, cheeky 7-year-old Scottish boy hero from the Isle of Skye, a fisher's son. Short messy dark-brown hair under a yellow fisherman's sou'wester cap, a few freckles, a big grin. A sea-blue (#2b7fb8) hooded cloak over a cream cable-knit fisherman's jumper, rolled-up trousers and little rubber boots. He holds a flat grey skimming stone ready to throw, with a small pouch of stones on his belt. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/rory.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "flora",
+  "change": "Proportions first, this matters most: a slim real 7-year-old school child, head about one sixth of total height, long legs and arms, a small natural face with normal-sized eyes. NOT a toddler, NOT a chibi, NOT a big-headed toy. Match the realistic proportions of the child in the second style picture. Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it warm, friendly and heroic, clearly one of the good guys, not scary. A sturdy, kind 7-year-old Scottish girl hero from the banks of Loch Lomond who talks to plants. Wild wavy honey-blonde hair with a little crown of purple heather, rosy cheeks, a warm confident smile. A heather-purple (#8a5bb0) hooded cloak over a moss-green tunic, brown leggings and boots. A curling bramble vine with tiny flowers winds around one arm and up into her open hand. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/isla.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "angus",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it warm, friendly and heroic, clearly one of the good guys, not scary. A tall, cheerful Highland bagpiper (a grown-up hero). Dark-brown hair and a neat short beard, laughing eyes. A blue-and-green tartan kilt, a navy (#2f5d9e) plaid over one shoulder with a silver brooch, a dark glengarry cap with a ribbon, a sporran, thick socks and brogues. He carries a set of Scottish bagpipes with a purple tartan bag under one arm, mid-tune, tapping one foot. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/hamish.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "effie",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it warm, friendly and heroic, clearly one of the good guys, not scary. A strong, warm-hearted Scottish blacksmith woman (a grown-up hero). Copper-red hair tied up in a bun with a few loose curls, soot smudge on one cheek, a big confident smile. Rolled-up sleeves on a rust-orange (#b5502f) shirt, a heavy brown leather smith's apron, thick gloves tucked in her belt, sturdy boots. She rests a big iron smith's hammer on her shoulder; little warm sparks float around it. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/morag.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "wisp",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it feel a little mischievous and menacing, but still safe for a 6-year-old: no blood or gore, nothing that would give a child nightmares. It is one of the Mist creatures: the second picture is a Mistwalker, so give it the same misty grey-blue look and violet glowing eyes. A Wisp: a small floating will-o'-the-wisp made of cold, grey-blue flame inside a puff of mist. A teardrop flame body that flickers at the top, two big mischievous glowing violet eyes, a cheeky little grin, tiny wispy arms. It hovers above the ground with a misty trail beneath it. Sneaky and silly, not scary. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain dark slate blue (#2b3a4a) background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/mistwalker.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "cairnie",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it feel a little mischievous and menacing, but still safe for a 6-year-old: no blood or gore, nothing that would give a child nightmares. It is one of the Mist creatures: the second picture is a Mistwalker, so give it the same violet glowing eyes and grey-violet mist. A Cairnie: a grumbly, lumpy heap of round mossy grey stones stacked like a Scottish trail cairn, come to life. Grey-violet mist peeks out between the stones, two sleepy glowing violet eyes in the top stone, a grumpy frowning stone mouth, two stubby stone arms. Heavy and slow, grumpy but not scary. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/mistwalker.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "fisher",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Warm and friendly, one of the villagers. Same family of characters as the villager in the second picture. A cheerful Skye fisherwoman freed from the Mist: a grown woman with realistic adult proportions, windswept dark hair under a knitted hat, rosy cheeks, a yellow oilskin coat, a knitted tartan scarf and wellies, holding a little wicker basket of fish and waving with a huge happy smile. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/villager.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "rab",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Captain Rab, the jolly Loch Ness ferry captain, freed from the Mist: the same man as Captain Rattlebones but now round and rosy, a bushy white moustache, twinkly eyes, a navy captain's coat with gold buttons, a navy captain's cap, holding a shiny brass foghorn. Warm, kind and laughing. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/rattlebones.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "grumbleguts_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Grumbleguts the troll freed from the Mist: the same round mossy troll with the huge potato nose and little tusks, but now smiling kindly, with bright green moss and little wildflowers blooming all over him, holding a wooden mallet and a plank to mend a bridge. Happy and gentle. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/grumbleguts.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "mudge_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Mudge the ogre freed from the Mist: the same big round ogre with the bald head and one curl of hair, now a jolly inn cook in a clean white apron and a tall chef's hat, holding a tray of warm round bannocks, beaming. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/mudge.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "fudge_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Fudge the ogre (Mudge's twin) freed from the Mist: the same big round ogre with the bald head and one curl of hair, now a jolly inn cook in a clean blue-and-white striped apron and a chef's hat, stirring a steaming pot of soup with a big ladle, smiling warmly. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/fudge.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "ogre_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. An Ogre Grunt freed from the Mist: the same small chubby olive-green ogre with little tusks, now a happy farmer in a straw hat and dungarees, carrying his old saucepan full of carrots and turnips, grinning. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/ogre.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "bogroot_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Ogre King Bogroot freed from the Mist: the same big-bellied blue-green ogre with the wonky little gold crown, now warm and jolly, wrapped in a cosy tartan blanket instead of the pondweed cape, carrying an armful of firewood for a bonfire, laughing. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/bogroot.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "gorm_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Gorm the giant freed from the Mist: the same huge giant with the bushy white beard, now wide awake, rested and smiling, his nightcap pushed back, a warm woolly jumper on, kneeling down and holding out a big open hand for someone to climb on. Gentle and kind. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/gorm.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "snowtroll_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. A Snow Troll freed from the Mist: the same fluffy round white troll with the icicle beard and blue nose, now smiling happily and sweeping snow off a mountain path with a big twig broom, wearing a little red scarf. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain dark slate blue (#2b3a4a) background.",
+  "mode": "restyle",
+  "source": "art-source/snowtroll.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "waterweed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. A freed Gloom Tentacle turned into a tall ribbon of soft green flowering waterweed rising out of a small swirl of clear blue water, with little pink and white flowers along it and a gentle happy face near the top. Calm, pretty and friendly. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/tentacle.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "nessie_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Nessie, the Loch Ness monster, freed: the same soft teal long-necked gentle queen with small flippers and a little silver crown, but now the Pearl in her crown glows warm gold, her skin shimmers with bright teal and silver, her big eyes are happy and sparkling, and she smiles a shy, happy smile. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/nessie.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ }
+]

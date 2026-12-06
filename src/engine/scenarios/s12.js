@@ -45,7 +45,7 @@ export default {
     'uuuucuu',
     'uuuuuuu',
   ],
-  arrive: 'The water of Loch Ness is dark and deep. Somewhere below, a Pearl is glowing, and a great shape is moving. All your dragons are with you. Dive!',
+  arrive: 'The water of Loch Ness is dark and deep. Somewhere below, a cold grey Pearl is glowing, and a great shape is moving. All your dragons are with you. Dive!',
   goalIcon: 'pearl',
 
   setup(state) {
@@ -134,7 +134,7 @@ export default {
     const n = state.flags.arms + state.flags.little;
     say(ev, `Clear the Gloom Tentacles! There ${n === 1 ? 'is 1' : `are ${n}`}. Each one grabs any hero within 2 squares, so be quick and brave!`);
     if (state.flags.kind) say(ev, state.flags.kind === 2 ? 'Your kindness made the Pearl weaker: 2 fewer tentacles!' : 'Your kindness made the Pearl weaker: 1 fewer tentacle!');
-    if (state.flags.need === 1) say(ev, 'The stones you kept lit at Clava are still glowing: the Pearl will crack with just one strike together!');
+    if (state.flags.need === 1) say(ev, 'The stones you kept lit at Clava are still glowing: the Pearl will glow gold with just one go together!');
   },
 
   foeTurn(state, f, ev) {
@@ -168,7 +168,7 @@ export default {
     if (obj.type !== 'flame') return;
     obj.gone = true;
     ev.push({ e: 'flame', hero: hero.slot });
-    say(ev, "Ember dives with the Dragon Mother's Flame! WHOOSH! A sure strike on the Pearl!");
+    say(ev, "Ember dives with the Dragon Mother's Flame! WHOOSH! A sure blast of warm fire on the Pearl!");
     strike(state, hero.slot, ev);
   },
 
@@ -183,18 +183,20 @@ export default {
     // Ailsa's gift: a hero next to Nessie can send Ember diving in with it, once (it counts as a sure strike)
     addObject(state, { type: 'flame', x: n ? n.x : LAIR[0], y: n ? n.y : LAIR[1], use: true, useLabel: "Mother's Flame", useRange: 1, block: false });
     ev.push({ e: 'crownopen' });
-    say(ev, `The last tentacle is gone! Nessie's crown opens, and there is the Gloom Pearl. Remember Old Fergus: both heroes must strike it in the same round! It needs ${state.flags.need === 1 ? 'one strike' : 'two strikes'} together.`);
+    say(ev, `The last tentacle is gone! Nessie's crown opens, and there is the Gloom Pearl. Remember Old Fergus: both heroes must warm it with dragon fire in the same round! It needs ${state.flags.need === 1 ? 'one go' : 'two goes'} together.`);
   },
 
   onRoundEnd(state, ev) {
     const f = state.flags;
-    if (f.strikes && f.strikes.length === 1) say(ev, 'Only one hero struck the Pearl this round. Strike it together next time!');
+    if (f.strikes && f.strikes.length === 1) say(ev, 'Only one hero warmed the Pearl this round. Warm it together next time!');
     f.strikes = [];
     if (f.tail) { sweep(state, ev); if (state.phase === 'over') return; }
     // Bog Mistwalkers drift in from the dark water
     if (f.risen && state.round >= 2 && state.round % TUNE.every === 0) {
-      const e = DRIFT[(state.round / TUNE.every) % DRIFT.length];
-      if (addFoe(state, 'bogwalker', e[0], e[1], {}, ev)) say(ev, 'Mmmsquelch... a Bog Mistwalker drifts out of the dark water!', 'bogwalker');
+      const k = state.round / TUNE.every;
+      const e = DRIFT[k % DRIFT.length];
+      if (k % 2 === 0) { if (addFoe(state, 'wisp', e[0], e[1], {}, ev)) say(ev, 'Flicker-flicker! A cold Wisp drifts over the dark water. Water puts it out!', 'wisp'); }
+      else if (addFoe(state, 'bogwalker', e[0], e[1], {}, ev)) say(ev, 'Mmmsquelch... a Bog Mistwalker drifts out of the dark water!', 'bogwalker');
     }
   },
 
@@ -213,7 +215,7 @@ export default {
 
   checkWin(state) { return !!state.flags.free; },
 
-  finishSay: 'One more strike together and Nessie is free!',
+  finishSay: 'One more warm-up together and Nessie is free!',
   finishSquares() { return null; },
 
   goal(state) {
@@ -226,7 +228,7 @@ export default {
     const arms = state.foes.filter(x => x.type === 'tentacle' && x.hp > 0).length;
     const out = [{ icon: 'compass', text: 'Nessie found!', done: true }];
     out.push({ icon: 'fire', text: arms ? `Gloom Tentacles left: ${arms}` : 'Every tentacle is gone!', done: !arms && f.open });
-    if (f.open) out.push({ icon: 'hug', text: `Strike the Pearl together: ${f.cracks}/${f.need}`, done: !!f.free, meter: f.cracks / f.need });
+    if (f.open) out.push({ icon: 'hug', text: `Warm the Pearl together: ${f.cracks}/${f.need}`, done: !!f.free, meter: f.cracks / f.need });
     if (state.danger.length) out.push({ icon: 'mist', text: "Nessie's tail! Step off the glowing row", done: false });
     return out;
   },
@@ -301,13 +303,13 @@ function strike(state, slot, ev) {
   if (!f.strikes.includes(slot)) f.strikes.push(slot);
   if (f.strikes.length < 2) {
     ev.push({ e: 'pearlstrike', hero: slot, n: 1 });
-    say(ev, 'A strike on the Pearl! Now the other hero must strike it too, this round!');
+    say(ev, 'Dragon fire on the Pearl! Now the other hero must warm it too, this round!');
     return;
   }
   f.strikes = [];
   f.cracks++;
   ev.push({ e: 'pearlcrack', n: f.cracks, of: f.need });
-  if (f.cracks < f.need) { say(ev, 'CRACK! Together! A big crack runs across the Gloom Pearl. One more strike together!'); return; }
+  if (f.cracks < f.need) { say(ev, 'WHOOSH! Together! The grey Pearl glows a little gold. Once more, together!'); return; }
   free(state, ev);
 }
 
@@ -323,7 +325,7 @@ function free(state, ev) {
   for (const t of state.foes) if (t.hp > 0 && t.type === 'tentacle') { t.hp = 0; ev.push({ e: 'floataway', uid: t.uid }); }
   state.stats.bosses++;
   ev.push({ e: 'pearlfree', x: LAIR[0], y: LAIR[1] });
-  say(ev, 'CRACK! The Gloom Pearl breaks into twelve little lights, and they zoom away to the twelve dragons. Nessie blinks, and smiles a shy smile.', 'nessie');
+  say(ev, 'The Pearl blazes warm and gold again! The grey melts away like snow in the sun. Nessie blinks, and smiles a shy smile.', 'nessie');
 }
 
 function laneTiles(state, y) {

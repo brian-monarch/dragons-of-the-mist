@@ -43,6 +43,7 @@ export default {
     for (let i = 0; i < TUNE.lurkers; i++) addFoe(state, 'mistwalker', lurk[i][0], lurk[i][1], { lurk: true, asleep: true });
     const grunts = [[4, 6], [1, 7]];
     for (let i = 0; i < TUNE.grunts; i++) addFoe(state, 'ogre', grunts[i][0], grunts[i][1], { lurk: true, asleep: true });
+    for (const [x, y] of [[2, 4]]) addFoe(state, 'cairnie', x, y, { lurk: true }); // a grumbly rock pile hiding in the fog
     state.flags.saved = 0;
     state.quest = {
       prompts: [

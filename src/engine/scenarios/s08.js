@@ -8,7 +8,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, ROWS } from '../grid.js';
 
-export const TUNE = { need: 6, towerBonus: 1, gateRounds: 2, gateRest: 2, bogrootAt: 2, bogrootHp: 15, ogreEvery: 1, backFrom: 0, bridgeBonk: 2, ogreHp: 5 };
+export const TUNE = { need: 6, towerBonus: 1, gateRounds: 2, gateRest: 2, bogrootAt: 2, bogrootHp: 15, ogreEvery: 1, backFrom: 0, bridgeBonk: 2, ogreHp: 6 };
 
 const BANNER = [3, 6];       // D7, in the middle of the courtyard
 const LEVER = [4, 4];        // E5, just inside the gate

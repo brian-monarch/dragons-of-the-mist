@@ -1,6 +1,7 @@
 // "Reasonable family" bot. Used by the headless simulator and by the in-game Hint button.
 // It plays sensibly but makes kid-style mistakes at a configurable rate.
-import { options, activeHero, partnerOf, scenarioDef, aliveFoes, canHighFive, bestElement, glideTiles, attackDice } from './game.js';
+import { options, activeHero, partnerOf, scenarioDef, aliveFoes, canHighFive, bestElement, glideTiles, attackDice,
+  adjacentFoes, skimTargets, snareTargets, tuneTiles } from './game.js';
 import { dist, key, ORTHO, DIRS, lineTiles, foeAt, inBounds, canEnterTerrain, heroAt, distanceField, terrainAt } from './grid.js';
 import { EMBER } from './data.js';
 import { rand, pick } from './rng.js';
@@ -134,11 +135,35 @@ function pickAction(state, h, o, targets, distGoal, bot, mistake) {
     }
     if (bestN >= 2 || (bestN === 1 && !o.attacks.length)) return { t: 'power', power: 'firepuff', dir: bestDir };
   }
+  // Effie: two or more foes next to her, swing the hammer at all of them
+  if (powers.smash && powers.smash.ok && !sloppy && adjacentFoes(state, h).length >= 2) return { t: 'power', power: 'smash' };
+  // Flora: hold a big foe that is about to bump someone
+  if (powers.snare && powers.snare.ok && !sloppy) {
+    const fs = snareTargets(state, h).map(u => state.foes.find(f => f.uid === u))
+      .filter(f => !f.asleep && !f.lurk && Math.min(...state.heroes.map(x => dist(f.x, f.y, x.x, x.y))) <= (f.move || 0) + 1)
+      .sort((a, b) => (b.dice - a.dice) || (b.hp - a.hp));
+    if (fs.length && (!o.attacks.length || fs[0].dice >= 3)) return { t: 'power', power: 'snare', uid: fs[0].uid };
+  }
   if (o.attacks.length) {
     const f = sloppy ? state.foes.find(x => x.uid === o.attacks[0]) : weakest(state, o.attacks);
     if (powers.caber && powers.caber.ok && !sloppy) return { t: 'power', power: 'caber', uid: f.uid };
     const el = sloppy ? h.main : bestElement(state, h, f);
     return { t: 'attack', uid: f.uid, el };
+  }
+  // Callum: nobody next to him, so skim a stone at the weakest foe in a line
+  if (powers.skim && powers.skim.ok) {
+    const f = weakest(state, skimTargets(state, h));
+    if (f) return { t: 'power', power: 'skim', uid: f.uid, el: sloppy ? h.main : bestElement(state, h, f) };
+  }
+  // Angus: play a tune so his partner gets closer to the goal (or to a foe) and an extra die
+  if (powers.tune && powers.tune.ok && !sloppy) {
+    const p = partnerOf(state, h);
+    const pf = targets ? fieldTo(state, p, targets) : null;
+    const foes = aliveFoes(state).filter(f => !f.untargetable && !f.asleep);
+    const val = (x, y) => pf ? -pf[key(x, y)] : foes.length ? -Math.min(...foes.map(f => Math.abs(dist(f.x, f.y, x, y) - 1))) : 0;
+    let best = null, bv = val(p.x, p.y) + 0.5;
+    for (const [x, y] of tuneTiles(state, h)) { const v = val(x, y); if (v > bv) { bv = v; best = [x, y]; } }
+    if (best) return { t: 'power', power: 'tune', x: best[0], y: best[1] };
   }
   if (powers.glide && powers.glide.ok && targets) {
     const here = distGoal(h.x, h.y);

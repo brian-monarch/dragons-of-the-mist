@@ -1,9 +1,9 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
 import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, goalOf, scenarioDef,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist,
-  attackDice, bestElement, finishSquares, glideTiles, lineTiles, EMBER, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup } from '../engine/index.js';
+  attackDice, bestElement, finishSquares, glideTiles, lineTiles, EMBER, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
-import { castGalleryHTML, castCardHTML, castName, castMet, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
+import { castGalleryHTML, castCardHTML, castName, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
 import { victoryShow, animateVictoryCard } from './celebrate.js';
@@ -134,7 +134,7 @@ function renderCreate() {
   const step = createState.step, pick = createState.picks[step];
   $('create-step').textContent = step === 0 ? 'Player 1 · the young hero' : 'Player 2 · the grown-up hero';
   $('create-title').textContent = step === 0 ? 'Pick your hero!' : 'Pick your hero, grown-up!';
-  const roles = step === 0 ? ['rory', 'isla'] : ['hamish', 'morag'];
+  const roles = step === 0 ? KID_HEROES : GROWN_HEROES;
   $('role-row').innerHTML = roles.map(id => {
     const d = HEROES[id];
     const shown = pick.id === id ? pick.name : d.names[0]; // the picked hero shows the name the player chose
@@ -514,7 +514,7 @@ function renderActions() {
     btns.push(`<button class="act" data-act="stay">${ICON.check}<span>Stay here</span></button>`);
   } else if (n === 2) {
     if (app.mode === 'roar') { say = 'Tap any foe for Ember to ROAR at!'; app.scene.markTiles(roarTargets().map(f => [f.x, f.y]), 'target'); }
-    else if (app.mode === 'target') { say = 'Tap the foe to toss your caber at!'; app.scene.markTiles(o.attacks.map(u => foeXY(u)), 'target'); }
+    else if (app.mode === 'target') { say = TARGET_SAY[app.armed] || 'Tap the foe to toss your caber at!'; app.scene.markTiles(armedTargets().map(u => foeXY(u)), 'target'); }
     else if (app.mode === 'dir') { say = 'Tap an arrow to pick a direction!'; app.scene.markArrows(h.x, h.y, ['N', 'E', 'S', 'W'].filter(d => inBoard(h.x, h.y, d))); }
     else if (app.mode === 'tile') { say = 'Tap a glowing square!'; app.scene.markTiles(app.tileChoices, 'target'); }
     else {
@@ -548,6 +548,14 @@ function renderActions() {
   chip.innerHTML = mini + `<span class="say">${say}</span>` + tools;
   bar.innerHTML = btns.join('');
   bar.classList.toggle('many', btns.length > 5);
+}
+// foes the armed power can be aimed at: next to you (Caber Toss), in a line (Skimming Stone), or nearby (Bramble Snare)
+const TARGET_SAY = { skim: 'Tap a foe in a straight line to skim a stone at!', snare: 'Tap a foe for the brambles to grab!' };
+function armedTargets() {
+  const st = app.state, h = activeHero(st);
+  if (app.armed === 'skim') return skimTargets(st, h);
+  if (app.armed === 'snare') return snareTargets(st, h);
+  return options(st).attacks;
 }
 function roarTargets() { return app.state.foes.filter(f => f.hp > 0 && !f.untargetable && !(f.lurk && app.state.fog[key(f.x, f.y)])); }
 function foeXY(uid) { const f = app.state.foes.find(x => x.uid === uid); return [f.x, f.y]; }
@@ -657,7 +665,7 @@ function wireTitleMenu() {
     sfx.tap();
     const c = CAST.find(x => x.id === t.dataset.cast);
     if (t.dataset.locked) { showCard(castLockedHTML(c.id)); return speak(castIntroSay(c)); }
-    showCard(castCardHTML(c.id));
+    showCard(castCardHTML(c.id, castFreed(c, app.save.progress)));
     speak(castName(c) + '.');
   });
   $('btn-howto-back').onclick = () => { sfx.tap(); howto.page > 0 ? howtoGo(howto.page - 1) : closeHowTo(); };
@@ -676,7 +684,7 @@ function wireTitleMenu() {
 function openCharacters() {
   // characters you haven't met yet stay a glowing "?" silhouette, like the Next time... preview
   const playing = app.state && app.state.phase !== 'over' ? app.scenarioId : null;
-  $('chars-body').innerHTML = castGalleryHTML(c => castMet(c, app.save.progress, playing));
+  $('chars-body').innerHTML = castGalleryHTML(c => castMet(c, app.save.progress, playing), c => castFreed(c, app.save.progress));
   $('chars-body').closest('.sheet').scrollTop = 0;
   overlay('scr-chars', true);
 }
@@ -704,7 +712,9 @@ function openCardFor(tag) {
 
 // Easter egg: tap your own hero again and they show off a little dance
 const DANCE_LINES = { rory: ['Ember, wings out!', 'Dragon flap!', 'Rawr! That means hello.'], isla: ['Compass spin!', 'North, south, east, WHEE!', 'Follow me!'],
-  hamish: ['Highland fling!', 'Hooch!', 'Mind the caber!'], morag: ['Moon twirl!', 'Snowflakes, dance with me!', 'A little frost magic!'] };
+  hamish: ['Highland fling!', 'Hooch!', 'Mind the caber!'], morag: ['Moon twirl!', 'Snowflakes, dance with me!', 'A little frost magic!'],
+  callum: ['Splish splash!', 'Skip, skip, skip!', 'Race you!'], flora: ['Heather hop!', 'Grow, little bramble!', 'Hello, flowers!'],
+  angus: ['A wee tune!', 'Pipes up!', 'Dance along!'], effie: ['Clang clang!', 'Hammer time!', 'Hot coals, happy feet!'] };
 let danceN = 0;
 function heroDance(h) {
   const lines = DANCE_LINES[h.id] || ['Hooray!'];
@@ -812,7 +822,7 @@ function tapMeans(p) {
   const o = options(st);
   if (app.mode === 'tile') return app.tileChoices.some(([x, y]) => x === p.x && y === p.y) ? 'tile' : 'nothing';
   if (app.mode === 'roar') return f && roarTargets().includes(f) ? 'roar' : 'nothing';
-  if (app.mode === 'target') return f && o.attacks.includes(f.uid) ? 'target' : 'nothing';
+  if (app.mode === 'target') return f && armedTargets().includes(f.uid) ? 'target' : 'nothing';
   if (app.mode === 'dir') return dist(p.x, p.y, h.x, h.y) === 1 ? 'dir' : 'nothing';
   if (f && o.attacks.includes(f.uid)) return 'attack';
   if (h.stage === 'move' && o.moves.some(m => m.x === p.x && m.y === p.y)) return 'move';
@@ -845,7 +855,7 @@ function boardTapAt(p) {
     return act({ t: 'power', power: pw, dir: d });
   }
   if (app.mode === 'target') {
-    if (f && o.attacks.includes(f.uid)) { const pw = app.armed; cancelArm(true); return act({ t: 'power', power: pw, uid: f.uid }); }
+    if (f && armedTargets().includes(f.uid)) { const pw = app.armed; cancelArm(true); return act({ t: 'power', power: pw, uid: f.uid }); }
     cancelArm(); return;
   }
   if (app.mode === 'tile') {
@@ -943,6 +953,12 @@ function onAction(e) {
     const pw = b.dataset.power, def = POWERS[pw];
     if (app.armed === pw) return cancelArm();
     if (def.needsDir) { app.mode = 'dir'; app.armed = pw; toastHint(`${def.help} Tap an arrow!`); sfx.tap(); return renderActions(); }
+    if (def.needsRanged || def.needsFar) {
+      app.armed = pw;
+      const ts = armedTargets();
+      if (ts.length === 1) { app.armed = null; return act({ t: 'power', power: pw, uid: ts[0] }); }
+      app.mode = 'target'; toastHint(TARGET_SAY[pw]); sfx.tap(); return renderActions();
+    }
     if (def.needsTarget) {
       const o = options(st);
       if (o.attacks.length === 1) return act({ t: 'power', power: pw, uid: o.attacks[0] });
@@ -951,8 +967,9 @@ function onAction(e) {
     if (def.needsTile) {
       app.mode = 'tile'; app.armed = pw;
       if (pw === 'glide') app.tileChoices = glideTiles(st, h);
+      else if (pw === 'tune') app.tileChoices = tuneTiles(st, h);
       else { app.tileChoices = []; for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) if (dist(h.x, h.y, x, y) <= 5 && dist(h.x, h.y, x, y) > 0) app.tileChoices.push([x, y]); }
-      toastHint(pw === 'glide' ? 'Tap where to glide!' : 'Tap where Sorcha should gallop to!'); sfx.tap(); return renderActions();
+      toastHint(pw === 'glide' ? 'Tap where to glide!' : pw === 'tune' ? `Tap where ${partnerOf(st, h).name} should go!` : 'Tap where Sorcha should gallop to!'); sfx.tap(); return renderActions();
     }
     return act({ t: 'power', power: pw });
   }
@@ -1224,8 +1241,8 @@ async function playEventList(evs) {
         const h = st.heroes[e.hero];
         const f = e.uid != null ? st.foes.find(x => x.uid === e.uid) : null;
         const fo = e.uid != null ? sc.foeObjs.get(e.uid) : null;
-        const what = e.kind === 'firepuff' ? 'Fire Puff' : e.kind === 'caber' ? 'Caber Toss' : `${ELEMENT_INFO[e.el].name} attack`;
-        if (e.kind === 'attack' || e.kind === 'caber') {
+        const what = e.kind === 'firepuff' ? 'Fire Puff' : e.kind === 'caber' ? 'Caber Toss' : e.kind === 'skim' ? 'Skimming Stone' : e.kind === 'smash' ? 'Anvil Smash' : `${ELEMENT_INFO[e.el].name} attack`;
+        if (e.kind === 'attack' || e.kind === 'caber' || e.kind === 'skim') {
           await attackRoll(e, h, f, what);
           if (fo) await sc.lunge(sc.heroObjs[e.hero], Math.round(fo.position.x + (COLS - 1) / 2), Math.round(-fo.position.z + (ROWS - 1) / 2));
           else if (f) await sc.lunge(sc.heroObjs[e.hero], f.x, f.y);
@@ -1233,7 +1250,7 @@ async function playEventList(evs) {
         }
         const tag = e.m > 0 ? ' <span class="strong">Super strong!</span>' : e.m < 0 ? ' <span class="weak">Weak...</span>' : '';
         const spk = e.sparks ? ` +${e.sparks} spark${e.sparks > 1 ? 's' : ''} for Ember!` : '';
-        await rollTray(`${h.name}'s ${what}: ${e.faces.length} dice`, e.faces, e.stars ? `${e.stars} heart${e.stars > 1 ? 's' : ''} for every foe in the line!${spk}${tag}` : `No stars this time.${spk}${tag}`, false, e.el || 'fire');
+        await rollTray(`${h.name}'s ${what}: ${e.faces.length} dice`, e.faces, e.stars ? `${e.stars} heart${e.stars > 1 ? 's' : ''} for every foe ${e.kind === 'smash' ? 'around her' : 'in the line'}!${spk}${tag}` : `No stars this time.${spk}${tag}`, false, e.el || 'fire');
         if (fo) await sc.lunge(sc.heroObjs[e.hero], Math.round(fo.position.x + (COLS - 1) / 2), Math.round(-fo.position.z + (ROWS - 1) / 2));
         else if (f) await sc.lunge(sc.heroObjs[e.hero], f.x, f.y);
         break;
@@ -1267,6 +1284,20 @@ async function playEventList(evs) {
         break;
       }
       case 'rune': case 'unicorn': sfx.heal(); break;
+      case 'smash': sfx.hit(); sc.shakeCam(0.25); break;
+      case 'snare': {
+        sfx.good();
+        sc.floatText(e.x, e.y, 'Held!', '#5d8f57', 1.1);
+        await bubble(`Brambles grab it! It can't move or bump next turn.`, false, 1100);
+        break;
+      }
+      case 'snared': break;
+      case 'tune': {
+        sfx.highfive();
+        sc.hop(sc.heroObjs[e.hero], 1, 0.35);
+        await bubble(`${st.heroes[e.hero].name} plays a rousing tune! ${st.heroes[e.partner].name} gets a move and 1 more die!`, false, 1200);
+        break;
+      }
       case 'heal': {
         sfx.heal();
         const h = st.heroes[e.hero];
@@ -1671,14 +1702,14 @@ async function playEventList(evs) {
       case 'pearlcrack': {
         sfx.boom(); sc_shake(); flash(); confetti(30);
         renderHUD();
-        await banner('CRACK!', e.n < e.of ? 'One more strike together!' : 'The Pearl breaks!', '#8a6bb8', 1300);
+        await banner('WHOOSH!', e.n < e.of ? 'The Pearl glows warmer. Once more, together!' : 'The Pearl glows gold!', '#e0a83a', 1300);
         break;
       }
       case 'pearlfree': {
         sfx.hatch(); flash(); confetti(80);
         sc.puff(e.x, e.y, ['#ffffff', '#e8b64a', '#7fd1d8', '#c8b4ff']);
         app.scene.sync(st);
-        await banner('Nessie is free!', 'The Gloom Pearl is broken', '#2e8b9a', 1800);
+        await banner('Nessie is free!', 'The Pearl is warm and gold again', '#2e8b9a', 1800);
         break;
       }
       case 'fergus': {

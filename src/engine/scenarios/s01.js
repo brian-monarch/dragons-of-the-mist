@@ -125,10 +125,11 @@ export default {
 
   onMist(state, step, ev) {
     // Mistwalkers climb the Castle Rock at certain steps. South climbers are stopped by the guards.
-    const climbs = { 2: { at: [6, 1], south: true }, 3: { at: [0, 5] }, 5: { at: [0, 1], south: true }, 6: { at: [6, 7] } };
+    const climbs = { 2: { at: [6, 1], south: true }, 3: { at: [0, 5], wisp: true }, 5: { at: [0, 1], south: true }, 6: { at: [6, 7], wisp: true } };
     const c = climbs[step];
     if (!c) return;
     if (c.south && state.flags.guards) { say(ev, 'A Mistwalker tries to climb in, but the guards shoo it away!'); ev.push({ e: 'guardblock' }); return; }
+    if (c.wisp) { addFoe(state, 'wisp', c.at[0], c.at[1], {}, ev); say(ev, 'Flicker-flicker! A Wisp floats out of a cold castle brazier. Water puts it out!', 'wisp'); return; }
     addFoe(state, 'mistwalker', c.at[0], c.at[1], {}, ev);
     say(ev, 'Mmmisty... A Mistwalker climbs over the wall!', 'mistwalker');
   },

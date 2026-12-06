@@ -123,7 +123,8 @@ export default {
 
   onMist(state, step, ev) {
     const spawn = { 2: [6, 2], 3: [3, 8], 4: [1, 7], 5: [6, 5], 6: [2, 8] }[step];
-    if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker squelches out of the reeds!', 'mistwalker'); }
+    if (spawn && step % 2 === 1) { addFoe(state, 'bogwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmsquelch... a Bog Mistwalker rises out of the loch. Earth soaks up water!', 'bogwalker'); }
+    else if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker squelches out of the reeds!', 'mistwalker'); }
   },
 
   onTwist(state, ev) {

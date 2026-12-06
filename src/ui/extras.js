@@ -54,7 +54,12 @@ export function castLockedHTML(id) {
   </div>`;
 }
 
-export function castGalleryHTML(met = () => true) {
+// Has the Mist let go of this foe yet? (the adventure that frees them is won)
+export function castFreed(c, progress) {
+  return !!(c.freed && progress?.done?.[c.freed.after]);
+}
+
+export function castGalleryHTML(met = () => true, freed = () => false) {
   return CAST_GROUPS.map(g => {
     const list = CAST.filter(c => c.kind === g.id);
     if (!list.length) return '';
@@ -63,7 +68,12 @@ export function castGalleryHTML(met = () => true) {
         const sil = hasArt(c.id) ? `<img src="${artURL(c.id)}" alt="" loading="lazy" decoding="async">` : '';
         return `<button class="cast-tile locked" data-cast="${c.id}" data-locked="1"><span class="cast-pic">${sil}<span class="cast-q">?</span></span><b>???</b><span class="cast-ns"><span class="cast-n meet">${castIntro(c)}</span></span></button>`;
       }
-      const pic = hasArt(c.id) ? `<img src="${artURL(c.id)}" alt="" loading="lazy" decoding="async">` : `<span class="cast-noart">${ICON.mist}</span>`;
+      const img = id => `<img src="${artURL(id)}" alt="" loading="lazy" decoding="async">`;
+      if (freed(c) && hasArt(c.freed.art)) { // freed from the Mist: their real self, with the misty one tucked in the corner
+        const mini = hasArt(c.id) ? `<span class="cast-mini">${img(c.id)}</span>` : '';
+        return `<button class="cast-tile freed" data-cast="${c.id}" style="--el:${ELEMENT_INFO[castEl(c)].color}"><span class="cast-pic">${img(c.freed.art)}${mini}</span><b>${c.freed.name}</b><span class="cast-ns"><span class="cast-n freed-n">Freed!</span></span></button>`;
+      }
+      const pic = hasArt(c.id) ? img(c.id) : `<span class="cast-noart">${ICON.mist}</span>`;
       return `<button class="cast-tile" data-cast="${c.id}" style="--el:${ELEMENT_INFO[castEl(c)].color}"><span class="cast-pic">${pic}</span><b>${castName(c)}</b><span class="cast-ns">${nums(c)}</span></button>`;
     }).join('')}</div>`;
   }).join('');
@@ -77,10 +87,15 @@ function appearsHTML(c) {
 }
 
 // The card for one character, the same card the game shows during play.
-export function castCardHTML(id) {
+function freedHTML(c) {
+  const pic = hasArt(c.freed.art) ? `<img src="${artURL(c.freed.art)}" alt="">` : '';
+  return `<div class="freed-box">${pic}<div><b>Freed! ${c.freed.name}</b><small>${c.freed.blurb}</small></div></div>`;
+}
+
+export function castCardHTML(id, isFreed = false) {
   const c = CAST.find(x => x.id === id);
   if (!c) return '';
-  const foot = appearsHTML(c);
+  const foot = (isFreed && c.freed ? freedHTML(c) : '') + appearsHTML(c);
   if (c.kind === 'hero') return heroCardHTML(c.id, { footer: foot });
   if (c.kind === 'foe') {
     const d = FOES[c.id];
