@@ -41,7 +41,7 @@ export const CAST = [
     freed: { art: 'villager', name: 'Villagers', after: 1, blurb: 'Bakers, farmers and fishers, back to their sunny selves. They line the Royal Mile at the end.' } },
   { id: 'wisp', kind: 'foe', in: [1, 6, 10, 11, 12], blurb: 'A cold, sneaky Mist flame. It floats over water and wants to put out every warm light.',
     freed: { art: 'glimmer', name: 'Glimmers', after: 1, blurb: 'Warm gold lantern-lights that float ahead and light the way.' } },
-  { id: 'cairnie', kind: 'foe', in: [2, 4, 5, 8, 11], blurb: 'A grumbly heap of mossy stones. It sits still until you come close, and it is far too heavy to push!',
+  { id: 'cairnie', kind: 'foe', in: [2, 4, 5, 11], blurb: 'A grumbly heap of mossy stones. It sits still until you come close, and it is far too heavy to push!',
     freed: { art: 'cairn', name: 'Trail Cairns', after: 2, blurb: 'Friendly little stone piles with mossy smiles. They point the safe way.' } },
   { id: 'snowwalker', kind: 'foe', in: [5],
     freed: { art: 'villager2', name: 'Mountain Shepherds', after: 5, blurb: 'Shepherds and climbers of Ben Nevis, warm again in woolly hats.' } },

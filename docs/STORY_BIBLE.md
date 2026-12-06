@@ -6,13 +6,13 @@ _Built from Brian's storyboard (Dec 2, 2026). This is the source of truth for st
 
 ## 1. The big picture
 
-**Logline.** Nessie found a glowing Gloom Pearl at the bottom of Loch Ness. Ever since, a sleepy grey Mist has crept over Scotland. The Mist sends the dragons to sleep and wakes the shuffling Mistwalkers. Only a team of two can bring the dragon fire back.
+**Logline.** The Pearl, the Heart of Alba, was kept warm by the dragons at the Clava stones. Lonely Nessie borrowed it to light her dark loch, but away from the dragons it went cold (the Gloom Pearl) and breathed out the Mist. Ever since, a sleepy grey Mist has crept over Scotland. The Mist sends the dragons to sleep and wakes the shuffling Mistwalkers. Only a team of two can bring the dragon fire back.
 
 **Theme: Stronger Together.** Almost every big win needs both heroes acting at once. Nobody is ever knocked out: a tired hero bounces back and the Mist creeps closer instead.
 
 **Central question.** Can two heroes, working as one team, wake the dragons before the Mist covers Scotland?
 
-**Tone.** Brave, silly and warm, never truly scary. Monsters bumble. Beaten Mistwalkers puff back into grateful villagers. Even the final boss is saved, not destroyed.
+**Tone.** Brave, silly and warm, never truly scary. Monsters bumble. Beaten Mistwalkers puff back into grateful villagers. Even the final boss is saved, not destroyed. Every foe is a Mist victim: when its land's dragon wakes, it is freed and turns back into its real, kind self (see the freed forms in §5). The finale is about warming the Pearl together and giving it back, never smashing it.
 
 **The promise.** Every scenario wakes one dragon and adds one shard to the Living Map. After 11 shards, the map shows the way into Nessie's Lair. The 12th piece is the Gloom Pearl itself.
 
@@ -56,6 +56,12 @@ Every hero has a **character card** (shown when picking heroes and any time in p
 | **Isla** (Sky Pathfinder) | Wind | 6 | 4 | 4 | 2 | 2 | 1 | 5 | 3 | **Glide:** fly up to 4 more squares over water, walls and foes. **Map Read** in fog. | Ice foes hit harder; fewest hearts. |
 | **Hamish** (Shield of the Glen) | Earth | 10 | 3 | 1 | 2 | 2 | 5 | 1 | 3 | **Caber Toss:** Earth dice +2 and knock the foe back 2. **Shield:** blocks 1 heart of every bump. | Slow, goes last; wind foes hit harder. |
 | **Morag** (Frost Rune-Weaver) | Ice | 8 | 3 | 2 | 1 | 4 | 1 | 2 | 5 | **Healing Rune:** both heroes +3 hearts. **Unicorn Call** after Scenario 3. | Fire foes hit harder. |
+| **Callum** (Loch Skimmer, young) | Water | 6 | 4 | 5 | 2 | 5 | 1 | 3 | 2 | **Skimming Stone:** Water dice at the first foe in a straight line up to 3 away. Wades across 1 water square. | Earth foes hit harder; fewest hearts. |
+| **Flora** (Heather Keeper, young) | Earth | 8 | 4 | 2 | 1 | 3 | 5 | 1 | 3 | **Bramble Snare:** a foe up to 3 away skips its next move and bump. Not slowed by bog. | Wind foes hit harder. |
+| **Angus** (Castle Piper, grown-up) | Wind | 8 | 3 | 3 | 3 | 2 | 2 | 5 | 1 | **Rousing Tune:** the partner moves now and gets 1 more die on their next throw. High Five from 2 squares. | Ice foes hit harder. |
+| **Effie** (Engine Smith, grown-up) | Fire | 10 | 3 | 2 | 5 | 1 | 4 | 2 | 1 | **Anvil Smash:** Fire dice +1 at every foe next to her. Double damage to things (walls, stones). | Water foes hit harder. |
+
+All eight heroes are open from the start: young hero = Rory, Isla, Callum or Flora; grown-up = Hamish, Morag, Angus or Effie. Name buttons: Callum/Nolan, Flora/Julia/Lydia, Angus/Chris, Effie/Sarah/Jess. Every power recharges in 2 turns.
 
 ### Ember's growth (shown on Rory's model, the Roost and the map)
 
@@ -148,9 +154,13 @@ Every outcome screen ends with **Next time...**: the next scenario's creature as
 
 ### Foes (⚖ starting stats)
 
+Freed forms (shown on the Characters page once that land's dragon wakes): Mistwalkers → villagers (1), Snowy → mountain shepherds (5), Bog → fisher folk (7), Rattlebones → Captain Rab the ferry captain (10), Grumbleguts → the Bridge-Keeper (2), Mudge & Fudge → inn cooks (9), Ogre Grunts → ogre farmers (11), Bogroot → Chief Bogroot (11), Gorm → Gorm the Gentle (5), Snow Trolls → snow-sweepers (9), tentacles → waterweed (12), Nessie → freed Nessie (12). Ogre Grunts in Scenario 8 have 6 hearts. Scenario 10's Light reaches 2 squares.
+
 | Foe | Look (Pixar-toy) | HP | Move | Hit | Behaviour | Beat or befriend |
 |---|---|---|---|---|---|---|
 | **Mistwalker** | Grey, droopy, big sleepy eyes, arms out, groans "Mmmisty" | 2 | 1 | 1 | Shuffles toward nearest hero. | Any hit; puffs back into a villager. |
+| **Wisp** (fire) | Little floating Mist flame, violet eyes | 2 | 3 | 1 | Fast; floats over water. Scenarios 1, 6, 10, 11, 12. | Any hit. Freed form: Glimmer, a warm lantern-light. |
+| **Cairnie** (earth) | Heap of mossy stones, violet eyes | 4 | 1 | 1 | Sleeps until a hero is within 2; can't be pushed. Scenarios 2, 4, 5, 11. | Any hit. Freed form: a friendly trail cairn that points the way. |
 | **Snowy / Bog Mistwalker** | Snow-capped or weed-draped | 3 | 1 | 1 | As above. | As above. |
 | **Captain Rattlebones** | Lanky misty captain with a rattly tricorn hat and a kazoo | 6 | 2 | 2 | Blows his kazoo every 2 rounds: 1 new Mistwalker beside him. | Beaten in 10 for good. |
 | **Grumbleguts the Troll** | Mossy, round, huge nose, loves shiny coins and riddles | 8 | 0 | 2 | Guards the bridge; hits anyone next to him. | Riddle or toll makes him a friend. |
@@ -160,7 +170,7 @@ Every outcome screen ends with **Next time...**: the next scenario's creature as
 | **Gorm the Giant** | Snoring mountain of a man in a nightcap | 12 | 0 | 2 | Sleep-throws a snowball each round at the nearest hero within 5. | Fight him, or bring 3 heather for a pillow and win a friend. |
 | **Snow Troll** | Fluffy white, icicle beard | 4 | 1 | 1 | Chases. | Any hits. |
 | **Gloom Tentacle** | Grey-teal, curling up out of the loch floor | 4 | 0 | 1 | Grabs any hero within 2 squares. Water (loch water: Earth soaks it up). | Any hits. |
-| **Nessie, Queen of the Loch** | Teal, long-necked, sad eyes, Gloom Pearl on her crown | — | — | — | Three-phase finale (§8). | Both heroes strike the Pearl in the same round; she is freed, never destroyed. |
+| **Nessie, Queen of the Loch** | Teal, long-necked, sad eyes, Gloom Pearl on her crown | — | — | — | Three-phase finale (§8). | Both heroes warm the Pearl in the same round; she is freed, never destroyed, and the Pearl goes home to Clava. |
 
 ---
 
