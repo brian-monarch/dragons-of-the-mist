@@ -278,6 +278,19 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 .order .oc .hh svg { width: 13px; height: 13px; }
 .order .oc.now { border-color: var(--gold); background: #fff6dc; }
 .order .oc.done { opacity: .5; }
+.order .oc .dashes { display: flex; align-items: center; gap: 0; font-size: 11px; color: var(--muted); }
+.order .oc .dashes svg { width: 13px; height: 13px; }
+.order .oc.dashed { box-shadow: 0 0 0 2px #e8b64a inset; }
+.banner.mistdie .banner-inner { min-width: 240px; }
+.md-kicker { margin: 4px 0 10px !important; }
+.md-die { width: 112px; height: 112px; margin: 0 auto; border-radius: 24px; background: linear-gradient(160deg, #8d96a0, #5b6470); box-shadow: 0 6px 0 #474e58, 0 10px 18px rgba(0,0,0,.25); display: grid; place-items: center; transition: transform .08s; }
+.md-die.landed { animation: pop .35s ease; }
+.md-face { display: flex; flex-direction: column; align-items: center; color: #fff; }
+.md-face svg { width: 52px; height: 52px; }
+.md-face b { font-size: 17px; letter-spacing: .06em; margin-top: 2px; }
+.md-face.first b { color: #ffd0c2; }
+.md-say { font-size: 19px; color: var(--sage-800) !important; margin-top: 14px !important; min-height: 26px; }
+.dash-opt b svg { width: 22px; height: 22px; vertical-align: -4px; }
 .order .arrow { color: var(--muted); font-weight: 900; font-size: 12px; }
 .steps { display: flex; gap: 4px; margin: 0 2px 6px; }
 .steps span { flex: 1; text-align: center; font-size: 12px; font-weight: 900; padding: 4px 2px; border-radius: 10px; background: rgba(247,248,244,.9); color: var(--muted); border: 1.5px solid var(--line); }

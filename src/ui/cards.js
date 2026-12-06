@@ -29,7 +29,7 @@ export function heroCardHTML(id, { name, cloak, live = null, compact = false, pi
     <div class="hcard-stats">
       <span>${ICON.heart}<b>${hearts}</b><small>Hearts</small></span>
       <span>${ICON.boot}<b>${move}</b><small>Move</small></span>
-      <span>${ICON.wind}<b>${d.speed}</b><small>Speed</small></span>
+      <span>${ICON.wind}<b>${d.speed}</b><small>Speed · Dashes</small></span>
     </div>
     <div class="hcard-power"><span class="pico">${ICON[p.icon] || ICON.star}</span><div><b>${p.name}</b><small>${p.help}</small></div></div>
     <div class="hcard-sw"><span class="good">Strong vs ${strong}</span><span class="bad">Weak vs ${weak}</span></div>
@@ -43,7 +43,7 @@ export function heroCardHTML(id, { name, cloak, live = null, compact = false, pi
     <div class="hcard-stats">
       <span>${ICON.heart}<b>${hearts}</b><small>Hearts</small></span>
       <span>${ICON.boot}<b>${move}</b><small>Move</small></span>
-      <span>${ICON.wind}<b>${d.speed}</b><small>Speed</small></span>
+      <span>${ICON.wind}<b>${d.speed}</b><small>Speed · Dashes</small></span>
     </div>
     <div class="hcard-els">${elementRows(d.elements, main, live)}</div>
     <div class="hcard-power"><span class="pico">${ICON[p.icon] || ICON.star}</span><div><b>${p.name}</b><small>${p.help}</small></div></div>

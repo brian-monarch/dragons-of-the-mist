@@ -9,7 +9,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, ROWS } from '../grid.js';
 
-export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 6, double: [2, 3, 4, 5, 6, 7, 8], reach: 3 };
+export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 6, double: [1, 2, 4, 6, 8], reach: 3 };
 
 const STONES = [[1, 2], [1, 5], [3, 7], [5, 5], [5, 2]]; // B3, B6, D8, F6, F3: once round the ring
 const CENTRE = [3, 4];                                    // D5, Fergus asleep in the centre stone
@@ -92,8 +92,9 @@ export default {
     if (next && tiles.some(([x, y]) => x === next.x && y === next.y)) lightStone(state, next, ev);
   },
 
-  onRoundEnd(state, ev) {
-    // a Mistwalker next to the newest flame blows it out, unless a hero is standing guard beside it too
+  // right after the Mist creatures' go: a Mistwalker next to the newest flame blows it out, unless a hero is
+  // standing guard beside it too
+  onFoesDone(state, ev) {
     const newest = newestFlame(state);
     if (newest) {
       const blowers = state.foes.filter(f => f.hp > 0 && dist(newest.x, newest.y, f.x, f.y) === 1);
@@ -105,6 +106,10 @@ export default {
         say(ev, `Whoooo! ${blowers[0].type === 'rattlebones' ? 'A kazoo blast' : 'A Mistwalker'} blows out the newest flame! Light it again, and stand guard next to it.`, blowers[0].type);
       }
     }
+    updateUse(state);
+  },
+
+  onRoundEnd(state, ev) {
     updateUse(state);
     // Mistwalkers head for the flames; with none lit, they come for you
     const nf = newestFlame(state);

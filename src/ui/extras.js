@@ -104,10 +104,11 @@ const dice = (faces, el = 'fire', plus = 0) => faces.map((f, i) => `<i class="hd
 export const HOWTO_PAGES = [
   {
     title: 'Your turn',
-    say: 'On your turn, move, then do one thing. The fastest hero goes first, then the other hero, then the Mist creatures.',
+    say: 'On your turn, move, then do one thing. Each round the Mist Die says when the Mist creatures go: first, in the middle, or last. If they go before you, you can Dash to the front!',
     html: () => `<div class="ht-steps"><div class="ht-step"><span class="ht-ico">${ICON.boot}</span><b>1. Move</b></div><span class="ht-arrow">→</span><div class="ht-step"><span class="ht-ico">${ICON.star}</span><b>2. Do one thing</b></div></div>
       <p>On your turn, <b>move</b>, then do <b>one thing</b>: attack, use something, or help your friend.</p>
-      <p>The fastest hero goes first, then the other hero, then the Mist creatures. The Mist Clock goes up 1 every round, so finish before it fills!</p>`,
+      <p>Each round starts with the <b>Mist Die</b>: the Mist creatures go <b>first</b>, in the <b>middle</b>, or <b>last</b>. The young hero goes before the grown-up.</p>
+      <p>If the creatures go before you, you can spend a <b>Dash</b> ${ICON.boot} to jump to the front. Your Speed is how many Dashes you get. The Mist Clock goes up 1 every round, so finish before it fills!</p>`,
   },
   {
     title: 'The dragon die',

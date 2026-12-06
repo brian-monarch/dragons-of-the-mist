@@ -38,8 +38,9 @@ export function createGame(cfg) {
     order: [0, 1],
     turnIdx: 0,
     // Turn order rules (sim experiments; the game itself plays 'fixed'). See initiativeSeq().
-    init: cfg.initiative || null,
-    seq: null, seqIdx: 0, picks: null, tokens: null,
+    // turn order: 'mistdie' (see initRound); null = the old fixed order (saves from before the Mist Die)
+    init: cfg.initiative === undefined ? 'mistdie' : cfg.initiative,
+    seq: null, seqIdx: 0, picks: null, mistRoll: 2, foeBlock: false,
     tiles: parseMap(sc.map),
     fog: new Array(COLS * ROWS).fill(false),
     weather: sc.weather || 'clear',
@@ -86,11 +87,11 @@ function makeHero(h, slot, camp) {
   // treasures this player has found (campaign.items: { itemId: slot })
   const items = Object.entries(camp.items || {}).filter(([, s]) => s === slot).map(([id]) => id).filter(id => ITEMS[id]);
   const elements = { ...d.elements };
-  let extraHearts = 0, block = 0, luck = 0, moveUp = 0, strongUp = 0, restUp = 0, coolUp = 0;
+  let extraHearts = 0, block = 0, luck = 0, moveUp = 0, strongUp = 0, restUp = 0, coolUp = 0, dashUp = 0;
   for (const id of items) {
     const it = ITEMS[id]; if (it.el) elements[it.el] = (elements[it.el] || 0) + 1;
     extraHearts += it.heart || 0; block += it.block || 0; luck += it.luck || 0;
-    moveUp += it.move || 0; strongUp += it.strong || 0; restUp += it.rest || 0; coolUp += it.cool || 0;
+    moveUp += it.move || 0; strongUp += it.strong || 0; restUp += it.rest || 0; coolUp += it.cool || 0; dashUp += it.dash || 0;
   }
   const hearts = d.hearts + (camp.helper ? 1 : 0) + extraHearts;
   return {
@@ -99,6 +100,7 @@ function makeHero(h, slot, camp) {
     hearts, maxHearts: hearts,
     move: d.move + (up.move || 0) + moveUp, bonusDice: up.attack || 0, powerUp: up.power || 0,
     strongUp, restUp, coolUp,
+    dash: d.speed + dashUp, // Speed on the hero card = Dash tokens per adventure
     steps: 0, stage: 'wait', acted: false, moved: false, pending: null, cd: {}, skip: false, swims: false,
     carrying: null, unicornUsed: false,
   };
@@ -217,6 +219,7 @@ function openTreasureAt(state, h, ev) {
   if (it.heart) { h.maxHearts += it.heart; h.hearts += it.heart; }
   if (it.block) h.block += it.block;
   if (it.luck) h.luck += it.luck;
+  if (it.dash) h.dash += it.dash;
   ev.push({ e: 'treasure', hero: h.slot, id: o.id, item: o.item, secret: o.secret });
 }
 
@@ -227,70 +230,65 @@ function revealSecrets(state, ev) {
   }
 }
 
-// ---------------------------------------------------------------- initiative experiments (sim only for now)
-// init = { mode: 'tokens' | 'random', foes: 'each' | 'group', pools: {fast:[f,m,s], med:[...], slow:[...]}, kidFirst }
-// Each round every hero has a speed (fast 0, medium 1, slow 2), picked from a token pool or rolled; each foe (or the
-// foes as one group) rolls one. Everyone acts fastest first; ties go young hero, grown-up, then foes strongest first.
-const SPEEDS = ['fast', 'med', 'slow'];
-function poolFor(state, hero) {
-  const pools = state.init.pools || { fast: [5, 3, 2], med: [3, 4, 3], slow: [2, 3, 5] };
-  const cls = hero.speed >= 4 ? 'fast' : hero.speed <= 1 ? 'slow' : 'med';
-  return pools[state.init.byRole ? (hero.slot === 0 ? 'fast' : 'slow') : cls].slice();
-}
-export function speedOptions(state, slot) {
-  const t = state.tokens[slot];
-  return [0, 1, 2].filter(i => t[i] > 0);
+// ---------------------------------------------------------------- turn order: the Mist Die and Dash
+// Every round starts with one roll of the Mist Die: the Mist creatures go FIRST, in the MIDDLE (between the young
+// hero and the grown-up) or LAST. Heroes go young hero, then grown-up. A hero the creatures would go before may
+// spend a Dash token to jump to the very front. Dash tokens per adventure = the hero's Speed (Isla 4, Rory 3,
+// Morag 2, Hamish 1); treasures can add more.
+// The creatures act together, strongest first. Old saves (state.init null) keep the fixed heroes-then-foes order.
+export const MIST_DIE = ['first', 'middle', 'last'];
+const FOE_SPOT = [-1, 1.5, 3];
+
+// would the creatures go before this hero this round (so a Dash could help)?
+export function foesBefore(state, slot) {
+  return state.mistRoll === 0 || (state.mistRoll === 1 && slot === 1);
 }
 function foeStrength(f) { const d = FOES[f.type] || {}; return (d.boss ? 100 : 0) + (f.maxHp || f.hp) * 2 + (f.dice || 0); }
 function buildSeq(state) {
-  const I = state.init;
-  const entries = [];
-  for (const h of state.heroes) entries.push({ h: h.slot, sp: state.picks[h.slot], tie: h.slot });
+  const entries = state.heroes.map(h => ({ h: h.slot, sp: state.picks[h.slot] === true ? -2 : 1 + h.slot, tie: h.slot }));
   const foes = state.foes.filter(f => f.hp > 0).sort((a, b) => foeStrength(b) - foeStrength(a) || a.uid - b.uid);
-  if (I.mode === 'mistdie') {
-    // heroes go young hero then grown-up (or Dash to the very front); the Mist die puts all the foes first, between, or last
-    entries.length = 0;
-    for (const h of state.heroes) entries.push({ h: h.slot, sp: state.picks[h.slot] === 0 ? -2 : 1 + h.slot, tie: h.slot });
-    foes.forEach((f, i) => entries.push({ f: f.uid, sp: [-1, 1.5, 3][state.mistRoll], tie: 2 + i }));
-  } else {
-    const groupRoll = Math.floor(rand(state) * 3);
-    foes.forEach((f, i) => entries.push({ f: f.uid, sp: I.foes === 'group' ? groupRoll : I.foes === 'last' ? 3 : Math.floor(rand(state) * 3), tie: 2 + i }));
-  }
+  foes.forEach((f, i) => entries.push({ f: f.uid, sp: FOE_SPOT[state.mistRoll], tie: 2 + i }));
   entries.sort((a, b) => a.sp - b.sp || a.tie - b.tie);
   state.seq = entries; state.seqIdx = 0;
   state.order = entries.filter(e => e.h != null).map(e => e.h);
-  state.stats.foesFirst = (state.stats.foesFirst || 0) + (entries.findIndex(e => e.f != null) > -1 && entries.findIndex(e => e.f != null) < entries.findIndex(e => e.h != null) ? 1 : 0);
 }
+// Plays the round from where it is: a hero's turn waits for the players; foes act straight away.
 function runSeq(state, ev) {
   const sc = scenarioOf(state);
   while (state.seqIdx < state.seq.length) {
     const e = state.seq[state.seqIdx];
-    if (e.h != null) { state.turnIdx = state.order.indexOf(e.h); startTurn(state, e.h, ev); return; }
+    if (e.h != null) {
+      if (state.foeBlock) { endFoeBlock(state, ev); if (state.phase === 'over' || checkWin(state, ev)) return; }
+      state.turnIdx = state.order.indexOf(e.h); startTurn(state, e.h, ev); return;
+    }
     state.seqIdx++;
     const f = state.foes.find(x => x.uid === e.f && x.hp > 0);
     if (!f) continue;
+    if (!state.foeBlock) { state.foeBlock = true; ev.push({ e: 'foephase' }); }
     const at = ev.length, from = [f.x, f.y];
     foeAct(state, sc, f, ev);
     if (ev.length > at) ev.splice(at, 0, foeTurnEvent(f, from, ev.slice(at)));
     if (state.phase === 'over' || checkWin(state, ev)) return;
+    if (state.phase === 'choice') { state.resumeSeq = true; return; }
   }
+  if (state.foeBlock) { endFoeBlock(state, ev); if (state.phase === 'over' || checkWin(state, ev)) return; }
   roundEnd(state, ev);
 }
-// a speed pick for each hero (bot or player), then the round runs
+// dragon-card shields last until the creatures have had their go (which may be next round, if they went first)
+function endFoeBlock(state, ev) {
+  state.foeBlock = false;
+  const sc = scenarioOf(state);
+  if (sc.onFoesDone) sc.onFoesDone(state, ev); // what happens right after the creatures' go (a flame blown out...)
+  state.shield = { dragon: false, prickles: false, hidden: false, frozen: false };
+  state.foes = state.foes.filter(f => f.hp > 0);
+}
 function initRound(state, ev) {
-  if (!state.tokens) state.tokens = state.heroes.map(h => poolFor(state, h));
-  for (const t of state.tokens) if (t.every(n => n <= 0)) t.splice(0, 3, ...poolFor(state, state.heroes[state.tokens.indexOf(t)]));
-  state.picks = [null, null];
-  if (state.init.mode === 'mistdie') {
-    state.mistRoll = Math.floor(rand(state) * 3);
-    ev.push({ e: 'mistroll', v: state.mistRoll });
-    // a Dash only helps a hero the creatures would go before; nobody has to choose otherwise
-    for (const h of state.heroes) if (state.tokens[h.slot][0] <= 0 || state.mistRoll === 2 || (state.mistRoll === 1 && h.slot === 0)) state.picks[h.slot] = 1;
-    if (state.picks.every(p => p != null)) return startSeq(state, ev);
-  }
-  if (state.init.mode === 'random') { for (const h of state.heroes) state.picks[h.slot] = Math.floor(rand(state) * 3); return startSeq(state, ev); }
-  state.phase = 'speed';
-  ev.push({ e: 'speedpick', round: state.round });
+  state.mistRoll = Math.floor(rand(state) * 3);
+  // only a hero the creatures would go before, with a Dash left, gets asked
+  state.picks = state.heroes.map(h => (h.dash > 0 && foesBefore(state, h.slot) && aliveFoes(state).length) ? null : false);
+  ev.push({ e: 'mistroll', round: state.round, v: state.mistRoll, face: MIST_DIE[state.mistRoll], ask: state.picks.map(p => p === null) });
+  if (state.picks.some(p => p === null)) { state.phase = 'dash'; return; }
+  startSeq(state, ev);
 }
 function startSeq(state, ev) {
   state.phase = 'hero';
@@ -343,13 +341,13 @@ function endTurn(state, ev) {
 
 function roundEnd(state, ev) {
   const sc = scenarioOf(state);
-  if (!state.init) { ev.push({ e: 'foephase' }); foePhase(state, ev); }
+  if (!state.init) { ev.push({ e: 'foephase' }); foePhase(state, ev); if (state.phase !== 'over' && sc.onFoesDone) sc.onFoesDone(state, ev); }
   else state.foes = state.foes.filter(f => f.hp > 0); // each foe already took its own turn (new arrivals go next round)
   if (state.phase === 'over') return;
   if (state.weather === 'sunny') heal(state, 1, ev, 'sun');
   if (sc.onRoundEnd) sc.onRoundEnd(state, ev);
   if (checkWin(state, ev)) return;
-  state.shield = { dragon: false, prickles: false, hidden: false, frozen: false };
+  if (!state.init) state.shield = { dragon: false, prickles: false, hidden: false, frozen: false };
   const rate = sc.mistRate ? sc.mistRate(state) : 1;
   for (let i = 0; i < rate; i++) {
     pushMist(state, 1, ev, 'tick');
@@ -743,14 +741,14 @@ export function apply(state, a) {
     return ev;
   }
 
-  if (a.t === 'speed') {
-    if (state.phase !== 'speed') return ev;
-    const t = state.tokens[a.slot];
-    if (!t || !(t[a.v] > 0) || state.picks[a.slot] != null) return ev;
-    if (state.init.mode !== 'mistdie' || a.v === 0) t[a.v]--;
-    state.picks[a.slot] = a.v;
-    ev.push({ e: 'speedset', slot: a.slot, v: a.v });
-    if (state.picks.every(p => p != null)) startSeq(state, ev);
+  if (a.t === 'dash') {
+    if (state.phase !== 'dash' || state.picks[a.slot] !== null) return ev;
+    const h = state.heroes[a.slot];
+    const yes = !!a.yes && h.dash > 0;
+    if (yes) { h.dash--; state.stats.dashes = (state.stats.dashes || 0) + 1; }
+    state.picks[a.slot] = yes;
+    ev.push({ e: 'dash', hero: a.slot, yes, left: h.dash });
+    if (state.picks.every(p => p !== null)) startSeq(state, ev);
     return ev;
   }
 
@@ -763,7 +761,8 @@ export function apply(state, a) {
     sc.onChoice(state, c.id, a.option, ev);
     if (state.phase === 'choice') return ev; // chained choice
     if (checkWin(state, ev)) return ev;
-    if (state.pendingTurn) { state.pendingTurn = false; startRound(state, ev); }
+    if (state.resumeSeq && state.phase === 'hero') { state.resumeSeq = false; runSeq(state, ev); }
+    else if (state.pendingTurn) { state.pendingTurn = false; startRound(state, ev); }
     else if (state.endAfterChoice && state.phase === 'hero') { state.endAfterChoice = false; endTurn(state, ev); }
     return ev;
   }

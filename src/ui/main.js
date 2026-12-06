@@ -25,7 +25,7 @@ import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
-export const VERSION = '0.7.1 · Dramatic foes';
+export const VERSION = '0.8.0 · Mist Die';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -409,10 +409,40 @@ function fitBoard() {
   if (Math.abs(m.top - top) > 6 || Math.abs(m.bottom - bottom) > 6) app.scene.setMargins(top, bottom);
 }
 
+// The Mist Die order: heroes and one Mist creatures chip, in the order this round really goes.
+// A hero who dashed wears a boot; each hero chip shows the Dash tokens left as little boots.
+function renderSeq() {
+  const st = app.state, seq = st.seq;
+  const cur = Math.min(st.seqIdx, seq.length);
+  const foeAt = seq.findIndex(e => e.f != null);
+  const items = [];
+  seq.forEach((e, i) => {
+    if (e.h != null) items.push({ h: e.h, i });
+    else if (i === foeAt) items.push({ f: true, i, last: seq.length - 1 - [...seq].reverse().findIndex(x => x.f != null) });
+  });
+  if (foeAt < 0) items.push({ f: true, i: seq.length, last: seq.length });
+  const playing = st.phase === 'hero' || st.phase === 'choice';
+  const chips = items.map(it => {
+    if (it.f) {
+      const now = st.foeBlock || (st.phase !== 'hero' && st.phase !== 'quest' && st.phase !== 'choice' && st.phase !== 'dash');
+      const done = playing && !st.foeBlock && foeAt >= 0 && cur > it.last;
+      return `<span class="oc ${now ? 'now' : done ? 'done' : ''}" aria-label="Mist creatures">${ICON.mist}</span>`;
+    }
+    const h = st.heroes[it.h];
+    const now = playing && !st.foeBlock && it.h === st.active && cur === it.i;
+    const done = playing && cur > it.i;
+    const dashed = st.picks && st.picks[it.h] === true;
+    const boots = h.dash > 0 ? `<span class="dashes" aria-label="${h.dash} Dash left">${ICON.boot}${h.dash}</span>` : '';
+    return `<button class="oc ${now ? 'now' : done ? 'done' : ''} ${dashed ? 'dashed' : ''}" data-card="hero${it.h}" aria-label="${h.name}">${heroFace(h.cloak, h.id)}${heartsMini(h)}${boots}</button>`;
+  });
+  $('order').innerHTML = chips.join('<span class="arrow">›</span>');
+}
+
 function heartsMini(h) { return `<span class="hh">${ICON.heart}${h.hearts}</span>`; }
 
 function renderOrder() {
   const st = app.state;
+  if (st.init && st.seq) return renderSeq();
   const order = st.order || [0, 1];
   const idx = order.indexOf(st.active);
   const chips = order.map((slot, i) => {
@@ -537,7 +567,7 @@ function showCard(html) {
 }
 function howToPlayHTML() {
   return `<h2>How to play</h2>
-  <p><b>Each round</b> the fastest hero goes first, then the other hero, then the Mist creatures. The Mist Clock goes up 1 every round. Finish the goal before it reaches 8!</p>
+  <p><b>Each round</b> the Mist Die says when the Mist creatures go: first, in the middle, or last. The young hero goes before the grown-up. If the creatures go before you, spend a <b>Dash</b> to jump to the front (your Speed is how many Dashes you get). The Mist Clock goes up 1 every round. Finish the goal before it reaches 8!</p>
   <p><b>On your turn:</b> move, then do ONE thing.</p>
   <p><b>Attacking:</b> pick an element and throw its dice (your card shows 1 to 3). The right element gives you <b>3 more dice</b>. The wrong one takes 1 away.</p>
   <p class="dice-key"><span>${dragonDie(1, 'fire')} 1 heart</span><span>${dragonDie(2, 'fire')} 2 hearts</span><span>${dragonDie(0, 'fire')} a spark for Ember</span></p>
@@ -1012,9 +1042,61 @@ function afterEvents() {
   renderHUD();
   if (st.phase === 'hero' && app.selected) { const h = activeHero(st); if (h.stage === 'move' && !options(st).moves.length) { act({ t: 'stay' }); return; } }
   if (st.phase === 'choice') return showChoice();
+  if (st.phase === 'dash') return showDash();
   if (st.phase === 'over') return showOutcome();
   if (st.phase === 'quest') speak(st.quest.prompts[st.quest.progress || 0]);
   else app.questAnswer = null;
+}
+
+// ---------------------------------------------------------------- the Mist Die and Dash
+const DIE_SAY = (face, kid) => face === 'first' ? 'The Mist creatures go first!'
+  : face === 'middle' ? `The Mist creatures go in the middle, after ${kid}!` : 'The Mist creatures go last. Heroes first!';
+const DIE_LABEL = { first: 'FIRST', middle: 'MIDDLE', last: 'LAST' };
+function dieFaceHTML(face) { return `<span class="md-face ${face}">${ICON.mist}<b>${DIE_LABEL[face]}</b></span>`; }
+async function mistDieRoll(e) {
+  const st = app.state, faces = ['first', 'middle', 'last'];
+  const b = $('banner');
+  b.className = 'banner mistdie';
+  $('banner-inner').innerHTML = `<h2>Round ${e.round}</h2><p class="md-kicker">Roll the Mist Die!</p><div class="md-die" id="md-die">${dieFaceHTML('first')}</div><p class="md-say" id="md-say">&nbsp;</p>`;
+  b.hidden = false;
+  const k = app.fast ?? 1;
+  const tumble = app.save.settings.calm ? 3 : 9;
+  for (let i = 0; i < tumble; i++) {
+    const d = $('md-die'); d.innerHTML = dieFaceHTML(faces[(i + e.v + 1) % 3]); d.style.transform = `rotate(${(i % 2 ? -1 : 1) * (14 - i)}deg) scale(${1 - (i % 2) * 0.06})`;
+    sfx.tap();
+    await new Promise(r => setTimeout(r, (70 + i * 18) * k));
+  }
+  const d = $('md-die'); d.innerHTML = dieFaceHTML(e.face); d.style.transform = ''; d.classList.add('landed');
+  if (e.face === 'first') { sfx.mist(); if (!app.save.settings.calm) app.scene.shakeCam(0.2); } else sfx.good();
+  const line = DIE_SAY(e.face, st.heroes[0].name);
+  $('md-say').textContent = line;
+  await new Promise(res => {
+    let done = false;
+    const fin = () => { if (done) return; done = true; b.hidden = true; b.className = 'banner'; app.bannerDone = null; res(); };
+    app.bannerDone = fin;
+    speak(line);
+    setTimeout(fin, 2300 * k);
+  });
+}
+
+function showDash() {
+  const st = app.state;
+  const slot = st.picks.findIndex(p => p === null);
+  if (slot < 0) return;
+  const h = st.heroes[slot];
+  const prompt = `The Mist creatures go before you, ${h.name}! Dash to the front?`;
+  $('choice-kicker').textContent = slot === 0 ? 'Young hero, you choose!' : 'Grown-up, you choose!';
+  $('choice-prompt').textContent = prompt;
+  $('scr-choice').querySelector('.sheet').classList.toggle('kid', slot === 0);
+  $('choice-options').innerHTML = `<button class="opt dash-opt" data-dash="1"><b>${ICON.boot} Dash!</b><span>Use 1 of your ${h.dash} Dash token${h.dash === 1 ? '' : 's'} and go before them.</span></button>` +
+    `<button class="opt" data-dash="0"><b>Wait</b><span>Save your Dash for later.</span></button>`;
+  overlay('scr-choice', true);
+  speak(prompt);
+  $('choice-options').onclick = ev => {
+    const b = ev.target.closest('[data-dash]'); if (!b) return;
+    sfx.good(); overlay('scr-choice', false);
+    act({ t: 'dash', slot, yes: b.dataset.dash === '1' });
+  };
 }
 
 function showChoice() {
@@ -1058,7 +1140,8 @@ async function playEvents(evs) {
         const h = st.heroes[e.hero];
         app.undo = null; app.selected = false;
         renderOrder();
-        if (e.first) await banner(`Round ${e.round}`, `${h.name} is fastest, so ${h.name} goes first!`, h.cloak, 1100);
+        if (st.init) await banner(`${h.name}'s turn!`, st.picks && st.picks[e.hero] === true ? 'Dash! Straight to the front!' : e.hero === 1 ? 'Grown-up, it\'s you!' : 'Young hero, it\'s you!', h.cloak, 1000);
+        else if (e.first) await banner(`Round ${e.round}`, `${h.name} is fastest, so ${h.name} goes first!`, h.cloak, 1100);
         else await banner(`${h.name}'s turn!`, e.hero === 1 ? 'Grown-up, it\'s you!' : 'Young hero, it\'s you!', h.cloak, 1000);
         app.autoSelect = true;
         sfx.turn();
@@ -1155,11 +1238,17 @@ async function playEvents(evs) {
       case 'foephase': {
         app.scene.clearMarks(); app.scene.showIntents(null); $('actions').innerHTML = ''; renderSteps(-1);
         $('turn-chip').innerHTML = '<span class="say">The Mist creatures\' turn: they move and bump you...</span>';
-        $('order').querySelectorAll('.oc').forEach((c, i, all) => c.classList.toggle('now', i === all.length - 1));
+        $('order').querySelectorAll('.oc').forEach(c => c.classList.toggle('now', c.getAttribute('aria-label') === 'Mist creatures'));
         if (st.foes.some(f => f.hp > 0 && !f.asleep && !f.lurk)) {
           if (slowFoes()) { sfx.mist(); await banner('Mist creatures\' turn', 'Watch closely: one at a time!', '#8d96a0', 1500); }
           else await banner('Mist creatures\' turn', 'They move, then bump', '#8d96a0', 800);
         }
+        break;
+      }
+      case 'mistroll': { renderOrder(); await mistDieRoll(e); break; }
+      case 'dash': {
+        const h = st.heroes[e.hero];
+        if (e.yes) { sfx.travel(); sc.hop(sc.heroObjs[e.hero], 1, 0.5); await bubble(`${h.name} dashes to the front!`, false, 1100); }
         break;
       }
       case 'foeturn': {

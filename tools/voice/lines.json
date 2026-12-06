@@ -1284,6 +1284,126 @@
   "from": "dance"
  },
  {
+  "key": "tgkfstajxh",
+  "text": "Chris dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "x0doqnsb8q",
+  "text": "Hamish dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "1jo4kha2axy",
+  "text": "Isla dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "gq0ckywnmi",
+  "text": "Jess dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "z4evzn6jjq",
+  "text": "Julia dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "em70ta97gq",
+  "text": "Lydia dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "1lj5l5n396d",
+  "text": "Morag dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "1yo2qaoxuyx",
+  "text": "Nolan dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "61leq82nk6",
+  "text": "Rory dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "26ab6xe6x9h",
+  "text": "Sarah dashes to the front!",
+  "kind": "chatter",
+  "from": "dash"
+ },
+ {
+  "key": "e7qzy9j2hc",
+  "text": "The Mist creatures go before you, Chris! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "1lnhzrwd4jl",
+  "text": "The Mist creatures go before you, Hamish! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "2fqoaar0x8j",
+  "text": "The Mist creatures go before you, Isla! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "14vrssbpwwf",
+  "text": "The Mist creatures go before you, Jess! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "scqf7yoqum",
+  "text": "The Mist creatures go before you, Julia! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "14v9avonvdj",
+  "text": "The Mist creatures go before you, Lydia! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "vleg9c2fup",
+  "text": "The Mist creatures go before you, Morag! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "61e3sf6fwg",
+  "text": "The Mist creatures go before you, Nolan! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "2cgwv73a3xt",
+  "text": "The Mist creatures go before you, Rory! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "1rvp0vaqoim",
+  "text": "The Mist creatures go before you, Sarah! Dash to the front?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
   "key": "1fp0s0fznxv",
   "text": "0 left",
   "kind": "chatter",
@@ -3364,6 +3484,48 @@
   "text": "Your adventure starts at the castle.",
   "kind": "prompt",
   "from": "map"
+ },
+ {
+  "key": "1yjlacmqb2l",
+  "text": "The Mist creatures go first!",
+  "kind": "prompt",
+  "from": "mist die"
+ },
+ {
+  "key": "20nl5jsx9ne",
+  "text": "The Mist creatures go in the middle, after Isla!",
+  "kind": "prompt",
+  "from": "mist die"
+ },
+ {
+  "key": "qujujq3m5a",
+  "text": "The Mist creatures go in the middle, after Julia!",
+  "kind": "prompt",
+  "from": "mist die"
+ },
+ {
+  "key": "dedo3xse8c",
+  "text": "The Mist creatures go in the middle, after Lydia!",
+  "kind": "prompt",
+  "from": "mist die"
+ },
+ {
+  "key": "253s8sz2pbn",
+  "text": "The Mist creatures go in the middle, after Nolan!",
+  "kind": "prompt",
+  "from": "mist die"
+ },
+ {
+  "key": "21wihvpk595",
+  "text": "The Mist creatures go in the middle, after Rory!",
+  "kind": "prompt",
+  "from": "mist die"
+ },
+ {
+  "key": "v5in9lq88i",
+  "text": "The Mist creatures go last. Heroes first!",
+  "kind": "prompt",
+  "from": "mist die"
  },
  {
   "key": "1pjpmes4s2n",
@@ -7140,12 +7302,6 @@
   "from": "s5 choice"
  },
  {
-  "key": "1ut6p000r1m",
-  "text": "Bonk Gorm: 1 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
   "key": "h8ymcthyp8",
   "text": "Bonk Gorm: 10 hearts left",
   "kind": "prompt",
@@ -7170,32 +7326,20 @@
   "from": "s5 goal"
  },
  {
-  "key": "1c3iorp4azd",
-  "text": "Bonk Gorm: 12 hearts left",
+  "key": "1y68scy6c0c",
+  "text": "Bonk Gorm: 3 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
-  "key": "80r3zh6io0",
-  "text": "Bonk Gorm: 12 hearts left.",
+  "key": "57uke6k7pi",
+  "text": "Bonk Gorm: 4 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
  {
-  "key": "1ge0ak623sc",
-  "text": "Bonk Gorm: 13 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "nm3a8knqr6",
-  "text": "Bonk Gorm: 13 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "1s019rvc9r9",
-  "text": "Bonk Gorm: 4 hearts left.",
+  "key": "1199k6vplpw",
+  "text": "Bonk Gorm: 5 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -7218,6 +7362,12 @@
   "from": "s5 goal"
  },
  {
+  "key": "1d048feltta",
+  "text": "Bonk Gorm: 7 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "1uhuny9kz2p",
   "text": "Bonk Gorm: 7 hearts left.",
   "kind": "prompt",
@@ -7230,8 +7380,20 @@
   "from": "s5 goal"
  },
  {
+  "key": "1yt2k6305zy",
+  "text": "Bonk Gorm: 8 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "23oqas9kipl",
   "text": "Bonk Gorm: 9 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "125y9dw4agr",
+  "text": "Bonk Gorm: 9 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -7326,30 +7488,6 @@
   "from": "s5 goal"
  },
  {
-  "key": "1psyblkojfw",
-  "text": "Your goal: Bonk Gorm: 12 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "2kyzly0p95",
-  "text": "Your goal: Bonk Gorm: 12 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "1on8oxi3kuf",
-  "text": "Your goal: Bonk Gorm: 13 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "vg72rf3tmo",
-  "text": "Your goal: Bonk Gorm: 13 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
   "key": "1kayl14480",
   "text": "Your goal: Bonk Gorm: 2 hearts left",
   "kind": "prompt",
@@ -7358,6 +7496,12 @@
  {
   "key": "23ma8wkb4k5",
   "text": "Your goal: Bonk Gorm: 2 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1x4pylagsjw",
+  "text": "Your goal: Bonk Gorm: 3 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -7654,6 +7798,12 @@
   "text": "The treasure carriage is heavy. Unhook it so the train goes faster?",
   "kind": "prompt",
   "from": "s6 choice"
+ },
+ {
+  "key": "187pe9agsmv",
+  "text": "A Mistwalker is bothering Puffer!",
+  "kind": "prompt",
+  "from": "s6 goal"
  },
  {
   "key": "17uzr85zoch",
@@ -7980,8 +8130,8 @@
   "from": "s7 goal"
  },
  {
-  "key": "1da9gqbx5ps",
-  "text": "Your goal: Find the fish stone by a pool",
+  "key": "1lh2smyoqho",
+  "text": "Your goal: Find the heart stone by a pool",
   "kind": "prompt",
   "from": "s7 goal"
  },
@@ -7992,8 +8142,8 @@
   "from": "s7 goal"
  },
  {
-  "key": "1y6e8scryp7",
-  "text": "Your goal: Find the seashell stone by a pool",
+  "key": "7u1nb1y284",
+  "text": "Your goal: Find the star stone by a pool",
   "kind": "prompt",
   "from": "s7 goal"
  },
@@ -8670,18 +8820,6 @@
   "from": "s9 goal"
  },
  {
-  "key": "2fykmeaaaat",
-  "text": "Bonk Bogroot: 4 hearts left",
-  "kind": "prompt",
-  "from": "s9 goal"
- },
- {
-  "key": "d0o02sh5zv",
-  "text": "Bonk Bogroot: 5 hearts left",
-  "kind": "prompt",
-  "from": "s9 goal"
- },
- {
   "key": "eegrsb0ds1",
   "text": "Bonk Bogroot: 6 hearts left",
   "kind": "prompt",
@@ -8690,12 +8828,6 @@
  {
   "key": "r1vaqcpiio",
   "text": "Carrying an egg: 1 square slower",
-  "kind": "prompt",
-  "from": "s9 goal"
- },
- {
-  "key": "ac4q1fq7ya",
-  "text": "Your goal: Babies home 0 of 2.",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -8936,6 +9068,12 @@
  {
   "key": "1mlo1s2bj21",
   "text": "The last baby dragon snuggles into the nest!",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "290ig3hhzfa",
+  "text": "The last egg is home! The nest is full and warm.",
   "kind": "story",
   "from": "s9 say"
  },

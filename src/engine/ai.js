@@ -25,9 +25,9 @@ export function chooseAction(state, cfg = {}) {
     const opt = c.options[Math.floor(botRand(bot) * c.options.length)];
     return { t: 'choose', option: opt.id };
   }
-  if (state.phase === 'speed') {
-    const slot = state.picks.findIndex(p => p == null);
-    return { t: 'speed', slot, v: speedPick(state, slot, cfg.speedPolicy || 'smart', () => botRand(bot)) };
+  if (state.phase === 'dash') {
+    const slot = state.picks.findIndex(p => p === null);
+    return { t: 'dash', slot, yes: wantsDash(state, slot, cfg.dashPolicy || 'smart', () => botRand(bot)) };
   }
   if (state.phase !== 'hero') return null;
 
@@ -176,24 +176,18 @@ function pickCard(state, h, o) {
   return null;
 }
 
-// Turn-order experiments: which speed token a hero takes this round (0 fast, 1 medium, 2 slow).
-//   smart: fast when a foe can bump you this round and you can hit it (or you are hurt); slow when nothing is near
-//   random: any token you still have (a 6-year-old picking for fun)
-//   kid: random for the young hero, smart for the grown-up
-export function speedPick(state, slot, policy, r) {
-  const t = state.tokens[slot];
-  const have = [0, 1, 2].filter(i => t[i] > 0);
+// The Mist Die put the creatures before this hero: Dash to the front?
+//   smart: yes when a creature can bump you this round and you could hit it first (or you are hurt)
+//   random: a coin flip (a 6-year-old deciding for fun); always / never: for the simulator
+export function wantsDash(state, slot, policy, r) {
   if (policy === 'kid') policy = slot === 0 ? 'random' : 'smart';
-  if (policy === 'random') return have[Math.floor(r() * have.length)];
-  if (policy === 'fastfirst') return have[0];
-  if (policy === 'slowfirst') return have[have.length - 1];
-  if (policy === 'medfirst') return t[1] > 0 ? 1 : have[0];
+  if (policy === 'random') return r() < 0.5;
+  if (policy === 'always') return true;
+  if (policy === 'never') return false;
   const h = state.heroes[slot];
   const foes = aliveFoes(state).filter(f => !f.asleep && !f.lurk && !f.untargetable);
   const threat = foes.some(f => dist(f.x, f.y, h.x, h.y) <= (f.move || 0) + 1 + (f.reach ? f.reach - 1 : 0));
   const canHit = foes.some(f => dist(f.x, f.y, h.x, h.y) <= h.move + 1);
   const low = h.hearts <= h.maxHearts / 2;
-  let want = threat && (canHit || low) ? 0 : threat || canHit ? 1 : 2;
-  const pref = [want, 1, want === 0 ? 2 : 0, 2 - want];
-  return pref.find(i => t[i] > 0) ?? have[0];
+  return threat && (canHit || low);
 }

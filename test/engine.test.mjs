@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { createGame, apply, chooseAction, SCENARIOS, reachable, clone } from '../src/engine/index.js';
 import { runScenario } from '../sim/simulate.mjs';
 
-const mk = (pair = ['rory', 'hamish'], seed = 42) =>
-  createGame({ scenario: SCENARIOS[1], heroes: [{ id: pair[0] }, { id: pair[1] }], seed });
+const mk = (pair = ['rory', 'hamish'], seed = 42, initiative) =>
+  createGame({ scenario: SCENARIOS[1], heroes: [{ id: pair[0] }, { id: pair[1] }], seed, initiative });
 
 test('map quest accepts the right squares and hints on wrong ones', () => {
   const s = mk();
@@ -16,7 +16,7 @@ test('map quest accepts the right squares and hints on wrong ones', () => {
 });
 
 test('guards choice skips the grown-up hero first turn', () => {
-  const s = mk();
+  const s = mk(undefined, 42, null);
   apply(s, { t: 'quest', x: 4, y: 3 });
   apply(s, { t: 'choose', option: 'wake' });
   assert.equal(s.active, 0);
@@ -67,4 +67,21 @@ test('elements: each beats one, is weak to one, neutral to two', async () => {
     const r = ELEMENTS.filter(b => b !== a).map(b => matchup(a, b)).sort().join(',');
     assert.equal(r, '-1,0,0,1', a);
   }
+});
+
+// the Mist Die: creatures first, in the middle or last; Dash jumps a hero to the front
+test('mist die orders the round and dash jumps ahead of the creatures', () => {
+  let seen = new Set();
+  for (let seed = 1; seed < 60; seed++) {
+    const s = mk(['rory', 'hamish'], seed);
+    apply(s, { t: 'quest', x: 4, y: 3 }); apply(s, { t: 'choose', option: 'run' });
+    seen.add(s.mistRoll);
+    if (s.mistRoll === 2) { assert.equal(s.phase, 'hero'); assert.equal(s.seq[s.seq.length - 1].f != null, true, 'creatures last'); continue; }
+    assert.equal(s.phase, 'dash');
+    if (s.mistRoll === 1) assert.deepEqual(s.picks, [false, null], 'only the grown-up is asked when creatures go in the middle');
+    for (const slot of [0, 1]) if (s.picks[slot] === null) apply(s, { t: 'dash', slot, yes: slot === 1 });
+    assert.equal(s.heroes[1].dash, 0, 'Hamish spent his one Dash token');
+    assert.equal(s.seq[0].h, 1, 'the grown-up dashed to the front');
+  }
+  assert.equal(seen.size, 3, 'all three Mist Die faces come up');
 });

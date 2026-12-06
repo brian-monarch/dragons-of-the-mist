@@ -85,6 +85,16 @@ for (const sc of SCENARIO_LIST) {
   for (const n of names) for (const b of [1, 2]) S(`${n}'s shield blocks ${b}!`, 'foe', 'foe bump');
 }
 
+// the Mist Die and Dash (main.js mistDieRoll, showDash, 'dash' event)
+{
+  const cast2 = cast.pairs;
+  const kids = new Set(cast2.map(p => p[0].name)), all = new Set(cast2.flat().map(h => h.name));
+  add('The Mist creatures go first!', 'prompt', 'mist die');
+  add('The Mist creatures go last. Heroes first!', 'prompt', 'mist die');
+  for (const k of kids) add(`The Mist creatures go in the middle, after ${k}!`, 'prompt', 'mist die');
+  for (const n of all) { add(`The Mist creatures go before you, ${n}! Dash to the front?`, 'prompt', 'dash'); add(`${n} dashes to the front!`, 'chatter', 'dash'); }
+}
+
 // ---------------------------------------------------------------- 2. story reels and story cards
 // every order the built scenarios can be played in, so the "story so far" recap matches
 const built = new Set(SCENARIO_LIST.map(s => s.id));
