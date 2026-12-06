@@ -1,0 +1,21 @@
+[
+ {
+  "id": "waterweed",
+  "change": "Redraw the creature in the FIRST attached picture as its real self, freed from the Mist. Keep it clearly the SAME creature: the same thick, chunky curling tentacle shape rising out of the same splash of water, the same size and weight, so a child can tell it is the Gloom Tentacle. All the purple gloom, suckers' dark glow, angry eyes and menace are gone. Now it is a friendly flowering waterweed: a thick, soft, leafy green kelp body with ribbon-like leaves along its edges, little pink and white water-lily flowers growing on it, clear sparkling blue water around its base, and a gentle happy face near the top with kind eyes and a shy smile. Calm, pretty and friendly. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures, rich lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/tentacle.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "villager3",
+  "change": "Proportions first, this matters most: a slim real 7-year-old school child, head about one sixth of total height, long legs and arms, a small natural face with normal-sized eyes. NOT a toddler, NOT a chibi, NOT a big-headed toy. Match the realistic proportions of the boy in the second style picture exactly. Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather), rich lighting and believable weight. Make it a solid 3D character, not a painting. Warm and friendly, one of the villagers. A Scottish village boy: messy blond hair, freckles, a gap-toothed grin, a green knitted jumper, a red-and-green tartan scarf, brown shorts, long socks and boots. He waves with one hand and holds a little glowing lantern in the other. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/callum.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ }
+]
