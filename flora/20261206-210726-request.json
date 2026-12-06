@@ -1,0 +1,17 @@
+{
+  "id": "flora",
+  "kind": "character",
+  "mode": "make",
+  "change": "Proportions first, this matters most: a slim real 7-year-old school child, head about one sixth of total height, long legs and arms, a small natural face with normal-sized eyes. NOT a toddler, NOT a chibi, NOT a big-headed toy. Match the realistic proportions of the child in the second style picture. Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it warm, friendly and heroic, clearly one of the good guys, not scary. A sturdy, kind 7-year-old Scottish girl hero from the banks of Loch Lomond who talks to plants. Wild wavy honey-blonde hair with a little crown of purple heather, rosy cheeks, a warm confident smile. A heather-purple (#8a5bb0) hooded cloak over a moss-green tunic, brown leggings and boots. A curling bramble vine with tiny flowers winds around one arm and up into her open hand. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/isla.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/flora/20261206-210726-take1.png",
+    "../../../../../tmp/review/flora/20261206-210726-take2.png"
+  ]
+}

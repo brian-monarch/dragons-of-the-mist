@@ -1,0 +1,17 @@
+{
+  "id": "cairnie",
+  "kind": "character",
+  "mode": "make",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it feel a little mischievous and menacing, but still safe for a 6-year-old: no blood or gore, nothing that would give a child nightmares. It is one of the Mist creatures: the second picture is a Mistwalker, so give it the same violet glowing eyes and grey-violet mist. A Cairnie: a grumbly, lumpy heap of round mossy grey stones stacked like a Scottish trail cairn, come to life. Grey-violet mist peeks out between the stones, two sleepy glowing violet eyes in the top stone, a grumpy frowning stone mouth, two stubby stone arms. Heavy and slow, grumpy but not scary. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/mistwalker.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/cairnie/20261206-210744-take1.png",
+    "../../../../../tmp/review/cairnie/20261206-210744-take2.png"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "effie",
+  "kind": "character",
+  "mode": "make",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it warm, friendly and heroic, clearly one of the good guys, not scary. A strong, warm-hearted Scottish blacksmith woman (a grown-up hero). Copper-red hair tied up in a bun with a few loose curls, soot smudge on one cheek, a big confident smile. Rolled-up sleeves on a rust-orange (#b5502f) shirt, a heavy brown leather smith's apron, thick gloves tucked in her belt, sturdy boots. She rests a big iron smith's hammer on her shoulder; little warm sparks float around it. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/morag.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/effie/20261206-210726-take1.png",
+    "../../../../../tmp/review/effie/20261206-210726-take2.png"
+  ]
+}

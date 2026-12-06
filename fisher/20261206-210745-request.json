@@ -1,0 +1,17 @@
+{
+  "id": "fisher",
+  "kind": "character",
+  "mode": "make",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Warm and friendly, one of the villagers. Same family of characters as the villager in the second picture. A cheerful Skye fisherwoman freed from the Mist: a grown woman with realistic adult proportions, windswept dark hair under a knitted hat, rosy cheeks, a yellow oilskin coat, a knitted tartan scarf and wellies, holding a little wicker basket of fish and waving with a huge happy smile. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/villager.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/fisher/20261206-210745-take1.png",
+    "../../../../../tmp/review/fisher/20261206-210745-take2.png"
+  ]
+}

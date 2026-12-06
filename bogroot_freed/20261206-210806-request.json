@@ -1,0 +1,16 @@
+{
+  "id": "bogroot_freed",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Ogre King Bogroot freed from the Mist: the same big-bellied blue-green ogre with the wonky little gold crown, now warm and jolly, wrapped in a cosy tartan blanket instead of the pondweed cape, carrying an armful of firewood for a bonfire, laughing. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/bogroot.png",
+  "takes": [
+    "../../../../../tmp/review/bogroot_freed/20261206-210806-take1.png",
+    "../../../../../tmp/review/bogroot_freed/20261206-210806-take2.png"
+  ]
+}

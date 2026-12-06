@@ -1,0 +1,17 @@
+{
+  "id": "wisp",
+  "kind": "character",
+  "mode": "make",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it feel a little mischievous and menacing, but still safe for a 6-year-old: no blood or gore, nothing that would give a child nightmares. It is one of the Mist creatures: the second picture is a Mistwalker, so give it the same misty grey-blue look and violet glowing eyes. A Wisp: a small floating will-o'-the-wisp made of cold, grey-blue flame inside a puff of mist. A teardrop flame body that flickers at the top, two big mischievous glowing violet eyes, a cheeky little grin, tiny wispy arms. It hovers above the ground with a misty trail beneath it. Sneaky and silly, not scary. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain dark slate blue (#2b3a4a) background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/mistwalker.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/wisp/20261206-210726-take1.png",
+    "../../../../../tmp/review/wisp/20261206-210726-take2.png"
+  ]
+}

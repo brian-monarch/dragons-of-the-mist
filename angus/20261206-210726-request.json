@@ -1,0 +1,17 @@
+{
+  "id": "angus",
+  "kind": "character",
+  "mode": "make",
+  "change": "Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Make it warm, friendly and heroic, clearly one of the good guys, not scary. A tall, cheerful Highland bagpiper (a grown-up hero). Dark-brown hair and a neat short beard, laughing eyes. A blue-and-green tartan kilt, a navy (#2f5d9e) plaid over one shoulder with a silver brooch, a dark glengarry cap with a ribbon, a sporran, thick socks and brogues. He carries a set of Scottish bagpipes with a purple tartan bag under one arm, mid-tune, tapping one foot. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/hamish.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/angus/20261206-210726-take1.png",
+    "../../../../../tmp/review/angus/20261206-210726-take2.png"
+  ]
+}
