@@ -37,6 +37,9 @@ export function createGame(cfg) {
     active: 0,
     order: [0, 1],
     turnIdx: 0,
+    // Turn order rules (sim experiments; the game itself plays 'fixed'). See initiativeSeq().
+    init: cfg.initiative || null,
+    seq: null, seqIdx: 0, picks: null, tokens: null,
     tiles: parseMap(sc.map),
     fog: new Array(COLS * ROWS).fill(false),
     weather: sc.weather || 'clear',
@@ -224,7 +227,81 @@ function revealSecrets(state, ev) {
   }
 }
 
+// ---------------------------------------------------------------- initiative experiments (sim only for now)
+// init = { mode: 'tokens' | 'random', foes: 'each' | 'group', pools: {fast:[f,m,s], med:[...], slow:[...]}, kidFirst }
+// Each round every hero has a speed (fast 0, medium 1, slow 2), picked from a token pool or rolled; each foe (or the
+// foes as one group) rolls one. Everyone acts fastest first; ties go young hero, grown-up, then foes strongest first.
+const SPEEDS = ['fast', 'med', 'slow'];
+function poolFor(state, hero) {
+  const pools = state.init.pools || { fast: [5, 3, 2], med: [3, 4, 3], slow: [2, 3, 5] };
+  const cls = hero.speed >= 4 ? 'fast' : hero.speed <= 1 ? 'slow' : 'med';
+  return pools[state.init.byRole ? (hero.slot === 0 ? 'fast' : 'slow') : cls].slice();
+}
+export function speedOptions(state, slot) {
+  const t = state.tokens[slot];
+  return [0, 1, 2].filter(i => t[i] > 0);
+}
+function foeStrength(f) { const d = FOES[f.type] || {}; return (d.boss ? 100 : 0) + (f.maxHp || f.hp) * 2 + (f.dice || 0); }
+function buildSeq(state) {
+  const I = state.init;
+  const entries = [];
+  for (const h of state.heroes) entries.push({ h: h.slot, sp: state.picks[h.slot], tie: h.slot });
+  const foes = state.foes.filter(f => f.hp > 0).sort((a, b) => foeStrength(b) - foeStrength(a) || a.uid - b.uid);
+  if (I.mode === 'mistdie') {
+    // heroes go young hero then grown-up (or Dash to the very front); the Mist die puts all the foes first, between, or last
+    entries.length = 0;
+    for (const h of state.heroes) entries.push({ h: h.slot, sp: state.picks[h.slot] === 0 ? -2 : 1 + h.slot, tie: h.slot });
+    foes.forEach((f, i) => entries.push({ f: f.uid, sp: [-1, 1.5, 3][state.mistRoll], tie: 2 + i }));
+  } else {
+    const groupRoll = Math.floor(rand(state) * 3);
+    foes.forEach((f, i) => entries.push({ f: f.uid, sp: I.foes === 'group' ? groupRoll : I.foes === 'last' ? 3 : Math.floor(rand(state) * 3), tie: 2 + i }));
+  }
+  entries.sort((a, b) => a.sp - b.sp || a.tie - b.tie);
+  state.seq = entries; state.seqIdx = 0;
+  state.order = entries.filter(e => e.h != null).map(e => e.h);
+  state.stats.foesFirst = (state.stats.foesFirst || 0) + (entries.findIndex(e => e.f != null) > -1 && entries.findIndex(e => e.f != null) < entries.findIndex(e => e.h != null) ? 1 : 0);
+}
+function runSeq(state, ev) {
+  const sc = scenarioOf(state);
+  while (state.seqIdx < state.seq.length) {
+    const e = state.seq[state.seqIdx];
+    if (e.h != null) { state.turnIdx = state.order.indexOf(e.h); startTurn(state, e.h, ev); return; }
+    state.seqIdx++;
+    const f = state.foes.find(x => x.uid === e.f && x.hp > 0);
+    if (!f) continue;
+    const at = ev.length, from = [f.x, f.y];
+    foeAct(state, sc, f, ev);
+    if (ev.length > at) ev.splice(at, 0, foeTurnEvent(f, from, ev.slice(at)));
+    if (state.phase === 'over' || checkWin(state, ev)) return;
+  }
+  roundEnd(state, ev);
+}
+// a speed pick for each hero (bot or player), then the round runs
+function initRound(state, ev) {
+  if (!state.tokens) state.tokens = state.heroes.map(h => poolFor(state, h));
+  for (const t of state.tokens) if (t.every(n => n <= 0)) t.splice(0, 3, ...poolFor(state, state.heroes[state.tokens.indexOf(t)]));
+  state.picks = [null, null];
+  if (state.init.mode === 'mistdie') {
+    state.mistRoll = Math.floor(rand(state) * 3);
+    ev.push({ e: 'mistroll', v: state.mistRoll });
+    // a Dash only helps a hero the creatures would go before; nobody has to choose otherwise
+    for (const h of state.heroes) if (state.tokens[h.slot][0] <= 0 || state.mistRoll === 2 || (state.mistRoll === 1 && h.slot === 0)) state.picks[h.slot] = 1;
+    if (state.picks.every(p => p != null)) return startSeq(state, ev);
+  }
+  if (state.init.mode === 'random') { for (const h of state.heroes) state.picks[h.slot] = Math.floor(rand(state) * 3); return startSeq(state, ev); }
+  state.phase = 'speed';
+  ev.push({ e: 'speedpick', round: state.round });
+}
+function startSeq(state, ev) {
+  state.phase = 'hero';
+  for (const h of state.heroes) { h.stage = 'wait'; h.blockUsed = 0; }
+  buildSeq(state);
+  ev.push({ e: 'round', round: state.round, order: state.order.slice(), seq: state.seq.map(e => ({ ...e })) });
+  runSeq(state, ev);
+}
+
 function startRound(state, ev) {
+  if (state.init) return initRound(state, ev);
   state.order = turnOrder(state);
   state.turnIdx = 0;
   for (const h of state.heroes) { h.stage = 'wait'; h.blockUsed = 0; }
@@ -258,6 +335,7 @@ function endTurn(state, ev) {
   const h = state.heroes[state.active];
   h.stage = 'done'; h.pending = null;
   if (sc.onTurnEnd) { sc.onTurnEnd(state, h, ev); if (checkWin(state, ev)) return; }
+  if (state.init) { state.seqIdx++; return runSeq(state, ev); }
   state.turnIdx++;
   if (state.turnIdx < state.order.length) startTurn(state, state.order[state.turnIdx], ev);
   else roundEnd(state, ev);
@@ -265,8 +343,8 @@ function endTurn(state, ev) {
 
 function roundEnd(state, ev) {
   const sc = scenarioOf(state);
-  ev.push({ e: 'foephase' });
-  foePhase(state, ev);
+  if (!state.init) { ev.push({ e: 'foephase' }); foePhase(state, ev); }
+  else state.foes = state.foes.filter(f => f.hp > 0); // each foe already took its own turn (new arrivals go next round)
   if (state.phase === 'over') return;
   if (state.weather === 'sunny') heal(state, 1, ev, 'sun');
   if (sc.onRoundEnd) sc.onRoundEnd(state, ev);
@@ -662,6 +740,17 @@ export function apply(state, a) {
       q.misses = (q.misses || 0) + 1;
       ev.push({ e: 'questmiss', x: a.x, y: a.y, hint: q.hint, misses: q.misses, answer: q.misses >= 3 ? want : null });
     }
+    return ev;
+  }
+
+  if (a.t === 'speed') {
+    if (state.phase !== 'speed') return ev;
+    const t = state.tokens[a.slot];
+    if (!t || !(t[a.v] > 0) || state.picks[a.slot] != null) return ev;
+    if (state.init.mode !== 'mistdie' || a.v === 0) t[a.v]--;
+    state.picks[a.slot] = a.v;
+    ev.push({ e: 'speedset', slot: a.slot, v: a.v });
+    if (state.picks.every(p => p != null)) startSeq(state, ev);
     return ev;
   }
 
