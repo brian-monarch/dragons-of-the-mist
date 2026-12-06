@@ -75,7 +75,7 @@ export const ART_MANIFEST = {
   "thistle": {"w": 731, "h": 768, "size": 1.2, "v": "23e307f2", "maxW": 1.4, "face": true},
   "villager": {"w": 552, "h": 768, "size": 1, "v": "90966cc3", "face": true},
   "villager2": {"w": 361, "h": 768, "size": 1.1, "v": "7abe2f84", "face": true},
-  "villager3": {"w": 510, "h": 768, "size": 0.85, "v": "e286f30f", "face": true},
-  "waterweed": {"w": 470, "h": 768, "size": 1.3, "v": "9be69b9b", "face": true},
+  "villager3": {"w": 444, "h": 768, "size": 0.85, "v": "3f6e4566", "face": true},
+  "waterweed": {"w": 461, "h": 768, "size": 1.3, "v": "80d0d3f9", "face": true},
   "wisp": {"w": 540, "h": 768, "size": 0.95, "v": "fe88bd42", "face": true},
 };

@@ -21,6 +21,9 @@ OUT = os.path.join(ROOT, 'assets', 'art')
 MANIFEST = os.path.join(ROOT, 'src', 'ui', 'art-manifest.js')
 BOARD_MAX = 768
 FACE = 256
+# People have small heads, so their card face crop is a tighter slice of the top of the picture.
+PEOPLE = ('rory', 'isla', 'hamish', 'morag', 'fergus', 'villager', 'villager2', 'villager3', 'guard',
+          'callum', 'flora', 'angus', 'effie', 'fisher', 'rab')
 
 
 def characters():
@@ -165,7 +168,7 @@ def main(args):
         board = img.copy()
         board.thumbnail((BOARD_MAX, BOARD_MAX), Image.LANCZOS)
         save_webp(board, os.path.join(OUT, cid + '.webp'))
-        frac = 0.42 if cid in ('rory', 'isla', 'hamish', 'morag', 'fergus', 'villager', 'guard') else 0.62  # people have smaller heads
+        frac = 0.42 if cid in PEOPLE else 0.62  # people have smaller heads
         save_webp(face_crop(img, chars[cid].get('face'), frac), os.path.join(OUT, cid + '-face.webp'))
         prev = board.copy()
         prev.thumbnail((384, 384))
