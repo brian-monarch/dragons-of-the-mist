@@ -1,0 +1,16 @@
+{
+  "id": "waterweed",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw the creature in the FIRST attached picture as its real self, freed from the Mist. Keep it clearly the SAME creature: the same thick, chunky curling tentacle shape rising out of the same splash of water, the same size and weight, so a child can tell it is the Gloom Tentacle. All the purple gloom, suckers' dark glow, angry eyes and menace are gone. Now it is a friendly flowering waterweed: a thick, soft, leafy green kelp body with ribbon-like leaves along its edges, little pink and white water-lily flowers growing on it, clear sparkling blue water around its base, and a gentle happy face near the top with kind eyes and a shy smile. Calm, pretty and friendly. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures, rich lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/tentacle.png",
+  "takes": [
+    "../../../../../tmp/review/waterweed/20261206-235044-take1.png",
+    "../../../../../tmp/review/waterweed/20261206-235044-take2.png"
+  ]
+}

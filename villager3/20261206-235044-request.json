@@ -1,0 +1,17 @@
+{
+  "id": "villager3",
+  "kind": "character",
+  "mode": "make",
+  "change": "Proportions first, this matters most: a slim real 7-year-old school child, head about one sixth of total height, long legs and arms, a small natural face with normal-sized eyes. NOT a toddler, NOT a chibi, NOT a big-headed toy. Match the realistic proportions of the boy in the second style picture exactly. Draw this brand-new character. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather), rich lighting and believable weight. Make it a solid 3D character, not a painting. Warm and friendly, one of the villagers. A Scottish village boy: messy blond hair, freckles, a gap-toothed grin, a green knitted jumper, a red-and-green tartan scarf, brown shorts, long socks and boots. He waves with one hand and holds a little glowing lantern in the other. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/callum.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/villager3/20261206-235044-take1.png",
+    "../../../../../tmp/review/villager3/20261206-235044-take2.png"
+  ]
+}
