@@ -1,6 +1,6 @@
 // Scenario 2 · The Troll's Toll (Stirling Bridge). Target 90%.
-import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
-import { dist, key } from '../grid.js';
+import { addFoe, addObject, placeHero, say, setChoice, freeSquareNear } from '../game.js';
+import { dist, key, blockingObjectAt } from '../grid.js';
 
 export const TUNE = { trollHp: 9, startWalkers: 2, gateHp: 5, tollCost: 3, riddleOdds: 0.7 };
 
@@ -213,8 +213,9 @@ function trollSteps(state, ev) {
   if (!troll) return;
   troll.hp = 0;
   state.foes = state.foes.filter(f => f !== troll);
-  ev.push({ e: 'befriend', uid: troll.uid, type: 'grumbleguts', x: 6, y: 2 });
-  addObject(state, { type: 'trollfriend', x: 6, y: 2, block: true });
+  const [tx, ty] = freeSquareNear(state, 6, 2) || [6, 2]; // he waits on the bank, on a square nobody is using
+  ev.push({ e: 'befriend', uid: troll.uid, type: 'grumbleguts', x: tx, y: ty });
+  addObject(state, { type: 'trollfriend', x: tx, y: ty });
   say(ev, 'Grumbleguts stomps off the bridge and waves. The way is clear!', 'grumbleguts');
 }
 
@@ -223,7 +224,7 @@ function nearestDry(state, x, y) {
   for (let yy = 0; yy < 9; yy++) for (let xx = 0; xx < 7; xx++) {
     const t = state.tiles[key(xx, yy)];
     if (t === 'water' || t === 'wall' || t === 'tree') continue;
-    if (state.heroes.some(h => h.x === xx && h.y === yy) || state.foes.some(f => f.hp > 0 && f.x === xx && f.y === yy)) continue;
+    if (state.heroes.some(h => h.x === xx && h.y === yy) || state.foes.some(f => f.hp > 0 && f.x === xx && f.y === yy) || blockingObjectAt(state, xx, yy)) continue;
     const d = dist(x, y, xx, yy); if (d < bd) { bd = d; best = [xx, yy]; }
   }
   return best;

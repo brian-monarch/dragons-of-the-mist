@@ -41,6 +41,10 @@ export function coordName(x, y) { return LETTERS[x] + (y + 1); }
 export function dist(ax, ay, bx, by) { return Math.abs(ax - bx) + Math.abs(ay - by); }
 export function cheb(ax, ay, bx, by) { return Math.max(Math.abs(ax - bx), Math.abs(ay - by)); }
 export function adjacent(a, b) { return dist(a.x, a.y, b.x, b.y) === 1; }
+// "Next to" means the same thing everywhere in the game: one of the 4 squares touching its sides (not a corner),
+// just like bumping a Mist creature. Finding, picking up and using things all work from next to them.
+export function nextTo(ax, ay, bx, by) { return dist(ax, ay, bx, by) === 1; }
+export function sides(x, y) { return [[x, y - 1], [x - 1, y], [x + 1, y], [x, y + 1]].filter(([a, b]) => inBounds(a, b)); }
 
 // rows given north (row 9) first, as they look on screen.
 export function parseMap(rows) {
@@ -63,7 +67,26 @@ export function terrainAt(state, x, y) { return inBounds(x, y) ? state.tiles[key
 export function heroAt(state, x, y) { return state.heroes.find(h => h.x === x && h.y === y) || null; }
 export function foeAt(state, x, y) { return state.foes.find(f => f.hp > 0 && f.x === x && f.y === y) || null; }
 export function objectsAt(state, x, y) { return state.objects.filter(o => !o.gone && o.x === x && o.y === y); }
-export function blockingObjectAt(state, x, y) { return state.objects.find(o => !o.gone && o.block && o.x === x && o.y === y) || null; }
+
+// One thing per square (Brian, Dec 2026). Heroes, Mist creatures, friends and every object that stands up (a villager,
+// an egg, a knot, a lamp, a sleeping dragon...) fill their square: nobody else can stop there or walk through it.
+// Only these can share a square: a treasure chest (walk onto it to open it), marks on the ground (hoofprints), the way-out signpost and
+// doorways you walk through (a portcullis, the water gate). Some markers sit on a character's own square (the
+// Mother's Flame on Nessie, Gorm's pillow spot): they never block either.
+export const STANDABLE = new Set(['treasure', 'hoof', 'exit', 'portcullis', 'watergate', 'flame', 'pillowspot']);
+export function isSolid(state, o) {
+  if (o.gone || o.hidden || STANDABLE.has(o.type)) return false;
+  // a sleeping dragon that hasn't shown up yet (behind the waterfall, under the pool) takes no room
+  if (o.hiddenUntil && !(o.hiddenUntil === 'woken' ? state.flags && state.flags.woken : state.twisted)) return false;
+  // an egg a hero is carrying rides in their arms
+  if (state.heroes.some(h => h.carrying === o.id)) return false;
+  return true;
+}
+export function blockingObjectAt(state, x, y) { return state.objects.find(o => o.x === x && o.y === y && isSolid(state, o)) || null; }
+// Is anyone or anything (other than a chest or a mark on the ground) on this square?
+export function occupied(state, x, y) { return !!(heroAt(state, x, y) || foeAt(state, x, y) || blockingObjectAt(state, x, y)); }
+// The squares a hero can stand on next to a thing (for the gold finish squares around a map, a boat, a nest).
+export function standSquares(state, x, y) { return sides(x, y).filter(([a, b]) => canEnterTerrain(state, a, b, { kind: 'hero' })); }
 
 // Can a walker of kind ('hero' with hero ref, or 'foe' with foe ref) stand on this tile?
 export function canEnterTerrain(state, x, y, who) {
@@ -79,8 +102,10 @@ export function canEnterTerrain(state, x, y, who) {
   return true;
 }
 
-// BFS of reachable tiles for a hero given step budget. Bog stops movement (not for Flora). Heroes may pass through
-// partner but not end on them. A wader (Callum) may cross up to `wade` water squares per move but never stops in water.
+// BFS of reachable tiles for a hero given step budget. Bog stops movement (not for Flora). Nobody walks through a Mist
+// creature or a standing object (flying over them is Isla's Glide; Sorcha's ride jumps too). Your partner steps aside to
+// let you by, but you never stop on their square. A wader (Callum) may cross up to `wade` water squares per move but
+// never stops in water.
 export function reachable(state, hero, steps) {
   const res = new Map();
   const start = key(hero.x, hero.y);
@@ -117,7 +142,7 @@ export function reachable(state, hero, steps) {
       q.push(node);
     }
   }
-  // cannot end on the partner
+  // the partner can step aside to let you by, but you can't stop on their square
   for (const h of state.heroes) if (h !== hero) res.delete(key(h.x, h.y));
   return res;
 }

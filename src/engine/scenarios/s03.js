@@ -1,8 +1,8 @@
 // Scenario 3 · Rescue the Unicorn (Loch Lomond). Target 86%.
-import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
-import { dist, cheb, key } from '../grid.js';
+import { addFoe, addObject, placeHero, say, setChoice, freeSquareNear } from '../game.js';
+import { dist, cheb, key, nextTo, standSquares, blockingObjectAt } from '../grid.js';
 
-export const TUNE = { quietRange: 3, wakeAt: 4, lunchCost: 2, startWalkers: 3, ogreHp: 6, boatRange: 1 };
+export const TUNE = { quietRange: 3, wakeAt: 4, lunchCost: 2, startWalkers: 3, ogreHp: 6 };
 
 const SORCHA = [2, 6];                      // C7
 const KNOTS = [[2, 5], [2, 7], [3, 6]];     // C6 C8 D7
@@ -42,7 +42,7 @@ export default {
     KNOTS.forEach(([x, y], i) => addObject(state, { type: 'knot', x, y, block: true, use: true, useLabel: 'Untie' }));
     addObject(state, { type: 'boat', x: BOAT[0], y: BOAT[1] });
     for (const [x, y] of HOOVES) addObject(state, { type: 'hoof', x, y, hidden: true });
-    addObject(state, { type: 'sleepdragon', dragon: 'thistle', x: 3, y: 8, color: '#8a6bb8' });
+    addObject(state, { type: 'sleepdragon', dragon: 'thistle', x: 6, y: 8, color: '#8a6bb8' }); // G9, tucked in the far corner (out of everyone's way)
     addFoe(state, 'mudge', 4, 7, { asleep: true, untargetable: true, hp: TUNE.ogreHp }); // never poke a sleeping ogre
     addFoe(state, 'fudge', 5, 6, { asleep: true, untargetable: true, hp: TUNE.ogreHp });
     const starts = [[6, 4], [4, 8], [1, 4], [6, 7]];
@@ -97,10 +97,10 @@ export default {
       obj.gone = true;
       state.flags.knots++;
       ev.push({ e: 'untie', id: obj.id, n: state.flags.knots });
-      say(ev, state.flags.knots >= NK ? 'The net falls away! Sorcha is free! Get one hero to the boat, and Sorcha will gallop back for the other!' : `Untied! ${NK - state.flags.knots} more knot${state.flags.knots === NK - 1 ? '' : 's'}!`);
+      say(ev, state.flags.knots >= NK ? 'The net falls away! Sorcha is free! Get one hero next to the boat, and Sorcha will gallop back for the other!' : `Untied! ${NK - state.flags.knots} more knot${state.flags.knots === NK - 1 ? '' : 's'}!`);
       if (state.flags.knots >= NK) {
         const s = state.objects.find(o => o.type === 'sorcha');
-        if (s) { s.free = true; s.block = false; }
+        if (s) s.free = true;
         ev.push({ e: 'sorchafree' });
       }
     }
@@ -122,7 +122,7 @@ export default {
   },
 
   onMist(state, step, ev) {
-    const spawn = { 2: [6, 2], 3: [3, 8], 4: [1, 7], 5: [6, 5], 6: [2, 8] }[step];
+    const spawn = { 2: [6, 2], 3: [3, 8], 5: [6, 5], 6: [2, 8] }[step]; // no step-4 walker: it used to get stuck behind Sorcha anyway
     if (spawn && step % 2 === 1) { addFoe(state, 'bogwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmsquelch... a Bog Mistwalker rises out of the loch. Earth soaks up water!', 'bogwalker'); }
     else if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker squelches out of the reeds!', 'mistwalker'); }
   },
@@ -133,21 +133,21 @@ export default {
   },
 
   checkWin(state) {
-    // Sorcha's Ride: once she is free, one hero at the boat is enough. Sorcha gallops back for the other one.
-    const won = state.flags.knots >= NK && state.heroes.some(h => cheb(h.x, h.y, BOAT[0], BOAT[1]) <= TUNE.boatRange);
+    // Sorcha's Ride: once she is free, one hero next to the boat is enough. Sorcha gallops back for the other one.
+    const won = state.flags.knots >= NK && state.heroes.some(h => nextTo(h.x, h.y, BOAT[0], BOAT[1]));
     // the sneaky way: no lunch, and the ogres never woke up
     if (won && !state.flags.lunch && state.flags.noise < TUNE.wakeAt && !state.stickers.includes('s3.quiet')) state.stickers.push('s3.quiet');
     return won;
   },
 
-  // gold square: the boat, once Sorcha is free
-  finishSay: 'Sorcha is free! The gold square is the boat. One hero there wins!',
-  finishSquares(state) { return state.flags.knots >= NK ? [BOAT] : null; },
+  // gold square: next to the boat, once Sorcha is free
+  finishSay: 'Sorcha is free! The gold square is next to the boat. One hero there wins!',
+  finishSquares(state) { return state.flags.knots >= NK ? standSquares(state, BOAT[0], BOAT[1]) : null; },
 
   goal(state) {
     const f = state.flags;
     const out = [{ icon: 'knot', text: f.knots >= NK ? 'Sorcha is free!' : `Untie the knots ${f.knots}/${NK}`, done: f.knots >= NK }];
-    if (f.knots >= NK) out.push({ icon: 'boat', text: 'One hero to the boat!', done: false });
+    if (f.knots >= NK) out.push({ icon: 'boat', text: 'One hero next to the boat!', done: false });
     if (!f.lunch && state.foes.some(x => (x.type === 'mudge' || x.type === 'fudge') && x.asleep)) out.push({ icon: 'noise', text: `Noise ${f.noise}/${TUNE.wakeAt}`, done: false, meter: f.noise / TUNE.wakeAt });
     return out;
   },
@@ -159,9 +159,7 @@ export default {
       const k = knots.sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))[0];
       return [[k.x + 1, k.y], [k.x - 1, k.y], [k.x, k.y + 1], [k.x, k.y - 1]];
     }
-    const out = [];
-    for (let x = 0; x < 7; x++) for (let y = 0; y < 9; y++) if (cheb(x, y, BOAT[0], BOAT[1]) <= TUNE.boatRange) out.push([x, y]);
-    return out;
+    return standSquares(state, BOAT[0], BOAT[1]);
   },
 
   aiChoice(state, c, r) { return c.id === 'lunch' ? (r < 0.5 ? 'lunch' : 'sneak') : null; },
@@ -183,11 +181,12 @@ function flood(state, ev) {
   while (state.flags.floodIdx < FLOOD.length) {
     const [x, y] = FLOOD[state.flags.floodIdx++];
     if (state.tiles[key(x, y)] === 'water') continue;
-    if (state.objects.some(o => !o.gone && o.block && o.x === x && o.y === y)) continue;
+    if (blockingObjectAt(state, x, y)) continue;
     state.tiles[key(x, y)] = 'water';
     ev.push({ e: 'terrain', tiles: [[x, y]], to: 'water' });
-    for (const h of state.heroes) if (h.x === x && h.y === y) { h.x = x + 1; ev.push({ e: 'move', hero: h.slot, path: [[x + 1, y]], slide: true }); }
-    for (const f of state.foes) if (f.hp > 0 && f.x === x && f.y === y) { f.x = x + 1; ev.push({ e: 'shove', uid: f.uid, x: f.x, y: f.y }); }
+    // whoever stood there scrambles up the bank to the nearest free square
+    for (const h of state.heroes) if (h.x === x && h.y === y) { const t = freeSquareNear(state, x + 1, y, h) || [x + 1, y]; h.x = t[0]; h.y = t[1]; ev.push({ e: 'move', hero: h.slot, path: [t], slide: true }); }
+    for (const f of state.foes) if (f.hp > 0 && f.x === x && f.y === y) { const t = freeSquareNear(state, x + 1, y, f) || [x + 1, y]; f.x = t[0]; f.y = t[1]; ev.push({ e: 'shove', uid: f.uid, x: f.x, y: f.y }); }
     return;
   }
 }

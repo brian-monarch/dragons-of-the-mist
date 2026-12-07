@@ -7,9 +7,10 @@
 // Campaign memory: Mudge & Fudge stay out of it if you left them lunch at Loch Lomond; the clan's bonks from
 // the bridge at Eilean Donan leave Bogroot bruised (3 fewer hearts).
 import { addFoe, addObject, placeHero, say, setChoice, freeSpotNear } from '../game.js';
-import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, ORTHO, DIRS, ROWS } from '../grid.js';
+import { dist, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, ORTHO, DIRS, ROWS, nextTo, standSquares } from '../grid.js';
 
-export const TUNE = { need: 3, slow: 1, guardHp: 5, bogrootHp: 6, bruise: 2, follow: 3, trollSteps: [3, 5] };
+// Dec 7 (one thing per square): babies must reach a side of the nest (they run for it once their hero is there); guards have 7 hearts
+export const TUNE = { need: 3, slow: 1, guardHp: 7, bogrootHp: 6, bruise: 2, follow: 3, trollSteps: [3, 5] };
 
 const NEST = [3, 7];                              // D8
 const CAMPS = [[1, 1], [5, 3], [0, 5]];           // B2, F4, A6
@@ -158,12 +159,12 @@ export default {
   },
 
   // gold square: the nest, once the last egg (or baby) is on its way home and Bogroot is dealt with
-  finishSay: 'Last one! The gold square is the nest. Bring it home!',
+  finishSay: 'Last one! The gold squares are next to the nest. Bring it home!',
   finishSquares(state) {
     const f = state.flags;
     if (f.saved >= f.need || (f.chase && !f.bogrootBeaten)) return null;
     const coming = loose(state).filter(o => (o.type === 'egg' && state.heroes.some(h => h.carrying === o.id)) || (o.type === 'baby' && o.leader != null)).length;
-    return f.saved + coming >= f.need ? [NEST] : null;
+    return f.saved + coming >= f.need ? standSquares(state, NEST[0], NEST[1]) : null;
   },
 
   goal(state) {
@@ -195,13 +196,12 @@ export default {
 function around(x, y) { return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]; }
 function bogroot(state) { return state.foes.find(f => f.type === 'bogroot' && f.hp > 0); }
 function loose(state) { return state.objects.filter(o => (o.type === 'egg' || o.type === 'baby') && !o.gone && !o.saved); }
-function nearNest(x, y) { return cheb(x, y, NEST[0], NEST[1]) <= 1; }
+function nearNest(x, y) { return nextTo(x, y, NEST[0], NEST[1]); }
 
 function freeNear(state, x, y) {
   for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) {
     const nx = x + dx, ny = y + dy;
-    if (inBounds(nx, ny) && canEnterTerrain(state, nx, ny, { kind: 'hero' }) && !foeAt(state, nx, ny) && !heroAt(state, nx, ny)
-      && !state.objects.some(o => !o.gone && o.type === 'baby' && o.x === nx && o.y === ny)) return [nx, ny];
+    if (inBounds(nx, ny) && canEnterTerrain(state, nx, ny, { kind: 'hero' }) && !foeAt(state, nx, ny) && !heroAt(state, nx, ny)) return [nx, ny];
   }
   return null;
 }
@@ -209,7 +209,7 @@ function freeNear(state, x, y) {
 // pick up an egg next to you, start leading a baby next to you, and drop off at the nest
 function gather(state, hero, ev) {
   if (!state.twisted && !hero.carrying) {
-    const egg = state.objects.find(o => o.type === 'egg' && !o.gone && !o.saved && dist(o.x, o.y, hero.x, hero.y) <= 1 && !state.heroes.some(h => h.carrying === o.id));
+    const egg = state.objects.find(o => o.type === 'egg' && !o.gone && !o.saved && nextTo(o.x, o.y, hero.x, hero.y) && !state.heroes.some(h => h.carrying === o.id));
     if (egg) {
       hero.carrying = egg.id;
       ev.push({ e: 'eggpick', id: egg.id, hero: hero.slot });
@@ -229,7 +229,7 @@ function gather(state, hero, ev) {
       say(ev, state.flags.saved >= state.flags.need ? 'The last egg is home! The nest is full and warm.' : `An egg is safe in the nest! Ailsa smiles in her sleep. ${state.flags.need - state.flags.saved} more to go.`);
     }
   }
-  for (const b of state.objects.filter(o => o.type === 'baby' && !o.gone && o.leader == null && cheb(o.x, o.y, hero.x, hero.y) <= 1)) {
+  for (const b of state.objects.filter(o => o.type === 'baby' && !o.gone && o.leader == null && nextTo(o.x, o.y, hero.x, hero.y))) {
     b.leader = hero.slot;
     ev.push({ e: 'babyfollow', id: b.id, hero: hero.slot });
     say(ev, 'Peep peep! A baby dragon toddles after you.');
@@ -237,6 +237,7 @@ function gather(state, hero, ev) {
   for (const b of state.objects.filter(o => o.type === 'baby' && !o.gone && o.leader === hero.slot)) deliver(state, b, ev);
 }
 
+// a baby is home when it toddles next to the nest
 function deliver(state, b, ev) {
   if (b.gone || !nearNest(b.x, b.y)) return;
   b.gone = true; b.saved = true;
@@ -245,10 +246,11 @@ function deliver(state, b, ev) {
   say(ev, state.flags.saved >= state.flags.need ? 'The last baby dragon snuggles into the nest!' : `A baby dragon snuggles into the nest! ${state.flags.need - state.flags.saved} more to go.`);
 }
 
-// a baby walks up to 3 squares toward the hero leading it
+// a baby walks a few squares toward the hero leading it; once that hero is at the nest, it runs for the nest itself
 function waddle(state, b, hero, ev) {
-  if (cheb(b.x, b.y, hero.x, hero.y) <= 1) return;
-  const goals = around(hero.x, hero.y).filter(([x, y]) => inBounds(x, y));
+  const home = nearNest(hero.x, hero.y) ? standSquares(state, NEST[0], NEST[1]).filter(([x, y]) => !heroAt(state, x, y)) : [];
+  if (!home.length && nextTo(b.x, b.y, hero.x, hero.y)) return;
+  const goals = home.length ? home : around(hero.x, hero.y).filter(([x, y]) => inBounds(x, y));
   const pass = (x, y) => canEnterTerrain(state, x, y, { kind: 'hero' }) && !foeAt(state, x, y) && !heroAt(state, x, y);
   const field = distanceField(goals, pass);
   const path = [];

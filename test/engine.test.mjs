@@ -85,3 +85,26 @@ test('mist die orders the round and dash jumps ahead of the creatures', () => {
   }
   assert.equal(seen.size, 3, 'all three Mist Die faces come up');
 });
+
+// One thing per square (Dec 2026): after every move in every scenario, no hero, Mist creature or standing object
+// shares a square with another one. Only a chest, a mark on the ground or a doorway may.
+test('nobody ever shares a square (chests and ground marks aside)', async () => {
+  const { SCENARIO_LIST, typicalCampaign, isSolid, KID_HEROES, GROWN_HEROES } = await import('../src/engine/index.js');
+  const pairs = KID_HEROES.flatMap(k => GROWN_HEROES.map(g => [k, g]));
+  for (const sc of SCENARIO_LIST) {
+    for (let i = 0; i < 12; i++) {
+      const pair = pairs[(i * 5) % pairs.length];
+      const s = createGame({ scenario: sc, heroes: [{ id: pair[0] }, { id: pair[1] }], seed: 77 + i, campaign: typicalCampaign(sc.id) });
+      const bot = { s: i + 1 };
+      for (let n = 0; s.phase !== 'over' && n < 2000; n++) {
+        apply(s, chooseAction(s, { bot, mistake: 0.12 }));
+        if (s.phase === 'quest') continue;
+        const seen = new Map();
+        const put = (x, y, who) => { const k = x + ',' + y; assert.ok(!seen.has(k), `s${sc.id} seed ${77 + i}: ${who} and ${seen.get(k)} share ${k}`); seen.set(k, who); };
+        for (const h of s.heroes) put(h.x, h.y, 'hero ' + h.id);
+        for (const f of s.foes) if (f.hp > 0) put(f.x, f.y, 'foe ' + f.type);
+        for (const o of s.objects) if (isSolid(s, o)) put(o.x, o.y, 'object ' + o.type);
+      }
+    }
+  }
+});

@@ -10,7 +10,7 @@
 // 6 sparks: the young hero can call Ember's Roar (3 hearts off any foe).
 
 import { COLS, ROWS, DIRS, ORTHO, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt,
-  objectsAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING } from './grid.js';
+  objectsAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING, blockingObjectAt, occupied } from './grid.js';
 import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, STRONG_BONUS, WEAK_PENALTY, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, ITEMS, TREASURE_OF, dieFace } from './data.js';
 import { rand, shuffle } from './rng.js';
 
@@ -140,7 +140,13 @@ export function addObject(state, obj) {
 }
 
 export function freeSpotNear(state, x, y, swims = false) {
-  const ok = (cx, cy) => inBounds(cx, cy) && canEnterTerrain(state, cx, cy, { kind: 'foe', swims }) && !foeAt(state, cx, cy) && !heroAt(state, cx, cy);
+  return freeSquareNear(state, x, y, { kind: 'foe', swims });
+}
+
+// The nearest square to (x, y) that `who` can stand on and nobody is using (one thing per square).
+// Used when something is put down or pushed aside (a foe arrives, the loch floods under a hero...).
+export function freeSquareNear(state, x, y, who = { kind: 'hero' }) {
+  const ok = (cx, cy) => inBounds(cx, cy) && canEnterTerrain(state, cx, cy, who) && !occupied(state, cx, cy);
   if (ok(x, y)) return [x, y];
   for (let r = 1; r < 6; r++) {
     for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
@@ -189,14 +195,15 @@ export function registerScenarios(map) { SCENARIOS = map; }
 
 // ---------------------------------------------------------------- treasure
 
-// Each scenario 2-9 hides one chest, a few steps off the heroes' path. Walk onto it to open it (free).
+// Each scenario 2-9 hides one chest, a few steps off the heroes' path. A chest is the one thing a hero can share a
+// square with: walk (or glide, or ride) onto it and it opens by itself, for free.
 // A secret chest only shows up when a hero stands next to it. Already found in an earlier try? No chest.
 function placeTreasure(state, camp) {
   const t = TREASURE_OF[state.scenarioId];
   if (!t || (camp.owned || []).includes(t[0])) return;
   const h0 = state.heroes[0];
   const busy = (x, y) => heroAt(state, x, y) || foeAt(state, x, y) || state.objects.some(o => !o.gone && o.x === x && o.y === y)
-    || state.objects.some(o => !o.gone && dist(o.x, o.y, x, y) <= 1 && o.block);
+    || state.objects.some(o => !o.gone && dist(o.x, o.y, x, y) <= 1 && blockingObjectAt(state, o.x, o.y) === o);
   const field = distanceField([[h0.x, h0.y]], (x, y) => canEnterTerrain(state, x, y, h0));
   const cands = [];
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
@@ -226,6 +233,15 @@ function openTreasureAt(state, h, ev) {
   if (it.luck) h.luck += it.luck;
   if (it.dash) h.dash += it.dash;
   ev.push({ e: 'treasure', hero: h.slot, id: o.id, item: o.item, secret: o.secret });
+}
+
+// A hero has just arrived on a square, however they got there (walked, glided, rode Sorcha, piped by Angus).
+function landed(state, h, ev) {
+  revealAround(state, h, 1, ev);
+  openTreasureAt(state, h, ev);
+  revealSecrets(state, ev);
+  const sc = scenarioOf(state);
+  if (sc.onEnter) sc.onEnter(state, h, ev);
 }
 
 function revealSecrets(state, ev) {
@@ -568,6 +584,7 @@ function foeAct(state, sc, f, ev) {
   }
 }
 
+// A Mist creature walks toward the heroes (or its goal squares). It never walks through anyone or anything.
 export function foeMove(state, f, ev, goalTiles = null) {
   const goals = [];
   const targets = goalTiles || f.goal || null; // f.goal: squares this foe walks to instead of chasing heroes
@@ -665,8 +682,7 @@ export function glideTiles(state, hero) {
     const d = dist(hero.x, hero.y, x, y);
     if (d === 0 || d > r) continue;
     const t = terrainAt(state, x, y);
-    if (BLOCKING.has(t) || t === 'water' || foeAt(state, x, y) || heroAt(state, x, y)) continue;
-    if (state.objects.some(o => !o.gone && o.block && o.x === x && o.y === y)) continue;
+    if (BLOCKING.has(t) || t === 'water' || occupied(state, x, y)) continue;
     out.push([x, y]);
   }
   return out;
@@ -857,10 +873,7 @@ export function apply(state, a) {
         h.steps -= r.cost;
         h.x = a.x; h.y = a.y; h.moved = true; h.stage = 'action';
         ev.push({ e: 'move', hero: h.slot, path: r.path });
-        revealAround(state, h, 1, ev);
-        openTreasureAt(state, h, ev);
-        revealSecrets(state, ev);
-        if (sc.onEnter) sc.onEnter(state, h, ev);
+        landed(state, h, ev);
         break;
       }
       case 'stay': {
@@ -1036,8 +1049,7 @@ function usePower(state, h, a, ev) {
       ev.push({ e: 'glide', hero: h.slot, from: [h.x, h.y], to: [a.x, a.y] });
       h.x = a.x; h.y = a.y;
       h.cd.glide = Math.max(1, POWERS.glide.cooldown + 1 - (h.coolUp || 0));
-      revealAround(state, h, 1, ev);
-      if (sc.onEnter) sc.onEnter(state, h, ev);
+      landed(state, h, ev);
       return true;
     }
     case 'skim': {
@@ -1067,10 +1079,7 @@ function usePower(state, h, a, ev) {
       p.x = a.x; p.y = a.y;
       p.tuneDie = 1 + (h.powerUp || 0);
       h.cd.tune = Math.max(1, POWERS.tune.cooldown + 1 - (h.coolUp || 0));
-      revealAround(state, p, 1, ev);
-      openTreasureAt(state, p, ev);
-      revealSecrets(state, ev);
-      if (sc.onEnter) sc.onEnter(state, p, ev);
+      landed(state, p, ev);
       return true;
     }
     case 'smash': {
@@ -1102,13 +1111,12 @@ function usePower(state, h, a, ev) {
       const target = state.heroes[a.who ?? h.slot];
       if (!target || a.x == null) return false;
       if (dist(target.x, target.y, a.x, a.y) > 5 || !inBounds(a.x, a.y)) return false;
-      const t = terrainAt(state, a.x, a.y);
-      if (BLOCKING.has(t) || foeAt(state, a.x, a.y) || heroAt(state, a.x, a.y)) return false;
+      if (!canEnterTerrain(state, a.x, a.y, target) || occupied(state, a.x, a.y)) return false;
       ev.push({ e: 'unicorn', hero: target.slot, from: [target.x, target.y], to: [a.x, a.y] });
       target.x = a.x; target.y = a.y;
       heal(state, 1, ev, 'unicorn', target);
       h.unicornUsed = true;
-      if (sc.onEnter) sc.onEnter(state, target, ev);
+      landed(state, target, ev);
       return true;
     }
   }

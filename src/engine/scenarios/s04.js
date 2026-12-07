@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, ORTHO, DIRS, COLS, ROWS } from '../grid.js';
 
-export const TUNE = { bogrootHp: 10, lurkers: 4, grunts: 1, followSteps: 2 };
+export const TUNE = { bogrootHp: 10, lurkers: 3, grunts: 1, followSteps: 3 };
 
 const EXITS = [[5, 8], [6, 8]];
 const VILLAGERS = [[1, 4], [4, 3], [2, 6]];
@@ -36,13 +36,16 @@ export default {
     placeHero(state, 0, 0, 0);
     placeHero(state, 1, 1, 0);
     for (let y = 2; y < ROWS; y++) for (let x = 0; x < COLS; x++) state.fog[key(x, y)] = true;
-    VILLAGERS.forEach(([x, y], i) => addObject(state, { type: 'lost', x, y, block: false, found: false, saved: false, seed: i }));
+    VILLAGERS.forEach(([x, y], i) => addObject(state, { type: 'lost', x, y, found: false, saved: false, seed: i }));
     addObject(state, { type: 'exit', x: EXITS[0][0], y: EXITS[0][1] });
-    addObject(state, { type: 'sleepdragon', dragon: 'corrie', x: 6, y: 7, color: '#dfe6ee', hiddenUntil: 'falls' });
+    // Corrie sleeps at the top of the waterfall (G9), clear of the secret path the villagers take behind it
+    addObject(state, { type: 'sleepdragon', dragon: 'corrie', x: 6, y: 8, color: '#dfe6ee', hiddenUntil: 'falls' });
     const lurk = [[0, 6], [5, 4], [3, 7], [3, 5]];
-    for (let i = 0; i < TUNE.lurkers; i++) addFoe(state, 'mistwalker', lurk[i][0], lurk[i][1], { lurk: true, asleep: true });
+    // the ogre at the narrow way out (E7) stands guard there: bonk it, or squeeze the villagers past by D8
+    const post = () => ({});
+    for (let i = 0; i < TUNE.lurkers; i++) addFoe(state, 'mistwalker', lurk[i][0], lurk[i][1], { lurk: true, asleep: true, ...post(...lurk[i]) });
     const grunts = [[4, 6], [1, 7]];
-    for (let i = 0; i < TUNE.grunts; i++) addFoe(state, 'ogre', grunts[i][0], grunts[i][1], { lurk: true, asleep: true });
+    for (let i = 0; i < TUNE.grunts; i++) addFoe(state, 'ogre', grunts[i][0], grunts[i][1], { lurk: true, asleep: true, ...post(...grunts[i]) });
     for (const [x, y] of [[2, 4]]) addFoe(state, 'cairnie', x, y, { lurk: true }); // a grumbly rock pile hiding in the fog
     state.flags.saved = 0;
     state.quest = {
@@ -71,7 +74,7 @@ export default {
     const tiles = [];
     for (const [px, py] of path) if (state.fog[key(px, py)]) { state.fog[key(px, py)] = false; tiles.push([px, py]); }
     ev.push({ e: 'unfogmany', tiles, path: true });
-    say(ev, 'The Living Map glows and the fog thins along the safe path! Find the 3 lost villagers and lead them to the far end of the glen at F9.');
+    say(ev, 'The Living Map glows and the fog thins along the safe path! Find the 3 lost villagers: walk next to one, and they will hurry to the way out at F9.');
   },
 
   onChoice(state, id, opt, ev) {
@@ -95,10 +98,10 @@ export default {
     findVillagers(state, ev);
     // found villagers hurry toward the way out on their own
     for (const v of state.objects.filter(o => o.type === 'lost' && o.found && !o.saved)) {
-      if (state.foes.some(f => f.hp > 0 && !f.lurk && !f.heavy && dist(f.x, f.y, v.x, v.y) <= 1)) { v.scared = true; continue; }
+      const scary = state.foes.find(f => f.hp > 0 && !f.lurk && !f.heavy && dist(f.x, f.y, v.x, v.y) <= 1);
+      if (scary) { v.scared = true; backAway(state, v, scary, ev); continue; }
       v.scared = false;
-      const goal = state.twisted ? [[6, 7], [6, 8]] : [[5, 8], [4, 8]];
-      followStep(state, v, goal, ev);
+      followStep(state, v, exitGoals(state), ev);
       if (EXITS.some(([ex, ey]) => cheb(v.x, v.y, ex, ey) <= 1) && (ex0Open(state) || cheb(v.x, v.y, 5, 8) <= 1)) {
         v.saved = true; v.gone = true; state.flags.saved++;
         ev.push({ e: 'saved', id: v.id, n: state.flags.saved });
@@ -154,12 +157,29 @@ export default {
       const f = state.foes.find(f => f.hp > 0 && !f.lurk && !f.heavy && dist(f.x, f.y, scared.x, scared.y) <= 1);
       if (f) return around(f.x, f.y);
     }
+    // a Mist creature stands in a villager's way out: go and bonk the closest one
+    const way = state.objects.filter(o => o.type === 'lost' && o.found && !o.saved).flatMap(o => inTheWay(state, o, exitGoals(state)))
+      .map(u => state.foes.find(f => f.uid === u && f.hp > 0)).filter(Boolean)
+      .sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))[0];
+    if (way && !state.objects.some(o => o.type === 'lost' && !o.found && dist(hero.x, hero.y, o.x, o.y) <= 3)) return around(way.x, way.y);
     const mine = state.objects.filter(o => o.type === 'lost' && o.found && !o.saved && o.leader === hero.slot);
     const lost = state.objects.filter(o => o.type === 'lost' && !o.found);
     const partnerLeads = state.objects.some(o => o.type === 'lost' && o.found && !o.saved && o.leader !== hero.slot);
     if (lost.length) {
       const v = lost.sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))[0];
       return around(v.x, v.y);
+    }
+    // walk beside the villagers on their way out, never in front of them (only one fits on a square)
+    const walking = state.objects.filter(o => o.type === 'lost' && o.found && !o.saved);
+    if (walking.length) {
+      const way = new Set(walking.flatMap(v => wayOut(state, v)).map(([x, y]) => key(x, y)));
+      const v = walking.sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))[0];
+      const spots = [];
+      for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) {
+        const d = dist(x, y, v.x, v.y);
+        if (d >= 1 && d <= 2 && !way.has(key(x, y)) && canEnterTerrain(state, x, y, { kind: 'hero' })) spots.push([x, y]);
+      }
+      if (spots.length) return spots;
     }
     if (mine.length || partnerLeads || !lost.length) return state.twisted ? [[6, 7], [6, 6], [5, 6], [4, 8]] : [[5, 7], [4, 6], [5, 6]];
     return null;
@@ -169,6 +189,21 @@ export default {
 };
 
 function ex0Open() { return true; }
+function exitGoals(state) { return state.twisted ? [[6, 7], [6, 8]] : [[5, 8], [4, 8]]; }
+
+// the squares a found villager will walk through on the way out (for the hint and the bot: don't stand there)
+function wayOut(state, v) {
+  const field = distanceField(exitGoals(state), (x, y) => canEnterTerrain(state, x, y, { kind: 'hero' }) || (x === v.x && y === v.y));
+  const out = [];
+  let [x, y] = [v.x, v.y];
+  for (let i = 0; i < 30 && field[key(x, y)] > 0 && field[key(x, y)] < Infinity; i++) {
+    let best = null, bd = field[key(x, y)];
+    for (const d of ORTHO) { const nx = x + DIRS[d][0], ny = y + DIRS[d][1]; if (inBounds(nx, ny) && field[key(nx, ny)] < bd) { bd = field[key(nx, ny)]; best = [nx, ny]; } }
+    if (!best) break;
+    [x, y] = best; out.push(best);
+  }
+  return out;
+}
 
 function around(x, y) { return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]; }
 
@@ -184,21 +219,72 @@ function findVillagers(state, ev) {
   }
 }
 
+// A found villager walks (up to 2 squares) toward the way out. Like everyone, they walk around heroes, Mist
+// creatures and things on the board, and never stop on someone else's square. A villager who bumps into a Mist
+// creature hiding in the fog gives it away (it wakes up), and waits for the heroes to clear the way.
 function followStep(state, v, goals, ev) {
   const blocked = (x, y) => !canEnterTerrain(state, x, y, { kind: 'hero' }) && !(x === v.x && y === v.y);
-  const field = distanceField(goals, (x, y) => !blocked(x, y));
+  const hiding = (x, y) => state.foes.find(f => f.hp > 0 && f.lurk && f.x === x && f.y === y);
+  const busy = (x, y) => heroAt(state, x, y) || (foeAt(state, x, y) && !hiding(x, y));
+  // find a way around whoever is standing in the path; if there is none, head the short way and wait for room
+  let field = distanceField(goals, (x, y) => !blocked(x, y) && !busy(x, y));
+  if (field[key(v.x, v.y)] === Infinity) field = distanceField(goals, (x, y) => !blocked(x, y));
   const path = [];
-  v.block = false;
   for (let s = 0; s < TUNE.followSteps; s++) {
     if (field[key(v.x, v.y)] === 0) break;
     let best = null, bd = field[key(v.x, v.y)];
     for (const d of ORTHO) {
       const nx = v.x + DIRS[d][0], ny = v.y + DIRS[d][1];
-      if (!inBounds(nx, ny) || blocked(nx, ny)) continue;
+      if (!inBounds(nx, ny) || blocked(nx, ny) || heroAt(state, nx, ny)) continue;
       if (field[key(nx, ny)] < bd) { bd = field[key(nx, ny)]; best = [nx, ny]; }
     }
     if (!best) break;
+    const lurker = hiding(best[0], best[1]);
+    if (lurker) {
+      if (path.length) ev.push({ e: 'objmove', id: v.id, path: path.splice(0) });
+      lurker.lurk = false; lurker.asleep = false;
+      if (state.fog[key(lurker.x, lurker.y)]) { state.fog[key(lurker.x, lurker.y)] = false; ev.push({ e: 'unfog', x: lurker.x, y: lurker.y }); }
+      ev.push({ e: 'reveal', uid: lurker.uid });
+      say(ev, 'Eek! A Mist creature was hiding in the fog, right in the villager\'s way!');
+      break;
+    }
+    if (foeAt(state, best[0], best[1])) break;
     v.x = best[0]; v.y = best[1]; path.push(best);
   }
   if (path.length) ev.push({ e: 'objmove', id: v.id, path });
+  // still not out? note which Mist creatures stand on the way, so the heroes (and the hint) know who to bonk
+  v.blockers = path.length ? [] : inTheWay(state, v, goals);
+}
+
+// A scared villager freezes until the heroes bonk the creature away. But if that creature is boxed in and has no
+// way to the heroes, the villager hops one square back, so nobody is stuck for good.
+function backAway(state, v, f, ev) {
+  const field = distanceField(state.heroes.map(h => [h.x, h.y]), (x, y) => (canEnterTerrain(state, x, y, f) && !foeAt(state, x, y)) || (x === f.x && y === f.y));
+  if (field[key(f.x, f.y)] < Infinity) return;
+  let best = null, bd = dist(v.x, v.y, f.x, f.y);
+  for (const d of ORTHO) {
+    const nx = v.x + DIRS[d][0], ny = v.y + DIRS[d][1];
+    if (!inBounds(nx, ny) || !canEnterTerrain(state, nx, ny, { kind: 'hero' }) || heroAt(state, nx, ny) || foeAt(state, nx, ny)) continue;
+    const dd = Math.min(...state.foes.filter(o => o.hp > 0 && !o.lurk).map(o => dist(o.x, o.y, nx, ny)));
+    if (dd > bd) { bd = dd; best = [nx, ny]; }
+  }
+  if (!best) return;
+  v.x = best[0]; v.y = best[1];
+  ev.push({ e: 'objmove', id: v.id, path: [best] });
+}
+
+// the Mist creatures on the villager's shortest way out, if you could walk through creatures
+function inTheWay(state, v, goals) {
+  const field = distanceField(goals, (x, y) => canEnterTerrain(state, x, y, { kind: 'hero' }) || (x === v.x && y === v.y) || !!foeAt(state, x, y));
+  const out = [];
+  let [x, y] = [v.x, v.y];
+  for (let i = 0; i < 30 && field[key(x, y)] > 0 && field[key(x, y)] < Infinity; i++) {
+    let best = null, bd = field[key(x, y)];
+    for (const d of ORTHO) { const nx = x + DIRS[d][0], ny = y + DIRS[d][1]; if (inBounds(nx, ny) && field[key(nx, ny)] < bd) { bd = field[key(nx, ny)]; best = [nx, ny]; } }
+    if (!best) break;
+    [x, y] = best;
+    const f = foeAt(state, x, y);
+    if (f && !f.heavy) out.push(f.uid);
+  }
+  return out;
 }

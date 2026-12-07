@@ -1,13 +1,13 @@
 // Scenario 7 · The Fairy Pools of Skye. Target 75%. Campaign midpoint.
-// Collect the Star Pebbles (step on them). The first pebble shows a picture: Selkie sleeps in the pool whose
+// Collect the Star Pebbles (walk next to them). The first pebble shows a picture: Selkie sleeps in the pool whose
 // stone has the same picture. Stones turn over when a hero stands next to them. Bog Mistwalkers rise from the
 // pools every round. Twist: a pool shows a vision of Nessie, crying, with the Gloom Pearl on her crown.
 // Choice: keep all the pebbles, or throw one in for Nessie (then you need one more).
 import { addFoe, addObject, placeHero, say, setChoice, partnerOf } from '../game.js';
-import { dist, cheb, key, ROWS } from '../grid.js';
+import { dist, key, ROWS, nextTo, standSquares } from '../grid.js';
 import { rand } from '../rng.js';
 
-export const TUNE = { need: 3, rightPools: 4, carrierHp: 7, giftDist: 1, riseFrom: 1, riseEvery: 1, rattleHp: 11, whistleEvery: 3, riseMinDist: 2 };
+export const TUNE = { need: 3, rightPools: 4, carrierHp: 6, giftDist: 2, riseFrom: 1, riseEvery: 1, rattleHp: 11, whistleEvery: 3, riseMinDist: 3 };
 
 export const SYMBOLS = ['fish', 'shell', 'moon', 'star', 'heart'];
 export const SYMBOL_NAMES = { fish: 'fish', shell: 'seashell', moon: 'moon', star: 'star', heart: 'heart' };
@@ -18,7 +18,7 @@ const POOLS = [
   { tiles: [[5, 4], [6, 4]], stone: [4, 4] },                   // stone E5
   { tiles: [[2, 1], [3, 1]], stone: [4, 1] },                   // stone E2
 ];
-const PEBBLES = [[6, 3], [0, 6], [3, 8]];   // G4 on the ground; A7 and D9 inside glowing Bog Mistwalkers
+const PEBBLES = [[6, 5], [0, 6], [3, 8]];   // G6 on the ground; A7 and D9 inside glowing Bog Mistwalkers
 
 const SCENARIO = {
   id: 7,
@@ -64,7 +64,7 @@ const SCENARIO = {
     state.flags.known = false;
     state.quest = {
       prompts: [
-        'Map key: a star means a Star Pebble! The first star is at G4. Find G along the bottom, then go up to 4. Tap G4!',
+        'Map key: a star means a Star Pebble! The first star is at G6. Find G along the bottom, then go up to 6. Tap G6!',
         'Look! The next star is glowing inside a Bog Mistwalker at A7. Tap A7!',
         'And a Mistwalker has swallowed one at D9. Tap D9!',
       ],
@@ -75,7 +75,7 @@ const SCENARIO = {
   },
 
   onQuestSolved(state, ev) {
-    say(ev, 'Step on the Star Pebble to pick it up. Two greedy Mistwalkers swallowed the others: bonk the glowing ones and the pebbles pop out! The first pebble shows a secret picture.');
+    say(ev, 'Walk next to the Star Pebble to pick it up. Two greedy Mistwalkers swallowed the others: bonk the glowing ones and the pebbles pop out! The first pebble shows a secret picture.');
     if (state.campaign.tokens.includes('whistle')) say(ev, 'Toot toot! You brought the Train Whistle. It will scare Bog Mistwalkers back into the pools.');
   },
 
@@ -83,7 +83,7 @@ const SCENARIO = {
     pickPebble(state, hero, ev);
     flipStones(state, ev);
   },
-  onTurnEnd(state, hero, ev) { flipStones(state, ev); },
+  onTurnEnd(state, hero, ev) { pickPebble(state, hero, ev); flipStones(state, ev); },
 
   onUse(state, hero, obj, ev) {
     if (obj.type !== 'poolstone') return;
@@ -147,10 +147,10 @@ const SCENARIO = {
   checkWin(state) { return !!state.flags.woken; },
 
   // gold square: Selkie's stone, once the pebbles are found and the right stone is turned over
-  finishSay: 'The gold square is Selkie\'s stone. Go and wake her!',
+  finishSay: 'The gold squares are next to Selkie\'s stone. Stand on one and wake her!',
   finishSquares(state) {
     const f = state.flags, stone = rightStone(state);
-    return stone && f.pebbles >= f.need && f.known && stone.flipped && !f.woken ? [[stone.x, stone.y]] : null;
+    return stone && f.pebbles >= f.need && f.known && stone.flipped && !f.woken ? standSquares(state, stone.x, stone.y) : null;
   },
 
   goal(state) {
@@ -165,7 +165,7 @@ const SCENARIO = {
   aiTargets(state, hero) {
     const f = state.flags;
     const p = partnerOf(state, hero);
-    const around = (x, y) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1], [x + 1, y + 1], [x - 1, y - 1], [x + 1, y - 1], [x - 1, y + 1]];
+    const around = (x, y) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]];
     const stone = rightStone(state);
     const pebbles = state.objects.filter(o => o.type === 'pebble' && !o.gone)
       .concat(state.foes.filter(x => x.hp > 0 && x.pebble).map(x => ({ x: x.x, y: x.y, foe: true })));
@@ -173,7 +173,7 @@ const SCENARIO = {
     if (pebbles.length && f.pebbles < f.need) {
       const mine = pebbles.slice().sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))
         .find(o => dist(hero.x, hero.y, o.x, o.y) <= dist(p.x, p.y, o.x, o.y) || pebbles.length === 1);
-      if (mine) return mine.foe ? [[mine.x + 1, mine.y], [mine.x - 1, mine.y], [mine.x, mine.y + 1], [mine.x, mine.y - 1]] : [[mine.x, mine.y]];
+      if (mine) return around(mine.x, mine.y);
     }
     // explore: walk past the stones nobody has turned over yet
     const hidden = state.objects.filter(o => o.type === 'poolstone' && !o.flipped);
@@ -181,7 +181,7 @@ const SCENARIO = {
       const s = hidden.sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))[0];
       return around(s.x, s.y);
     }
-    if (pebbles.length) { const o = pebbles.sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))[0]; return o.foe ? [[o.x + 1, o.y], [o.x - 1, o.y], [o.x, o.y + 1], [o.x, o.y - 1]] : [[o.x, o.y]]; }
+    if (pebbles.length) { const o = pebbles.sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))[0]; return around(o.x, o.y); }
     if (stone.flipped) return [[stone.x + 1, stone.y], [stone.x - 1, stone.y], [stone.x, stone.y + 1], [stone.x, stone.y - 1]];
     if (hidden.length) { const s = hidden.sort((a, b) => dist(hero.x, hero.y, a.x, a.y) - dist(hero.x, hero.y, b.x, b.y))[0]; return around(s.x, s.y); }
     return null;
@@ -209,7 +209,7 @@ function rightStone(state) { return state.objects.find(o => o.type === 'poolston
 function nearHero(state, f) { return Math.min(...state.heroes.map(h => dist(h.x, h.y, f.x, f.y))); }
 
 function pickPebble(state, hero, ev) {
-  const peb = state.objects.find(o => o.type === 'pebble' && !o.gone && o.x === hero.x && o.y === hero.y);
+  const peb = state.objects.find(o => o.type === 'pebble' && !o.gone && nextTo(hero.x, hero.y, o.x, o.y));
   if (!peb) return;
   peb.gone = true;
   ev.push({ e: 'pickup', id: peb.id, type: 'pebble', hero: hero.slot });
@@ -237,7 +237,7 @@ function gainPebble(state, ev, intro) {
 function flipStones(state, ev) {
   for (const s of state.objects) {
     if (s.type !== 'poolstone' || s.flipped) continue;
-    if (!state.heroes.some(h => cheb(h.x, h.y, s.x, s.y) <= 1)) continue;
+    if (!state.heroes.some(h => nextTo(h.x, h.y, s.x, s.y))) continue;
     s.flipped = true;
     const right = s.pool === state.flags.pool;
     ev.push({ e: 'flip', id: s.id, symbol: s.symbol, right: right && state.flags.known });
