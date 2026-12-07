@@ -891,3 +891,9 @@ button.sticker-wrap.award { background: none; border: 0; padding: 0; font-family
 /* Continue on the title says where a game left halfway picks up */
 #btn-continue .cont-where { display: block; font-size: 13px; font-weight: 600; opacity: .75; margin-top: 2px; }
 #menu-saved { margin: 4px 0 0; text-align: center; }
+
+/* the phone took the 3D board away: one big friendly tap to wake it */
+.board-lost { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: rgba(233, 239, 231, 0.94); }
+.board-lost .bl-card { display: grid; justify-items: center; gap: 8px; padding: 28px 32px; min-width: 240px; background: #fffaf0; border-radius: 26px; box-shadow: var(--shadow); text-align: center; font-size: 20px; }
+.board-lost .bl-ico svg { width: 96px; height: 96px; }
+.board-lost p { margin: 0; font-size: 17px; }

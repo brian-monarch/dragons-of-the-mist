@@ -48,6 +48,13 @@ export class BoardScene {
     window.addEventListener('resize', () => this.resize());
     const loop = () => { this._frame(); this._raf = requestAnimationFrame(loop); };
     loop();
+    // iPhones can take the 3D drawing away (low memory, a long time in the background). Stop drawing and
+    // let the app put up a friendly "tap to carry on" instead of a frozen board.
+    canvas.addEventListener('webglcontextlost', e => {
+      e.preventDefault();
+      cancelAnimationFrame(this._raf); this.lost = true;
+      if (this.onContextLost) this.onContextLost();
+    });
   }
 
   // grid <-> world

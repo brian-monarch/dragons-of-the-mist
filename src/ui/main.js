@@ -59,6 +59,7 @@ async function boot() {
     return;
   }
   app.scene.calm = app.save.settings.calm;
+  app.scene.onContextLost = boardLost;
   if (isChristmas()) {
     startSnow(); app.scene.onEmber = putSantaHat;
     const tg = document.querySelector('#scr-title .tagline'); if (tg) tg.textContent = 'Merry Christmas from the dragons!';
@@ -72,6 +73,24 @@ async function boot() {
   initSync(app).then(() => { updateSignin(); app.onCloudSave(); }).catch(() => {});
   show('scr-title');
   updateTitle();
+  // the board was lost and the page reloaded: go straight back to the game
+  let back = false; try { back = sessionStorage.getItem(RESUME_KEY) === '1'; sessionStorage.removeItem(RESUME_KEY); } catch { /* fine */ }
+  if (back && app.save.run) continueCampaign();
+}
+
+// The phone took the 3D board away. The game is saved after every move, so a reload puts it all back.
+const RESUME_KEY = 'dragonsMist.resume';
+function boardLost() {
+  const wasPlaying = app.playing && !!app.state && app.state.phase !== 'over';
+  if (wasPlaying) saveRun();
+  if (document.getElementById('board-lost')) return;
+  const d = document.createElement('div');
+  d.id = 'board-lost'; d.className = 'board-lost';
+  d.innerHTML = `<div class="bl-card"><div class="bl-ico">${faceSVG('ember', '#e0703a') || ICON.star}</div><b>The board fell asleep!</b><p>Tap to wake it up.</p></div>`;
+  const wake = () => { try { if (wasPlaying) sessionStorage.setItem(RESUME_KEY, '1'); } catch { /* fine */ } location.reload(); };
+  d.addEventListener('click', wake);
+  document.body.appendChild(d);
+  speak('The board fell asleep! Tap to wake it up.');
 }
 
 // Saves from the Scenario 1 preview had a smaller progress object. Fill in the new fields.
@@ -305,13 +324,28 @@ async function beginPlay() {
   unlockAudio(); startDrone();
   app.busy = true;
   renderHUD();
+  const gen = app.gen || 0;
   await safePlay(app.state.introEvents || []);
+  if (stale(gen)) return;
   app.busy = false;
   afterEvents();
   if (!app.save.settings.seenHelp) { app.save.settings.seenHelp = true; persist(); showCard(howToPlayHTML()); }
 }
 
 function persist() { writeSave(app.save); }
+
+// Leaving the board halfway (Menu > Back to title): whatever is still animating belongs to the old game.
+// A new generation number tells it to stop, so nothing carries on playing on the title board underneath.
+function leaveBoard() {
+  app.gen = (app.gen || 0) + 1;
+  app.playing = false; app.busy = false; app.selected = false; app.mode = null; app.armed = null;
+  clearTimeout(questTimer); clearTimeout(bubbleTimer);
+  for (const id of ['banner', 'dice', 'bubble', 'treasure', 'quest']) { const el = $(id); if (el) el.hidden = true; }
+  $('dice').classList.remove('drama'); app.bannerDone = null;
+  for (const id of ['scr-choice', 'scr-card', 'scr-pack']) overlay(id, false);
+  app.scene.spotlight(null); app.scene.showIntents(null); app.scene.clearMarks();
+}
+const stale = gen => gen !== (app.gen || 0);
 
 // ---------------------------------------------------------------- mid-adventure save
 // After every step of play the whole board is saved (on this device, and to Google for signed-in players),
@@ -686,7 +720,7 @@ function wireUI() {
     if (pick === 'restart') { $('hud').hidden = true; startScenario(app.scenarioId); }
   };
   $('btn-menu-title').onclick = () => {
-    overlay('scr-menu', false); saveRun(); app.playing = false;
+    overlay('scr-menu', false); saveRun(); leaveBoard();
     $('hud').hidden = true; stopDrone(); stopVoice(); titleBoard(); show('scr-title'); updateTitle();
   };
   for (const [id, k] of [['set-sound', 'sound'], ['set-voice', 'voice'], ['set-calm', 'calm']]) {
@@ -981,9 +1015,14 @@ function chooseElement(f) {
   };
   draw();
   overlay('scr-choice', true);
+  // the swipe-to-throw listener lives on the window while a finger is down: always take it off again
+  let swipeOff = null, thrown = false;
+  const offSwipe = () => { if (swipeOff) { swipeOff(); swipeOff = null; } };
   const best = opts.find(x => x.el === pick);
   speak(best.m > 0 ? `${ELEMENT_INFO[pick].why} ${best.n} dice!` : `Which element? ${ELEMENT_INFO[pick].name} has the most dice.`);
   const throwIt = () => {
+    offSwipe();
+    if (thrown) return; thrown = true;
     sfx.good(); overlay('scr-choice', false); sheet.classList.remove('picker'); $('choice-options').classList.remove('compact');
     $('choice-options').onclick = null; $('choice-options').onpointerdown = null;
     act({ t: 'attack', uid: f.uid, el: pick }).then(() => { if (activeHero(app.state).stage === 'roll') act({ t: 'roll' }); });
@@ -992,15 +1031,18 @@ function chooseElement(f) {
     const t = e.target.closest('[data-el]');
     if (t) { pick = t.dataset.el; sfx.tap(); draw(); const o = opts.find(x => x.el === pick); if (o.m > 0) speak(`${ELEMENT_INFO[pick].why} 3 more dice!`); return; }
     const b = e.target.closest('[data-opt]'); if (!b) return;
-    if (b.dataset.opt === '__cancel') { sfx.tap(); overlay('scr-choice', false); sheet.classList.remove('picker'); $('choice-options').classList.remove('compact'); $('choice-options').onpointerdown = null; return; }
+    if (b.dataset.opt === '__cancel') { offSwipe(); sfx.tap(); overlay('scr-choice', false); sheet.classList.remove('picker'); $('choice-options').classList.remove('compact'); $('choice-options').onpointerdown = null; return; }
     throwIt();
   };
   // swipe up on the dice in your hand to throw them
   $('choice-options').onpointerdown = e => {
     if (!e.target.closest('#pk-hand')) return;
+    offSwipe();
     const y0 = e.clientY;
-    const up = ev => { window.removeEventListener('pointerup', up); if (y0 - ev.clientY > 40) throwIt(); };
-    window.addEventListener('pointerup', up);
+    const up = ev => { offSwipe(); if (y0 - ev.clientY > 40 && $('scr-choice').classList.contains('show')) throwIt(); };
+    const cancel = () => offSwipe();
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
+    swipeOff = () => { window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); };
   };
 }
 
@@ -1129,8 +1171,11 @@ async function act(a) {
   if (snap && !ev.every(e => e.e === 'move' || e.e === 'stay' || e.e === 'unfogmany')) app.undo = null;
   app.busy = true; app.mode = null; app.armed = null;
   renderActions();
+  const gen = app.gen || 0;
   await safePlay(ev);
+  if (stale(gen)) return; // the players left the board while this was playing
   await meetHaggis();
+  if (stale(gen)) return;
   app.busy = false;
   afterEvents();
 }
@@ -1261,8 +1306,9 @@ async function playEvents(evs) {
   try { await playEventList(evs); } finally { sc.pendingSpawn.clear(); }
 }
 async function playEventList(evs) {
-  const sc = app.scene, st = app.state;
+  const sc = app.scene, st = app.state, gen = app.gen || 0;
   for (const e of evs) {
+    if (stale(gen)) return;
     if (sc.spotObj && !FOE_EVENTS.has(e.e)) await endFoeSpot();
     switch (e.e) {
       case 'say': {
@@ -1356,7 +1402,12 @@ async function playEventList(evs) {
         break;
       }
       case 'rune': case 'unicorn': sfx.heal(); break;
-      case 'smash': sfx.hit(); sc.shakeCam(0.25); break;
+      case 'smash': {
+        // Anvil Smash (a hero's power), or a crumbly wall stone in Urquhart Castle coming down
+        sfx.hit(); sc.shakeCam(0.25);
+        if (e.wall) sc.puff(e.x, e.y, ['#9a958a', '#c9c2b2', '#ffffff']);
+        break;
+      }
       case 'snare': {
         sfx.good();
         sc.floatText(e.x, e.y, 'Held!', '#5d8f57', 1.1);
@@ -1533,7 +1584,6 @@ async function playEventList(evs) {
         await sc.wait(0.35);
         break;
       }
-      case 'smash': { sc.setTile(e.x, e.y, 'cobble'); sc.puff(e.x, e.y, ['#9a958a', '#c9c2b2', '#ffffff']); break; }
       case 'rumble': { sfx.boom(); sc.shakeCam(0.5); await sc.wait(0.4); break; }
       case 'floataway': {
         const fo = sc.foeObjs.get(e.uid);
