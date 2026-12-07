@@ -43,7 +43,9 @@ export default {
     const lurk = [[0, 6], [5, 4], [3, 7], [3, 5]];
     // the ogre at the narrow way out (E7) stands guard there: bonk it, or squeeze the villagers past by D8
     const post = () => ({});
-    for (let i = 0; i < TUNE.lurkers; i++) addFoe(state, 'mistwalker', lurk[i][0], lurk[i][1], { lurk: true, asleep: true, ...post(...lurk[i]) });
+    // Brian, Dec 7: two of Glencoe's Mistwalkers are Wisps now (the third lurker here, the step 5 drifter below)
+    const lurkType = ['mistwalker', 'mistwalker', 'wisp', 'mistwalker'];
+    for (let i = 0; i < TUNE.lurkers; i++) addFoe(state, lurkType[i], lurk[i][0], lurk[i][1], { lurk: true, asleep: true, ...post(...lurk[i]) });
     const grunts = [[4, 6], [1, 7]];
     for (let i = 0; i < TUNE.grunts; i++) addFoe(state, 'ogre', grunts[i][0], grunts[i][1], { lurk: true, asleep: true, ...post(...grunts[i]) });
     for (const [x, y] of [[2, 4]]) addFoe(state, 'cairnie', x, y, { lurk: true }); // a grumbly rock pile hiding in the fog
@@ -115,7 +117,9 @@ export default {
   onMist(state, step, ev) {
     // Brian, Dec 2026: fewer Mistwalkers drift in (was one at every mist step 3-6), so Glencoe is gentler
     const spawn = { 3: [2, 8], 5: [6, 4], 6: [0, 7] }[step];
-    if (spawn) { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker drifts down from the mountain!', 'mistwalker'); }
+    if (!spawn) return;
+    if (step === 5) { addFoe(state, 'wisp', spawn[0], spawn[1], {}, ev); say(ev, 'Flicker-flicker... a cold Wisp floats down the waterfall!', 'wisp'); }
+    else { addFoe(state, 'mistwalker', spawn[0], spawn[1], {}, ev); say(ev, 'Mmmisty... a Mistwalker drifts down from the mountain!', 'mistwalker'); }
   },
 
   onTwist(state, ev) {

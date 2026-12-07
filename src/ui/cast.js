@@ -39,7 +39,7 @@ export const CAST = [
   // (the dragon of their land wakes). After that win, the Characters page shows their freed picture.
   { id: 'mistwalker', kind: 'foe', in: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11], blurb: 'Bonk one and it puffs back into a villager!',
     freed: { art: 'villager', name: 'Villagers', after: 1, blurb: 'Bakers, farmers and fishers, back to their sunny selves. They line the Royal Mile at the end.' } },
-  { id: 'wisp', kind: 'foe', in: [1, 6, 10, 11, 12], blurb: 'A cold, sneaky Mist flame. It floats over water and wants to put out every warm light.',
+  { id: 'wisp', kind: 'foe', in: [1, 4, 6, 10, 11, 12], blurb: 'A cold, sneaky Mist flame. It floats over water and wants to put out every warm light.',
     freed: { art: 'glimmer', name: 'Glimmers', after: 1, blurb: 'Warm gold lantern-lights that float ahead and light the way.' } },
   { id: 'cairnie', kind: 'foe', in: [2, 4, 5, 11], blurb: 'A grumbly heap of mossy stones. It sits still until you come close, and it is far too heavy to push!',
     freed: { art: 'cairn', name: 'Trail Cairns', after: 2, blurb: 'Friendly little stone piles with mossy smiles. They point the safe way.' } },

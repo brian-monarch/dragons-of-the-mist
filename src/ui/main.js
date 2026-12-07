@@ -770,6 +770,9 @@ function wireUI() {
     overlay('scr-menu', false); saveRun(); leaveBoard();
     $('hud').hidden = true; stopDrone(); stopVoice(); titleBoard(); show('scr-title'); updateTitle();
   };
+  $('btn-map-title').onclick = () => {
+    sfx.tap(); stopVoice(); $('map-wrap').onclick = null; titleBoard(); show('scr-title'); updateTitle();
+  };
   for (const [id, k] of [['set-sound', 'sound'], ['set-voice', 'voice'], ['set-calm', 'calm']]) {
     $(id).onchange = e => { app.save.settings[k] = e.target.checked; applySettings(); app.scene.calm = app.save.settings.calm; persist(); };
   }
