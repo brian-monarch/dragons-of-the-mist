@@ -676,6 +676,20 @@ function sayStep(n, h, say) {
   if (h.slot === 1 && app.stepSeen[kind] > 2) return;
   setTimeout(() => { if (app.stepSaid === key && !app.busy && !voiceBusy()) speak(say); }, 700);
 }
+// how many times something has come up in this adventure (counts this time)
+function seenTimes(what) {
+  if (!app.sayCount || app.sayCount.id !== app.scenarioId) app.sayCount = { id: app.scenarioId };
+  return (app.sayCount[what] = (app.sayCount[what] || 0) + 1);
+}
+// which of n wordings to use next: any but the one used last time
+function pickSay(what, n) {
+  app.sayLast = app.sayLast || {};
+  const last = app.sayLast[what] ?? -1;
+  let k = Math.floor(Math.random() * (n - (last >= 0 ? 1 : 0)));
+  if (last >= 0 && k >= last) k++;
+  return (app.sayLast[what] = k);
+}
+const FOE_PHASE_SUB = ['Here they come!', 'Watch out, heroes!', 'Uh oh, here comes the Mist!'];
 // foes the armed power can be aimed at: next to you (Caber Toss), in a line (Skimming Stone), or nearby (Bramble Snare)
 const TARGET_SAY = { skim: 'Tap a foe in a straight line to skim a stone at!', snare: 'Tap a foe for the brambles to grab!' };
 function armedTargets() {
@@ -1302,7 +1316,8 @@ function showDash() {
   const slot = st.picks.findIndex(p => p === null);
   if (slot < 0) return;
   const h = st.heroes[slot];
-  const prompt = `The Mist creatures go before you, ${h.name}! Dash to the front?`;
+  // the Mist Die just said the creatures go before this hero, so only the question is asked
+  const prompt = `Dash to the front, ${h.name}?`;
   $('choice-kicker').textContent = slot === 0 ? 'Young hero, you choose!' : 'Grown-up, you choose!';
   $('choice-prompt').textContent = prompt;
   $('scr-choice').querySelector('.sheet').classList.toggle('kid', slot === 0);
@@ -1378,7 +1393,13 @@ async function playEventList(evs) {
         const h = st.heroes[e.hero];
         app.undo = null; app.selected = false;
         renderOrder();
-        if (st.init) await banner(`${h.name}'s turn!`, st.picks && st.picks[e.hero] === true ? 'Dash! Straight to the front!' : e.hero === 1 ? 'Grown-up, it\'s you!' : 'Young hero, it\'s you!', h.cloak, 1000);
+        if (st.init) {
+          // "Rory's turn! Young hero, it's you!" the first 2 times in an adventure, then just "Rory's turn!";
+          // after a Dash the narrator already said "Rory dashes to the front!"
+          const dashed = st.picks && st.picks[e.hero] === true, title = `${h.name}'s turn!`;
+          const sub = dashed ? 'Dash! Straight to the front!' : e.hero === 1 ? 'Grown-up, it\'s you!' : 'Young hero, it\'s you!';
+          await banner(title, sub, h.cloak, 1000, '', dashed || seenTimes(`turn${e.hero}`) > 2 ? title : null);
+        }
         else if (e.first) await banner(`Round ${e.round}`, `${h.name} is fastest, so ${h.name} goes first!`, h.cloak, 1100);
         else await banner(`${h.name}'s turn!`, e.hero === 1 ? 'Grown-up, it\'s you!' : 'Young hero, it\'s you!', h.cloak, 1000);
         app.autoSelect = true;
@@ -1497,7 +1518,8 @@ async function playEventList(evs) {
         $('turn-chip').innerHTML = FOE_CHIP;
         $('order').querySelectorAll('.oc').forEach(c => c.classList.toggle('now', c.getAttribute('aria-label') === 'Mist creatures'));
         if (st.foes.some(f => f.hp > 0 && !f.asleep && !f.lurk)) {
-          if (slowFoes()) { sfx.mist(); await banner('Mist creatures\' turn', 'Watch closely: one at a time!', '#8d96a0', 1500); }
+          // the full line once per adventure, then a short one that changes from round to round
+          if (slowFoes()) { sfx.mist(); const first = seenTimes('foephase') === 1; await banner('Mist creatures\' turn', first ? 'Watch closely: one at a time!' : FOE_PHASE_SUB[pickSay('phase', 3)], '#8d96a0', first ? 1500 : 1000); }
           else await banner('Mist creatures\' turn', 'They move, then bump', '#8d96a0', 800);
         }
         break;
@@ -1547,7 +1569,7 @@ async function playEventList(evs) {
         if (e.faces && e.faces.length) await foeDiceRoll(e, f, h, slow);
         if (fo) { sfx.groan(); await sc.lunge(fo, h.x, h.y); }
         if (slow) sc.showIntents(null);
-        const res = foeAttackLine(f && f.type, e.what, h.name, e.dmg, e.shield);
+        const res = foeAttackLine(f && f.type, e.what, h.name, e.dmg, e.shield, pickSay('hit', 3));
         await bubble(res, false, slow ? null : 650);
         break;
       }
@@ -1610,7 +1632,7 @@ async function playEventList(evs) {
         if (o) { o.userData.dying = true; await sc.tween(0.5, k => { o.scale.setScalar(1 + k * 0.4); o.rotation.y = k * 6; }); sc.ents.remove(o); sc.objObjs.delete(ob.id); }
         sc.puff(e.x, e.y, ['#e0703a', '#ffc35a', '#ffffff']);
         sc.attachEmber(st);
-        await banner('Ember hatched!', 'A baby dragon joins your team!', '#e0703a', 1600);
+        await banner('Ember hatched!', 'A baby dragon joins your team!', '#e0703a', 1600, '', ''); // the story line just said it
         break;
       }
       case 'guardblock': sfx.block(); break;
@@ -1647,7 +1669,7 @@ async function playEventList(evs) {
       case 'floataway': {
         const fo = sc.foeObjs.get(e.uid);
         if (e.off) { sfx.whoops(); if (fo) bubbleQuick('Bye bye! Off the train!'); }
-        if (e.sneeze) { sfx.boom(); if (fo) bubbleQuick('ACHOO! Puffer sneezes it away!'); }
+        if (e.sneeze) { sfx.boom(); if (fo) bubbleQuick('ACHOO! Puffer sneezes it away!', false); } // the story line right after says it
         if (fo && sc.train) { await sc.fallOff(e.uid, e.sneeze ? 1.3 : 1); break; }
         if (fo) { fo.userData.dying = true; const from = fo.position.clone(); await sc.tween(1.2, k => { fo.position.set(from.x + k * 5, Math.sin(k * 12) * 0.1 - 0.2, from.z + k * 1.5); fo.rotation.z = Math.sin(k * 10) * 0.3; }); sc.ents.remove(fo); sc.foeObjs.delete(e.uid); }
         break;
@@ -1946,7 +1968,7 @@ const FIND_HINT = {
 };
 function toastHint(text) { bubbleQuick(text, false); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { $('bubble').hidden = true; }, 2600); speak(text); }
 
-function banner(title, sub, color, ms = 1000, cls = '') {
+function banner(title, sub, color, ms = 1000, cls = '', say = null) {
   return new Promise(res => {
     const b = $('banner');
     b.className = 'banner ' + cls;
@@ -1957,7 +1979,7 @@ function banner(title, sub, color, ms = 1000, cls = '') {
     app.bannerDone = () => { stopVoice(); fin(); };
     // the narrator reads the banner, and it stays up until the line is finished (a tap skips ahead)
     const k = app.fast ?? 1;
-    const p = speak(bannerSay(title, sub));
+    const p = speak(say ?? bannerSay(title, sub)); // say '' = shown, not read
     const spoken = voiceOn() && k >= 1 ? Promise.race([p, new Promise(r => setTimeout(r, 8000))]) : null;
     Promise.all([new Promise(r => setTimeout(r, ms * k)), spoken]).then(fin);
   });
@@ -1988,7 +2010,7 @@ async function attackRoll(e, h, f, what) {
     $('dice-result').innerHTML = tally();
     await app.scene.wait(0.24);
   }
-  const popped = f && e.stars >= e.hpBefore;
+  const popped = e.hpBefore > 0 && e.stars >= e.hpBefore; // the foe may already be off the board
   const left = Math.max(0, e.hpBefore - e.stars);
   const sparkTxt = e.sparks ? ` +${e.sparks} spark${e.sparks > 1 ? 's' : ''} for Ember!` : '';
   let verdict, line;
@@ -2008,8 +2030,7 @@ async function attackRoll(e, h, f, what) {
 async function foeDiceRoll(e, f, h, slow) {
   const tray = $('dice'), n = e.faces.length;
   const who = e.what === 'tail' ? "Nessie's tail" : (FOE_SHORT[f && f.type] || 'The Mist creature');
-  $('dice-title').innerHTML = `<span class="clash-say">${who} rolls ${n} Mist ${n === 1 ? 'die' : 'dice'} at ${h.name}!</span>`;
-  if (slow) speak(foeRollSay(who, n));
+  $('dice-title').innerHTML = `<span class="clash-say">${foeRollSay(who, n).slice(0, -1)} at ${h.name}!</span>`;
   $('dice-result').innerHTML = '';
   $('dice-row').innerHTML = e.faces.map(() => `<span class="die big mdie spin">${mistDie(null)}</span>`).join('');
   tray.hidden = false; tray.classList.add('drama', 'foe'); tray.style.transform = `scale(${slow ? 1 : 0.85})`;

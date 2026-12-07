@@ -11,7 +11,7 @@ import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENAR
   HEROES, POWERS, ELEMENT_INFO, DRAGON_CARDS, DIR_WORDS, coordName, COLS, ROWS,
   PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
 import { prologueReel, scenarioReel, ACT_REELS, epilogueReel } from '../../src/ui/reels.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, foeTurnLine, foeAttackLine,
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, foeTurnLine, foeAttackLine, HIT_SHORT, MISS_SHORT,
   FOE_SHORT, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY } from '../../src/ui/script.js';
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
@@ -84,9 +84,14 @@ for (const sc of SCENARIO_LIST) {
   const names = new Set(cast.pairs.flat().map(h => h.name));
   for (const k of foeAttacks) {
     const [type, what] = k.split('|');
-    for (const n of names) for (let dmg = 0; dmg <= 4; dmg++) S(foeAttackLine(type, what, n, dmg, 0), 'foe', 'foe bump');
+    // a plain bump is one whole line ("Bonk! 2 hearts off Nolan."); a grab, swat or snowball is said sentence by sentence
+    for (const n of names) for (let dmg = 0; dmg <= 4; dmg++) for (let k = 0; k < 3; k++) {
+      if (what) S(foeAttackLine(type, what, n, dmg, 0, k), 'foe', 'foe bump');
+      else add(foeAttackLine(type, what, n, dmg, 0, k), 'foe', 'foe bump');
+    }
   }
   for (const n of names) for (const b of [1, 2]) S(`${n}'s shield blocks ${b}!`, 'foe', 'foe bump');
+  for (let k = 0; k < 3; k++) { add(MISS_SHORT[k], 'foe', 'foe bump'); for (let dmg = 1; dmg <= 4; dmg++) add(HIT_SHORT[k](dmg), 'foe', 'foe bump'); }
 }
 
 // the Mist Die and Dash (main.js mistDieRoll, showDash, 'dash' event)
@@ -96,7 +101,7 @@ for (const sc of SCENARIO_LIST) {
   add('The Mist creatures go first!', 'prompt', 'mist die');
   add('The Mist creatures go last. Heroes first!', 'prompt', 'mist die');
   for (const k of kids) add(`The Mist creatures go in the middle, after ${k}!`, 'prompt', 'mist die');
-  for (const n of all) { add(`The Mist creatures go before you, ${n}! Dash to the front?`, 'prompt', 'dash'); add(`${n} dashes to the front!`, 'chatter', 'dash'); }
+  for (const n of all) { add(`Dash to the front, ${n}?`, 'prompt', 'dash'); add(`${n} dashes to the front!`, 'chatter', 'dash'); }
 }
 
 // ---------------------------------------------------------------- 2. story reels and story cards
@@ -277,13 +282,16 @@ for (const l of Object.values(HAGGIS_HELLO)) add(l, 'chatter', 'haggis');
   const B = (t, sub) => S(bannerSay(t, sub), 'story', 'banner');
   // banners (main.js banner(): the narrator reads the title and the small line)
   for (const n of names) {
-    for (const sub of ['Dash! Straight to the front!', "Grown-up, it's you!", "Young hero, it's you!"]) B(`${n}'s turn!`, sub);
+    for (const sub of ["Grown-up, it's you!", "Young hero, it's you!"]) B(`${n}'s turn!`, sub);
+    S(`${n}'s turn!`, 'story', 'banner'); // after the first 2 turns, and after a Dash
     B(`${n} is too tired!`, 'The Mist creeps closer...');
     for (let r = 1; r <= 20; r++) B(`Round ${r}`, `${n} is fastest, so ${n} goes first!`);
   }
   for (let k = 0; k <= 14; k++) S(`Back up with ${k} hearts.`, 'story', 'banner');
-  B("Mist creatures' turn", 'Watch closely: one at a time!'); B("Mist creatures' turn", 'They move, then bump');
-  B('Twist!', 'The Mist Clock hit 4...'); B('Ember hatched!', 'A baby dragon joins your team!');
+  B("Mist creatures' turn", 'Watch closely: one at a time!');
+  for (const sub of ['Here they come!', 'Watch out, heroes!', 'Uh oh, here comes the Mist!']) B("Mist creatures' turn", sub); // main.js FOE_PHASE_SUB
+  B("Mist creatures' turn", 'They move, then bump');
+  B('Twist!', 'The Mist Clock hit 4...'); B('Ember hatched!', 'A baby dragon joins your team!'); // shown, no longer read (the test still wants it)
   for (const c of Object.values(DRAGON_CARDS)) B(c.name, c.help);
   B('Ember ROARS!', `${ROAR_HEARTS} hearts off!`);
   for (let n = 1; n <= 8; n++) { S(`Chug ${n}!`, 'story', 'banner'); S(`${n} more to go.`, 'story', 'banner'); }
@@ -293,10 +301,7 @@ for (const l of Object.values(HAGGIS_HELLO)) add(l, 'chatter', 'haggis');
   B('The crown opens!', 'Strike the Pearl together!'); B('WHOOSH!', 'The Pearl glows warmer. Once more, together!'); B('WHOOSH!', 'The Pearl glows gold!');
   B('Nessie is free!', 'The Pearl is warm and gold again'); B('Old Fergus is free!', 'The lost mapmaker wakes up');
   // quick bubbles (main.js bubbleQuick now speaks)
-  for (const t of ['The lamp is lit! Puffer can see the track!', 'Thank you!', 'Bye bye! Off the train!', 'ACHOO! Puffer sneezes it away!', 'Shhh! The ogres are stirring...', 'Hooray!']) S(t, 'chatter', 'bubble');
-  // a Mist creature throws its dice (slow foes)
-  for (const who of [...Object.values(FOE_SHORT), "Nessie's tail", 'The Mist creature'])
-    for (let d = 1; d <= 6; d++) S(foeRollSay(who, d), 'foe', 'foe dice');
+  for (const t of ['ACHOO! Puffer sneezes it away!', 'The lamp is lit! Puffer can see the track!', 'Thank you!', 'Bye bye! Off the train!', 'Shhh! The ogres are stirring...', 'Hooray!']) S(t, 'chatter', 'bubble');
   // the dice verdicts, exactly as attackRoll and rollTray build them
   for (let k = 0; k <= 14; k++) S(`${k} left.`, 'chatter', 'dice');
   for (let k = 1; k <= 9; k++) S(`+${k} spark${k > 1 ? 's' : ''} for Ember!`, 'chatter', 'dice');

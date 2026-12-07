@@ -1392,12 +1392,6 @@
   "from": "banner"
  },
  {
-  "key": "n2weffoixc",
-  "text": "Dash!",
-  "kind": "story",
-  "from": "banner"
- },
- {
   "key": "1ufjwoiaoga",
   "text": "Dragon Roll Call!",
   "kind": "story",
@@ -1484,6 +1478,12 @@
  {
   "key": "10oighk1rzl",
   "text": "Hamish's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "sq5xgu8yqy",
+  "text": "Here they come!",
   "kind": "story",
   "from": "banner"
  },
@@ -1800,12 +1800,6 @@
   "from": "banner"
  },
  {
-  "key": "14zvm30nbp",
-  "text": "Straight to the front!",
-  "kind": "story",
-  "from": "banner"
- },
- {
   "key": "ka3fwwvqt1",
   "text": "Strike the Pearl together!",
   "kind": "story",
@@ -1866,8 +1860,20 @@
   "from": "banner"
  },
  {
+  "key": "3xw2iw9t3z",
+  "text": "Uh oh, here comes the Mist!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
   "key": "1lsomopj12o",
   "text": "Watch closely: one at a time!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "2gjd2b2bfsd",
+  "text": "Watch out, heroes!",
   "kind": "story",
   "from": "banner"
  },
@@ -3210,6 +3216,90 @@
   "from": "dash"
  },
  {
+  "key": "10j7wg1y2jd",
+  "text": "Dash to the front, Angus?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "xjhwj69747",
+  "text": "Dash to the front, Callum?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "nvavf7d5ne",
+  "text": "Dash to the front, Chris?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "1fnzvhbazb5",
+  "text": "Dash to the front, Effie?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "fn0hievxs8",
+  "text": "Dash to the front, Flora?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "fo4ukde9r8",
+  "text": "Dash to the front, Hamish?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "1t00aec0rwr",
+  "text": "Dash to the front, Isla?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "ygzwb52q64",
+  "text": "Dash to the front, Jess?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "meji4dxw8f",
+  "text": "Dash to the front, Julia?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "25d04x1beyr",
+  "text": "Dash to the front, Lydia?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "xexg7qs27v",
+  "text": "Dash to the front, Morag?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "1r8sh8o88mw",
+  "text": "Dash to the front, Nolan?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "1qcjkb737yf",
+  "text": "Dash to the front, Rory?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
+  "key": "jc9bi1hone",
+  "text": "Dash to the front, Sarah?",
+  "kind": "prompt",
+  "from": "dash"
+ },
+ {
   "key": "1fejdh5o2zv",
   "text": "Effie dashes to the front!",
   "kind": "chatter",
@@ -3273,90 +3363,6 @@
   "key": "26ab6xe6x9h",
   "text": "Sarah dashes to the front!",
   "kind": "chatter",
-  "from": "dash"
- },
- {
-  "key": "2dq9agys0l0",
-  "text": "The Mist creatures go before you, Angus! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "11wiwmjdm7v",
-  "text": "The Mist creatures go before you, Callum! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "e7qzy9j2hc",
-  "text": "The Mist creatures go before you, Chris! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "895jc3ydej",
-  "text": "The Mist creatures go before you, Effie! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "8mmy3j8vqr",
-  "text": "The Mist creatures go before you, Flora! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "1lnhzrwd4jl",
-  "text": "The Mist creatures go before you, Hamish! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "2fqoaar0x8j",
-  "text": "The Mist creatures go before you, Isla! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "14vrssbpwwf",
-  "text": "The Mist creatures go before you, Jess! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "scqf7yoqum",
-  "text": "The Mist creatures go before you, Julia! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "14v9avonvdj",
-  "text": "The Mist creatures go before you, Lydia! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "vleg9c2fup",
-  "text": "The Mist creatures go before you, Morag! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "61e3sf6fwg",
-  "text": "The Mist creatures go before you, Nolan! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "2cgwv73a3xt",
-  "text": "The Mist creatures go before you, Rory! Dash to the front?",
-  "kind": "prompt",
-  "from": "dash"
- },
- {
-  "key": "1rvp0vaqoim",
-  "text": "The Mist creatures go before you, Sarah! Dash to the front?",
-  "kind": "prompt",
   "from": "dash"
  },
  {
@@ -4800,6 +4806,30 @@
   "from": "epilogue"
  },
  {
+  "key": "23238oawiks",
+  "text": "1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ek0bn4yiz6",
+  "text": "2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "22i986tvds7",
+  "text": "3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "205yjewqdvu",
+  "text": "4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "21jo20xyulp",
   "text": "Angus's shield blocks 1!",
   "kind": "foe",
@@ -4812,170 +4842,368 @@
   "from": "foe bump"
  },
  {
-  "key": "l2756d3tsl",
-  "text": "Bog Mistwalker bumps Angus!",
+  "key": "1ptcc3upynw",
+  "text": "Bonk!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "26u9nive358",
-  "text": "Bog Mistwalker bumps Callum!",
+  "key": "q1scwbtz1k",
+  "text": "Bonk! 1 heart off Angus.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "ttinc9offi",
-  "text": "Bog Mistwalker bumps Chris!",
+  "key": "1evhi9g4px5",
+  "text": "Bonk! 1 heart off Callum.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "mf1fwrwh54",
-  "text": "Bog Mistwalker bumps Effie!",
+  "key": "22ds08jr14e",
+  "text": "Bonk! 1 heart off Chris.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2go29o3vcjj",
-  "text": "Bog Mistwalker bumps Flora!",
+  "key": "1b414pcfy58",
+  "text": "Bonk! 1 heart off Effie.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "zv0am1ceta",
-  "text": "Bog Mistwalker bumps Hamish!",
+  "key": "xoyu6o77xi",
+  "text": "Bonk! 1 heart off Flora.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2ehomfkg7sp",
-  "text": "Bog Mistwalker bumps Isla!",
+  "key": "dd8kaafy9u",
+  "text": "Bonk! 1 heart off Hamish.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "11f9r4w9krx",
-  "text": "Bog Mistwalker bumps Jess!",
+  "key": "vtzum70bb",
+  "text": "Bonk! 1 heart off Isla.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "z8l5fb9lrz",
-  "text": "Bog Mistwalker bumps Julia!",
+  "key": "vtvycur2dx",
+  "text": "Bonk! 1 heart off Jess.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "25h2aj6r2x",
-  "text": "Bog Mistwalker bumps Lydia!",
+  "key": "10wt653twiv",
+  "text": "Bonk! 1 heart off Julia.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1og820hy12f",
-  "text": "Bog Mistwalker bumps Morag!",
+  "key": "5ssljbc06l",
+  "text": "Bonk! 1 heart off Lydia.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "27hrybnmq4f",
-  "text": "Bog Mistwalker bumps Nolan!",
+  "key": "s0mgw3aewd",
+  "text": "Bonk! 1 heart off Morag.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2cq2uh6488e",
-  "text": "Bog Mistwalker bumps Rory!",
+  "key": "te9eg5vxdq",
+  "text": "Bonk! 1 heart off Nolan.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "kjwn2fyo2o",
-  "text": "Bog Mistwalker bumps Sarah!",
+  "key": "dtsfbx65s8",
+  "text": "Bonk! 1 heart off Rory.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1uqmrg18gya",
-  "text": "Cairnie bumps Angus!",
+  "key": "19498hu132f",
+  "text": "Bonk! 1 heart off Sarah.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "pwh0mrlsn8",
-  "text": "Cairnie bumps Callum!",
+  "key": "21aydntyga5",
+  "text": "Bonk! 1 heart.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1tx5gaeb9id",
-  "text": "Cairnie bumps Chris!",
+  "key": "2fpth51d3m7",
+  "text": "Bonk! 2 hearts off Angus.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "btkpmqt5jg",
-  "text": "Cairnie bumps Effie!",
+  "key": "1a1iue5p010",
+  "text": "Bonk! 2 hearts off Callum.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "w3ct3vn1lf",
-  "text": "Cairnie bumps Flora!",
+  "key": "1sitpa7wbs9",
+  "text": "Bonk! 2 hearts off Chris.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "4i68xptru2",
-  "text": "Cairnie bumps Hamish!",
+  "key": "27j14qr9fwu",
+  "text": "Bonk! 2 hearts off Effie.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2ft7i2jhuif",
-  "text": "Cairnie bumps Isla!",
+  "key": "of695nbk7c",
+  "text": "Bonk! 2 hearts off Flora.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2dmdj6qo5ao",
-  "text": "Cairnie bumps Jess!",
+  "key": "11v6zy6nv5h",
+  "text": "Bonk! 2 hearts off Hamish.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2c7q4fs9fjp",
-  "text": "Cairnie bumps Julia!",
+  "key": "20f86tpyuk8",
+  "text": "Bonk! 2 hearts off Isla.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2afq4mldf36",
-  "text": "Cairnie bumps Lydia!",
+  "key": "1uay8u27orq",
+  "text": "Bonk! 2 hearts off Jess.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "7epnfnzj38",
-  "text": "Cairnie bumps Morag!",
+  "key": "13806fd5cs9",
+  "text": "Bonk! 2 hearts off Julia.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "bwwd8txfmp",
-  "text": "Cairnie bumps Nolan!",
+  "key": "i9kjkhicmq",
+  "text": "Bonk! 2 hearts off Lydia.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "m9lwt7qeo8",
-  "text": "Cairnie bumps Rory!",
+  "key": "dy0osf49ek",
+  "text": "Bonk! 2 hearts off Morag.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1mzs3ncwf52",
-  "text": "Cairnie bumps Sarah!",
+  "key": "2z4midkd7e",
+  "text": "Bonk! 2 hearts off Nolan.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ugyz06hy0o",
+  "text": "Bonk! 2 hearts off Rory.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1wqmz8z64bm",
+  "text": "Bonk! 2 hearts off Sarah.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "51zcn3s71i",
+  "text": "Bonk! 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1bgxjnbcj8r",
+  "text": "Bonk! 3 hearts off Angus.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1u2mrhwbrak",
+  "text": "Bonk! 3 hearts off Callum.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1hiulyyqx1u",
+  "text": "Bonk! 3 hearts off Chris.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1oefs3du6v7",
+  "text": "Bonk! 3 hearts off Effie.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "o48acer88e",
+  "text": "Bonk! 3 hearts off Flora.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "iqckqat0j",
+  "text": "Bonk! 3 hearts off Hamish.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "15xqde6hxca",
+  "text": "Bonk! 3 hearts off Isla.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "908tqjljhx",
+  "text": "Bonk! 3 hearts off Jess.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ia2tjlq5lb",
+  "text": "Bonk! 3 hearts off Julia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2srvkge672",
+  "text": "Bonk! 3 hearts off Lydia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1939sv1elif",
+  "text": "Bonk! 3 hearts off Morag.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1t4wap1jyll",
+  "text": "Bonk! 3 hearts off Nolan.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "19jj0fhljlk",
+  "text": "Bonk! 3 hearts off Rory.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "22yyqkmsuw3",
+  "text": "Bonk! 3 hearts off Sarah.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1lo4vovitbh",
+  "text": "Bonk! 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2e8xjli8006",
+  "text": "Bonk! 4 hearts off Angus.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "249dqb4z0vw",
+  "text": "Bonk! 4 hearts off Callum.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "q9d410q26m",
+  "text": "Bonk! 4 hearts off Chris.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "vtv596qvr1",
+  "text": "Bonk! 4 hearts off Effie.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "qxe5knscyg",
+  "text": "Bonk! 4 hearts off Flora.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1uitgdrsp1o",
+  "text": "Bonk! 4 hearts off Hamish.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "jijvpbx8aw",
+  "text": "Bonk! 4 hearts off Isla.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "d5dfitda4v",
+  "text": "Bonk! 4 hearts off Jess.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1rbhxvixatp",
+  "text": "Bonk! 4 hearts off Julia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "iqx9dur4q",
+  "text": "Bonk! 4 hearts off Lydia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "lq91y6ukhi",
+  "text": "Bonk! 4 hearts off Morag.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1v13fzg6xlc",
+  "text": "Bonk! 4 hearts off Nolan.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2gf1awvsmun",
+  "text": "Bonk! 4 hearts off Rory.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ii2o8lnm22",
+  "text": "Bonk! 4 hearts off Sarah.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "tafu9vy9it",
+  "text": "Bonk! 4 hearts.",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -4988,90 +5216,6 @@
  {
   "key": "s9rexiwf8y",
   "text": "Callum's shield blocks 2!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2616ngebuev",
-  "text": "Captain Rattlebones bumps Angus!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2fdooxhz4vd",
-  "text": "Captain Rattlebones bumps Callum!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2xfp5qgvxq",
-  "text": "Captain Rattlebones bumps Chris!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1dh3nhj1wjd",
-  "text": "Captain Rattlebones bumps Effie!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1giy5zso69b",
-  "text": "Captain Rattlebones bumps Flora!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2ef2o1e15jw",
-  "text": "Captain Rattlebones bumps Hamish!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "15qtnd94lf7",
-  "text": "Captain Rattlebones bumps Isla!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "jlphjy4aim",
-  "text": "Captain Rattlebones bumps Jess!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "l3tol4n59e",
-  "text": "Captain Rattlebones bumps Julia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "j794fpd7gt",
-  "text": "Captain Rattlebones bumps Lydia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1tbego6oupb",
-  "text": "Captain Rattlebones bumps Morag!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1u1t87k8gqu",
-  "text": "Captain Rattlebones bumps Nolan!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1biac6tgqm9",
-  "text": "Captain Rattlebones bumps Rory!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "up6fnnqnsc",
-  "text": "Captain Rattlebones bumps Sarah!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -5108,90 +5252,6 @@
  {
   "key": "18gyhnmof9v",
   "text": "Flora's shield blocks 2!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1ngd8ft861b",
-  "text": "Fudge bumps Angus!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1alfqv7ey0j",
-  "text": "Fudge bumps Callum!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1htwc7ogsen",
-  "text": "Fudge bumps Chris!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1ah5pdzu3wy",
-  "text": "Fudge bumps Effie!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1cjkmretxgg",
-  "text": "Fudge bumps Flora!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1msgq7e5r84",
-  "text": "Fudge bumps Hamish!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "214tcp9ley4",
-  "text": "Fudge bumps Isla!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "w58ohr95jq",
-  "text": "Fudge bumps Jess!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1bsx39q0k58",
-  "text": "Fudge bumps Julia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1gr3mvaaa8e",
-  "text": "Fudge bumps Lydia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1puw40uxrup",
-  "text": "Fudge bumps Morag!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "cwp489t1su",
-  "text": "Fudge bumps Nolan!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "138h5libecl",
-  "text": "Fudge bumps Rory!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "148pzhs6c5i",
-  "text": "Fudge bumps Sarah!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -5364,86 +5424,86 @@
   "from": "foe bump"
  },
  {
-  "key": "i2h5tdfi0q",
-  "text": "Grumbleguts bumps Angus!",
+  "key": "1a03ztpq0l9",
+  "text": "Ha! Not a scratch on Angus!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2a4hjgnbnjf",
-  "text": "Grumbleguts bumps Callum!",
+  "key": "lz61szuvi6",
+  "text": "Ha! Not a scratch on Callum!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "5b0o40udt4",
-  "text": "Grumbleguts bumps Chris!",
+  "key": "2epnu4cj2q",
+  "text": "Ha! Not a scratch on Chris!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "10xzgsbv1uc",
-  "text": "Grumbleguts bumps Effie!",
+  "key": "27kbjf68qjg",
+  "text": "Ha! Not a scratch on Effie!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "60myptr9u9",
-  "text": "Grumbleguts bumps Flora!",
+  "key": "280p9hquswm",
+  "text": "Ha! Not a scratch on Flora!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1nl1b6sm4xx",
-  "text": "Grumbleguts bumps Hamish!",
+  "key": "18qy3p60atk",
+  "text": "Ha! Not a scratch on Hamish!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1l2itofqlqs",
-  "text": "Grumbleguts bumps Isla!",
+  "key": "214xkh0kh0t",
+  "text": "Ha! Not a scratch on Isla!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "k9n1briqe0",
-  "text": "Grumbleguts bumps Jess!",
+  "key": "1tvaf98qw94",
+  "text": "Ha! Not a scratch on Jess!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1mcbl5mwsha",
-  "text": "Grumbleguts bumps Julia!",
+  "key": "29cdxbb82k4",
+  "text": "Ha! Not a scratch on Julia!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "ljf8uxpu9c",
-  "text": "Grumbleguts bumps Lydia!",
+  "key": "41mhl4bseq",
+  "text": "Ha! Not a scratch on Lydia!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1d6zncyfdaw",
-  "text": "Grumbleguts bumps Morag!",
+  "key": "2dso33zpeae",
+  "text": "Ha! Not a scratch on Morag!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2ej7n6art52",
-  "text": "Grumbleguts bumps Nolan!",
+  "key": "yoj1lshzia",
+  "text": "Ha! Not a scratch on Nolan!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2436tb9dedy",
-  "text": "Grumbleguts bumps Rory!",
+  "key": "2b26cxpsn9a",
+  "text": "Ha! Not a scratch on Rory!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "s0f4bdf3r6",
-  "text": "Grumbleguts bumps Sarah!",
+  "key": "4octgdd4wm",
+  "text": "Ha! Not a scratch on Sarah!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -5496,90 +5556,6 @@
   "from": "foe bump"
  },
  {
-  "key": "21uahn0q24z",
-  "text": "King Bogroot bumps Angus!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "22l3204r42d",
-  "text": "King Bogroot bumps Callum!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1cs2zsjua5e",
-  "text": "King Bogroot bumps Chris!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2cdwbm27m6j",
-  "text": "King Bogroot bumps Effie!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1c806skxjm6",
-  "text": "King Bogroot bumps Flora!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1ikgtnvvknv",
-  "text": "King Bogroot bumps Hamish!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "16m85yzevz8",
-  "text": "King Bogroot bumps Isla!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1z2rp7xbuq1",
-  "text": "King Bogroot bumps Jess!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1pr7cdk9qen",
-  "text": "King Bogroot bumps Julia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1wwa5nowqgk",
-  "text": "King Bogroot bumps Lydia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1lytb80z2d8",
-  "text": "King Bogroot bumps Morag!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1k9trgn7s4s",
-  "text": "King Bogroot bumps Nolan!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "v2x1kvitf",
-  "text": "King Bogroot bumps Rory!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2cpuabfzbse",
-  "text": "King Bogroot bumps Sarah!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
   "key": "6gll4juavi",
   "text": "Lydia's shield blocks 1!",
   "kind": "foe",
@@ -5592,86 +5568,86 @@
   "from": "foe bump"
  },
  {
-  "key": "28zozpv9r9z",
-  "text": "Mistwalker bumps Angus!",
+  "key": "12kiayy9vbf",
+  "text": "Missed! Angus is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "29khlc3lczh",
-  "text": "Mistwalker bumps Callum!",
+  "key": "1oydu8sus04",
+  "text": "Missed! Callum is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "dxho5cbint",
-  "text": "Mistwalker bumps Chris!",
+  "key": "13nhpviswue",
+  "text": "Missed! Chris is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1jvvsup8b1r",
-  "text": "Mistwalker bumps Effie!",
+  "key": "qju5k7cw9t",
+  "text": "Missed! Effie is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1zc1551jsuz",
-  "text": "Mistwalker bumps Flora!",
+  "key": "202q8lo45xp",
+  "text": "Missed! Flora is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1180x1p5alp",
-  "text": "Mistwalker bumps Hamish!",
+  "key": "5fu9l5qt5z",
+  "text": "Missed! Hamish is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "tjmyou2qxa",
-  "text": "Mistwalker bumps Isla!",
+  "key": "1ns12aubrpt",
+  "text": "Missed! Isla is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1n1nl73u11d",
-  "text": "Mistwalker bumps Jess!",
+  "key": "11i02m1soc5",
+  "text": "Missed! Jess is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "m5dh7737ru",
-  "text": "Mistwalker bumps Julia!",
+  "key": "atcdk12sql",
+  "text": "Missed! Julia is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1zrix72ujz9",
-  "text": "Mistwalker bumps Lydia!",
+  "key": "14wgmwxup8h",
+  "text": "Missed! Lydia is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "12m1lm6s8pu",
-  "text": "Mistwalker bumps Morag!",
+  "key": "10qoahczd59",
+  "text": "Missed! Morag is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1uju2mru7u5",
-  "text": "Mistwalker bumps Nolan!",
+  "key": "s5bpr9tyk1",
+  "text": "Missed! Nolan is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1ofroq761a8",
-  "text": "Mistwalker bumps Rory!",
+  "key": "17ylz6vck8l",
+  "text": "Missed! Rory is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1fwj6bh1t43",
-  "text": "Mistwalker bumps Sarah!",
+  "key": "2wcfz2nhd2",
+  "text": "Missed! Sarah is fine.",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -5684,90 +5660,6 @@
  {
   "key": "33r6ybfg2f",
   "text": "Morag's shield blocks 2!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "233f3ixvhdc",
-  "text": "Mudge bumps Angus!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "20v2wohl4tm",
-  "text": "Mudge bumps Callum!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "8cc60a058c",
-  "text": "Mudge bumps Chris!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "16z9emqz3xs",
-  "text": "Mudge bumps Effie!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1po9aau0r0c",
-  "text": "Mudge bumps Flora!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "t72s1o7jx4",
-  "text": "Mudge bumps Hamish!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "bbog745c9y",
-  "text": "Mudge bumps Isla!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1389sxpz3u2",
-  "text": "Mudge bumps Jess!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2ee5eu1ln4f",
-  "text": "Mudge bumps Julia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "232bagai4eu",
-  "text": "Mudge bumps Lydia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "j7smscjvch",
-  "text": "Mudge bumps Morag!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1dmhznfydpo",
-  "text": "Mudge bumps Nolan!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2fxygbyx68y",
-  "text": "Mudge bumps Rory!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1wrs4d6q6ya",
-  "text": "Mudge bumps Sarah!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -5874,86 +5766,368 @@
   "from": "foe bump"
  },
  {
-  "key": "ey3f5d80tq",
-  "text": "Ogre Grunt bumps Angus!",
+  "key": "1lff4cyvdk1",
+  "text": "Not a scratch!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1ehcpnemo53",
-  "text": "Ogre Grunt bumps Callum!",
+  "key": "qtq9apm8ey",
+  "text": "Oof, 1 heart off.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1jj4t1gnfp7",
-  "text": "Ogre Grunt bumps Chris!",
+  "key": "wqj9ki30ai",
+  "text": "Oof, 2 hearts off.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2e3s2u54ao6",
-  "text": "Ogre Grunt bumps Effie!",
+  "key": "fucvd2vnv4",
+  "text": "Oof, 3 hearts off.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "21aqa02wgot",
-  "text": "Ogre Grunt bumps Flora!",
+  "key": "h4yhe5ycqj",
+  "text": "Oof, 4 hearts off.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1oiroufhutt",
-  "text": "Ogre Grunt bumps Hamish!",
+  "key": "bvaxiy3lxh",
+  "text": "Oof! That's 1 heart, Angus.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "24jvf0l7h71",
-  "text": "Ogre Grunt bumps Isla!",
+  "key": "2f2uyzatomg",
+  "text": "Oof! That's 1 heart, Callum.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "t23w15obv9",
-  "text": "Ogre Grunt bumps Jess!",
+  "key": "24iiq3t4i5v",
+  "text": "Oof! That's 1 heart, Chris.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "nkztmzkp60",
-  "text": "Ogre Grunt bumps Julia!",
+  "key": "158e4b93x8n",
+  "text": "Oof! That's 1 heart, Effie.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "19x6c2cllfd",
-  "text": "Ogre Grunt bumps Lydia!",
+  "key": "27ml409typv",
+  "text": "Oof! That's 1 heart, Flora.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "mmme6z2uep",
-  "text": "Ogre Grunt bumps Morag!",
+  "key": "61qu8jrafn",
+  "text": "Oof! That's 1 heart, Hamish.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1sjvnm7e0of",
-  "text": "Ogre Grunt bumps Nolan!",
+  "key": "1u1g2cmowtu",
+  "text": "Oof! That's 1 heart, Isla.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "d6ihvu1qh9",
-  "text": "Ogre Grunt bumps Rory!",
+  "key": "1cbvsrf0ljs",
+  "text": "Oof! That's 1 heart, Jess.",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1ph5df164rl",
-  "text": "Ogre Grunt bumps Sarah!",
+  "key": "1pxftlfteug",
+  "text": "Oof! That's 1 heart, Julia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1210qowfrkj",
+  "text": "Oof! That's 1 heart, Lydia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "hk7aij4jjo",
+  "text": "Oof! That's 1 heart, Morag.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ofi8p9u8m2",
+  "text": "Oof! That's 1 heart, Nolan.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "53xq8jwkr9",
+  "text": "Oof! That's 1 heart, Rory.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "xfrwqotevt",
+  "text": "Oof! That's 1 heart, Sarah.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "jsqmglfih7",
+  "text": "Oof! That's 2 hearts, Angus.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1fk5ccgwc6v",
+  "text": "Oof! That's 2 hearts, Callum.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "9ohy48roj3",
+  "text": "Oof! That's 2 hearts, Chris.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "18g86qbkug9",
+  "text": "Oof! That's 2 hearts, Effie.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ibza5hngff",
+  "text": "Oof! That's 2 hearts, Flora.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1bfdnglcs0l",
+  "text": "Oof! That's 2 hearts, Hamish.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "25g4l7znizo",
+  "text": "Oof! That's 2 hearts, Isla.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "9cox7g2zua",
+  "text": "Oof! That's 2 hearts, Jess.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "jb1djnx6nh",
+  "text": "Oof! That's 2 hearts, Julia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1dy5zz4nn97",
+  "text": "Oof! That's 2 hearts, Lydia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "lu9dci6qwx",
+  "text": "Oof! That's 2 hearts, Morag.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2326lwjxyub",
+  "text": "Oof! That's 2 hearts, Nolan.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "r3qsmtjx89",
+  "text": "Oof! That's 2 hearts, Rory.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "7cyrfv6cy4",
+  "text": "Oof! That's 2 hearts, Sarah.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "beh7uswc42",
+  "text": "Oof! That's 3 hearts, Angus.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "193okfbpivh",
+  "text": "Oof! That's 3 hearts, Callum.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "kypix7ib6f",
+  "text": "Oof! That's 3 hearts, Chris.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "17gqhtqvi48",
+  "text": "Oof! That's 3 hearts, Effie.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1g7ksg6rfqb",
+  "text": "Oof! That's 3 hearts, Flora.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1r2my8fato2",
+  "text": "Oof! That's 3 hearts, Hamish.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1fmf1s5vlty",
+  "text": "Oof! That's 3 hearts, Isla.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "s9cqnq3wyf",
+  "text": "Oof! That's 3 hearts, Jess.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1r9nytq8vqu",
+  "text": "Oof! That's 3 hearts, Julia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1dyo4wuewc4",
+  "text": "Oof! That's 3 hearts, Lydia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "10t1br4jqxy",
+  "text": "Oof! That's 3 hearts, Morag.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1i9xuosb2hu",
+  "text": "Oof! That's 3 hearts, Nolan.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "24rf5qqzzvr",
+  "text": "Oof! That's 3 hearts, Rory.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1lheq264euv",
+  "text": "Oof! That's 3 hearts, Sarah.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "108c8aj4m5w",
+  "text": "Oof! That's 4 hearts, Angus.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "bixdvexe5u",
+  "text": "Oof! That's 4 hearts, Callum.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1pu326olfhq",
+  "text": "Oof! That's 4 hearts, Chris.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ba09x5gp7v",
+  "text": "Oof! That's 4 hearts, Effie.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "hm7vzvsqz",
+  "text": "Oof! That's 4 hearts, Flora.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "gpjv3kmpuk",
+  "text": "Oof! That's 4 hearts, Hamish.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "9o9wqqhqh4",
+  "text": "Oof! That's 4 hearts, Isla.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "audmgpchbq",
+  "text": "Oof! That's 4 hearts, Jess.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "13cuzbllfls",
+  "text": "Oof! That's 4 hearts, Julia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1j7t1hefrzo",
+  "text": "Oof! That's 4 hearts, Lydia.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "211gfc11ase",
+  "text": "Oof! That's 4 hearts, Morag.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1zmce8gu9ve",
+  "text": "Oof! That's 4 hearts, Nolan.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "18v17k1svwf",
+  "text": "Oof! That's 4 hearts, Rory.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ku2jx8mtv7",
+  "text": "Oof! That's 4 hearts, Sarah.",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -5982,6 +6156,348 @@
   "from": "foe bump"
  },
  {
+  "key": "7b8mgw9g2q",
+  "text": "Ouch! Angus loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ltfuskz74w",
+  "text": "Ouch! Angus loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "9kvlup22om",
+  "text": "Ouch! Angus loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1jgui7wybf0",
+  "text": "Ouch! Angus loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1tbebura38t",
+  "text": "Ouch! Callum loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "9n4w5l9fzf",
+  "text": "Ouch! Callum loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ulwqr10h1f",
+  "text": "Ouch! Callum loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1nn7rrhtz3q",
+  "text": "Ouch! Callum loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "196jftxrzvo",
+  "text": "Ouch! Chris loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2a91yq9vgm7",
+  "text": "Ouch! Chris loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "63z217hx45",
+  "text": "Ouch! Chris loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1vogqu3v68o",
+  "text": "Ouch! Chris loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1trt0v8vciz",
+  "text": "Ouch! Effie loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1i1audb3u77",
+  "text": "Ouch! Effie loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1fqko3eexe3",
+  "text": "Ouch! Effie loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "zblu3yheye",
+  "text": "Ouch! Effie loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1cqyai3fgie",
+  "text": "Ouch! Flora loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1hzu04ojodl",
+  "text": "Ouch! Flora loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "604j6frmyf",
+  "text": "Ouch! Flora loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "e77ijm591p",
+  "text": "Ouch! Flora loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1ck7mal6bpo",
+  "text": "Ouch! Hamish loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2aj2h5uvf3p",
+  "text": "Ouch! Hamish loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1jly2fut7rp",
+  "text": "Ouch! Hamish loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "btcb6blqo1",
+  "text": "Ouch! Hamish loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "vhlmpwtl45",
+  "text": "Ouch! Isla loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "f64a54d9g8",
+  "text": "Ouch! Isla loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "70ayih8pkx",
+  "text": "Ouch! Isla loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "n74o49yv0w",
+  "text": "Ouch! Isla loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "19z2zyukr41",
+  "text": "Ouch! Jess loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1fzogpg25h1",
+  "text": "Ouch! Jess loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "n80nj4mq49",
+  "text": "Ouch! Jess loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2gdmey0ijwc",
+  "text": "Ouch! Jess loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "npo3e1k9ck",
+  "text": "Ouch! Julia loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "qx9q43088",
+  "text": "Ouch! Julia loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "sxtwrt9mh9",
+  "text": "Ouch! Julia loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "d84ofmfnat",
+  "text": "Ouch! Julia loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1etcwdf56qq",
+  "text": "Ouch! Lydia loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1rxf4iw8yzg",
+  "text": "Ouch! Lydia loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "ukvptma9sc",
+  "text": "Ouch! Lydia loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "16ea15rv14u",
+  "text": "Ouch! Lydia loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1v5zgm22pot",
+  "text": "Ouch! Morag loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "fnfaaoapq",
+  "text": "Ouch! Morag loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "k9054ipce",
+  "text": "Ouch! Morag loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1y7h1ll6bc7",
+  "text": "Ouch! Morag loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1qaxffdqhlh",
+  "text": "Ouch! Nolan loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1xxr0dd6i4l",
+  "text": "Ouch! Nolan loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "q6yiv29yfd",
+  "text": "Ouch! Nolan loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "574h20f1p3",
+  "text": "Ouch! Nolan loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "o4483zvhkq",
+  "text": "Ouch! Rory loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1kon709keuk",
+  "text": "Ouch! Rory loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "kkvs0tmug0",
+  "text": "Ouch! Rory loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1z0el1d0ppg",
+  "text": "Ouch! Rory loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "29xz8wwtq8a",
+  "text": "Ouch! Sarah loses 1 heart.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "7ok6x94tmr",
+  "text": "Ouch! Sarah loses 2 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "mtdsvp9fmt",
+  "text": "Ouch! Sarah loses 3 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "19igmpvg2ci",
+  "text": "Ouch! Sarah loses 4 hearts.",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1mc8796z5p4",
+  "text": "Phew, a miss!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "gmnhsbven1",
   "text": "Rory's shield blocks 1!",
   "kind": "foe",
@@ -6006,254 +6522,86 @@
   "from": "foe bump"
  },
  {
-  "key": "n2bibnjn59",
-  "text": "Snow Troll bumps Angus!",
+  "key": "c9p5iy5ufu",
+  "text": "Whoosh! Angus dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "ppmzhd0usw",
-  "text": "Snow Troll bumps Callum!",
+  "key": "26sxkcu13rf",
+  "text": "Whoosh! Callum dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1pg8gp543e0",
-  "text": "Snow Troll bumps Chris!",
+  "key": "1hkpn22pjei",
+  "text": "Whoosh! Chris dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1jchbz88s7x",
-  "text": "Snow Troll bumps Effie!",
+  "key": "1z2z1lj3t7t",
+  "text": "Whoosh! Effie dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1a8ek29yakd",
-  "text": "Snow Troll bumps Flora!",
+  "key": "1n23nrr3vdg",
+  "text": "Whoosh! Flora dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1zmyv9jefhq",
-  "text": "Snow Troll bumps Hamish!",
+  "key": "lu43fes1c2",
+  "text": "Whoosh! Hamish dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2e2vyqzcyqc",
-  "text": "Snow Troll bumps Isla!",
+  "key": "1q9kr5gguhy",
+  "text": "Whoosh! Isla dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "15dnmn1hcmn",
-  "text": "Snow Troll bumps Jess!",
+  "key": "22v39430sq4",
+  "text": "Whoosh! Jess dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "1nz8ypuolj",
-  "text": "Snow Troll bumps Julia!",
+  "key": "2go5kecsi0d",
+  "text": "Whoosh! Julia dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "d5q8n7s49t",
-  "text": "Snow Troll bumps Lydia!",
+  "key": "189a0y0qk78",
+  "text": "Whoosh! Lydia dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2awpvq8czm",
-  "text": "Snow Troll bumps Morag!",
+  "key": "1v099ooiowv",
+  "text": "Whoosh! Morag dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "b82kn5bumy",
-  "text": "Snow Troll bumps Nolan!",
+  "key": "1gbjgxik2gv",
+  "text": "Whoosh! Nolan dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "s0wqgbnbm3",
-  "text": "Snow Troll bumps Rory!",
+  "key": "gamfzvz77b",
+  "text": "Whoosh! Rory dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
  {
-  "key": "2c96p9fa79i",
-  "text": "Snow Troll bumps Sarah!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2061snuhz31",
-  "text": "Snowy Mistwalker bumps Angus!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "3tpd4eknnq",
-  "text": "Snowy Mistwalker bumps Callum!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1z23e0n43tp",
-  "text": "Snowy Mistwalker bumps Chris!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1ownpbcvyuy",
-  "text": "Snowy Mistwalker bumps Effie!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "16tn22olrqe",
-  "text": "Snowy Mistwalker bumps Flora!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1bpozx964p3",
-  "text": "Snowy Mistwalker bumps Hamish!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "222t6hh4zdb",
-  "text": "Snowy Mistwalker bumps Isla!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1qsf9dvqpny",
-  "text": "Snowy Mistwalker bumps Jess!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1wxfc2mukgs",
-  "text": "Snowy Mistwalker bumps Julia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "4rarkleme3",
-  "text": "Snowy Mistwalker bumps Lydia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "ga05zcokmi",
-  "text": "Snowy Mistwalker bumps Morag!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "17ws6vghbom",
-  "text": "Snowy Mistwalker bumps Nolan!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "26lkjgik2nb",
-  "text": "Snowy Mistwalker bumps Rory!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1o8fy7wvnfa",
-  "text": "Snowy Mistwalker bumps Sarah!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1sqzbh3m9lc",
-  "text": "Wisp bumps Angus!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "cnozdutrra",
-  "text": "Wisp bumps Callum!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "18hfyvyacvt",
-  "text": "Wisp bumps Chris!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "gfb5jns306",
-  "text": "Wisp bumps Effie!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "211dqp0tue8",
-  "text": "Wisp bumps Flora!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1zzh8kxmwoq",
-  "text": "Wisp bumps Hamish!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "twhq5onpji",
-  "text": "Wisp bumps Isla!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1b3lau37jqv",
-  "text": "Wisp bumps Jess!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1v7xes52d6z",
-  "text": "Wisp bumps Julia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "19jm8np076f",
-  "text": "Wisp bumps Lydia!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1k23but7yk",
-  "text": "Wisp bumps Morag!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "196mgrsnw2g",
-  "text": "Wisp bumps Nolan!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "1emamgyp9go",
-  "text": "Wisp bumps Rory!",
-  "kind": "foe",
-  "from": "foe bump"
- },
- {
-  "key": "2f4rbmb0l07",
-  "text": "Wisp bumps Sarah!",
+  "key": "u6tfcqcwvd",
+  "text": "Whoosh! Sarah dodges it!",
   "kind": "foe",
   "from": "foe bump"
  },
@@ -6292,654 +6640,6 @@
   "text": "Weak to Wind!",
   "kind": "prompt",
   "from": "foe card"
- },
- {
-  "key": "os8imsy6vc",
-  "text": "Bog Mistwalker rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1jz37znpu1k",
-  "text": "Bog Mistwalker rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1gzy0xptjx6",
-  "text": "Bog Mistwalker rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "116583t9bdj",
-  "text": "Bog Mistwalker rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2do0bxoid10",
-  "text": "Bog Mistwalker rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1xdi1rroiqt",
-  "text": "Bog Mistwalker rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "16hcs8z2n80",
-  "text": "Cairnie rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "18myrdko2pa",
-  "text": "Cairnie rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "371l13jv34",
-  "text": "Cairnie rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "ngz7zsecyh",
-  "text": "Cairnie rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "21h0h4qiz9n",
-  "text": "Cairnie rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "15cw156l5s3",
-  "text": "Cairnie rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1wi1e373vzg",
-  "text": "Captain Rattlebones rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2efy9ue06r9",
-  "text": "Captain Rattlebones rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1wrnsj60mdh",
-  "text": "Captain Rattlebones rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "qdmjfe7ll8",
-  "text": "Captain Rattlebones rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1o7d6e3cwco",
-  "text": "Captain Rattlebones rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "24nyzx4gay4",
-  "text": "Captain Rattlebones rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1carblxfyg0",
-  "text": "Crumbly Wall rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "252pcsdme3b",
-  "text": "Crumbly Wall rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "3e1sr3h7hl",
-  "text": "Crumbly Wall rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1k2refx728s",
-  "text": "Crumbly Wall rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1lwi2xc4mqy",
-  "text": "Crumbly Wall rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "vx9v8gsfku",
-  "text": "Crumbly Wall rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "7ex1s8igpw",
-  "text": "Fudge rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "atko05up9b",
-  "text": "Fudge rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "6tevsauk9f",
-  "text": "Fudge rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "s85a8pz93m",
-  "text": "Fudge rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "i5u2p04etl",
-  "text": "Fudge rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2bh3lkirl5c",
-  "text": "Fudge rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "15xpmi1wah7",
-  "text": "Gloom Tentacle rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "162vp7wtti1",
-  "text": "Gloom Tentacle rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "223bbrx7xpy",
-  "text": "Gloom Tentacle rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "16tvig9ivgd",
-  "text": "Gloom Tentacle rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "amn87c3rfx",
-  "text": "Gloom Tentacle rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2cyfvlk4eo0",
-  "text": "Gloom Tentacle rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2e4h58jpxbb",
-  "text": "Gorm the Giant rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "bp136bekxj",
-  "text": "Gorm the Giant rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "11inyved7yp",
-  "text": "Gorm the Giant rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2ck28kwe6f7",
-  "text": "Gorm the Giant rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "x2m05fngui",
-  "text": "Gorm the Giant rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1tbwgswln9c",
-  "text": "Gorm the Giant rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "22sa87c3z1e",
-  "text": "Grumbleguts rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "hvrir4uxg8",
-  "text": "Grumbleguts rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "l5biue08e",
-  "text": "Grumbleguts rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "ys9ipefd57",
-  "text": "Grumbleguts rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "9v6f21s9x8",
-  "text": "Grumbleguts rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "116r6vqrkhx",
-  "text": "Grumbleguts rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "27by4no5pct",
-  "text": "King Bogroot rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "6mligtv2na",
-  "text": "King Bogroot rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1ghls8i3e8j",
-  "text": "King Bogroot rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "279o5orklq1",
-  "text": "King Bogroot rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "zqzxb9kjee",
-  "text": "King Bogroot rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "crxy0roa2o",
-  "text": "King Bogroot rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "72lj5t1nlg",
-  "text": "Mistwalker rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2co98keuukd",
-  "text": "Mistwalker rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2eri0topos3",
-  "text": "Mistwalker rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "iyt5e3a6qc",
-  "text": "Mistwalker rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1xr0iacxt6w",
-  "text": "Mistwalker rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "bngcjuqyqx",
-  "text": "Mistwalker rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "6f4bg7kbpo",
-  "text": "Mudge rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "27zqwdkcz7t",
-  "text": "Mudge rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "77ztjfbou1",
-  "text": "Mudge rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1mc2ly7u9th",
-  "text": "Mudge rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1waix8swm2p",
-  "text": "Mudge rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "yceels05wu",
-  "text": "Mudge rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1xri6iazmyv",
-  "text": "Nessie rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "49ggh1t58b",
-  "text": "Nessie rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "r728kdtg6k",
-  "text": "Nessie rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "760o7oj98h",
-  "text": "Nessie rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2f45vqkxgci",
-  "text": "Nessie rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "u3ibyrun0q",
-  "text": "Nessie rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "pmg5dji756",
-  "text": "Nessie's tail rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "6mn3wf184q",
-  "text": "Nessie's tail rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "ftg7eafn6q",
-  "text": "Nessie's tail rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1coz22rbib9",
-  "text": "Nessie's tail rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2181h9lhwat",
-  "text": "Nessie's tail rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "29edx3fiq11",
-  "text": "Nessie's tail rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1mx6sffx7q4",
-  "text": "Ogre Grunt rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1g90ub8euo3",
-  "text": "Ogre Grunt rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "y1tlcuc1vs",
-  "text": "Ogre Grunt rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "22vcam6qvut",
-  "text": "Ogre Grunt rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1clgf7nuv15",
-  "text": "Ogre Grunt rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "46i1zzzoxm",
-  "text": "Ogre Grunt rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "e9fw4gbpoh",
-  "text": "Snow Troll rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "284yezapbuh",
-  "text": "Snow Troll rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "h4psjs8rhg",
-  "text": "Snow Troll rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "nc79ehqahc",
-  "text": "Snow Troll rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1m43cp2xuot",
-  "text": "Snow Troll rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1wjg0lbl7y",
-  "text": "Snow Troll rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "r49kqeelte",
-  "text": "Snowy Mistwalker rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1msotzi60nn",
-  "text": "Snowy Mistwalker rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1ji2b6i2sz7",
-  "text": "Snowy Mistwalker rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2awjoovoj4e",
-  "text": "Snowy Mistwalker rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2cx5pdn6psd",
-  "text": "Snowy Mistwalker rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "90x9t3tvf4",
-  "text": "Snowy Mistwalker rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1krm8seebgc",
-  "text": "The Mist creature rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "158ud63qjkf",
-  "text": "The Mist creature rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "12s0gszuvg1",
-  "text": "The Mist creature rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "w6px8sry2l",
-  "text": "The Mist creature rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2d7222rxzex",
-  "text": "The Mist creature rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1qxhy3mynch",
-  "text": "The Mist creature rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "1uwbn9v7wp5",
-  "text": "Wisp rolls 1 Mist die!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "134cxbvh93g",
-  "text": "Wisp rolls 2 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "12g4zycxyfb",
-  "text": "Wisp rolls 3 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "2eu7cddpqo0",
-  "text": "Wisp rolls 4 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "a465wd9cdj",
-  "text": "Wisp rolls 5 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
- },
- {
-  "key": "tqdhqjd1x5",
-  "text": "Wisp rolls 6 Mist dice!",
-  "kind": "foe",
-  "from": "foe dice"
  },
  {
   "key": "g4xmup2c20",

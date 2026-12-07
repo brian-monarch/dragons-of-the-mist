@@ -1,6 +1,6 @@
 // Voice audit: plays every scenario with the AI in the real game (?dev) and walks the menus, logging every line
 // handed to the narrator (window.__dotmSaid). Then audit-check.mjs says which lines have no recorded clip.
-//   node tools/voice/audit-play.cjs            (env: SC=1,2  MENUS=1  FOES=slow|quick  PAIRS='[[{"id":"rory","name":"Nolan"},...]]'  OUT=file)
+//   node tools/voice/audit-play.cjs            (env: SEQ=1 keeps every line in order, repeats too;  SC=1,2  MENUS=1  FOES=slow|quick  PAIRS='[[{"id":"rory","name":"Nolan"},...]]'  OUT=file)
 //   node tools/voice/audit-check.mjs /tmp/said.json [--all]
 // Takes about 10 minutes for all 12 scenarios. Needs Playwright (preinstalled in Claude's cloud sessions).
 const { chromium } = require('playwright');
@@ -95,6 +95,6 @@ const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 't
     if (errors.length) console.error('ERRORS', errors.slice(0, 10));
     await ctx.close();
   }
-  fs.writeFileSync(process.env.OUT || '/tmp/said.json', JSON.stringify([...new Set(all)], null, 1));
+  fs.writeFileSync(process.env.OUT || "/tmp/said.json", JSON.stringify(process.env.SEQ ? all : [...new Set(all)], null, 1));
   await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });

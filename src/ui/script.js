@@ -64,13 +64,26 @@ export const FOE_SHORT = {
 };
 export const foeTurnLine = type => `${FOE_SHORT[type] || 'A Mist creature'}'s turn!`;
 const VERB = { grab: 'grabs', tail: 'swats', snowball: 'throws a snowball at' };
-// "Bog Mistwalker bumps Nolan! Chris's shield blocks 1! Ouch, 2 hearts." (three recorded sentences)
-export function foeAttackLine(type, what, hero, dmg, shield) {
-  const who = what === 'tail' ? "Nessie's tail" : (FOE_SHORT[type] || 'A Mist creature');
-  let s = `${who} ${VERB[what] || 'bumps'} ${hero}!`;
-  if (shield) s += ` ${hero}'s shield blocks ${shield}!`;
-  s += dmg ? ` Ouch, ${dmg} heart${dmg > 1 ? 's' : ''}.` : ' No hearts lost!';
-  return s;
+const hearts = n => `${n} heart${n > 1 ? 's' : ''}`;
+// How a bump lands, said a few different ways so the Mist creatures' turns don't sound the same every time.
+// The creature's name was just said ("Mistwalker's turn!"), so a plain bump only names the hero.
+export const HIT_SAY = [
+  (h, n) => `Ouch! ${h} loses ${hearts(n)}.`,
+  (h, n) => `Bonk! ${hearts(n)} off ${h}.`,
+  (h, n) => `Oof! That's ${hearts(n)}, ${h}.`,
+];
+export const MISS_SAY = [h => `Missed! ${h} is fine.`, h => `Whoosh! ${h} dodges it!`, h => `Ha! Not a scratch on ${h}!`];
+// after a sentence that already named the hero (a shield, a grab, Nessie's tail)
+export const HIT_SHORT = [n => `Ouch, ${hearts(n)}.`, n => `Oof, ${hearts(n)} off.`, n => `Bonk! ${hearts(n)}.`];
+export const MISS_SHORT = ['No hearts lost!', 'Phew, a miss!', 'Not a scratch!'];
+// "Bonk! 2 hearts off Nolan."  "Nessie's tail swats Nolan! Oof, 2 hearts off."  k picks the wording (0-2).
+export function foeAttackLine(type, what, hero, dmg, shield, k = 0) {
+  const parts = [];
+  if (what && VERB[what]) parts.push(`${what === 'tail' ? "Nessie's tail" : (FOE_SHORT[type] || 'A Mist creature')} ${VERB[what]} ${hero}!`);
+  if (shield) parts.push(`${hero}'s shield blocks ${shield}!`);
+  k %= 3;
+  parts.push(parts.length ? (dmg ? HIT_SHORT[k](dmg) : MISS_SHORT[k]) : (dmg ? HIT_SAY[k](hero, dmg) : MISS_SAY[k](hero)));
+  return parts.join(' ');
 }
 
 // ---------------------------------------------------------------- lines main.js builds, shared with tools/voice/collect.mjs
@@ -80,7 +93,7 @@ import { FOES, HEROES, ELEMENT_INFO, weakTo } from '../engine/data.js';
 const endStop = t => /[.!?…]["'”’)]*$/.test(t) ? t : t + '.';
 export const bannerSay = (title, sub) => [title, sub].filter(Boolean).map(t => endStop(String(t).replace(/<[^>]*>/g, '').trim())).join(' ');
 
-// a Mist creature throws its dice (the tray shows who at; the bump line right after says who too)
+// a Mist creature throws its dice: shown in the tray, not read (the bump line right after says what happened)
 export const foeRollSay = (who, n) => `${who} rolls ${n} Mist ${n === 1 ? 'die' : 'dice'}!`;
 
 // tapping a Mist creature: its name and what beats it, as the card shows
