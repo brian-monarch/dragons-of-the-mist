@@ -11,11 +11,12 @@ const W = 400, H = 760;
 const ALIASES = { 'highlands-gold': 'highlands-day', 'edinburgh-dusk': 'edinburgh-night', 'deep-deep': 'deep-loch', 'deep-day': 'deep-loch', 'map-day': 'living-map', 'map-undefined': 'living-map' };
 // pictures still to come from Brian: a near match stands in until they land
 const STAND_IN = { 'lochness-day': 'highlands-day' };
-export function paintedBackdrop(kind, time) {
+// small: the 540x960 copy in assets/story/small/, for the board (it is only ever shown blurred there)
+export function paintedBackdrop(kind, time, small = false) {
   let id = ALIASES[`${kind}-${time}`] || `${kind}-${time}`;
   if (!BACKDROP_MANIFEST[id] && STAND_IN[id]) id = STAND_IN[id];
   const m = BACKDROP_MANIFEST[id];
-  return m ? new URL(`../../assets/story/${id}.webp?v=${m.v}`, import.meta.url).href : null;
+  return m ? new URL(`../../assets/story/${small ? 'small/' : ''}${id}.webp?v=${m.v}`, import.meta.url).href : null;
 }
 
 // tiny seeded random so every backdrop looks the same each time it is drawn

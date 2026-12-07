@@ -13,6 +13,60 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Dragons of the Mist">
   <link rel="stylesheet" href="css/style.css">
+  <!-- every code file the game loads, fetched at once instead of one after another (test/site.test.mjs keeps this list right) -->
+  <link rel="modulepreload" href="vendor/three-r170.module.min.js">
+  <link rel="modulepreload" href="src/engine/ai.js">
+  <link rel="modulepreload" href="src/engine/campaign.js">
+  <link rel="modulepreload" href="src/engine/data.js">
+  <link rel="modulepreload" href="src/engine/game.js">
+  <link rel="modulepreload" href="src/engine/grid.js">
+  <link rel="modulepreload" href="src/engine/index.js">
+  <link rel="modulepreload" href="src/engine/record.js">
+  <link rel="modulepreload" href="src/engine/rng.js">
+  <link rel="modulepreload" href="src/engine/scenarios/index.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s01.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s02.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s03.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s04.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s05.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s06.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s07.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s08.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s09.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s10.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s11.js">
+  <link rel="modulepreload" href="src/engine/scenarios/s12.js">
+  <link rel="modulepreload" href="src/ui/art-manifest.js">
+  <link rel="modulepreload" href="src/ui/art.js">
+  <link rel="modulepreload" href="src/ui/audio.js">
+  <link rel="modulepreload" href="src/ui/backdrop-manifest.js">
+  <link rel="modulepreload" href="src/ui/cards.js">
+  <link rel="modulepreload" href="src/ui/cast.js">
+  <link rel="modulepreload" href="src/ui/celebrate.js">
+  <link rel="modulepreload" href="src/ui/config.js">
+  <link rel="modulepreload" href="src/ui/eggs.js">
+  <link rel="modulepreload" href="src/ui/extras.js">
+  <link rel="modulepreload" href="src/ui/icon-manifest.js">
+  <link rel="modulepreload" href="src/ui/icons.js">
+  <link rel="modulepreload" href="src/ui/lift.js">
+  <link rel="modulepreload" href="src/ui/merge.js">
+  <link rel="modulepreload" href="src/ui/livingmap.js">
+  <link rel="modulepreload" href="src/ui/mapdata.js">
+  <link rel="modulepreload" href="src/ui/mist.js">
+  <link rel="modulepreload" href="src/ui/models.js">
+  <link rel="modulepreload" href="src/ui/narrator.js">
+  <link rel="modulepreload" href="src/ui/record.js">
+  <link rel="modulepreload" href="src/ui/reels.js">
+  <link rel="modulepreload" href="src/ui/save.js">
+  <link rel="modulepreload" href="src/ui/scene.js">
+  <link rel="modulepreload" href="src/ui/script.js">
+  <link rel="modulepreload" href="src/ui/storyart.js">
+  <link rel="modulepreload" href="src/ui/storyreel.js">
+  <link rel="modulepreload" href="src/ui/sync.js">
+  <link rel="modulepreload" href="src/ui/tile-manifest.js">
+  <link rel="modulepreload" href="src/ui/train.js">
+  <link rel="modulepreload" href="src/ui/voicekey.js">
+  <link rel="modulepreload" href="src/ui/water.js">
 </head>
 <body>
   <canvas id="board" aria-label="Game board"></canvas>

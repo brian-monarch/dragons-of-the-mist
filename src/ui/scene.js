@@ -8,6 +8,7 @@ import { FOES } from '../engine/index.js';
 import { artIdFor, makeStandee, makeProp, propIdFor, releaseArt, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
 import { isTrainBoard, makeTrainTile, buildTrain, makeFireStation } from './train.js';
 import { MistLayer } from './mist.js';
+import { mergeSquares, unmergeSquares } from './merge.js';
 import { liftFor, buildSkirts } from './lift.js';
 import { waterShared, isWaterBoard, isWet, buildWater, dressBridge, makeFord, makeFalls, tickFalls, tickFoam, WADE_Y, BANK_BOTTOM } from './water.js';
 
@@ -49,7 +50,15 @@ export class BoardScene {
     this._decor();
     this.resize();
     window.addEventListener('resize', () => this.resize());
-    const loop = () => { this._frame(); this._raf = requestAnimationFrame(loop); };
+    // drawGate (set by the app): 0 = the board is hidden (story reel, map), so don't draw it at all;
+    // n > 1 = something covers most of it (a card), so draw every nth frame. Animations still keep time.
+    this.drawGate = null; this._n = 0;
+    const loop = () => {
+      this._raf = requestAnimationFrame(loop);
+      const g = this.drawGate ? this.drawGate() : 1;
+      if (g === 0 || (g > 1 && ++this._n % g)) { this._tick(); return; }
+      this._frame();
+    };
     loop();
     // iPhones can take the 3D drawing away (low memory, a long time in the background). Stop drawing and
     // let the app put up a friendly "tap to carry on" instead of a frozen board.
@@ -261,7 +270,7 @@ export class BoardScene {
     img.src = url;
   }
 
-  // A full-screen picture drawn behind everything: blurred by sampling small mip levels (several taps, so it is
+  // A full-screen picture drawn behind everything (the 540x960 board copy): blurred by sampling small mip levels (several taps, so it is
   // smooth, not blocky), lightened by day and darkened at night.
   _setBackdrop(tex, time) {
     if (!this.bg) {
@@ -272,7 +281,7 @@ export class BoardScene {
         fragmentShader: `precision mediump float; uniform sampler2D map; uniform vec2 rep; uniform vec2 off; uniform vec4 tint; varying vec2 vUv;
           void main() {
             vec2 uv = vUv * rep + off; vec2 d = vec2(0.012, 0.008);
-            vec4 c = texture2D(map, uv, 3.0) * 0.4 + (texture2D(map, uv + d, 3.0) + texture2D(map, uv - d, 3.0) + texture2D(map, uv + vec2(d.x, -d.y), 3.0) + texture2D(map, uv + vec2(-d.x, d.y), 3.0)) * 0.15;
+            vec4 c = texture2D(map, uv, 4.0) * 0.4 + (texture2D(map, uv + d, 4.0) + texture2D(map, uv - d, 4.0) + texture2D(map, uv + vec2(d.x, -d.y), 4.0) + texture2D(map, uv + vec2(-d.x, d.y), 4.0)) * 0.15;
             gl_FragColor = vec4(mix(c.rgb, tint.rgb, tint.a), 1.0);
             #include <colorspace_fragment>
           }`,
@@ -327,6 +336,7 @@ export class BoardScene {
     }
     this._skirts();
     this._labels();
+    this._merge();
     // under Loch Ness: bubbles drift up from the loch floor
     if (state.scenarioId === 12) { const b = makeBubbles(); this.tiles.add(b); this.updaters.add(b); }
     this.mist.set(state.fog || {}, true);
@@ -344,7 +354,12 @@ export class BoardScene {
     releaseArt(used);
   }
 
+  // the squares' still, solid pieces drawn as a handful of meshes (see merge.js)
+  _merge() { this._unmerge(); this.merged = mergeSquares(this.tiles); this.tiles.add(this.merged); }
+  _unmerge() { if (this.merged) { unmergeSquares(this.merged); this.merged = null; } }
+
   clear() {
+    this.merged = null; // removed (and freed) with the rest of the squares
     for (const g of [this.tiles, this.ents, this.fx, this.marks, this.goalG]) while (g.children.length) g.remove(g.children[0]);
     this.goalKey = '';
     this.heroObjs = []; this.foeObjs.clear(); this.objObjs.clear(); this.ember = null;
@@ -515,13 +530,15 @@ export class BoardScene {
     if (this.terrain) this.terrain[key(x, y)] = terrain;
     if (this.water) this.water.userData.setTiles(this.terrain);
     if (this.skirts) this._skirts();
+    this._unmerge();
     const old = this.tiles.children.find(t => t.userData.gx === x && t.userData.gy === y);
     if (old) this.tiles.remove(old);
     const t = this._tile(terrain, x, y);
     t.position.copy(this.w(x, y)); t.position.y = this.lift(x, y); t.userData.gx = x; t.userData.gy = y;
     t.scale.setScalar(0.01);
     this.tiles.add(t);
-    this.tween(0.35, k => t.scale.setScalar(Math.max(0.01, k)), easeOutBack);
+    const gen = this._mergeGen = (this._mergeGen || 0) + 1;
+    this.tween(0.35, k => t.scale.setScalar(Math.max(0.01, k)), easeOutBack).then(() => { if (gen === this._mergeGen && t.parent) this._merge(); });
   }
 
   // wake a sleeping dragon on victory
@@ -854,6 +871,7 @@ export class BoardScene {
   // Clunk! The back wagon (its squares and the wagon under them) rolls away down the track, and its squares become open air.
   async uncouple(tiles) {
     if (!this.train) return;
+    this._unmerge(); this._mergeGen = (this._mergeGen || 0) + 1;
     const ks = new Set(tiles.map(([x, y]) => `${x},${y}`));
     const old = this.tiles.children.filter(t => ks.has(`${t.userData.gx},${t.userData.gy}`));
     const z0 = old.map(t => t.position.z), wagon = this.train.userData.wagon;
@@ -871,17 +889,22 @@ export class BoardScene {
   }
 
   // ---------------------------------------------------------------- frame
-  _frame() {
-    for (const c of this.fx.children) if (c.userData.glint) { const t = performance.now() / 1000 + c.id; c.material.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(t * 2.2)); c.position.y = 0.35 + Math.sin(t * 1.3) * 0.06; }
-    if (this.intents) { const k = 0.85 + Math.sin(performance.now() / 260) * 0.15; for (const c of this.intents.children) if (c.userData.pulse) c.scale.setScalar(k); }
+  // move the tweens on without drawing (a hidden board must not hold up an animation someone is waiting for)
+  _tick() {
     const now = performance.now();
-    const t = this.clock.getElapsedTime();
     for (let i = this.tweens.length - 1; i >= 0; i--) {
       const tw = this.tweens[i];
       const k = Math.min(1, (now - tw.t0) / tw.dur);
       tw.fn(tw.ease(k));
       if (k >= 1) { this.tweens.splice(i, 1); tw.res(); }
     }
+  }
+
+  _frame() {
+    for (const c of this.fx.children) if (c.userData.glint) { const t = performance.now() / 1000 + c.id; c.material.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(t * 2.2)); c.position.y = 0.35 + Math.sin(t * 1.3) * 0.06; }
+    if (this.intents) { const k = 0.85 + Math.sin(performance.now() / 260) * 0.15; for (const c of this.intents.children) if (c.userData.pulse) c.scale.setScalar(k); }
+    const t = this.clock.getElapsedTime();
+    this._tick();
     this.ents.traverse(o => { if (o.userData.update) o.userData.update(t); });
     if (this.train) this.train.userData.update(t);
     if (this.water) this.water.userData.update(t);
@@ -903,6 +926,8 @@ export class BoardScene {
       this.shake *= 0.88;
     } else if (this.basePos) this.camera.position.copy(this.basePos);
     this.renderer.render(this.scene, this.camera);
+    this.frames = (this.frames || 0) + 1;
+    this.lastCalls = this.renderer.info.render.calls;
   }
 }
 

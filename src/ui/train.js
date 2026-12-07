@@ -9,6 +9,7 @@
 //   row 1     the treasure wagon (the chest at D1)
 // Columns A and G are the open air beside the train: you look down past the wheels to the track rushing by.
 import { THREE, mat, mesh, roundedTileGeo, fogTexture } from './models.js';
+import { mergeChildren } from './merge.js';
 import { COLS, ROWS } from '../engine/grid.js';
 
 export const isTrainBoard = (state) => state.scenarioId === 6;
@@ -208,6 +209,7 @@ export function buildTrain() {
       const rod = mesh(BOX(), mat('#c9ccd2', { metalness: 0.6, roughness: 0.3 }), [sx, -1.1 + r, (zs[0] + zs[2]) / 2], [0.05, 0.06, zs[2] - zs[0] + 0.1]);
       rod.userData.base = rod.position.clone(); g.add(rod); rods.push({ m: rod, r: r * 0.5 });
     }
+    mergeChildren(g, new Set([...wheels.map(w => w.m), ...rods.map(r => r.m)])); // the wheels and rods turn: keep them apart
     root.add(g);
     return g;
   };
@@ -233,6 +235,7 @@ export function buildTrain() {
   front.add(mesh(BOX(), red, [0, -0.78, fz - 0.9], [4.2, 0.26, 0.16]));
   for (const sx of [-1.6, 1.6]) front.add(mesh(CYL(), brass, [sx, -0.78, fz - 1.05], [0.15, 0.05, 0.15], [Math.PI / 2, 0, 0]));
 
+  mergeChildren(front); mergeChildren(root);
   // steam: soft puffs from the chimney that drift back over the train
   const puffs = [];
   const pm = new THREE.SpriteMaterial({ map: fogTexture(), transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false });

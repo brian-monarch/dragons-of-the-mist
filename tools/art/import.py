@@ -177,6 +177,8 @@ def main(args):
         print(f'{cid}: {board.size[0]}x{board.size[1]} ({kb} KB)')
     entries = write_manifest(chars)
     print(f'manifest: {len(entries)} characters with art')
+    from small_copies import make_small
+    make_small()
 
 
 if __name__ == '__main__':

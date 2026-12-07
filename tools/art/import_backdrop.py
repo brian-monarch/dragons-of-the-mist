@@ -62,6 +62,8 @@ def main(args):
         kb = os.path.getsize(os.path.join(OUT, bid + '.webp')) // 1024
         print(f'{bid}: {Image.open(path).size} -> {W}x{H} webp, {kb} KB')
     write_manifest()
+    from small_copies import make_small
+    make_small()
 
 
 if __name__ == '__main__':

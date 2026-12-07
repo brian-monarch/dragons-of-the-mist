@@ -60,6 +60,14 @@ async function boot() {
   }
   app.scene.calm = app.save.settings.calm;
   app.scene.onContextLost = boardLost;
+  // Don't draw the board while a story reel or the Living Map covers it; behind a card, a slower redraw is plenty.
+  const reelEl = () => app.reel || (app.reel = document.getElementById('reel'));
+  const opaque = [$('scr-map'), $('scr-loading')], dims = [...document.querySelectorAll('.screen.dim')];
+  app.scene.drawGate = () => {
+    const r = reelEl();
+    if ((r && !r.hidden) || opaque.some(s => s.classList.contains('show'))) return 0;
+    return dims.some(s => s.classList.contains('show')) ? 3 : 1;
+  };
   if (isChristmas()) {
     startSnow(); app.scene.onEmber = putSantaHat;
     const tg = document.querySelector('#scr-title .tagline'); if (tg) tg.textContent = 'Merry Christmas from the dragons!';
@@ -68,6 +76,7 @@ async function boot() {
   $('btn-menu').innerHTML = ICON.menu;
   $('version-line').textContent = 'Version ' + VERSION;
   wireUI();
+  if (/[?&]perf\b/.test(location.search)) perfReadout();
   if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, buildGame, startScenario, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate, showOutcome, openPack, openRecord, showMap };
   app.onCloudSave = () => { if (!app.playing && $('scr-title').classList.contains('show')) updateTitle(); };
   initSync(app).then(() => { updateSignin(); app.onCloudSave(); }).catch(() => {});
@@ -76,6 +85,23 @@ async function boot() {
   // the board was lost and the page reloaded: go straight back to the game
   let back = false; try { back = sessionStorage.getItem(RESUME_KEY) === '1'; sessionStorage.removeItem(RESUME_KEY); } catch { /* fine */ }
   if (back && app.save.run) continueCampaign();
+}
+
+// dragonsofthemist.com/?perf shows a small readout in the corner: frames a second, draw calls, pictures and
+// shapes on the graphics chip, and memory where the browser tells us. For checking speed on a real phone.
+function perfReadout() {
+  const d = document.createElement('div');
+  d.id = 'perf';
+  d.style.cssText = 'position:fixed;left:4px;bottom:calc(4px + env(safe-area-inset-bottom));z-index:300;font:11px/1.3 ui-monospace,monospace;background:rgba(0,0,0,.62);color:#fff;padding:4px 6px;border-radius:6px;pointer-events:none;white-space:pre';
+  document.body.appendChild(d);
+  let f0 = 0, t0 = performance.now(), low = Infinity;
+  setInterval(() => {
+    const sc = app.scene, r = sc.renderer, now = performance.now();
+    const fps = ((sc.frames || 0) - f0) * 1000 / (now - t0); f0 = sc.frames || 0; t0 = now;
+    if (fps > 1) low = Math.min(low, fps);
+    const heap = performance.memory ? ` heap ${Math.round(performance.memory.usedJSHeapSize / 1e6)}MB` : '';
+    d.textContent = `fps ${fps.toFixed(0)} (low ${low === Infinity ? '-' : low.toFixed(0)})  draws ${sc.lastCalls || 0}\npictures ${r.info.memory.textures}  shapes ${r.info.memory.geometries}${heap}`;
+  }, 1000);
 }
 
 // The phone took the 3D board away. The game is saved after every move, so a reload puts it all back.
@@ -116,7 +142,7 @@ function titleBoard() {
 // title and hero picker: the painted Scenario 1 backdrop, never the old plain rocks and cone trees
 function homePlace() {
   const place = scenarioPlace(1);
-  app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time);
+  app.scene.setPlace(place && paintedBackdrop(place.bg, place.time, true), place && place.time);
 }
 
 function updateTitle() {
@@ -262,7 +288,7 @@ function startScenario(id, { helper = false } = {}) {
   app.helper = helper;
   app.scene.resetView(false); $('btn-zoom-reset').hidden = true;
   const place = scenarioPlace(id);
-  app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time);
+  app.scene.setPlace(place && paintedBackdrop(place.bg, place.time, true), place && place.time);
   const extra = [];
   const toks = campaign.tokens.map(t => Object.values(PAIR_TOKENS).find(x => x.id === t)).filter(Boolean);
   for (const t of toks) extra.push(`You brought the ${t.name}! ${t.help}`);
@@ -275,7 +301,7 @@ function startScenario(id, { helper = false } = {}) {
       if (pack) {
         const changed = JSON.stringify(pack) !== JSON.stringify(app.pack);
         app.pack = pack; p.pack = pack; persist();
-        if (changed) { buildGame(id, helper, pack); app.scene.resetView(false); app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time); }
+        if (changed) { buildGame(id, helper, pack); app.scene.resetView(false); app.scene.setPlace(place && paintedBackdrop(place.bg, place.time, true), place && place.time); }
       }
       beginPlay();
     });
@@ -373,7 +399,7 @@ function resumeRun() {
     placeHaggis(app.scene, app.state, app.save.progress && app.save.progress.haggis);
     app.scene.resetView(false); $('btn-zoom-reset').hidden = true;
     const place = scenarioPlace(r.scenarioId);
-    app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time);
+    app.scene.setPlace(place && paintedBackdrop(place.bg, place.time, true), place && place.time);
   } catch (err) {
     if (r) console.warn('saved game skipped:', err);
     app.save.run = null; persist(); app.state = null;

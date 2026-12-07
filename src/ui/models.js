@@ -1,6 +1,7 @@
 // Procedural "Pixar-toy" models. Everything is built from simple rounded shapes so it stays tiny and fast on phones.
 import * as THREE from '../../vendor/three-r170.module.min.js';
 import { TILE_MANIFEST } from './tile-manifest.js';
+import { mergeChildren } from './merge.js';
 
 const matCache = new Map();
 export function mat(color, o = {}) {
@@ -709,6 +710,7 @@ export function makeRuinWall() {
     const k = Math.sin(t * 4);
     ring.scale.setScalar(1 + k * 0.05); ring.material.opacity = 0.6 + k * 0.3;
   };
+  mergeChildren(body); mergeChildren(root); // a dozen still stones and cracks: a few draws instead of twenty
   return root;
 }
 

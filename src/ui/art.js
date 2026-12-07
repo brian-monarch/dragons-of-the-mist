@@ -16,6 +16,8 @@ export function cardArtHTML(id, label = '') {
   return `<div class="card-art"><img src="${artURL(id)}" alt="${label}" decoding="async"></div>`;
 }
 export const artURL = (id, face = false) => new URL(`${id}${face ? '-face' : ''}.webp?v=${ART_MANIFEST[id].v}`, BASE).href;
+// the board's copy: longest side 512 px (assets/art/small, made by tools/art/small_copies.py)
+const boardURL = (id) => new URL(`small/${id}.webp?v=${ART_MANIFEST[id].v}`, BASE).href;
 
 // The three lost villagers of Glencoe are three different people (falls back to the first one).
 const lostVillager = (seed = 0) => { const id = ['villager', 'villager2', 'villager3'][seed % 3]; return hasArt(id) ? id : 'villager'; };
@@ -48,7 +50,7 @@ const _tex = new Map();
 function texture(id) {
   if (_tex.has(id)) return _tex.get(id);
   const entry = { tex: null, mask: null };
-  const tex = new THREE.TextureLoader().load(artURL(id), (t) => { entry.mask = alphaMask(t.image); });
+  const tex = new THREE.TextureLoader().load(boardURL(id), (t) => { entry.mask = alphaMask(t.image); });
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   tex.userData.art = id;
