@@ -25,7 +25,7 @@ import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
-export const VERSION = '0.9.1 · Clearer goals and slower, fightier scenarios';
+export const VERSION = '0.9.2 · Save and continue mid-adventure';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -68,7 +68,8 @@ async function boot() {
   $('version-line').textContent = 'Version ' + VERSION;
   wireUI();
   if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, buildGame, startScenario, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate, showOutcome, openPack, openRecord, showMap };
-  initSync(app).then(updateSignin).catch(() => {});
+  app.onCloudSave = () => { if (!app.playing && $('scr-title').classList.contains('show')) updateTitle(); };
+  initSync(app).then(() => { updateSignin(); app.onCloudSave(); }).catch(() => {});
   show('scr-title');
   updateTitle();
 }
@@ -102,6 +103,9 @@ function homePlace() {
 function updateTitle() {
   const s = app.save;
   $('btn-continue').hidden = !(s.heroes && s.progress && Object.keys(s.progress.done || {}).length + (s.run ? 1 : 0) > 0);
+  // a game left halfway says where it will pick up
+  const place = s.run && PLACES[s.run.scenarioId];
+  $('btn-continue').innerHTML = place ? `Continue<small class="cont-where">Back to ${esc(place.name)}, round ${s.run.state?.round || 1}</small>` : 'Continue';
 }
 
 function updateSignin() {
@@ -231,6 +235,8 @@ function startScenario(id, { helper = false } = {}) {
   const p = app.save.progress;
   app.scenarioId = id; app.goldPending = false;
   app.seed = (Date.now() & 0xffffff) ^ 0x5eed;
+  app.playing = true;
+  if (app.save.run) { app.save.run = null; persist(); } // a new start replaces any game left halfway
   // the last pack, topped up with anything new; the "Pack your bag" screen after the story can change it
   app.pack = autoPack(p, heroIds());
   const campaign = buildGame(id, helper, app.pack);
@@ -306,6 +312,49 @@ async function beginPlay() {
 }
 
 function persist() { writeSave(app.save); }
+
+// ---------------------------------------------------------------- mid-adventure save
+// After every step of play the whole board is saved (on this device, and to Google for signed-in players),
+// so closing the tab never loses a game. Continue on the title puts the exact board back.
+function saveRun() {
+  const st = app.state;
+  if (!st || st.phase === 'over' || !app.save.progress || !app.playing) return;
+  const state = clone(st); delete state.introEvents;
+  app.save.run = { v: 1, scenarioId: app.scenarioId, helper: !!app.helper, pack: app.pack || null, seed: app.seed,
+    state, undo: app.undo ? clone(app.undo) : null, savedAt: Date.now() };
+  persist();
+}
+function engineVersion() { return createGame({ scenario: SCENARIOS[1], heroes: app.save.heroes, seed: 1 }).v; }
+// true if the saved board was put back; false (and the save is dropped) if it can't be used
+function resumeRun() {
+  const r = app.save.run;
+  try {
+    if (!r || !r.state || !SCENARIOS[r.scenarioId] || r.state.v !== engineVersion()) throw new Error('no usable run');
+    app.scenarioId = r.scenarioId; app.seed = r.seed; app.pack = r.pack; app.helper = !!r.helper;
+    app.state = clone(r.state); app.undo = r.undo ? clone(r.undo) : null;
+    app.goldPending = false; app.selected = false; app.mode = null; app.armed = null;
+    app.questKey = null; app.questSpoken = null; app.questAnswer = null;
+    app.scene.setMargins(158, 176);
+    app.scene.build(app.state);
+    placeHaggis(app.scene, app.state, app.save.progress && app.save.progress.haggis);
+    app.scene.resetView(false); $('btn-zoom-reset').hidden = true;
+    const place = scenarioPlace(r.scenarioId);
+    app.scene.setPlace(place && paintedBackdrop(place.bg, place.time), place && place.time);
+  } catch (err) {
+    if (r) console.warn('saved game skipped:', err);
+    app.save.run = null; persist(); app.state = null;
+    return false;
+  }
+  app.playing = true;
+  show(null);
+  $('hud').hidden = false;
+  startDrone();
+  afterEvents();
+  const st = app.state;
+  if (st.phase === 'hero') toastHint(`Welcome back! It's ${activeHero(st).name}'s turn.`);
+  else if (st.phase !== 'quest') toastHint('Welcome back, heroes!');
+  return true;
+}
 
 // ---------------------------------------------------------------- HUD
 // The turn has clear board-game steps: 1 Tap your hero · 2 Move · 3 Action · 4 Roll.
@@ -599,7 +648,17 @@ function wireUI() {
   });
   $('quest').addEventListener('click', () => { clearTimeout(questTimer); $('quest').hidden = true; fitBoard(); });
   window.addEventListener('resize', () => setTimeout(fitBoard, 50));
-  $('btn-new').onclick = () => { unlockAudio(); sfx.good(); startCreate(); };
+  $('btn-new').onclick = async () => {
+    unlockAudio(); sfx.good();
+    const s = app.save;
+    if (s.heroes && s.progress && (s.run || Object.keys(s.progress.done || {}).length)) {
+      const pick = await pickSheet('Start a brand new adventure? Your saved game will be gone.', [
+        { id: 'new', label: 'Start new', help: 'Pick heroes and begin at Edinburgh Castle.' },
+      ], { kicker: 'New adventure?', speakIt: true, cancel: 'Keep my saved game' });
+      if (pick !== 'new') return;
+    }
+    startCreate();
+  };
   $('btn-continue').onclick = () => { unlockAudio(); sfx.good(); continueCampaign(); };
   wireTitleMenu();
   $('btn-signin').onclick = () => signIn();
@@ -618,8 +677,18 @@ function wireUI() {
   $('btn-menu').onclick = () => { sfx.tap(); openSettings(false); };
   $('btn-menu-close').onclick = () => { sfx.tap(); overlay('scr-menu', false); if (app.settingsFromTitle) overlay('scr-more', true); };
   $('btn-menu-help').onclick = () => { sfx.tap(); overlay('scr-menu', false); openHowTo(); };
-  $('btn-menu-restart').onclick = () => { overlay('scr-menu', false); if (app.state) { $('hud').hidden = true; startScenario(app.scenarioId); } };
-  $('btn-menu-title').onclick = () => { overlay('scr-menu', false); $('hud').hidden = true; stopDrone(); stopVoice(); titleBoard(); show('scr-title'); updateTitle(); };
+  $('btn-menu-restart').onclick = async () => {
+    overlay('scr-menu', false);
+    if (!app.state || app.busy) return;
+    const pick = await pickSheet('Start this adventure again from the very beginning?', [
+      { id: 'restart', label: 'Start again', help: 'The board goes back to the start.' },
+    ], { kicker: 'Restart?', speakIt: true, cancel: 'Keep playing' });
+    if (pick === 'restart') { $('hud').hidden = true; startScenario(app.scenarioId); }
+  };
+  $('btn-menu-title').onclick = () => {
+    overlay('scr-menu', false); saveRun(); app.playing = false;
+    $('hud').hidden = true; stopDrone(); stopVoice(); titleBoard(); show('scr-title'); updateTitle();
+  };
   for (const [id, k] of [['set-sound', 'sound'], ['set-voice', 'voice'], ['set-calm', 'calm']]) {
     $(id).onchange = e => { app.save.settings[k] = e.target.checked; applySettings(); app.scene.calm = app.save.settings.calm; persist(); };
   }
@@ -634,7 +703,7 @@ function wireUI() {
 // ---------------------------------------------------------------- title menu: characters, how to play, story, settings
 function openSettings(fromTitle) {
   app.settingsFromTitle = fromTitle;
-  for (const id of ['btn-menu-help', 'btn-menu-restart', 'btn-menu-title']) $(id).hidden = fromTitle;
+  for (const id of ['btn-menu-help', 'btn-menu-restart', 'btn-menu-title', 'menu-saved']) $(id).hidden = fromTitle;
   $('btn-menu-close').textContent = fromTitle ? 'Back' : 'Keep playing';
   overlay('scr-menu', true);
 }
@@ -1018,6 +1087,7 @@ function doUndo() {
   app.scene.sync(app.state); // puts the hero back where they started the turn
   bubbleQuick('Back you go! Move again.');
   renderHUD();
+  saveRun();
 }
 
 function doHint() {
@@ -1077,6 +1147,7 @@ async function safePlay(ev) {
 
 function afterEvents() {
   const st = app.state;
+  saveRun();
   app.scene.sync(st);
   // a new turn starts with that hero already picked up: no extra "tap your hero" step
   if (st.phase === 'hero' && !app.selected) { app.autoSelect = false; app.selected = true; const o = app.scene.heroObjs[activeHero(st).slot]; if (o) app.scene.hop(o, 1, 0.4); }
@@ -1909,7 +1980,7 @@ async function showOutcome() {
   stopDrone();
   app.scene.clearMarks();
   const res = applyOutcome(p, sc, st);
-  app.save.run = null;
+  app.save.run = null; app.playing = false;
   persist();
   if (r === 'retreat') {
     $('outcome-badge').innerHTML = ICON.campfire;
@@ -1999,7 +2070,7 @@ async function nextAfter(id, res) {
   showMap();
 }
 
-function continueCampaign() { showMap(); }
+function continueCampaign() { if (!resumeRun()) showMap(); }
 
 // pick one option on the choice sheet (used for badges and Dragon Cards)
 function pickSheet(prompt, options, { kicker = '', speakIt = false, cancel = null } = {}) {

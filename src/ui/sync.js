@@ -34,7 +34,8 @@ export async function signOut() { if (client) await client.auth.signOut(); user 
 
 async function push(save) {
   if (!client || !user) return;
-  const data = { heroes: save.heroes, progress: save.progress, settings: save.settings, updatedAt: save.updatedAt };
+  // run = a game left halfway (the whole board), so it can be picked up on another phone
+  const data = { heroes: save.heroes, progress: save.progress, settings: save.settings, run: save.run || null, updatedAt: save.updatedAt };
   await client.from('campaign_saves').upsert({ user_id: user.id, data, version: 1, updated_at: new Date().toISOString() });
 }
 
@@ -44,12 +45,21 @@ async function pullAndMerge() {
   const cloud = data?.data;
   const local = app.save;
   if (!cloud) { if (local.progress) push(local); return; }
+  let usedCloud = false;
   if (progressScore(cloud) > progressScore(local) || (!local.progress && cloud.progress)) {
     const ok = !local.progress || confirm('Your Google account has a saved adventure that is further along. Use it on this device?');
     if (ok) {
-      Object.assign(local, { heroes: cloud.heroes, progress: cloud.progress });
+      Object.assign(local, { heroes: cloud.heroes, progress: cloud.progress, run: cloud.run || null });
       for (const h of local.heroes || []) if (HEROES[h.id] && !HEROES[h.id].names.includes(h.name)) h.name = HEROES[h.id].names[0]; // only the recorded names
       writeSave(local);
+      usedCloud = true;
     }
-  } else if (progressScore(local) > progressScore(cloud)) push(local);
+  } else if (progressScore(local) > progressScore(cloud)) { push(local); return; }
+  if (!usedCloud && progressScore(local) === progressScore(cloud)) {
+    // same campaign: the newer half-played game wins, unless a game is on the board right now
+    const lt = local.run?.savedAt || 0, ct = cloud.run?.savedAt || 0;
+    if (ct > lt && !app.playing) { local.run = cloud.run; writeSave(local); usedCloud = true; }
+    else if (lt > ct) push(local);
+  }
+  if (usedCloud && app.onCloudSave) app.onCloudSave();
 }
