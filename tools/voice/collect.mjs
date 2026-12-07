@@ -152,6 +152,9 @@ for (const t of ['Tap the big Roll button!', 'Too far! Tap one of the glowing ci
 S('Get within 3 squares of it, then tap Light!', 'hint', 'ui');
 S('Get within 2 squares of it, then tap Light!', 'hint', 'ui');
 for (const l of useLabels) { S(`Walk next to it first, then tap ${l}!`, 'hint', 'ui'); S(`Hoo! Tap ${l}!`, 'hint', 'owl'); }
+// one thing per square: tapping something you can't stand on (mirrors FIND_HINT in main.js)
+for (const t of ['Walk next to the villager to find them!', 'Walk next to the Living Map to catch it!', 'Walk next to the Star Pebble to pick it up!',
+  'Walk next to the egg to pick it up!', 'Walk next to the baby dragon, and it will follow you!', 'Only one thing fits on a square. Walk around it!']) S(t, 'hint', 'ui');
 // the finale's hunt for Nessie: every loch square can come back warm or cold
 for (let x = 0; x < 6; x++) for (let y = 0; y < 6; y++) {
   add(`${coordName(x, y)} is warm! Nessie is close.`, 'story', 's12 ripple');

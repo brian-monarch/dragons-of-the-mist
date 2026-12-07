@@ -126,6 +126,15 @@ export const HOWTO_PAGES = [
       <p>If the creatures go before you, you can spend a <b>Dash</b> ${ICON.boot} to jump to the front. Your Speed is how many Dashes you get. The Mist Clock goes up 1 every round, so finish before it fills!</p>`,
   },
   {
+    title: 'One on a square',
+    say: 'Only one thing fits on a square. Walk around people, Mist creatures and things. To find or pick something up, walk next to it. Next to means touching a side, not a corner. To use something, stand next to it and tap its button. Treasure chests are different: walk right onto a chest and it opens by itself, for free!',
+    html: () => `<div class="ht-steps"><div class="ht-step"><span class="ht-ico">${ICON.boot}</span><b>Walk around</b></div><div class="ht-step"><span class="ht-ico">${ICON.coin}</span><b>Chest: walk on</b></div></div>
+      <p><b>Only one thing fits on a square.</b> Walk around people, Mist creatures and things. Isla can glide over them!</p>
+      <p><b>Find or pick something up</b> (a villager, an egg, a pebble, the map): walk <b>next to it</b>. Next to means touching a side, not a corner.</p>
+      <p><b>Use something</b> (untie a knot, light a stone): stand next to it and tap its button. That is your one thing.</p>
+      <p><b>Treasure chests</b> are different: walk right <b>onto</b> a chest and it opens by itself, for free!</p>`,
+  },
+  {
     title: 'The dragon die',
     say: 'Every die has six sides. Two stars, one double star, and three sparks. A star takes 1 heart off the foe. A double star takes 2!',
     html: () => `<div class="ht-faces">${DIE_FACES.map(f => `<i class="hdie">${dragonDie(f, 'fire')}</i>`).join('')}</div>
@@ -170,10 +179,10 @@ export const HOWTO_PAGES = [
   },
   {
     title: 'Mist creatures',
-    say: 'Mist creatures never throw dice. The number over a foe shows how many hearts its bump takes. When only one thing is left to do, the finish square turns gold!',
+    say: 'Mist creatures never throw dice. The number over a foe shows how many hearts its bump takes. When only one thing is left to do, a finish square turns gold. Stand on it to win!',
     html: () => `<div class="ht-bump"><span class="bump-badge">${ICON.heart}<b>2</b></span><span>The number over a foe shows how hard it will bump.</span></div>
       <p>Mist creatures <b>never throw dice</b>. They bump the hero next to them for that many hearts.</p>
-      <div class="ht-gold"><span class="gold-sq"></span><span>When only one thing is left to do, the <b>finish square turns gold</b>. Get there to win!</span></div>
+      <div class="ht-gold"><span class="gold-sq"></span><span>When only one thing is left to do, a <b>finish square turns gold</b>. Stand on it to win!</span></div>
       <p class="muted">Out of time? No problem. The heroes go back to camp for cocoa, and the dragons send a helper for the next try.</p>`,
   },
 ];

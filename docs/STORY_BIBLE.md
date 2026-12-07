@@ -92,6 +92,8 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **A turn: Move, then Act.** **1. Tap your hero** to start. **2. Move** once, up to your Move (tap a glowing circle) or **Stay here**. **3. Pick ONE action:** Attack (tap an adjacent foe), Power, Use (an object next to you), **Rest** (+2 hearts), **ROAR** (young hero, when Ember's meter is full) or Done. An attack ends with throwing the dragon dice (tap Throw or swipe up). Free any time: Dragon Card, High Five, opening a chest you walk onto.
 
+**One on a square (Dec 7, 2026).** Only one thing fits on a square: heroes, Mist creatures, friends, and every object that stands up (villagers, eggs, babies, the Living Map, pebbles, knots, stones, lamps, sleeping dragons, signposts aside). Nobody walks through anyone, except that your partner steps aside to let you by (you never stop on their square). Flying over things is a power: Isla's Glide and Sorcha's ride jump to an empty square. Only these share a square: a **treasure chest** (walk onto it and it opens by itself, free), marks on the ground (hoofprints), the Glencoe way-out signpost and doorways (portcullis, water gate). **"Next to" means the same thing everywhere:** one of the 4 squares touching its sides, not a corner (like bumping a foe). Find or pick up a thing by walking next to it (automatic, free: villagers, the Living Map, Star Pebbles, eggs, baby dragons). Use a thing by standing next to it and tapping its button (your one action: untie, warm, pick, light, feed, drop the gate). Gold finish squares are always squares you stand on: next to the map, the boat, the nest or Selkie's stone. Character pictures are painted back to front by where they stand, so overlaps always stack the same way.
+
 **What counts as your action (Dec 6, 2026 playtest).** Everything you *do* to a thing on the board is your one action: feed the fire, light a lamp, untie a knot, pick heather, warm the egg, pull a lever, light a stone. Nothing is a hidden "quick" action any more. Some goal objects are **guarded**: you can't use them while a Mist creature stands next to them (bonk it first).
 
 **Pacing rules (Brian, Dec 6, 2026).** No scenario can be won in 3 rounds; round 4 only with perfect play and luck; about 90% of wins take rounds 5–8 (a few run to 9 when the Mist is pushed back). Fighting is needed everywhere except Scenario 3, the sneaking level. `npm run pacing` checks this (rounds to win, fastest win with best play, and a never-fight bot).
@@ -249,9 +251,9 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "The castle dragons are snoring on the walls, and Mistwalkers are climbing the Castle Rock! Somewhere inside, the last dragon egg is wobbling."
 - **Map Quest:** "Something is wiggling inside the castle!" The kid taps the glowing square and finds the egg.
 - **Board:** Castle Gate at C1, Great Hall around E4, castle walls, the half-moon battery on the east.
-- **Goal:** Reach the egg, then hatch it: a round counts when a hero is next to the egg **and no Mist creature is next to it** ("Brrr! Too cold!"). 3 rounds hatch it. **Warm the egg** (Use): +1 heart and a happy wiggle; if both heroes warm it in the same round it counts double (Stronger Together).
-- **Foes:** 2 Mistwalkers to start; a Mistwalker climbs in at Mist step 2 (stopped by the guards) and a Wisp at step 3. Captain Rattlebones (3 hearts, no kazoo friends yet) marches in from the far corner at the twist.
-- **Twist (step 4):** "BOOM! The One O'Clock Gun! The Living Map flies out of Isla's hands!" The map flutters to a far corner. A hero must step on it to catch it.
+- **Goal:** Reach the egg, then hatch it: a round counts when a hero is next to the egg **and no Mist creature is 2 steps or closer** ("Brrr! Too cold!"). 4 rounds hatch it (Dec 7: once heroes had to stand on the egg's sides, both could warm it from round 1 and it hatched before any foe arrived). **Warm the egg** (Use): +1 heart and a happy wiggle; if both heroes warm it in the same round it counts double (Stronger Together).
+- **Foes:** 1 Mistwalker to start; a Mistwalker climbs in at Mist step 2 (stopped by the guards) and a Wisp at step 5. Captain Rattlebones (3 hearts, no kazoo friends yet) marches in from the far corner at the twist.
+- **Twist (step 4):** "BOOM! The One O'Clock Gun! The Living Map flies out of Isla's hands!" The map flutters to a far corner. A hero walks next to it to catch it.
 - **Choice (after the Map Quest):** **Wake the castle guards** (the grown-up hero spends their first turn; two guards hold the gate, so no Mistwalkers climb from the south) or **Run for the egg** (no delay).
 - **Win:** Egg hatched **and** map caught.
 - **Dragon woken:** **Ember** hatches and becomes Rory's dragon (if Isla is playing, Ember picks Isla's team anyway and rides with whichever hero is next to him).
@@ -272,7 +274,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 #### 3 · Rescue the Unicorn — Loch Lomond · target 86%
 - **Arrive:** "Sorcha the unicorn is caught in an ogre net on the bonnie banks of Loch Lomond. Mudge and Fudge are fast asleep beside her. Shhh!"
 - **Map Quest:** Read the map key: follow the hoofprint symbols to Sorcha.
-- **Goal:** Untie 3 knots of the net (Use action on each knot), then **one** hero reaches the boat at A1, back down the shore (before the flood cuts it off): Sorcha gallops back and carries the other (Sorcha's Ride).
+- **Goal:** Untie 3 knots of the net (Use action on each knot), then **one** hero stands next to the boat at A1 (the gold square, B1), back down the shore (before the flood cuts it off): Sorcha gallops back and carries the other (Sorcha's Ride).
 - **The sneaking level.** This is the one scenario that can be won without a fight. Sneak all the way (no lunch, ogres never wake) for the **Quiet as a Mouse** sticker.
 - **Foes:** Mudge & Fudge asleep (sleeping ogres can't be attacked). A **Noise meter** fills by 1 for every hit within 3 squares of a sleeping ogre (fights far away are quiet; the meter no longer rises by itself); at 4 they wake. 4 Mistwalkers. Extra Mistwalkers squelch out at Mist steps 2–6.
 - **Twist:** The loch rises in the Mist. One island square floods each round.
@@ -283,11 +285,11 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 #### 4 · Ogre Fog in Glencoe — Glencoe · travel North · target 88%
 - **Arrive:** "In Glencoe the mountains are so tall the fog gets stuck. Three paths lead through the valley. Only one is safe."
 - **Map Quest (first grid puzzle):** "The safe path starts at A1 and ends at F6." Fog covers the board until Isla reads the map (or heroes walk next to fog).
-- **Goal:** Lead 3 lost villagers (they follow the nearest hero) to the exit at F9.
+- **Goal:** Find 3 lost villagers by walking next to them; each then hurries to the way out at F9 on their own (they walk around everyone; a Mist creature next to one scares it still, and a villager who bumps into one hiding in the fog gives it away). Don't stand in their way! 3 creatures hide in the fog (Dec 7, was 4).
 - **Foes:** 2 Ogre Grunt patrols, Mistwalkers hiding under fog (revealed when uncovered).
 - **Twist:** **Ogre King Bogroot** appears and blocks the exit. The secret path behind the waterfall (column G) opens.
 - **Choice (at the twist):** **Split up** (each hero takes a path: both move +1, but each is hit +1 while apart) or **Stay together** (Ember's meter starts with 2 sparks for the rest of Act 1).
-- **Dragon woken:** **Corrie**, a cloud dragon behind the waterfall. **Card — Corrie's Cloud:** both heroes are hidden for one round (foes don't move toward them).
+- **Dragon woken:** **Corrie**, a cloud dragon at the top of the waterfall (G9, clear of the secret path). **Card — Corrie's Cloud:** both heroes are hidden for one round (foes don't move toward them).
 - **Reward:** Shard 4. **Act 1 reveal:** the villagers tell of Nessie and the glowing Pearl. The villain is named. Clan Badges.
 
 ### Act 2: Into the Highlands
@@ -319,7 +321,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 
 #### 7 · The Fairy Pools of Skye — Isle of Skye · fly North-West (biplane) · target 75% (built: 76%)
 - **Arrive:** "The Fairy Pools are the clearest blue water in Scotland. Every pool is a secret doorway, and a sea dragon is hiding in one of them."
-- **Map Quest:** Grid squares to the three Star Pebbles: one on the ground, two glowing inside Bog Mistwalkers.
+- **Map Quest:** Grid squares to the three Star Pebbles: one on the ground at G6, two glowing inside Bog Mistwalkers (6 hearts each). Walk next to a pebble to pick it up.
 - **Goal:** Gather 3 Star Pebbles (bonk a glowing Mistwalker and its pebble pops out). The first pebble shows a picture (fish, seashell, moon, star or heart). Stand next to a pool stone to turn it over; the stone with the matching picture is Selkie's pool. Tap Wake Selkie there.
 - **Foes:** A Bog Mistwalker rises from a far pool every round. **Captain Rattlebones** jumps out of a pool at the vision: "No peeking! The Gloom Pearl is a SECRET!"
 - **Twist (campaign midpoint):** At Mist 4 or the second pebble, a pool shows Nessie crying, the Gloom Pearl grey on her crown. Morag hears her sad song. "Is Nessie bad... or trapped?"
@@ -347,7 +349,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Map Quest:** Grid squares: the three ogre camps B2, F4, A6.
 - **Goal:** Walk next to an egg to pick it up (you move 1 slower while carrying), and bring it next to the nest at D8. Three eggs.
 - **Foes:** A guard at each camp (Ogre Grunt, Mudge, Fudge); a guard chases you once its egg is taken. Snow Trolls on Mist 2, 3 and 5. **Campaign memory:** if you left lunch for Mudge & Fudge in Scenario 3, they won't fight.
-- **Twist:** The eggs hatch! Babies can't be carried but follow the hero who walks next to them (up to 3 squares a turn). Bogroot climbs up (6 hearts, 2 fewer if you defended the bridge in 8).
+- **Twist:** The eggs hatch! Babies can't be carried but follow the hero who walks next to them (up to 3 squares a turn); once that hero is next to the nest, the baby runs for a free side of the nest. Guards have 7 hearts (Dec 7). Bogroot climbs up (6 hearts, 2 fewer if you defended the bridge in 8).
 - **Choice (at the twist):** **Chase Bogroot** (bonk him now; he's gone from Scenario 11; the egg furthest from the nest rolls into a snowdrift for Ailsa to find, so you need 2) or **Save every egg** (he stomps off to Urquhart; bring all 3; sticker). About 65% vs 80%.
 - **Dragon woken:** **Ailsa, the Dragon Mother.** **Card — Mother's Wing:** both heroes heal 3 and the Mist goes back 1.
 - **Reward:** Shard 9, the **Dragon Mother's Flame** (finale), **Ember grows to Big Dragon.**

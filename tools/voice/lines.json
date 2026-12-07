@@ -4578,14 +4578,20 @@
   "from": "how to play"
  },
  {
-  "key": "12qr588202p",
-  "text": "Mist creatures never throw dice. The number over a foe shows how many hearts its bump takes. When only one thing is left to do, the finish square turns gold!",
+  "key": "fest9snqh3",
+  "text": "Mist creatures never throw dice. The number over a foe shows how many hearts its bump takes. When only one thing is left to do, a finish square turns gold. Stand on it to win!",
   "kind": "prompt",
   "from": "how to play"
  },
  {
   "key": "4rwj7295ej",
   "text": "On your turn, move, then do one thing. Each round the Mist Die says when the Mist creatures go: first, in the middle, or last. If they go before you, you can Dash to the front!",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "1jinem4ebjg",
+  "text": "Only one thing fits on a square. Walk around people, Mist creatures and things. To find or pick something up, walk next to it. Next to means touching a side, not a corner. To use something, stand next to it and tap its button. Treasure chests are different: walk right onto a chest and it opens by itself, for free!",
   "kind": "prompt",
   "from": "how to play"
  },
@@ -9102,20 +9108,20 @@
   "from": "s1 choice"
  },
  {
-  "key": "5nvz2jix8u",
-  "text": "Catch the Living Map",
+  "key": "n5rwol3mnf",
+  "text": "Each round: a hero next to the egg, and no Mist creature 2 steps or closer",
   "kind": "prompt",
   "from": "s1 goal"
  },
  {
-  "key": "d0kbjshp8r",
-  "text": "Each round: a hero next to the egg, and no Mist creature next to it",
+  "key": "16oattlfo73",
+  "text": "Each round: a hero next to the egg, and no Mist creature 2 steps or closer.",
   "kind": "prompt",
   "from": "s1 goal"
  },
  {
-  "key": "mlujkr4c81",
-  "text": "Each round: a hero next to the egg, and no Mist creature next to it.",
+  "key": "1u3clg39rrs",
+  "text": "Walk next to the Living Map to catch it",
   "kind": "prompt",
   "from": "s1 goal"
  },
@@ -9126,32 +9132,38 @@
   "from": "s1 goal"
  },
  {
-  "key": "13ol80qpur3",
-  "text": "Your goal: Catch the Living Map",
-  "kind": "prompt",
-  "from": "s1 goal"
- },
- {
   "key": "1bfwpy0hpxu",
   "text": "Your goal: Find the egg",
   "kind": "prompt",
   "from": "s1 goal"
  },
  {
-  "key": "1tsp4u0q7u",
-  "text": "Your goal: Hatch the egg 0 of 3.",
+  "key": "22yiuwvre9w",
+  "text": "Your goal: Hatch the egg 0 of 4.",
   "kind": "prompt",
   "from": "s1 goal"
  },
  {
-  "key": "1qpzlu12zrx",
-  "text": "Your goal: Hatch the egg 1 of 3.",
+  "key": "qgmkstkte",
+  "text": "Your goal: Hatch the egg 1 of 4.",
   "kind": "prompt",
   "from": "s1 goal"
  },
  {
-  "key": "f72hgq3dz5",
-  "text": "Your goal: Hatch the egg 2 of 3.",
+  "key": "tol4uv32ez",
+  "text": "Your goal: Hatch the egg 2 of 4.",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "226ahssmgqr",
+  "text": "Your goal: Hatch the egg 3 of 4.",
+  "kind": "prompt",
+  "from": "s1 goal"
+ },
+ {
+  "key": "8ww85jgf0u",
+  "text": "Your goal: Walk next to the Living Map to catch it",
   "kind": "prompt",
   "from": "s1 goal"
  },
@@ -9258,8 +9270,8 @@
   "from": "s1 say"
  },
  {
-  "key": "bmjfye97a6",
-  "text": "BOOM! The castle's One O'Clock Gun! The Living Map flies out of your hands and flutters away! Catch it!",
+  "key": "m3h7a5sl85",
+  "text": "BOOM! The castle's One O'Clock Gun! The Living Map flies out of your hands and flutters away! Walk next to it to catch it!",
   "kind": "story",
   "from": "s1 say"
  },
@@ -11154,8 +11166,8 @@
   "from": "s3 goal"
  },
  {
-  "key": "1voshyfzqhm",
-  "text": "Your goal: One hero to the boat!",
+  "key": "kd3czyf5ef",
+  "text": "Your goal: One hero next to the boat!",
   "kind": "prompt",
   "from": "s3 goal"
  },
@@ -11340,8 +11352,8 @@
   "from": "s3 say"
  },
  {
-  "key": "26w6yuwwy46",
-  "text": "The net falls away! Sorcha is free! Get one hero to the boat, and Sorcha will gallop back for the other!",
+  "key": "1lb7gmcdafp",
+  "text": "The net falls away! Sorcha is free! Get one hero next to the boat, and Sorcha will gallop back for the other!",
   "kind": "story",
   "from": "s3 say"
  },
@@ -11586,6 +11598,12 @@
   "from": "s4 say"
  },
  {
+  "key": "etw14sniv4",
+  "text": "Eek! A Mist creature was hiding in the fog, right in the villager's way!",
+  "kind": "story",
+  "from": "s4 say"
+ },
+ {
   "key": "1d2jjwfviz3",
   "text": "Mmmisty... a Mistwalker drifts down from the mountain!",
   "kind": "foe",
@@ -11604,8 +11622,8 @@
   "from": "s4 say"
  },
  {
-  "key": "jwy5knqspk",
-  "text": "The Living Map glows and the fog thins along the safe path! Find the 3 lost villagers and lead them to the far end of the glen at F9.",
+  "key": "1xzgqfjwlgx",
+  "text": "The Living Map glows and the fog thins along the safe path! Find the 3 lost villagers: walk next to one, and they will hurry to the way out at F9.",
   "kind": "story",
   "from": "s4 say"
  },
@@ -11780,12 +11798,6 @@
  {
   "key": "vesfykjtu4",
   "text": "Dodge the blue squares",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "b3j0zs3do4",
-  "text": "Give Gorm the pillow",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -12636,14 +12648,38 @@
   "from": "s7 goal"
  },
  {
+  "key": "1bi38rp9vb2",
+  "text": "Your goal: Star Pebbles 0 of 4.",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
   "key": "1zjohp8llzw",
   "text": "Your goal: Star Pebbles 1 of 3.",
   "kind": "prompt",
   "from": "s7 goal"
  },
  {
+  "key": "1ia0b3aakrg",
+  "text": "Your goal: Star Pebbles 1 of 4.",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
   "key": "1say9xfe36b",
   "text": "Your goal: Star Pebbles 2 of 3.",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1pdvqblmq54",
+  "text": "Your goal: Star Pebbles 2 of 4.",
+  "kind": "prompt",
+  "from": "s7 goal"
+ },
+ {
+  "key": "1ka0ybn3121",
+  "text": "Your goal: Star Pebbles 3 of 4.",
   "kind": "prompt",
   "from": "s7 goal"
  },
@@ -12660,8 +12696,8 @@
   "from": "s7 quest"
  },
  {
-  "key": "r0ext251ml",
-  "text": "Map key: a star means a Star Pebble! The first star is at G4. Find G along the bottom, then go up to 4. Tap G4!",
+  "key": "opy1017s4t",
+  "text": "Map key: a star means a Star Pebble! The first star is at G6. Find G along the bottom, then go up to 6. Tap G6!",
   "kind": "prompt",
   "from": "s7 quest"
  },
@@ -12834,12 +12870,6 @@
   "from": "s7 say"
  },
  {
-  "key": "17ra3p4kjqn",
-  "text": "Step on the Star Pebble to pick it up. Two greedy Mistwalkers swallowed the others: bonk the glowing ones and the pebbles pop out! The first pebble shows a secret picture.",
-  "kind": "story",
-  "from": "s7 say"
- },
- {
   "key": "jvd6dwgjds",
   "text": "That's all the Star Pebbles! Now find the fish stone and wake Selkie.",
   "kind": "story",
@@ -12944,6 +12974,12 @@
  {
   "key": "283pky3iwhl",
   "text": "Toot toot! You brought the Train Whistle. It will scare Bog Mistwalkers back into the pools.",
+  "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "m1avmvil6k",
+  "text": "Walk next to the Star Pebble to pick it up. Two greedy Mistwalkers swallowed the others: bonk the glowing ones and the pebbles pop out! The first pebble shows a secret picture.",
   "kind": "story",
   "from": "s7 say"
  },
@@ -13544,12 +13580,6 @@
  {
   "key": "1mlo1s2bj21",
   "text": "The last baby dragon snuggles into the nest!",
-  "kind": "story",
-  "from": "s9 say"
- },
- {
-  "key": "290ig3hhzfa",
-  "text": "The last egg is home! The nest is full and warm.",
   "kind": "story",
   "from": "s9 say"
  },
@@ -15162,6 +15192,12 @@
   "from": "ui"
  },
  {
+  "key": "1wepevtil1l",
+  "text": "Only one thing fits on a square.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "2cm1emdm18j",
   "text": "Pick an action, or tap Done.",
   "kind": "hint",
@@ -15294,6 +15330,12 @@
   "from": "ui"
  },
  {
+  "key": "1h5wbk19rzp",
+  "text": "Walk around it!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "1v6bh5dktoi",
   "text": "Walk next to it first, then tap Drop gate!",
   "kind": "hint",
@@ -15350,6 +15392,36 @@
  {
   "key": "4nfvfhzvtm",
   "text": "Walk next to it first, then tap Warm!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "kilswhvzrm",
+  "text": "Walk next to the baby dragon, and it will follow you!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1n22s5hryey",
+  "text": "Walk next to the egg to pick it up!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1irt5zg4ecr",
+  "text": "Walk next to the Living Map to catch it!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1o88xqedipd",
+  "text": "Walk next to the Star Pebble to pick it up!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1u00vqf1ung",
+  "text": "Walk next to the villager to find them!",
   "kind": "hint",
   "from": "ui"
  },

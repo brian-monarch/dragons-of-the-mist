@@ -1,7 +1,7 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
 import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, goalOf, scenarioDef, guardedNow,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist,
-  attackDice, bestElement, finishSquares, glideTiles, lineTiles, EMBER, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup } from '../engine/index.js';
+  attackDice, bestElement, finishSquares, glideTiles, lineTiles, EMBER, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup, blockingObjectAt } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
 import { castGalleryHTML, castCardHTML, castName, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
@@ -689,11 +689,12 @@ function howToPlayHTML() {
   return `<h2>How to play</h2>
   <p><b>Each round</b> the Mist Die says when the Mist creatures go: first, in the middle, or last. The young hero goes before the grown-up. If the creatures go before you, spend a <b>Dash</b> to jump to the front (your Speed is how many Dashes you get). The Mist Clock goes up 1 every round. Finish the goal before it reaches 8!</p>
   <p><b>On your turn:</b> move, then do ONE thing: attack, use your power, rest, or use something next to you (feed the fire, light a lamp, untie a knot, pick heather). <b>Free</b> any time: High Five, Dragon Cards, and opening a chest you walk onto.</p>
+  <p><b>One on a square:</b> walk around people, Mist creatures and things (Isla can glide over them). Walk <b>next to</b> something to find or pick it up: touching a side, not a corner. Treasure chests are the one thing you walk <b>onto</b>.</p>
   <p><b>Attacking:</b> pick an element and throw its dice (your card shows 1 to 3). The right element gives you <b>3 more dice</b>. The wrong one takes 1 away.</p>
   <p class="dice-key"><span>${dragonDie(1, 'fire')} 1 heart</span><span>${dragonDie(2, 'fire')} 2 hearts</span><span>${dragonDie(0, 'fire')} a spark for Ember</span></p>
   <p><b>Ember's meter:</b> ${SPARKS_FULL} sparks fill it. Then the young hero can ROAR: ${ROAR_HEARTS} hearts off any foe.</p>
   <p><b>Mist creatures</b> don't throw dice. The number over a foe shows how hard it will bump.</p>
-  <p><b>Gold square:</b> when only one thing is left to do, the finish square turns gold. Get there to win!</p>
+  <p><b>Gold square:</b> when only one thing is left to do, a finish square turns gold. Stand on it to win!</p>
   ${elementWheelSVG()}
   <p class="tiny muted">Fire melts Ice · Ice freezes Wind · Wind blows away Earth · Earth soaks up Water · Water puts out Fire</p>`;
 }
@@ -1004,6 +1005,10 @@ function boardTapAt(p) {
   const near = st.objects.find(x => !x.gone && x.use && x.x === p.x && x.y === p.y);
   if (near && guardedNow(st, near)) return toastHint('A Mist creature is right next to it. Bonk it away first!');
   if (near) return toastHint(near.useRange > 1 ? `Get within ${near.useRange} squares of it, then tap ${near.useLabel || 'Use'}!` : `Walk next to it first, then tap ${near.useLabel || 'Use'}!`);
+  // one thing per square: things you find are picked up from next to them, everything else you walk around
+  const thing = blockingObjectAt(st, p.x, p.y);
+  if (thing && FIND_HINT[thing.type]) return toastHint(FIND_HINT[thing.type]);
+  if (thing && h.stage === 'move') return toastHint('Only one thing fits on a square. Walk around it!');
   if (h.stage === 'move') toastHint('Too far! Tap one of the glowing circles, or Stay here.');
   else toastHint('You already moved. Pick an action, or tap Done.');
 }
@@ -1903,6 +1908,14 @@ function bubble(text, foe = false, ms = null) {
   });
 }
 function bubbleQuick(text) { const b = $('bubble'); $('bubble-text').textContent = text; b.classList.remove('foe'); b.hidden = false; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, 1100); }
+// what happens when you walk next to something you are looking for
+const FIND_HINT = {
+  lost: 'Walk next to the villager to find them!',
+  livingmap: 'Walk next to the Living Map to catch it!',
+  pebble: 'Walk next to the Star Pebble to pick it up!',
+  egg: 'Walk next to the egg to pick it up!',
+  baby: 'Walk next to the baby dragon, and it will follow you!',
+};
 function toastHint(text) { bubbleQuick(text); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { $('bubble').hidden = true; }, 2600); speak(text); }
 
 function banner(title, sub, color, ms = 1000, cls = '') {
