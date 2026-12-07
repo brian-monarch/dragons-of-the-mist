@@ -18,3 +18,15 @@ test('a game saved and loaded mid-scenario plays on identically', () => {
     assert.deepEqual(b, a, `scenario ${sc.id} diverged after loading`);
   }
 });
+
+test('saved names that are not on the name buttons go back to the hero\'s first name, half-played game included', async () => {
+  const { fixNames } = await import('../src/ui/save.js');
+  const bad = '<img src=x onerror=alert(1)>';
+  const save = { heroes: [{ id: 'rory', name: bad }, { id: 'hamish', name: 'Chris' }],
+    run: { state: { heroes: [{ id: 'rory', name: bad }, { id: 'hamish', name: 'Hamish' }] }, undo: { heroes: [{ id: 'rory', name: bad }] } } };
+  fixNames(save);
+  assert.equal(save.heroes[0].name, 'Rory');
+  assert.equal(save.heroes[1].name, 'Chris');
+  assert.equal(save.run.state.heroes[0].name, 'Rory');
+  assert.equal(save.run.undo.heroes[0].name, 'Rory');
+});

@@ -15,7 +15,7 @@ const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
 import { speak, setVoice, stop as stopVoice, preload, voiceOn } from './narrator.js';
 import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, FOE_SHORT, foeTurnLine, foeAttackLine } from './script.js';
-import { loadSave, writeSave } from './save.js';
+import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
 import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
   ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, isReplay, badgeDef } from '../engine/index.js';
@@ -122,7 +122,7 @@ function boardLost() {
 // Saves from the Scenario 1 preview had a smaller progress object. Fill in the new fields.
 function migrateSave(save) {
   // names are a fixed choice now (the narrator has each one recorded): an older typed name goes back to the default
-  for (const h of save.heroes || []) if (HEROES[h.id] && !HEROES[h.id].names.includes(h.name)) h.name = HEROES[h.id].names[0];
+  fixNames(save);
   if (!save.progress) return;
   const p = save.progress;
   if (!p.order) {

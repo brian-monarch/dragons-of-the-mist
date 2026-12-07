@@ -20,3 +20,7 @@ create policy "read own save"   on public.campaign_saves for select using (auth.
 create policy "insert own save" on public.campaign_saves for insert with check (auth.uid() = user_id);
 create policy "update own save" on public.campaign_saves for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy "delete own save" on public.campaign_saves for delete using (auth.uid() = user_id);
+
+-- A size limit for each save (added 2026-12-07). Saves are under 10 KB today; 256 KB leaves lots of room.
+alter table public.campaign_saves drop constraint if exists campaign_saves_data_size;
+alter table public.campaign_saves add constraint campaign_saves_data_size check (pg_column_size(data) <= 262144);
