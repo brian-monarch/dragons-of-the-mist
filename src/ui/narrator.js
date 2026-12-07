@@ -147,5 +147,3 @@ function speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) {
 }
 
 export const voiceOn = () => enabled && ('speechSynthesis' in window || !!(clips && audioCtx()));
-export function pauseVoice() { if ('speechSynthesis' in window) speechSynthesis.pause(); }
-export function resumeVoice() { if ('speechSynthesis' in window) speechSynthesis.resume(); }

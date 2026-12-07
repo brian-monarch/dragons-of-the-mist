@@ -1045,7 +1045,6 @@ export function textSprite(text, color = '#2c3a30', px = 64, outline = false) {
   sp.center.set(0.5, 0.5);
   const s = sp.scale; const a = tex.userData.aspect;
   sp.scale.set(a, 1, 1);
-  const origSet = sp.scale.setScalar.bind(sp.scale);
   sp.scale.setScalar = (v) => { s.set(v * a, v, 1); return s; };
   return sp;
 }

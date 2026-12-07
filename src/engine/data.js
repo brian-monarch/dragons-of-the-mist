@@ -178,32 +178,6 @@ export const FOES = {
   nessie: { name: 'Nessie, Queen of the Loch', el: 'water', hp: 2, move: 0, dice: 0, boss: true, friend: true, says: 'Mmmm... my Pearl...' },
 };
 
-// Gloomhaven-style attack modifier deck, kid flavoured.
-export function baseLuckDeck(extraSparks = 0) {
-  const d = ['0', '0', '0', '+1', '+1', '-1', '-1', '+2', 'x2', 'miss'];
-  for (let i = 0; i < extraSparks; i++) d.push('x2');
-  return d;
-}
-export const LUCK_LABEL = { '0': '+0', '+1': '+1', '-1': '-1', '+2': '+2', 'x2': 'Dragon Spark x2!', 'miss': 'Whoops!' };
-
-export const TEAMUPS = {
-  'rory+hamish': { id: 'caber_flame', name: 'Flaming Caber', needsDir: true, help: 'Ember lights the caber and Hamish throws it down a line!' },
-  'isla+morag': { id: 'star_path', name: 'Star Path', needsTile: true, help: 'Leap together to a far square and heal 2!' },
-  'rory+morag': { id: 'dragon_shield', name: 'Dragon Shield', needsDir: false, help: 'A ring of dragon fire! No bumps this round and the Mist goes back 1.' },
-  'isla+hamish': { id: 'trailblazer', name: 'Trailblazer', needsDir: true, help: 'Isla points, Hamish smashes a path and you both charge!' },
-};
-export function teamUpFor(a, b) {
-  return TEAMUPS[a + '+' + b] || TEAMUPS[b + '+' + a] || null;
-}
-
-export const WEATHER = {
-  clear: { name: 'Clear Skies', help: 'A nice day for an adventure.' },
-  drizzle: { name: 'Drizzle', help: 'Bogs are extra squelchy.' },
-  gale: { name: 'Gale', help: 'Flying is hard in the wind.' },
-  snow: { name: 'Snow', help: 'Ice is slippery!' },
-  sunny: { name: 'Sunny Spell', help: 'The sun heals 1 heart each round.' },
-};
-
 // Dragon Cards: once-per-scenario free actions from woken dragons.
 export const DRAGON_CARDS = {
   ember: { name: "Ember's Warm Puff", help: 'Push the Mist Clock back 1.' },

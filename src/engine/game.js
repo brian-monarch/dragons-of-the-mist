@@ -179,8 +179,6 @@ export function pushMist(state, delta, ev, why) {
 }
 
 export function partnerOf(state, hero) { return state.heroes[1 - hero.slot]; }
-export function heroIdx(state, id) { return state.heroes.findIndex(h => h.id === id); }
-export function hasHero(state, id) { return state.heroes.some(h => h.id === id); }
 export function aliveFoes(state) { return state.foes.filter(f => f.hp > 0); }
 
 // ---------------------------------------------------------------- turn flow
@@ -927,13 +925,6 @@ export function apply(state, a) {
 }
 
 function hasAnyAction(state, h) { const o = options(state); return o.attacks.length || o.uses.length || o.powers.some(p => p.ok) || o.rest; }
-
-// After a mid-turn choice resolves, the UI calls this to continue.
-export function continueAfterChoice(state) {
-  const ev = [];
-  if (state.endAfterChoice && state.phase === 'hero') { state.endAfterChoice = false; endTurn(state, ev); }
-  return ev;
-}
 
 // Fog: clear tiles around a hero. Foes lurking under fog wake when uncovered.
 export function revealAround(state, h, r, ev) {

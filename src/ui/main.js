@@ -1569,7 +1569,7 @@ async function playEventList(evs) {
         if (o) await sc.hop(o, 2, 0.35);
         break;
       }
-      case 'hatchtick': { const egg = [...sc.objObjs.values()][0]; sfx.tap(); await sc.wait(0.2); break; }
+      case 'hatchtick': { sfx.tap(); await sc.wait(0.2); break; }
       case 'hatch': {
         sfx.hatch(); confetti(60); sc.shakeCam(0.15);
         const ob = st.objects.find(o => o.type === 'egg');

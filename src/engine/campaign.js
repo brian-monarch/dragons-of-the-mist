@@ -114,7 +114,6 @@ export function available(progress) {
   return [];
 }
 
-export function isComplete(progress) { return !!progress.done[12]; }
 
 export function travelDirection(fromId, toId) {
   const a = PLACES[fromId], b = PLACES[toId];

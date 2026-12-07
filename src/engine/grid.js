@@ -38,7 +38,6 @@ export const BLOCKING = new Set(['wall', 'stone', 'crag', 'tree', 'falls', 'gap'
 export function inBounds(x, y) { return x >= 0 && y >= 0 && x < COLS && y < ROWS; }
 export function key(x, y) { return y * COLS + x; }
 export function coordName(x, y) { return LETTERS[x] + (y + 1); }
-export function parseCoord(s) { return [LETTERS.indexOf(s[0]), parseInt(s.slice(1), 10) - 1]; }
 export function dist(ax, ay, bx, by) { return Math.abs(ax - bx) + Math.abs(ay - by); }
 export function cheb(ax, ay, bx, by) { return Math.max(Math.abs(ax - bx), Math.abs(ay - by)); }
 export function adjacent(a, b) { return dist(a.x, a.y, b.x, b.y) === 1; }

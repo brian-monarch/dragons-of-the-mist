@@ -484,19 +484,6 @@ export function makeExit() {
   return root;
 }
 
-export function makeFogPuff() {
-  const g = new THREE.Group();
-  const m = new THREE.SpriteMaterial({ map: fogTexture(), transparent: true, opacity: 0.95, depthWrite: false, color: '#f4f7f5', toneMapped: false });
-  for (let i = 0; i < 2; i++) {
-    const s = new THREE.Sprite(m);
-    s.position.set((i - 0.5) * 0.3, 0.35 + i * 0.2, (i - 0.5) * 0.2);
-    s.scale.setScalar(1.6);
-    g.add(s);
-  }
-  g.userData.mat = m;
-  return g;
-}
-
 // ---------------------------------------------------------------- Act 2 objects
 
 const glowRing = (color) => mesh(geo('ring', () => new THREE.RingGeometry(0.3, 0.4, 24)), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.7, depthWrite: false }), [0, 0.03, 0], 1, [-Math.PI / 2, 0, 0]);
