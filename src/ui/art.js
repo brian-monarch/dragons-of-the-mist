@@ -149,6 +149,10 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1, bar
   const pic = new THREE.Mesh(_plane, matl);
   pic.scale.set(W, H, 1);
   pic.raycast = maskedRaycast(entry);
+  // Paint back to front by where the piece stands on the board (nearer the camera = drawn later, on top), so
+  // overlapping pictures always stack the same way instead of flickering as they breathe and sway. Set while drawing,
+  // so it is used from the next frame on (that also covers the trees and boulders that never update).
+  pic.onBeforeRender = () => { const mw = root.matrixWorld.elements; pic.renderOrder = (mw[14] + 20) * 0.01 + mw[12] * 1e-5; };
   flip.add(pic);
 
   // turn marker: a gold ring on the ground and an arrow bobbing over the head (shown only for the active hero)
