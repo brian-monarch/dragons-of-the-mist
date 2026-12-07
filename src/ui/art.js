@@ -51,9 +51,17 @@ function texture(id) {
   const tex = new THREE.TextureLoader().load(artURL(id), (t) => { entry.mask = alphaMask(t.image); });
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+  tex.userData.art = id;
   entry.tex = tex;
   _tex.set(id, entry);
   return entry;
+}
+
+// Free the graphics memory of pictures the board no longer shows. The picture itself stays loaded, so if the
+// character comes back it is simply sent to the graphics chip again (no download). keep: art ids still in use.
+const ALWAYS = new Set(['villager', 'ember', 'ember_small', 'ember_big', 'haggis']); // can pop up at any moment
+export function releaseArt(keep) {
+  for (const [id, e] of _tex) if (!keep.has(id) && !ALWAYS.has(id) && e.tex.image) e.tex.dispose();
 }
 
 // A small copy of the picture's alpha so a tap on empty space around a character falls through to the board.
@@ -68,6 +76,20 @@ function alphaMask(img) {
 }
 
 const _plane = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0);
+// Every standee shares these shapes, sized by scaling, so a new board makes no new shapes.
+const keep = g => { g.userData.keep = true; return g; };
+keep(_plane);
+const SH = {
+  disc: keep(new THREE.CylinderGeometry(1, 1.06, 0.07, 32)),
+  rim: keep(new THREE.TorusGeometry(1, 0.035, 6, 40)),
+  ring: keep(new THREE.RingGeometry(1.12, 1.5, 40)),
+  ready: keep(new THREE.RingGeometry(0.34, 0.46, 40)),
+  net: keep(new THREE.SphereGeometry(1, 10, 8)),
+};
+const arrowShape = new THREE.Shape();
+arrowShape.moveTo(0, -0.2); arrowShape.lineTo(0.22, 0.04); arrowShape.lineTo(0.09, 0.04); arrowShape.lineTo(0.09, 0.22);
+arrowShape.lineTo(-0.09, 0.22); arrowShape.lineTo(-0.09, 0.04); arrowShape.lineTo(-0.22, 0.04);
+SH.arrow = keep(new THREE.ShapeGeometry(arrowShape));
 const _hits = [];
 function maskedRaycast(entry) {
   return function (raycaster, out) {
@@ -107,10 +129,10 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1, bar
   // a little painted base, like a board-game standee
   const baseR = Math.min(0.42, Math.max(0.26, W * 0.33));
   const baseM = new THREE.MeshStandardMaterial({ color: new THREE.Color(base).lerp(new THREE.Color('#ffffff'), 0.12), roughness: 0.55 });
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(baseR, baseR * 1.06, 0.07, 32), baseM);
-  disc.position.y = 0.035;
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(baseR * 1.02, 0.012, 6, 40), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.7 }));
-  rim.rotation.x = -Math.PI / 2; rim.position.y = 0.072;
+  const disc = new THREE.Mesh(SH.disc, baseM);
+  disc.position.y = 0.035; disc.scale.set(baseR, 1, baseR);
+  const rim = new THREE.Mesh(SH.rim, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.7 }));
+  rim.rotation.x = -Math.PI / 2; rim.position.y = 0.072; rim.scale.set(baseR * 1.02, baseR * 1.02, 0.012 / 0.035); // a thin white line, as before
   if (!bare) root.add(disc, rim);
   else shadow.scale.multiplyScalar(0.85);
 
@@ -128,12 +150,10 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1, bar
   flip.add(pic);
 
   // turn marker: a gold ring on the ground and an arrow bobbing over the head (shown only for the active hero)
-  const ring = new THREE.Mesh(new THREE.RingGeometry(baseR * 1.12, baseR * 1.5, 40), new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
+  const ring = new THREE.Mesh(SH.ring, new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.08; ring.renderOrder = 19; ring.visible = false; root.add(ring);
-  const arrowShape = new THREE.Shape();
-  arrowShape.moveTo(0, -0.2); arrowShape.lineTo(0.22, 0.04); arrowShape.lineTo(0.09, 0.04); arrowShape.lineTo(0.09, 0.22);
-  arrowShape.lineTo(-0.09, 0.22); arrowShape.lineTo(-0.09, 0.04); arrowShape.lineTo(-0.22, 0.04);
-  const arrow = new THREE.Mesh(new THREE.ShapeGeometry(arrowShape), new THREE.MeshBasicMaterial({ color: '#ffc23d', transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
+  const ringK = baseR; // the ring geometry is sized for a radius of 1
+  const arrow = new THREE.Mesh(SH.arrow, new THREE.MeshBasicMaterial({ color: '#ffc23d', transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
   arrow.renderOrder = 21; arrow.visible = false; arrow.scale.setScalar(1.35); face.add(arrow);
   const arrowY = 0.07 + H * Math.cos(TILT) + 0.38, arrowZ = -H * Math.sin(TILT);
   arrow.position.set(0, arrowY, arrowZ); arrow.rotation.x = -TILT * 0.5;
@@ -177,7 +197,7 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1, bar
     ring.visible = arrow.visible = on;
     if (on) {
       const k = Math.sin(t * 4);
-      ring.scale.setScalar(1 + k * 0.08); ring.material.opacity = 0.7 + k * 0.25;
+      ring.scale.setScalar(ringK * (1 + k * 0.08)); ring.material.opacity = 0.7 + k * 0.25;
       arrow.position.y = arrowY + Math.abs(k) * 0.12;
     }
     // painted props (banner, lever, gate, stones...) stay easy to read when the others fade for a move
@@ -187,7 +207,7 @@ export function makeStandee(id, { base = '#8fb08a', kind = 'foe', scale = 1, bar
   // Sorcha starts tangled in a net until the heroes free her
   let net = null;
   if (id === 'sorcha') {
-    net = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: '#7a5230', wireframe: true, transparent: true, opacity: 0.8 }));
+    net = new THREE.Mesh(SH.net, new THREE.MeshBasicMaterial({ color: '#7a5230', wireframe: true, transparent: true, opacity: 0.8 }));
     net.scale.set(W * 0.55, H * 0.5, 0.35); net.position.y = H * 0.45;
     body.add(net);
   }
@@ -216,7 +236,7 @@ export function makeProp(id, { scale = 1 } = {}) {
   const pic = o.userData.body.children[0].children[0].children[0];
   const ud = o.userData;
   const alt = PROP_ALT[id] && hasArt(PROP_ALT[id][1]) ? PROP_ALT[id] : null;
-  const ready = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.46, 40), new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }));
+  const ready = new THREE.Mesh(SH.ready, new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }));
   ready.rotation.x = -Math.PI / 2; ready.position.y = 0.05; ready.visible = false; o.add(ready);
   const base = ud.update;
   let shown = null;

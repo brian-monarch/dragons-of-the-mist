@@ -326,6 +326,10 @@ export function wireMapZoom(wrap) {
   });
   wrap.resetZoom = () => { vb = { x: 0, y: 0, w: W, h: H }; set(); };
 
+  // the map is redrawn on every visit: take the last visit's window listeners off first
+  if (wrap._unwire) wrap._unwire();
+  const ac = new AbortController(), sig = { signal: ac.signal };
+  wrap._unwire = () => ac.abort();
   const pts = new Map();
   let start = null, dragged = false;
   const snap = () => {
@@ -349,9 +353,9 @@ export function wireMapZoom(wrap) {
     const f = toMap(c.x, c.y);
     vb.x = start.mx - f.fx * vb.w; vb.y = start.my - f.fy * vb.h;
     set();
-  });
+  }, sig);
   const up = e => { if (pts.delete(e.pointerId)) { if (pts.size) snap(); else start = null; } };
-  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  window.addEventListener('pointerup', up, sig); window.addEventListener('pointercancel', up, sig);
   // a drag or pinch is not a tap
   svg.addEventListener('click', e => { if (dragged) { e.stopImmediatePropagation(); e.preventDefault(); dragged = false; } }, true);
   svg.addEventListener('wheel', e => { e.preventDefault(); const f = toMap(e.clientX, e.clientY); zoomAt(f.fx, f.fy, e.deltaY < 0 ? 1.25 : 0.8); }, { passive: false });

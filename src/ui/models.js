@@ -9,7 +9,8 @@ export function mat(color, o = {}) {
   return matCache.get(k);
 }
 const geoCache = new Map();
-function geo(name, make) { if (!geoCache.has(name)) geoCache.set(name, make()); return geoCache.get(name); }
+// shared shapes are marked keep: the scene frees every other shape when a piece leaves the board
+function geo(name, make) { if (!geoCache.has(name)) { const g = make(); g.userData.keep = true; geoCache.set(name, g); } return geoCache.get(name); }
 
 const SPHERE = () => geo('sphere', () => new THREE.SphereGeometry(1, 20, 16));
 const SPHERE_LO = () => geo('spherelo', () => new THREE.SphereGeometry(1, 12, 10));
@@ -375,11 +376,16 @@ export function makeBrute(kind = 'ogre') {
 }
 
 // little floating text badge (Zzz etc.)
+const badgeTex = new Map(); // one picture per letter, shared by every piece that wears it
 export function textBadge(txt) {
-  const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-  const g = c.getContext('2d'); g.font = '900 48px ui-rounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.lineWidth = 6; g.strokeStyle = '#fff'; g.strokeText(txt, 32, 34); g.fillStyle = '#4f86a8'; g.fillText(txt, 32, 34);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  let tex = badgeTex.get(txt);
+  if (!tex) {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const g = c.getContext('2d'); g.font = '900 48px ui-rounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineWidth = 6; g.strokeStyle = '#fff'; g.strokeText(txt, 32, 34); g.fillStyle = '#4f86a8'; g.fillText(txt, 32, 34);
+    tex = new THREE.CanvasTexture(c); badgeTex.set(txt, tex);
+  }
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
   sp.scale.setScalar(0.3);
   return sp;
 }

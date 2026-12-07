@@ -103,7 +103,7 @@ export function makeTrainTile(terrain, x, y) {
 }
 
 const geoCache = new Map();
-function geo(name, make) { if (!geoCache.has(name)) geoCache.set(name, make()); return geoCache.get(name); }
+function geo(name, make) { if (!geoCache.has(name)) { const g = make(); g.userData.keep = true; geoCache.set(name, g); } return geoCache.get(name); }
 const BOX = () => geo('box', () => new THREE.BoxGeometry(1, 1, 1));
 const CYL = () => geo('cyl16', () => new THREE.CylinderGeometry(1, 1, 1, 18));
 

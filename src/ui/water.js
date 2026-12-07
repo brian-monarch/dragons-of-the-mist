@@ -137,6 +137,8 @@ export const BANK_BOTTOM = -0.62; // the banks of a water board go down to the l
 
 // A wooden bridge deck high over the water: posts down into the river, low rails on the open sides.
 const G = {};
+// the shapes in G are shared by every water board: mark them so the scene never frees them
+export function waterShared() { for (const g of Object.values(G)) g.userData.keep = true; }
 export function dressBridge(tile, tiles, x, y) {
   const post = mat('#6a4a2c', { roughness: 0.9 }), rail = mat('#8a6238', { roughness: 0.8 });
   G.post ||= new THREE.CylinderGeometry(0.05, 0.06, 0.62, 8); G.rail ||= new THREE.BoxGeometry(0.06, 0.05, 1.0); G.baluster ||= new THREE.BoxGeometry(0.05, 0.2, 0.05);

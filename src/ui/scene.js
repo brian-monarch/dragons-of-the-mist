@@ -5,11 +5,11 @@ import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones,
   makeBanner, makeLever, roundedTileGeo, makePortcullis, makeRingStone, makeSpellStone, makeRuinWall, makeWaterGate, boardTex } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
-import { artIdFor, makeStandee, makeProp, propIdFor, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
+import { artIdFor, makeStandee, makeProp, propIdFor, releaseArt, BASE_FOE, BASE_BOSS, BASE_FRIEND } from './art.js';
 import { isTrainBoard, makeTrainTile, buildTrain, makeFireStation } from './train.js';
 import { MistLayer } from './mist.js';
 import { liftFor, buildSkirts } from './lift.js';
-import { isWaterBoard, isWet, buildWater, dressBridge, makeFord, makeFalls, tickFalls, tickFoam, WADE_Y, BANK_BOTTOM } from './water.js';
+import { waterShared, isWaterBoard, isWet, buildWater, dressBridge, makeFord, makeFalls, tickFalls, tickFoam, WADE_Y, BANK_BOTTOM } from './water.js';
 
 export class BoardScene {
   constructor(canvas) {
@@ -36,6 +36,9 @@ export class BoardScene {
     this.marks = new THREE.Group(); this.root.add(this.marks);
     this.goalG = new THREE.Group(); this.root.add(this.goalG); this.goalKey = '';
     this.mist = new MistLayer(); this.root.add(this.mist.group);
+    // A piece taken off the board gives its shapes back to the graphics chip (shared shapes are kept).
+    // Checked a moment later, so a piece that is only moved to another group is left alone.
+    for (const g of [this.tiles, this.ents, this.fx, this.goalG]) g.addEventListener('childremoved', e => freeLater(e.child));
     this.heroObjs = []; this.foeObjs = new Map(); this.objObjs = new Map();
     this.tweens = []; this.updaters = new Set();
     this.margins = { top: 150, bottom: 170 };
@@ -185,10 +188,13 @@ export class BoardScene {
   // a trail of soft footprints, and a pulsing ring with the dice count under the hero it will bump.
   showIntents(list) {
     if (!this.intents) { this.intents = new THREE.Group(); this.scene.add(this.intents); }
-    for (const c of [...this.intents.children]) { this.intents.remove(c); c.traverse(n => { if (n.material && n.material.map) n.material.map.dispose(); }); }
+    while (this.intents.children.length) this.intents.remove(this.intents.children[0]); // all shared: nothing to free
     if (!list || !list.length) return;
-    const stepM = new THREE.MeshBasicMaterial({ color: '#b39ddb', transparent: true, opacity: 0.75, depthWrite: false });
-    const stepG = new THREE.CircleGeometry(0.09, 12);
+    // footprints and the target ring share one shape and one material each: redrawn on every tap, they allocate nothing
+    const stepM = MARK_MAT.step ||= new THREE.MeshBasicMaterial({ color: '#b39ddb', transparent: true, opacity: 0.75, depthWrite: false });
+    const stepG = MARK_GEO.step ||= new THREE.CircleGeometry(0.09, 12);
+    MARK_GEO.target ||= new THREE.RingGeometry(0.5, 0.6, 40);
+    MARK_MAT.target ||= new THREE.MeshBasicMaterial({ color: '#ff5a3c', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
     for (const it of list) {
       const pts = [it.from, ...it.path];
       for (let i = 1; i < pts.length; i++) {
@@ -203,7 +209,7 @@ export class BoardScene {
       if (it.target != null) {
         const h = this.heroObjs[it.target];
         if (!h) continue;
-        const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.6, 40), new THREE.MeshBasicMaterial({ color: '#ff5a3c', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide }));
+        const ring = new THREE.Mesh(MARK_GEO.target, MARK_MAT.target);
         ring.rotation.x = -Math.PI / 2; ring.position.set(h.position.x, h.position.y + 0.06, h.position.z);
         ring.userData.pulse = true;
         this.intents.add(ring);
@@ -311,7 +317,7 @@ export class BoardScene {
     this.terrain = state.tiles.slice();
     this.waterMode = !this.trainMode && isWaterBoard(state.tiles);
     this.plinth.position.y = this.waterMode ? -1.07 : -0.57;
-    if (this.waterMode) { this.water = buildWater(this.terrain, this._placeTime); this.tiles.add(this.water); }
+    if (this.waterMode) { this.water = buildWater(this.terrain, this._placeTime); waterShared(); this.tiles.add(this.water); }
     this.liftFn = liftFor(state);
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const t = this._tile(state.tiles[key(x, y)], x, y);
@@ -331,6 +337,11 @@ export class BoardScene {
       this.ents.add(o); this.heroObjs[i] = o;
     });
     this.sync(state);
+    // pictures this board doesn't use give back their graphics memory (they are re-sent if they come back)
+    const used = new Set();
+    this.scene.traverse(o => { const m = o.material; if (m && !Array.isArray(m) && m.map && m.map.userData && m.map.userData.art) used.add(m.map.userData.art); });
+    for (const st of state.heroes) used.add(st.id);
+    releaseArt(used);
   }
 
   clear() {
@@ -745,20 +756,22 @@ export class BoardScene {
   async puff(x, y, colors = ['#e2506b', '#e8b64a', '#4f86a8', '#8fb08a', '#8a6bb8']) {
     const parts = [];
     const c = this.w(x, y);
+    MARK_GEO.puff ||= new THREE.SphereGeometry(0.08, 8, 6);
     for (let i = 0; i < 14; i++) {
-      const m = mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshBasicMaterial({ color: colors[i % colors.length], transparent: true }), [c.x, 0.5, c.z]);
+      const m = mesh(MARK_GEO.puff, new THREE.MeshBasicMaterial({ color: colors[i % colors.length], transparent: true }), [c.x, 0.5, c.z]);
       m.userData.v = new THREE.Vector3((Math.random() - 0.5) * 2.4, Math.random() * 2 + 0.6, (Math.random() - 0.5) * 2.4);
       this.fx.add(m); parts.push(m);
     }
     await this.tween(0.6, k => { for (const m of parts) { m.position.addScaledVector(m.userData.v, 0.016); m.userData.v.y -= 0.08; m.material.opacity = 1 - k; } });
-    for (const m of parts) this.fx.remove(m);
+    for (const m of parts) { this.fx.remove(m); m.material.dispose(); }
   }
 
   async fireLine(fromX, fromY, tiles, color = '#ff8a3a') {
     const start = this.w(fromX, fromY); start.y = 0.7;
     const balls = [];
+    MARK_GEO.fireball ||= new THREE.SphereGeometry(0.16, 10, 8);
     for (let i = 0; i < 10; i++) {
-      const b = mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? color : '#ffd35a', transparent: true }), [start.x, start.y, start.z]);
+      const b = mesh(MARK_GEO.fireball, new THREE.MeshBasicMaterial({ color: i % 2 ? color : '#ffd35a', transparent: true }), [start.x, start.y, start.z]);
       this.fx.add(b); balls.push(b);
     }
     const end = tiles.length ? this.w(...tiles[tiles.length - 1]) : start.clone(); end.y = 0.5;
@@ -768,7 +781,7 @@ export class BoardScene {
       b.scale.setScalar(1 + kk * 0.8); b.material.opacity = 1 - kk * 0.6;
     }), t => t);
     await this.tween(0.2, k => balls.forEach(b => { b.material.opacity *= 0.8; }));
-    for (const b of balls) this.fx.remove(b);
+    for (const b of balls) { this.fx.remove(b); b.material.dispose(); }
   }
 
   async arc(obj, toX, toY, h = 2.5, dur = 0.9) {
@@ -895,10 +908,21 @@ export class BoardScene {
 
 const MARK_GEO = {}, MARK_MAT = {};
 
+// Give a removed piece's own shapes back to the graphics chip. Shared shapes (marked keep, or in MARK_GEO) stay;
+// sprites all share three.js's one quad. Pictures are handled by releaseArt.
+function freeLater(obj) {
+  queueMicrotask(() => {
+    if (obj.parent) return; // it was only moved
+    for (const g of Object.values(MARK_GEO)) g.userData.keep = true;
+    obj.traverse(o => { if (!o.isSprite && o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); });
+  });
+}
+
 // Little bubbles rising through the water of the finale board (one draw call).
 function makeBubbles() {
   const n = 46, g = new THREE.Group();
-  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: '#e8fbff', transparent: true, opacity: 0.55, depthWrite: false }), n);
+  MARK_GEO.bubble ||= new THREE.SphereGeometry(0.05, 8, 6);
+  const im = new THREE.InstancedMesh(MARK_GEO.bubble, new THREE.MeshBasicMaterial({ color: '#e8fbff', transparent: true, opacity: 0.55, depthWrite: false }), n);
   const seeds = Array.from({ length: n }, (_, i) => [((i * 37) % 70) / 10 - 3.5, ((i * 53) % 90) / 10 - 4.5, (i * 0.137) % 1, 0.6 + ((i * 29) % 10) / 10]);
   const m4 = new THREE.Matrix4();
   g.add(im);
