@@ -1,0 +1,18 @@
+{
+  "id": "icon-speed_medium",
+  "kind": "icon",
+  "mode": "make",
+  "change": "The creature must look solid, rounded and three-dimensional with soft warm light, like a character from the same animated film as the attached pictures. Keep the mist light, glowing and see-through so the animal stays clear.",
+  "model": "gemini-3-pro-image",
+  "size": "1K",
+  "refs": [
+    "art-source/haggis.png",
+    "art-source/mistwalker.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/icon-speed_medium/20261207-172223-take1.png",
+    "../../../../../tmp/review/icon-speed_medium/20261207-172223-take2.png",
+    "../../../../../tmp/review/icon-speed_medium/20261207-172223-take3.png"
+  ]
+}
