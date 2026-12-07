@@ -3,7 +3,7 @@
 // Snowballs are shown one round ahead (a glowing square): step off it to dodge.
 // Choice: be brave and bonk Gorm, or gather 3 heather for a pillow and win a friend.
 // Twist: an avalanche slides everyone back down the slope, and the snowballs get bigger.
-import { addFoe, addObject, placeHero, say, setChoice, hurtHero, foeDice, rollDice, partnerOf } from '../game.js';
+import { addFoe, addObject, placeHero, say, setChoice, hurtHero, foeDice, rollDice, partnerOf, rollMistDice } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, terrainAt, ROWS } from '../grid.js';
 
 export const TUNE = { gormHp: 12, throwRange: 6, snowDice: 2, startWalkers: 1, slide: 1, bigAfterTwist: true, avalancheWalkers: 1 };
@@ -118,10 +118,11 @@ export default {
         if (!state.danger.some(([x, y]) => x === h.x && y === h.y)) continue;
         // a snowball is just snow: the same dice for every hero, no element bonus
         const n = Math.round((TUNE.snowDice + (big ? 1 : 0)) / 2), m = 0;
-        const stars = n;
+        const faces = rollMistDice(state, n);
+        const stars = faces.reduce((a, b) => a + b, 0);
         const shield = h.id === 'hamish' && stars > 0 ? 1 : 0;
         const dmg = Math.max(0, stars - shield);
-        ev.push({ e: 'foeattack', uid: f.uid, hero: h.slot, bump: n, stars, m, shield, dmg, el: f.el, what: 'snowball' });
+        ev.push({ e: 'foeattack', uid: f.uid, hero: h.slot, bump: n, faces, stars, m, shield, dmg, el: f.el, what: 'snowball' });
         if (dmg > 0) hurtHero(state, h, dmg, ev, f.uid);
         if (state.phase === 'over') return true;
       }

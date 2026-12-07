@@ -4578,8 +4578,8 @@
   "from": "how to play"
  },
  {
-  "key": "fest9snqh3",
-  "text": "Mist creatures never throw dice. The number over a foe shows how many hearts its bump takes. When only one thing is left to do, a finish square turns gold. Stand on it to win!",
+  "key": "1svo25cccsa",
+  "text": "Mist creatures throw dark Mist dice when they bump you. The number by a foe shows how many dice it throws. When only one thing is left to do, a finish square turns gold. Stand on it to win!",
   "kind": "prompt",
   "from": "how to play"
  },
@@ -11142,26 +11142,32 @@
   "from": "s3 choice"
  },
  {
-  "key": "ldcxc5rf5n",
-  "text": "Noise 0 of 4",
+  "key": "1zmt49la5st",
+  "text": "Noise 0 of 5",
   "kind": "prompt",
   "from": "s3 goal"
  },
  {
-  "key": "p1w0lfvm5q",
-  "text": "Noise 1 of 4",
+  "key": "bqr5jr7maj",
+  "text": "Noise 1 of 5",
   "kind": "prompt",
   "from": "s3 goal"
  },
  {
-  "key": "3bn9jucx6y",
-  "text": "Noise 2 of 4",
+  "key": "j5umvt7i4y",
+  "text": "Noise 2 of 5",
   "kind": "prompt",
   "from": "s3 goal"
  },
  {
-  "key": "2e12qh2bo3e",
-  "text": "Noise 3 of 4",
+  "key": "1hqkrjvtz82",
+  "text": "Noise 3 of 5",
+  "kind": "prompt",
+  "from": "s3 goal"
+ },
+ {
+  "key": "1jl9d8brjgl",
+  "text": "Noise 4 of 5",
   "kind": "prompt",
   "from": "s3 goal"
  },
@@ -11732,6 +11738,12 @@
  {
   "key": "57uke6k7pi",
   "text": "Bonk Gorm: 4 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1s019rvc9r9",
+  "text": "Bonk Gorm: 4 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },

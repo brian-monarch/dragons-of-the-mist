@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice, freeSquareNear } from '../game.js';
 import { dist, cheb, key, nextTo, standSquares, blockingObjectAt } from '../grid.js';
 
-export const TUNE = { quietRange: 3, wakeAt: 4, lunchCost: 2, startWalkers: 3, ogreHp: 6 };
+export const TUNE = { quietRange: 3, wakeAt: 5, lunchCost: 2, startWalkers: 3, ogreHp: 6 };
 
 const SORCHA = [2, 6];                      // C7
 const KNOTS = [[2, 5], [2, 7], [3, 6]];     // C6 C8 D7

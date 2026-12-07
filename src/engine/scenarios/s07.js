@@ -7,7 +7,7 @@ import { addFoe, addObject, placeHero, say, setChoice, partnerOf } from '../game
 import { dist, key, ROWS, nextTo, standSquares } from '../grid.js';
 import { rand } from '../rng.js';
 
-export const TUNE = { need: 3, rightPools: 4, carrierHp: 6, giftDist: 2, riseFrom: 1, riseEvery: 1, rattleHp: 11, whistleEvery: 3, riseMinDist: 3 };
+export const TUNE = { need: 3, rightPools: 4, carrierHp: 6, giftDist: 2, riseFrom: 1, riseEvery: 1, rattleHp: 10, whistleEvery: 3, riseMinDist: 3 };
 
 export const SYMBOLS = ['fish', 'shell', 'moon', 'star', 'heart'];
 export const SYMBOL_NAMES = { fish: 'fish', shell: 'seashell', moon: 'moon', star: 'star', heart: 'heart' };

@@ -11,7 +11,7 @@
 //      The Dragon Mother's Flame (from Ailsa) is a sure strike, once.
 // Twist (Mist 4): the Pearl pulses: one more tentacle grows, and Nessie's tail starts sweeping a row each round.
 // Bog Mistwalkers drift in every other round.
-import { addFoe, addObject, placeHero, say, hurtHero, damageFoe, pushMist, heal, freeSpotNear } from '../game.js';
+import { addFoe, addObject, placeHero, say, hurtHero, damageFoe, rollMistDice, pushMist, heal, freeSpotNear } from '../game.js';
 import { rand } from '../rng.js';
 import { matchup } from '../data.js';
 import { dist, cheb, key, inBounds, terrainAt, canEnterTerrain, heroAt, foeAt, ROWS, COLS } from '../grid.js';
@@ -146,11 +146,12 @@ export default {
     if (state.shield.hidden || state.shield.frozen) return true;
     if (state.shield.dragon) { ev.push({ e: 'block', hero: t.slot, by: 'dragonshield', from: f.uid }); return true; }
     const n = matchup(f.el, t.main) > 0 ? 2 : 1;
+    const faces = rollMistDice(state, n), stars = faces.reduce((a, b) => a + b, 0);
     let shield = 0;
-    if (t.id === 'hamish') shield = Math.min(n, 1);
-    if (t.block > t.blockUsed && n > shield) { const b = Math.min(n - shield, t.block - t.blockUsed); shield += b; t.blockUsed += b; }
-    const dmg = Math.max(0, n - shield);
-    ev.push({ e: 'foeattack', uid: f.uid, hero: t.slot, bump: n, stars: n, m: n > 1 ? 1 : 0, shield, dmg, el: f.el, what: 'grab' });
+    if (t.id === 'hamish') shield = Math.min(stars, 1);
+    if (t.block > t.blockUsed && stars > shield) { const b = Math.min(stars - shield, t.block - t.blockUsed); shield += b; t.blockUsed += b; }
+    const dmg = Math.max(0, stars - shield);
+    ev.push({ e: 'foeattack', uid: f.uid, hero: t.slot, bump: n, faces, stars, m: n > 1 ? 1 : 0, shield, dmg, el: f.el, what: 'grab' });
     if (dmg > 0) hurtHero(state, t, dmg, ev, f.uid);
     else ev.push({ e: 'block', hero: t.slot, by: shield ? 'shield' : 'miss', from: f.uid });
     if (state.shield.prickles) damageFoe(state, f, 1, ev, 'prickles');
@@ -344,9 +345,10 @@ function sweep(state, ev) {
     ev.push({ e: 'tailsweep', tiles, y: tiles[0][1] });
     for (const h of state.heroes) {
       if (!tiles.some(([x, y]) => x === h.x && y === h.y)) continue;
-      const shield = h.id === 'hamish' ? 1 : 0;
-      const dmg = Math.max(0, TUNE.tailHurt - shield);
-      ev.push({ e: 'foeattack', uid: 0, hero: h.slot, bump: TUNE.tailHurt, stars: TUNE.tailHurt, m: 0, shield, dmg, el: 'water', what: 'tail' });
+      const faces = rollMistDice(state, TUNE.tailHurt), stars = faces.reduce((a, b) => a + b, 0);
+      const shield = h.id === 'hamish' ? Math.min(1, stars) : 0;
+      const dmg = Math.max(0, stars - shield);
+      ev.push({ e: 'foeattack', uid: 0, hero: h.slot, bump: TUNE.tailHurt, faces, stars, m: 0, shield, dmg, el: 'water', what: 'tail' });
       if (dmg > 0) hurtHero(state, h, dmg, ev, 0);
       if (state.phase === 'over') return;
     }

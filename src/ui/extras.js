@@ -1,7 +1,7 @@
 // Pages off the title menu: the Characters gallery (tap one for its card) and the How to Play guide (all about the dice).
 import { HEROES, FOES, ELEMENT_INFO, DRAGON_CARDS, SCENARIOS, SPARKS_FULL, ROAR_HEARTS, STRONG_BONUS, WEAK_PENALTY, DIE_FACES } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementRows, elementWheelSVG } from './cards.js';
-import { ICON, dragonDie, SPARK_ICON } from './icons.js';
+import { ICON, dragonDie, mistDie, SPARK_ICON } from './icons.js';
 import { hasArt, artURL, cardArtHTML } from './art.js';
 import { CAST, CAST_GROUPS } from './cast.js';
 
@@ -122,7 +122,8 @@ export const HOWTO_PAGES = [
     say: 'On your turn, move, then do one thing. Each round the Mist Die says when the Mist creatures go: first, in the middle, or last. If they go before you, you can Dash to the front!',
     html: () => `<div class="ht-steps"><div class="ht-step"><span class="ht-ico">${ICON.boot}</span><b>1. Move</b></div><span class="ht-arrow">→</span><div class="ht-step"><span class="ht-ico">${ICON.star}</span><b>2. Do one thing</b></div></div>
       <p>On your turn, <b>move</b>, then do <b>one thing</b>: attack, use something, or help your friend.</p>
-      <p>Each round starts with the <b>Mist Die</b>: the Mist creatures go <b>first</b>, in the <b>middle</b>, or <b>last</b>. The young hero goes before the grown-up.</p>
+      <div class="ht-speeds"><span>${ICON.speed_fast}<b>Fast</b><small>first</small></span><span>${ICON.speed_medium}<b>Medium</b><small>middle</small></span><span>${ICON.speed_slow}<b>Slow</b><small>last</small></span></div>
+      <p>Each round starts with the <b>Mist Die</b>: the Mist creatures go <b>first</b> (a fast hare), in the <b>middle</b> (a Highland cow), or <b>last</b> (a slow sloth). The young hero goes before the grown-up.</p>
       <p>If the creatures go before you, you can spend a <b>Dash</b> ${ICON.boot} to jump to the front. Your Speed is how many Dashes you get. The Mist Clock goes up 1 every round, so finish before it fills!</p>`,
   },
   {
@@ -143,7 +144,8 @@ export const HOWTO_PAGES = [
         <div><i class="hdie sm">${dragonDie(2, 'fire')}</i><span><b>Double star</b> = 2 hearts off</span></div>
         <div><i class="hdie sm">${dragonDie(0, 'fire')}</i><span><b>Spark</b> = fills Ember's meter</span></div>
       </div>
-      <p>Every die has 6 sides: <b>2 stars, 1 double star and 3 sparks</b>.</p>`,
+      <p>Every die has 6 sides: <b>2 stars, 1 double star and 3 sparks</b>.</p>
+      <p class="ht-mist">The Mist creatures throw dark <b>Mist dice</b> back: <i class="hdie sm">${mistDie(1)}</i> 1 heart, <i class="hdie sm">${mistDie(2)}</i> 2 hearts, <i class="hdie sm">${mistDie(0)}</i> a miss!</p>`,
   },
   {
     title: 'How many dice?',
@@ -179,9 +181,9 @@ export const HOWTO_PAGES = [
   },
   {
     title: 'Mist creatures',
-    say: 'Mist creatures never throw dice. The number over a foe shows how many hearts its bump takes. When only one thing is left to do, a finish square turns gold. Stand on it to win!',
-    html: () => `<div class="ht-bump"><span class="bump-badge">${ICON.heart}<b>2</b></span><span>The number over a foe shows how hard it will bump.</span></div>
-      <p>Mist creatures <b>never throw dice</b>. They bump the hero next to them for that many hearts.</p>
+    say: 'Mist creatures throw dark Mist dice when they bump you. The number by a foe shows how many dice it throws. When only one thing is left to do, a finish square turns gold. Stand on it to win!',
+    html: () => `<div class="ht-bump"><span class="bump-badge">${ICON.heart}<b>2</b></span><span>The number by a foe shows how many Mist dice it throws.</span></div>
+      <p>Mist creatures bump the hero next to them and throw that many <b>Mist dice</b>. Most sides take 1 heart.</p>
       <div class="ht-gold"><span class="gold-sq"></span><span>When only one thing is left to do, a <b>finish square turns gold</b>. Stand on it to win!</span></div>
       <p class="muted">Out of time? No problem. The heroes go back to camp for cocoa, and the dragons send a helper for the next try.</p>`,
   },

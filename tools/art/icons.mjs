@@ -55,6 +55,10 @@ export const ICONS = [
   ['item_shield', 'a small round tartan-covered shield with a brass boss'],
   ['item_bannock', 'a round golden oat bannock with a heart pressed into it, on a little cloth'],
   ['treasure', 'a small open treasure chest overflowing with golden light and sparkles'],
+  // the Mist Die faces: how fast the Mist creatures are this round (first, middle, last)
+  ['speed_fast', 'a lively Scottish brown hare with long black-tipped ears, leaping fast to the right mid-bound, legs stretched, a trail of soft grey-violet magic mist swirling off its heels and curling around it like speed lines'],
+  ['speed_medium', 'a shaggy ginger Highland cow with long curved horns and a fringe over its eyes, plodding steadily to the right at a calm walk, soft grey-violet magic mist curling around its hooves and drifting behind it'],
+  ['speed_slow', 'a sleepy smiling three-toed sloth hanging by its long claws from a mossy branch, eyes half closed, moving very slowly, wisps of soft grey-violet magic mist curling lazily around it and dripping from the branch'],
 ].map(([k, desc]) => ({ id: `icon-${k}`, key: k, desc }))
   .concat([
     ['vehicle-cart', 'a little wooden farm cart pulled by a shaggy ginger Highland cow with long curved horns and a fringe over its eyes, seen from the side facing right'],

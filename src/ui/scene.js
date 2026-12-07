@@ -222,9 +222,10 @@ export class BoardScene {
         ring.rotation.x = -Math.PI / 2; ring.position.set(h.position.x, h.position.y + 0.06, h.position.z);
         ring.userData.pulse = true;
         this.intents.add(ring);
-        // how hard it will bump, beside the foe's last step (shields already counted)
+        // how many Mist dice it will throw, beside the foe's last step
         const end = pts[pts.length - 1], p = this.w(end[0], end[1]);
-        const lab = textSprite(it.dmg ? `−${it.dmg}♥` : '0♥', '#fff6dc', 52, '#c2334f');
+        const nd = it.dice ?? it.bump ?? 0;
+        const lab = textSprite(`${nd} ${nd === 1 ? 'die' : 'dice'}`, '#f4efff', 52, '#56497a');
         lab.position.set(p.x + 0.32, 0.55, p.z + 0.1); lab.scale.multiplyScalar(0.55);
         this.intents.add(lab);
       }
