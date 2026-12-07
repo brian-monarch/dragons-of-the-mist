@@ -29,3 +29,40 @@ test('the narrator has recorded every pair of names a player can pick', async ()
     for (const a of GROWN_HEROES) for (const an of HEROES[a].names)
       assert.ok(have.has(`${k}:${kn}+${a}:${an}`), `cast.json is missing ${kn} + ${an}`);
 });
+
+// Every fixed line main.js hands to the narrator (speak, hints, bubbles, banners, pick sheets) must be in
+// tools/voice/lines.json, or it would be read by the device voice instead of the narrator.
+// Lines built from pieces (`${name}'s turn!`) are checked by playing the game: tools/voice/audit-play.cjs.
+test('every fixed line the game says is collected for the narrator', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { bannerSay } = await import('../src/ui/script.js');
+  const src = readFileSync(new URL('../src/ui/main.js', import.meta.url), 'utf8');
+  const have = new Set(JSON.parse(readFileSync(new URL('../tools/voice/lines.json', import.meta.url), 'utf8')).map(u => u.key));
+  const said = t => have.has(voiceKey(t)) || splitSentences(spokenText(t)).every(s => have.has(voiceKey(s.text)));
+  // one call argument starting at i (skips strings and nested brackets)
+  const readArg = i => {
+    let depth = 0, j = i;
+    for (; j < src.length; j++) {
+      const c = src[j];
+      if (c === '"' || c === "'" || c === '`') { const q = c; j++; while (src[j] !== q) { if (src[j] === '\\') j++; j++; } continue; }
+      if ('([{'.includes(c)) depth++;
+      else if (')]}'.includes(c)) { if (!depth) break; depth--; }
+      else if (c === ',' && !depth) break;
+    }
+    return [src.slice(i, j).trim(), j];
+  };
+  const lits = a => /\$\{|\+|\(/.test(a) ? [] : [...a.matchAll(/(['"`])((?:\\.|(?!\1).)*)\1/g)].map(m => m[2].replace(/\\'/g, "'"));
+  const missing = [];
+  for (const m of src.matchAll(/(?<![\w.])(speak|toastHint|bubble|bubbleQuick|banner|pickSheet)\(/g)) {
+    if (/function\s+$/.test(src.slice(m.index - 9, m.index))) continue;
+    const [a1, e1] = readArg(m.index + m[0].length);
+    if (m[1] === 'banner') {
+      const [a2] = readArg(e1 + 1);
+      const [t1] = lits(a1), [t2] = lits(a2);
+      if (t1 && !/\$\{|\+|\(/.test(a2) && !said(bannerSay(t1, t2))) missing.push(bannerSay(t1, t2));
+      continue;
+    }
+    for (const t of lits(a1)) if (/[a-z]/i.test(t) && !said(t)) missing.push(t);
+  }
+  assert.deepEqual(missing, [], 'run node tools/voice/collect.mjs (and add the line there if it is built in main.js)');
+});

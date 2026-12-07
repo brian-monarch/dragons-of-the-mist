@@ -9,9 +9,13 @@ const NARRATOR = 'adam'; // folder under assets/voice/, matches "narrator" in to
 const BASE = `assets/voice/${NARRATOR}/`;
 const GAP_MS = 160;      // breath between stitched sentences
 
+let talking = -1; // token of the line being spoken (see busy())
 let enabled = true, voice = null, clips = null, out = null, token = 0, current = null;
 const buffers = new Map(); // file → Promise<AudioBuffer>
 let bufCtx = null;         // the audio context those were decoded for (the sound can be restarted with a new one)
+
+// ?dev: every line handed to the narrator is logged, so a test can check each one has a recorded clip
+const said = typeof location !== 'undefined' && /[?&]dev\b/.test(location.search) ? (window.__dotmSaid = []) : null;
 
 fetch(BASE + 'manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(m => { clips = m?.clips || null; }).catch(() => {});
 
@@ -101,10 +105,12 @@ async function clipSay(clip, text, { onWord, offset = 0, my }) {
 // Returns a promise that resolves when speaking ends (or after a reading-time estimate if voice is off).
 export function speak(text, { rate = 0.98, pitch = 1.05, interrupt = true, onWord = null, minMs = 0 } = {}) {
   const t = spokenText(text);
+  if (said && t) said.push(t);
   const est = 600 + t.length * 55;
   if (!enabled || !t) return new Promise(r => setTimeout(r, Math.max(minMs, Math.min(est, 3500))));
   if (interrupt) stop();
   const my = token, t0 = Date.now();
+  talking = my;
   // the first tap only asks the audio to wake up; give it a moment so the first line is Adam too
   const c = audioCtx();
   if (clips && c && c.state !== 'running') return Promise.race([c.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))])
@@ -140,10 +146,13 @@ function speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) {
         if (my === token) { await deviceSay(p.text, { rate, pitch, onWord, offset: p.start }); wakeAudio(); }
       }
     }
+    if (talking === my) talking = -1;
     // if the voice failed or ended suspiciously fast, still give readers minMs to read
     const left = minMs - (Date.now() - t0);
     if (left > 0) await new Promise(r => setTimeout(r, left));
   })();
 }
 
+// true while a line is still being read (so a gentle prompt can wait its turn instead of cutting in)
+export const busy = () => enabled && talking === token;
 export const voiceOn = () => enabled && ('speechSynthesis' in window || !!(clips && audioCtx()));

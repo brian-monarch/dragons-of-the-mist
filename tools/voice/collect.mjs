@@ -11,12 +11,13 @@ import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENAR
   HEROES, POWERS, ELEMENT_INFO, DRAGON_CARDS, DIR_WORDS, coordName, COLS, ROWS,
   PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
 import { prologueReel, scenarioReel, ACT_REELS, epilogueReel } from '../../src/ui/reels.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, foeTurnLine, foeAttackLine } from '../../src/ui/script.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, foeTurnLine, foeAttackLine,
+  FOE_SHORT, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY } from '../../src/ui/script.js';
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
-import { awardInfo, awardSay } from '../../src/ui/record.js';
-import { BADGES, DRAGONS } from '../../src/engine/index.js';
-import { HOWTO_PAGES, castName, castIntroSay } from '../../src/ui/extras.js';
+import { awardInfo, awardSay, recordAward } from '../../src/ui/record.js';
+import { BADGES, DRAGONS, FOES, ELEMENTS, SPARKS_FULL, ROAR_HEARTS } from '../../src/engine/index.js';
+import { HOWTO_PAGES, castName, castIntroSay, castCardSay } from '../../src/ui/extras.js';
 import { CAST } from '../../src/ui/cast.js';
 import { PACK_SAY } from '../../src/ui/record.js';
 
@@ -191,7 +192,7 @@ S('Here are the Mist creatures. Tap one to see its card.', 'hint', 'foes');
 for (const el of Object.values(ELEMENT_INFO)) for (const w of ['Great chance!', 'Good chance', 'Maybe!', 'Long shot', 'Chips away hearts'])
   S(`Which element? ${el.name} has the best chance: ${w}`, 'prompt', 'odds');
 for (const t of ['DRAGON BURST!', 'POP!', 'No stars! Whoops!']) S(t, 'chatter', 'dice');
-for (let n = 1; n <= 9; n++) for (let left = 0; left <= 14; left++) S(`${n} heart${n > 1 ? 's' : ''} off! ${left} left`, 'chatter', 'dice');
+for (let n = 1; n <= 16; n++) for (let left = 0; left <= 14; left++) S(`${n} heart${n > 1 ? 's' : ''} off! ${left} left`, 'chatter', 'dice');
 S('Something sparkly is hiding here! Step on it!', 'chatter', 'treasure');
 for (const it of Object.values(ITEMS)) for (const pair of cast.pairs) for (const h of pair) {
   const name = h.name || HEROES[h.id].names[0];
@@ -266,6 +267,82 @@ for (const l of Object.values(HAGGIS_HELLO)) add(l, 'chatter', 'haggis');
   }
   S('Ember is ready to roar!', 'chatter', 'dice');
   S('The treasure hops back in its chest. Win the adventure to keep it!', 'story', 'outcome');
+}
+
+
+// ---------------------------------------------------------------- the voice audit (Dec 7): every line the game shows is read
+// Found by playing all 12 adventures in the real game with ?dev and checking window.__dotmSaid (see test/voice.test.mjs).
+{
+  const pairs = cast.pairs, names = new Set(pairs.flat().map(h => h.name)), kids = new Set(pairs.map(p => p[0].name));
+  const B = (t, sub) => S(bannerSay(t, sub), 'story', 'banner');
+  // banners (main.js banner(): the narrator reads the title and the small line)
+  for (const n of names) {
+    for (const sub of ['Dash! Straight to the front!', "Grown-up, it's you!", "Young hero, it's you!"]) B(`${n}'s turn!`, sub);
+    B(`${n} is too tired!`, 'The Mist creeps closer...');
+    for (let r = 1; r <= 20; r++) B(`Round ${r}`, `${n} is fastest, so ${n} goes first!`);
+  }
+  for (let k = 0; k <= 14; k++) S(`Back up with ${k} hearts.`, 'story', 'banner');
+  B("Mist creatures' turn", 'Watch closely: one at a time!'); B("Mist creatures' turn", 'They move, then bump');
+  B('Twist!', 'The Mist Clock hit 4...'); B('Ember hatched!', 'A baby dragon joins your team!');
+  for (const c of Object.values(DRAGON_CARDS)) B(c.name, c.help);
+  B('Ember ROARS!', `${ROAR_HEARTS} hearts off!`);
+  for (let n = 1; n <= 8; n++) { S(`Chug ${n}!`, 'story', 'banner'); S(`${n} more to go.`, 'story', 'banner'); }
+  S('Full steam to Glenfinnan!', 'story', 'banner');
+  B('A vision in the pool...', 'Nessie needs help!'); B('Dragon Roll Call!', 'Every dragon has come to help!');
+  B("Nessie's tail!", 'It sweeps a row of the shore every round'); B('Nessie rises!', 'Queen of the Loch');
+  B('The crown opens!', 'Strike the Pearl together!'); B('WHOOSH!', 'The Pearl glows warmer. Once more, together!'); B('WHOOSH!', 'The Pearl glows gold!');
+  B('Nessie is free!', 'The Pearl is warm and gold again'); B('Old Fergus is free!', 'The lost mapmaker wakes up');
+  // quick bubbles (main.js bubbleQuick now speaks)
+  for (const t of ['The lamp is lit! Puffer can see the track!', 'Thank you!', 'Bye bye! Off the train!', 'ACHOO! Puffer sneezes it away!', 'Shhh! The ogres are stirring...', 'Hooray!']) S(t, 'chatter', 'bubble');
+  // a Mist creature throws its dice (slow foes)
+  for (const who of [...Object.values(FOE_SHORT), "Nessie's tail", 'The Mist creature'])
+    for (let d = 1; d <= 6; d++) S(foeRollSay(who, d), 'foe', 'foe dice');
+  // the dice verdicts, exactly as attackRoll and rollTray build them
+  for (let k = 0; k <= 14; k++) S(`${k} left.`, 'chatter', 'dice');
+  for (let k = 1; k <= 9; k++) S(`+${k} spark${k > 1 ? 's' : ''} for Ember!`, 'chatter', 'dice');
+  for (const t of ['No stars this time...', 'No stars this time.', 'Ice foes melt: double!']) S(t, 'chatter', 'dice');
+  for (let k = 1; k <= 14; k++) for (const w of ['in the line', 'around her']) S(`${k} heart${k > 1 ? 's' : ''} for every foe ${w}!`, 'chatter', 'dice');
+  // the gold finish square
+  S('The gold square is the finish! Get there to win.', 'hint', 'gold');
+  for (const sc of SCENARIO_LIST) if (sc.finishSay) S(sc.finishSay, 'hint', 'gold');
+  // retreat (spoken with the treasure line after it, so sentence by sentence too)
+  S(RETREAT_TEXT, 'story', 'retreat');
+  // the victory card's score, medal and badges
+  for (let t = 5; t <= 600; t += 5) S(`Your score is ${t}!`, 'story', 'score');
+  for (const t of ['A new best!', 'A gold medal!', 'A silver medal!']) S(t, 'story', 'score');
+  for (const b of BADGES) S(`New badge: ${b.name}!`, 'story', 'score');
+  for (const it of Object.values(ITEMS)) { S(`It gives you the ${it.name}.`, 'story', 'score'); S(`It gives the ${it.name}.`, 'story', 'score'); }
+  // the prompt under the hero (main.js renderActions + sayStep)
+  for (let n = 1; n <= 9; n++) {
+    S(`Move up to ${n} squares (tap a glowing circle), or tap the red foe to attack from here.`, 'hint', 'step');
+    S(`Move up to ${n} squares: tap a glowing circle, or Stay here.`, 'hint', 'step');
+  }
+  for (const t of ['Tap a glowing square!', 'Pick one action. Tap a red foe to attack it!', 'Pick one action, or tap Done.',
+    'Throw the dragon dice! Stars hit, sparks wake Ember.', 'Tap an arrow to pick a direction!', 'Tap the foe to toss your caber at!',
+    'Tap any foe for Ember to ROAR at!', 'Tap the big Throw button!', 'Hoo! Throw the dice!', 'Hoo! Ember is ready. ROAR!',
+    'A Mist creature is right next to it. Bonk it away first!', 'Next turn, walk onto the chest to open it!',
+    'The board fell asleep! Tap to wake it up.', 'Welcome back, heroes!', "Ember is ready! On the young hero's turn, tap ROAR!",
+    'Puzzle time! The young hero taps the glowing square. Tap Puzzle to hear it again.']) S(t, 'hint', 'ui');
+  for (let d = 1; d <= 16; d++) S(`Walk onto the chest to open it! It is ${d} steps away.`, 'hint', 'ui');
+  for (let k = 0; k <= SPARKS_FULL; k++) S(`Ember's meter: ${k} of ${SPARKS_FULL} sparks. Every spark on the dice fills it!`, 'hint', 'ui');
+  for (const n of names) { S(`Welcome back! It's ${n}'s turn.`, 'hint', 'ui'); S(`Hero upgrade! ${n}, pick one.`, 'prompt', 'badge'); }
+  // pick sheets
+  for (const t of ['Start a brand new adventure? Your saved game will be gone.', 'Start this adventure again from the very beginning?',
+    'Play a Dragon Card? Each one works once per adventure.']) S(t, 'prompt', 'sheet');
+  for (const sc of SCENARIO_LIST) S(`Play ${sc.name} again?`, 'prompt', 'sheet');
+  S('Or tap a place you saved to play it again.', 'prompt', 'map');
+  // the hero picker and the hero / foe cards
+  S('Pick your hero! Tap a hero to hear about them.', 'prompt', 'create'); S('Pick your hero, grown-up! Tap a hero to hear about them.', 'prompt', 'create');
+  for (const h of Object.values(HEROES)) for (const n of h.names) { S(heroCardSay(h.id, n), 'prompt', 'hero card'); S(`${n}.`, 'prompt', 'create'); }
+  for (const type of Object.keys(FOES)) for (const el of ELEMENTS) S(foeCardSay(type, el), 'prompt', 'foe card');
+  add(HELP_CARD_SAY, 'prompt', 'help card');
+  // the attack picker, tapping an element
+  for (const el of Object.values(ELEMENT_INFO)) { S(`${el.why} 1 die fewer.`, 'chatter', 'element'); for (let n = 1; n <= 9; n++) S(`${el.name}: ${n} ${n === 1 ? 'die' : 'dice'}.`, 'chatter', 'element'); }
+  // the Record Book, an item not found yet
+  const where = [...SCENARIO_LIST.map(sc => `Chest in Scenario ${sc.id}`), ...BADGES.filter(b => b.reward).map(b => `Badge: ${b.name}`)];
+  for (const w of where) for (const it of Object.keys(ITEMS)) S(awardSay(recordAward({ dataset: { item: it, where: w } })), 'prompt', 'record');
+  // the Characters page reads each card
+  for (const c of CAST) for (const fr of [false, true]) S(castCardSay(c, fr), 'prompt', 'characters');
 }
 
 // ---------------------------------------------------------------- write

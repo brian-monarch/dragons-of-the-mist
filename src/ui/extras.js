@@ -4,6 +4,7 @@ import { heroCardHTML, foeCardHTML, elementRows, elementWheelSVG } from './cards
 import { ICON, dragonDie, mistDie, SPARK_ICON } from './icons.js';
 import { hasArt, artURL, cardArtHTML } from './art.js';
 import { CAST, CAST_GROUPS } from './cast.js';
+import { heroCardSay } from './script.js';
 
 const KIND_LABEL = { hero: 'Hero', dragon: 'Dragon', friend: 'Friend', foe: 'Mist creature' };
 
@@ -37,6 +38,13 @@ export function castMet(c, progress, playing = null) {
 export function castIntro(c) {
   const n = Math.min(...c.in);
   return n === 12 ? 'Finale' : `Scenario ${n}`;
+}
+// what the narrator reads when a card on the Characters page opens (the same words the card shows)
+export function castCardSay(c, isFreed = false) {
+  if (c.kind === 'hero') return heroCardSay(c.id, castName(c));
+  let say = `${castName(c)}.${c.blurb ? ' ' + c.blurb : ''}`;
+  if (isFreed && c.freed) say += ` Freed! ${c.freed.name}. ${c.freed.blurb}`;
+  return say;
 }
 export function castIntroSay(c) {
   const n = Math.min(...c.in);

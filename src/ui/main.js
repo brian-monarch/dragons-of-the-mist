@@ -3,7 +3,7 @@ import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, 
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist,
   attackDice, bestElement, finishSquares, glideTiles, lineTiles, EMBER, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup, blockingObjectAt } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
-import { castGalleryHTML, castCardHTML, castName, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
+import { castGalleryHTML, castCardHTML, castCardSay, castName, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
 import { victoryShow, animateVictoryCard } from './celebrate.js';
@@ -13,8 +13,8 @@ import { faceSVG, hasArt, artURL } from './art.js';
 const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
-import { speak, setVoice, stop as stopVoice, preload, voiceOn } from './narrator.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, FOE_SHORT, foeTurnLine, foeAttackLine } from './script.js';
+import { speak, setVoice, stop as stopVoice, preload, voiceOn, busy as voiceBusy } from './narrator.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY } from './script.js';
 import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
 import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
@@ -197,6 +197,7 @@ function renderCreate() {
   $('btn-create-next').textContent = step === 0 ? 'Next' : 'Begin!';
   if (createState.shownStep !== step) { // new step: start at the top, not halfway down the last card
     createState.shownStep = step;
+    speak(step === 0 ? 'Pick your hero! Tap a hero to hear about them.' : 'Pick your hero, grown-up! Tap a hero to hear about them.');
     const sh = $('scr-create').querySelector('.sheet'); if (sh) sh.scrollTop = 0;
   }
   previewHeroes();
@@ -215,11 +216,12 @@ function wireCreate() {
     const id = b.dataset.role, d = HEROES[id];
     createState.picks[createState.step] = { id, name: d.names[0], cloak: d.cloaks[0] };
     renderCreate();
+    speak(heroCardSay(id, d.names[0]));
   });
   $('name-row').addEventListener('click', e => {
     // one name everywhere: the tile, the card and the game all read pick.name
     const b = e.target.closest('[data-name]'); if (!b) return;
-    sfx.tap(); createState.picks[createState.step].name = b.dataset.name; renderCreate();
+    sfx.tap(); createState.picks[createState.step].name = b.dataset.name; renderCreate(); speak(`${b.dataset.name}.`);
   });
   $('btn-create-next').addEventListener('click', () => {
     sfx.good();
@@ -355,7 +357,7 @@ async function beginPlay() {
   if (stale(gen)) return;
   app.busy = false;
   afterEvents();
-  if (!app.save.settings.seenHelp) { app.save.settings.seenHelp = true; persist(); showCard(howToPlayHTML()); }
+  if (!app.save.settings.seenHelp) { app.save.settings.seenHelp = true; persist(); showCard(howToPlayHTML()); speak(HELP_CARD_SAY); }
 }
 
 function persist() { writeSave(app.save); }
@@ -657,7 +659,22 @@ function renderActions() {
   }
   chip.innerHTML = mini + `<span class="say">${say}</span>` + tools;
   bar.innerHTML = btns.join('');
+  sayStep(n, h, say);
   bar.classList.toggle('many', btns.length > 5);
+}
+// The prompt under the hero is read aloud when the step changes, once the narrator is quiet. The young hero hears
+// it every turn; the grown-up only the first two times each step comes up in an adventure. Step 0 (whose turn)
+// is said by the turn banner, and an armed power already said its own "Tap a foe..." line.
+function sayStep(n, h, say) {
+  const st = app.state, key = `${st.round}|${st.active}|${n}|${app.mode || ''}|${say}`;
+  if (app.stepSaid === key) return;
+  app.stepSaid = key;
+  if (n === 0 || ['roar', 'target', 'dir'].includes(app.mode)) return;
+  if (!app.stepSeen || app.stepSeen.id !== app.scenarioId) app.stepSeen = { id: app.scenarioId };
+  const kind = `${h.slot}|${n}|${app.mode || ''}`;
+  app.stepSeen[kind] = (app.stepSeen[kind] || 0) + 1;
+  if (h.slot === 1 && app.stepSeen[kind] > 2) return;
+  setTimeout(() => { if (app.stepSaid === key && !app.busy && !voiceBusy()) speak(say); }, 700);
 }
 // foes the armed power can be aimed at: next to you (Caber Toss), in a line (Skimming Stone), or nearby (Bramble Snare)
 const TARGET_SAY = { skim: 'Tap a foe in a straight line to skim a stone at!', snare: 'Tap a foe for the brambles to grab!' };
@@ -674,7 +691,7 @@ function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;
 
 document.addEventListener('click', e => {
   const r = e.target.closest('.roster-row'); if (!r || !app.state) return;
-  const f = app.state.foes.find(x => x.uid === +r.dataset.uid); if (f) { sfx.tap(); showCard(foeCard(f)); }
+  const f = app.state.foes.find(x => x.uid === +r.dataset.uid); if (f) { sfx.tap(); showFoeCard(f); }
 });
 // a foe's card with what it will do next and the best element against it for the hero whose turn it is
 function foeCard(f) {
@@ -682,6 +699,7 @@ function foeCard(f) {
   return foeCardHTML(f, { next: intentText(st, f), best: st.phase === 'hero' ? { el: bestElement(st, h, f), who: h.name } : null });
 }
 
+function showFoeCard(f) { showCard(foeCard(f)); speak(foeCardSay(f.type, f.el)); }
 function showCard(html) {
   $('card-body').innerHTML = html;
   overlay('scr-card', true);
@@ -798,7 +816,7 @@ function wireTitleMenu() {
     const c = CAST.find(x => x.id === t.dataset.cast);
     if (t.dataset.locked) { showCard(castLockedHTML(c.id)); return speak(castIntroSay(c)); }
     showCard(castCardHTML(c.id, castFreed(c, app.save.progress)));
-    speak(castName(c) + '.');
+    speak(castCardSay(c, castFreed(c, app.save.progress)));
   });
   $('btn-howto-back').onclick = () => { sfx.tap(); howto.page > 0 ? howtoGo(howto.page - 1) : closeHowTo(); };
   $('btn-howto-next').onclick = () => { sfx.tap(); howto.page < HOWTO_PAGES.length - 1 ? howtoGo(howto.page + 1) : closeHowTo(); };
@@ -839,7 +857,7 @@ function howtoGo(i) {
 function openCardFor(tag) {
   sfx.tap();
   const st = app.state;
-  if (tag.startsWith('hero')) { const h = st.heroes[+tag.slice(4)]; showCard(heroCardHTML(h.id, { name: h.name, cloak: h.cloak, live: h })); }
+  if (tag.startsWith('hero')) { const h = st.heroes[+tag.slice(4)]; showCard(heroCardHTML(h.id, { name: h.name, cloak: h.cloak, live: h })); speak(heroCardSay(h.id, h.name)); }
 }
 
 // Easter egg: tap your own hero again and they show off a little dance
@@ -970,7 +988,7 @@ function boardTapAt(p) {
   // step 1: tap your hero
   if (!app.selected) {
     if (heroHere === h) return selectHero();
-    if (f) return showCard(foeCard(f));
+    if (f) return showFoeCard(f);
     if (heroHere) return toastHint(`It's ${h.name}'s turn! Tap ${h.name} to start.`);
     return toastHint(`Tap ${h.name} (with the gold ring) to start the turn!`);
   }
@@ -998,7 +1016,7 @@ function boardTapAt(p) {
   if (h.stage === 'move' && o.moves.some(m => m.x === p.x && m.y === p.y)) return act({ t: 'move', x: p.x, y: p.y });
   const ob = st.objects.find(x => !x.gone && x.x === p.x && x.y === p.y && o.uses.includes(x.id));
   if (ob) return act({ t: 'use', id: ob.id });
-  if (f) return showCard(foeCard(f));
+  if (f) return showFoeCard(f);
   if (heroHere === h) return heroDance(h);
   if (heroHere) return openCardFor('hero' + heroHere.slot);
   // a treasure chest opens when you walk onto it
@@ -1062,7 +1080,7 @@ function chooseElement(f) {
   };
   $('choice-options').onclick = e => {
     const t = e.target.closest('[data-el]');
-    if (t) { pick = t.dataset.el; sfx.tap(); draw(); const o = opts.find(x => x.el === pick); if (o.m > 0) speak(`${ELEMENT_INFO[pick].why} 3 more dice!`); return; }
+    if (t) { pick = t.dataset.el; sfx.tap(); draw(); const o = opts.find(x => x.el === pick); speak(o.m > 0 ? `${ELEMENT_INFO[pick].why} 3 more dice!` : o.m < 0 ? `${foeEl.why} 1 die fewer.` : `${ELEMENT_INFO[pick].name}: ${o.n} ${o.n === 1 ? 'die' : 'dice'}.`); return; }
     const b = e.target.closest('[data-opt]'); if (!b) return;
     if (b.dataset.opt === '__cancel') { offSwipe(); sfx.tap(); overlay('scr-choice', false); sheet.classList.remove('picker'); $('choice-options').classList.remove('compact'); $('choice-options').onpointerdown = null; return; }
     throwIt();
@@ -1914,7 +1932,7 @@ function bubble(text, foe = false, ms = null) {
     b.onclick = () => { stopVoice(); fin(); };
   });
 }
-function bubbleQuick(text) { const b = $('bubble'); $('bubble-text').textContent = text; b.classList.remove('foe'); b.hidden = false; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, 1100); }
+function bubbleQuick(text, say = true) { const b = $('bubble'); $('bubble-text').textContent = text; b.classList.remove('foe'); b.hidden = false; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, say ? 1800 : 1100); if (say) speak(text); }
 // what happens when you walk next to something you are looking for
 const FIND_HINT = {
   lost: 'Walk next to the villager to find them!',
@@ -1923,7 +1941,7 @@ const FIND_HINT = {
   egg: 'Walk next to the egg to pick it up!',
   baby: 'Walk next to the baby dragon, and it will follow you!',
 };
-function toastHint(text) { bubbleQuick(text); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { $('bubble').hidden = true; }, 2600); speak(text); }
+function toastHint(text) { bubbleQuick(text, false); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { $('bubble').hidden = true; }, 2600); speak(text); }
 
 function banner(title, sub, color, ms = 1000, cls = '') {
   return new Promise(res => {
@@ -1933,8 +1951,12 @@ function banner(title, sub, color, ms = 1000, cls = '') {
     b.hidden = false;
     let done = false;
     const fin = () => { if (done) return; done = true; b.hidden = true; app.bannerDone = null; res(); };
-    app.bannerDone = fin;
-    setTimeout(fin, ms * (app.fast ?? 1));
+    app.bannerDone = () => { stopVoice(); fin(); };
+    // the narrator reads the banner, and it stays up until the line is finished (a tap skips ahead)
+    const k = app.fast ?? 1;
+    const p = speak(bannerSay(title, sub));
+    const spoken = voiceOn() && k >= 1 ? Promise.race([p, new Promise(r => setTimeout(r, 8000))]) : null;
+    Promise.all([new Promise(r => setTimeout(r, ms * k)), spoken]).then(fin);
   });
 }
 
@@ -1984,6 +2006,7 @@ async function foeDiceRoll(e, f, h, slow) {
   const tray = $('dice'), n = e.faces.length;
   const who = e.what === 'tail' ? "Nessie's tail" : (FOE_SHORT[f && f.type] || 'The Mist creature');
   $('dice-title').innerHTML = `<span class="clash-say">${who} rolls ${n} Mist ${n === 1 ? 'die' : 'dice'} at ${h.name}!</span>`;
+  if (slow) speak(foeRollSay(who, n));
   $('dice-result').innerHTML = '';
   $('dice-row').innerHTML = e.faces.map(() => `<span class="die big mdie spin">${mistDie(null)}</span>`).join('');
   tray.hidden = false; tray.classList.add('drama', 'foe'); tray.style.transform = `scale(${slow ? 1 : 0.85})`;
@@ -2160,7 +2183,7 @@ async function showOutcome() {
   animateVictoryCard($('scr-outcome').querySelector('.sheet'), $('outcome-badge'), [...$('outcome-stickers').querySelectorAll('.sticker-wrap')], { calm: app.save.settings.calm });
   let say = `${$('outcome-title').textContent} ${$('outcome-text').textContent}`;
   if (res.token) say += ` You found the ${res.token.name}. ${res.token.help}`;
-  if (res.score && res.score.total) say += ` Your score is ${res.score.total}${res.newBest && res.replay ? ', a new best' : ''}! ${res.medal === 'gold' ? 'A gold medal!' : res.medal === 'silver' ? 'A silver medal!' : ''}`;
+  if (res.score && res.score.total) say += ` Your score is ${res.score.total}!${res.newBest && res.replay ? ' A new best!' : ''} ${res.medal === 'gold' ? 'A gold medal!' : res.medal === 'silver' ? 'A silver medal!' : ''}`;
   for (const b of res.badges || []) { const d = badgeDef(b.id); say += ` New badge: ${d.name}!${b.reward ? ` It gives you the ${ITEMS[b.reward].name}.` : ''}`; }
   const tz = $('outcome-tease').querySelector('.tz-q');
   if (tz) say += ` Next time... ${[...$('outcome-tease').querySelectorAll('.tz-q')].map(x => x.textContent).join(' Or... ')}`;
@@ -2198,7 +2221,7 @@ async function nextAfter(id, res) {
 function continueCampaign() { if (!resumeRun()) showMap(); }
 
 // pick one option on the choice sheet (used for badges and Dragon Cards)
-function pickSheet(prompt, options, { kicker = '', speakIt = false, cancel = null } = {}) {
+function pickSheet(prompt, options, { kicker = '', speakIt = true, cancel = null } = {}) {
   return new Promise(res => {
     $('choice-kicker').textContent = kicker;
     $('choice-prompt').textContent = prompt;

@@ -942,6 +942,12 @@
   "from": "award"
  },
  {
+  "key": "xnqb0npl90",
+  "text": "Angus, pick one.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "onmqjmqiq7",
   "text": "Angus, pick your upgrade.",
   "kind": "prompt",
@@ -954,8 +960,20 @@
   "from": "badge"
  },
  {
+  "key": "2acm7ip0tz4",
+  "text": "Callum, pick one.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "1nf6bql8513",
   "text": "Callum, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1u5upko46de",
+  "text": "Chris, pick one.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -972,8 +990,20 @@
   "from": "badge"
  },
  {
+  "key": "28xr5jrl6o4",
+  "text": "Effie, pick one.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "ovanz726rg",
   "text": "Effie, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "17pvfasnbhk",
+  "text": "Flora, pick one.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -984,8 +1014,26 @@
   "from": "badge"
  },
  {
+  "key": "1mk9eivxn0h",
+  "text": "Hamish, pick one.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "f4hj0euivr",
   "text": "Hamish, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1amazvcyl4x",
+  "text": "Hero upgrade!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "8strxd5uku",
+  "text": "Isla, pick one.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -996,8 +1044,20 @@
   "from": "badge"
  },
  {
+  "key": "1ojvayurorn",
+  "text": "Jess, pick one.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "b3jlhapzey",
   "text": "Jess, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "b6u3worv9v",
+  "text": "Julia, pick one.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -1008,8 +1068,20 @@
   "from": "badge"
  },
  {
+  "key": "1pyaidb6rgl",
+  "text": "Lydia, pick one.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "jhst8wwzm",
   "text": "Lydia, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1xzzzzbfxm0",
+  "text": "Morag, pick one.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -1020,14 +1092,32 @@
   "from": "badge"
  },
  {
+  "key": "djndcgar1b",
+  "text": "Nolan, pick one.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "1obncax2gbi",
   "text": "Nolan, pick your upgrade.",
   "kind": "prompt",
   "from": "badge"
  },
  {
+  "key": "grx1wo0m4p",
+  "text": "Rory, pick one.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "17qljq6dw0r",
   "text": "Rory, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1f6ipb1tjga",
+  "text": "Sarah, pick one.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -1050,8 +1140,758 @@
   "from": "badge"
  },
  {
+  "key": "vbfb7zrmsk",
+  "text": "1 more to go.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1dsndgwk83p",
+  "text": "2 more to go.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "26lshgjflai",
+  "text": "3 more to go.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1pz3tq69s84",
+  "text": "4 more to go.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "158zp1f5p1f",
+  "text": "5 more to go.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "sb3lwn20su",
+  "text": "6 more to go.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "c3whc4gpbh",
+  "text": "7 more to go.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1h0616isvwb",
+  "text": "8 more to go.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "9i38jht2yp",
+  "text": "A baby dragon joins your team!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "19w40b1kalh",
+  "text": "A vision in the pool...",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "5vpgg6kkqe",
+  "text": "Angus is fastest, so Angus goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1vdicej1fhm",
+  "text": "Angus is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1d80y1wujy6",
+  "text": "Angus's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "15vju9725a",
+  "text": "Back up with 0 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "15jxmc2cnbk",
+  "text": "Back up with 1 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "ikk7zirk72",
+  "text": "Back up with 10 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1wq2h0lqqyy",
+  "text": "Back up with 11 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "10cbu7piv37",
+  "text": "Back up with 12 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "29lvss7cv5k",
+  "text": "Back up with 13 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "kki9jarwfa",
+  "text": "Back up with 14 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "hk75tvy7nn",
+  "text": "Back up with 2 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1htdvg3wkdx",
+  "text": "Back up with 3 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "7zrg2848s6",
+  "text": "Back up with 4 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "egb3fftz14",
+  "text": "Back up with 5 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1mjrxptnawm",
+  "text": "Back up with 6 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "2dx7nonkh2t",
+  "text": "Back up with 7 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1w4ebc4k7xq",
+  "text": "Back up with 8 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "4lelp61pem",
+  "text": "Back up with 9 hearts.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "hsewv0hsmv",
+  "text": "Callum is fastest, so Callum goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "2gft9kewvvw",
+  "text": "Callum is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "dw2pu62lx5",
+  "text": "Callum's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1t4y24g3ga7",
+  "text": "Chris is fastest, so Chris goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "26bo8mk0mxn",
+  "text": "Chris is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "ajepbkm9w8",
+  "text": "Chris's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "bog958yqpr",
+  "text": "Chug 1!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1wbk5nqoiwo",
+  "text": "Chug 2!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "2es3ypg1nrn",
+  "text": "Chug 3!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "t4xsqxd2d4",
+  "text": "Chug 4!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "19m9hi7ipsn",
+  "text": "Chug 5!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "17wi9znysgq",
+  "text": "Chug 6!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "28k93rlr2ay",
+  "text": "Chug 7!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1pvoz3vl13z",
+  "text": "Chug 8!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "n2weffoixc",
+  "text": "Dash!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1ufjwoiaoga",
+  "text": "Dragon Roll Call!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "2chbh02japu",
+  "text": "Effie is fastest, so Effie goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1pk50bv3fz6",
+  "text": "Effie is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1gf65wxuziy",
+  "text": "Effie's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1vc9cqb1nl1",
+  "text": "Ember hatched!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1bo9k3g7ipy",
+  "text": "Ember ROARS!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "2a5aiu10ksu",
+  "text": "Every dragon has come to help!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "10j7qkg8hoj",
+  "text": "Flora is fastest, so Flora goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "c1h9oh3lnp",
+  "text": "Flora is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "5ggnadywtf",
+  "text": "Flora's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "4271appoj7",
+  "text": "Full steam to Glenfinnan!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "yo2t5dn9f8",
+  "text": "Grown-up, it's you!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1imyang07rl",
+  "text": "Hamish is fastest, so Hamish goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "3bhu1elguw",
+  "text": "Hamish is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "10oighk1rzl",
+  "text": "Hamish's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "12ls2ljcjzp",
+  "text": "Isla is fastest, so Isla goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "ymnhqddd6i",
+  "text": "Isla is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "wbb5x52fe5",
+  "text": "Isla's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "hj3ih9jhsi",
+  "text": "It sweeps a row of the shore every round.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "mosz8y787d",
+  "text": "Jess is fastest, so Jess goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "u3p1r40ptk",
+  "text": "Jess is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "nfldlnu73q",
+  "text": "Jess's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "21cgifr2w5k",
+  "text": "Julia is fastest, so Julia goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "2pb2bd05a",
+  "text": "Julia is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "21jnoaw7no8",
+  "text": "Julia's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "k138ey2bii",
+  "text": "Lydia is fastest, so Lydia goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1nyy8yjg539",
+  "text": "Lydia is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1l182m62d2m",
+  "text": "Lydia's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1oug920af6y",
+  "text": "Mist creatures' turn.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "kz2b873h8t",
+  "text": "Morag is fastest, so Morag goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "26kffpyibes",
+  "text": "Morag is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "kvi6gfyh7f",
+  "text": "Morag's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1ta09611gyn",
+  "text": "Nessie is free!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "o6pu47tmxx",
+  "text": "Nessie needs help!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1c7m20a27ow",
+  "text": "Nessie rises!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "131t6g0wk0q",
+  "text": "Nolan is fastest, so Nolan goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "220545rjamj",
+  "text": "Nolan is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1tzy5v8jcai",
+  "text": "Nolan's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "27mub0a76sj",
+  "text": "Old Fergus is free!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "wa1nhpenau",
+  "text": "Once more, together!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "15xoczpmnew",
+  "text": "Queen of the Loch.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "m883c27t2x",
+  "text": "Rory is fastest, so Rory goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "23nmfw3bryw",
+  "text": "Rory is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1rfk6hwmftc",
+  "text": "Rory's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1xb4r3opona",
+  "text": "Round 1.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "b4getgydh0",
+  "text": "Round 10.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "251wz5xxzln",
+  "text": "Round 11.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "ntdk6qxkeb",
+  "text": "Round 12.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "2953yfqigoc",
+  "text": "Round 13.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "25tv3o8t3nh",
+  "text": "Round 14.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "26yztzzobo1",
+  "text": "Round 15.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1n5lxcldtfm",
+  "text": "Round 16.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "s0ehql5cxq",
+  "text": "Round 17.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "4znv5f1yz7",
+  "text": "Round 18.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "wxvj134u13",
+  "text": "Round 19.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "zuel8t2s1z",
+  "text": "Round 2.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "12ulttyntlr",
+  "text": "Round 20.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "k754ga2j7w",
+  "text": "Round 3.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "axpwvwgx10",
+  "text": "Round 4.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "26lsx4zh63l",
+  "text": "Round 5.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "104gjkuj3hb",
+  "text": "Round 6.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "k8bb6xtcer",
+  "text": "Round 7.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "vh2o15wap3",
+  "text": "Round 8.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "233336csvs0",
+  "text": "Round 9.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "wq52srkirq",
+  "text": "Sarah is fastest, so Sarah goes first!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1np4zaapaui",
+  "text": "Sarah is too tired!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "15kgrvfan2d",
+  "text": "Sarah's turn!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "14zvm30nbp",
+  "text": "Straight to the front!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "ka3fwwvqt1",
+  "text": "Strike the Pearl together!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "gif9025474",
+  "text": "The crown opens!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "y133oxtzeo",
+  "text": "The lost mapmaker wakes up.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "8f584pi7oc",
+  "text": "The Mist Clock hit 4...",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "3eamlw7lwg",
+  "text": "The Mist creeps closer...",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "14cycy6ytz7",
+  "text": "The Pearl glows gold!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1dpr953k577",
+  "text": "The Pearl glows warmer.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "16kvmp4qv2z",
+  "text": "The Pearl is warm and gold again.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "15t95qr1ez2",
+  "text": "They move, then bump.",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1z6xebhcts",
+  "text": "Twist!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "1lsomopj12o",
+  "text": "Watch closely: one at a time!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "e9qlze8qo9",
+  "text": "WHOOSH!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
+  "key": "2b63ba6h0xq",
+  "text": "Young hero, it's you!",
+  "kind": "story",
+  "from": "banner"
+ },
+ {
   "key": "wc5blyzc1w",
   "text": "+2 hearts",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "ufwmb4593y",
+  "text": "ACHOO!",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -1070,6 +1910,12 @@
  {
   "key": "1pxyj6bysk8",
   "text": "Angus rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "29qwv18phyd",
+  "text": "Bye bye!",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -1148,6 +1994,12 @@
  {
   "key": "26a8m3013u9",
   "text": "Hamish rests.",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "ry6cqogcw7",
+  "text": "Hooray!",
   "kind": "chatter",
   "from": "bubble"
  },
@@ -1248,6 +2100,24 @@
   "from": "bubble"
  },
  {
+  "key": "lyys8pg9ie",
+  "text": "Off the train!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "2ceu5c3m4h9",
+  "text": "Puffer can see the track!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "l0xsjvzpti",
+  "text": "Puffer sneezes it away!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
   "key": "1psdv2bt2e8",
   "text": "Rory gets a move and 1 more die!",
   "kind": "chatter",
@@ -1278,8 +2148,92 @@
   "from": "bubble"
  },
  {
+  "key": "2dvqq3d33ra",
+  "text": "Shhh!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "212f7wq439k",
+  "text": "Thank you!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "2a270u9hust",
+  "text": "The lamp is lit!",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "2db2ijgjgmh",
+  "text": "The ogres are stirring...",
+  "kind": "chatter",
+  "from": "bubble"
+ },
+ {
+  "key": "29oqc15orbw",
+  "text": "A cloud dragon hiding behind the waterfall in Glencoe.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "27n7jzjlovf",
+  "text": "A cold, sneaky Mist flame.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1qcrnv2b47w",
+  "text": "A grumbly heap of mossy stones.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "28teofe7126",
+  "text": "A mossy river dragon who naps under the troll bridge.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "lx0tvdnst",
+  "text": "A purple, prickly dragon hiding in the heather by Loch Lomond.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "11v7ag8w145",
+  "text": "A silver sea dragon asleep in one of the Fairy Pools of Skye.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "a6e2oxd3x3",
+  "text": "A snoring giant with Mist nightmares who throws snowballs in his sleep.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "hfl7xte8k3",
+  "text": "A stone dragon carved beside the gate of the island castle.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "3f4mvdu8hg",
+  "text": "A twin ogre.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "c80odbbb5g",
   "text": "Ailsa the Dragon Mother.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "28xsja72qbt",
+  "text": "An ice dragon asleep in the summit cairn of Ben Nevis.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1290,14 +2244,32 @@
   "from": "characters"
  },
  {
+  "key": "1gqnoz7oj75",
+  "text": "Bakers, farmers and fishers, back to their sunny selves.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1io9zk976nq",
   "text": "Bog Mistwalker.",
   "kind": "prompt",
   "from": "characters"
  },
  {
+  "key": "o6o4qh91gg",
+  "text": "Bonk one and it puffs back into a villager!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1na4javkvrm",
   "text": "Bramble.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "ilct8b9kvf",
+  "text": "Bring him a pillow and he becomes a friend!",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1314,14 +2286,38 @@
   "from": "characters"
  },
  {
+  "key": "109rf2muagu",
+  "text": "Captain Rab.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1r3md6mckzj",
   "text": "Captain Rattlebones.",
   "kind": "prompt",
   "from": "characters"
  },
  {
+  "key": "21gcar3hpxh",
+  "text": "Chief Bogroot.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "13xa9i6p7eh",
   "text": "Corrie.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "zija3d8n0t",
+  "text": "Crofters and fishers of Skye, back at their boats and nets.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2ea6eek9qts",
+  "text": "Each one grabs any hero within 2 squares.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1338,8 +2334,56 @@
   "from": "characters"
  },
  {
+  "key": "1qe2zieuoa5",
+  "text": "Even hungrier than Mudge!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "16jz4kvo75z",
+  "text": "Find them and they follow you out.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "2a5uzoedxvo",
   "text": "Flora.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "16nfaz8stb7",
+  "text": "Flowering Waterweed.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1es2vyfafsq",
+  "text": "Flowers bloom in his moss, and he mends every bridge he can find.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "25qzn9jhy13",
+  "text": "Fluffy helpers who sweep the snow off the mountain paths.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1mdfhvgyv9z",
+  "text": "Fluffy trolls guarding the stolen eggs for the Ogre King.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "wa2lb9wpi4",
+  "text": "Freed!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "5o0z0rmx3k",
+  "text": "Friendly little stone piles with mossy smiles.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1350,14 +2394,32 @@
   "from": "characters"
  },
  {
+  "key": "8ge8lvjcc4",
+  "text": "Fudge the Cook.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1ubiip5k1re",
   "text": "Fudge.",
   "kind": "prompt",
   "from": "characters"
  },
  {
+  "key": "15eyqc8aa9t",
+  "text": "Glimmers.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1lsyxeubshg",
   "text": "Gloom Tentacle.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "4y3pf2w454",
+  "text": "Gorm the Gentle.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1374,8 +2436,32 @@
   "from": "characters"
  },
  {
+  "key": "1ql0bpxv2pe",
+  "text": "Grey Mist soup never fills you up, so he is always hungry.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1gobr7zagdb",
+  "text": "Grumbleguts the Bridge-Keeper.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "11tsjisz9y2",
   "text": "Grumbleguts the Troll.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1nxfawe8c1i",
+  "text": "Guardian of Loch Lomond.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "st6pcdy5kv",
+  "text": "Half of the twin cooks of the Highland inn.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1386,8 +2472,92 @@
   "from": "characters"
  },
  {
+  "key": "220yqpnm0tk",
+  "text": "He builds the biggest bonfire Scotland has ever seen.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "n92vrcgll8",
+  "text": "He gives the heroes rides over the mountains.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "i41d4qosl2",
+  "text": "He keeps shouting that the Pearl is a SECRET.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "zxqhpxlv10",
+  "text": "He knows the stones' secret.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1so95g9puc4",
+  "text": "He makes the soup for the big bonfire feast.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1cw27mw6vfy",
+  "text": "He wants them all!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "reeu9cs31a",
+  "text": "His bannocks are the best in Scotland.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1r2jjtuxent",
+  "text": "Is he protecting someone?",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1cfr0s3wl91",
   "text": "Isla.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2ccxeqd7czn",
+  "text": "Isla's grandfather, the very first mapmaker.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "85qp059jvn",
+  "text": "Island Fishers.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "y4hxspfjdl",
+  "text": "It floats over water and wants to put out every warm light.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1jq1bddu8et",
+  "text": "It sits still until you come close, and it is far too heavy to push!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1x0ysb1wa47",
+  "text": "It went cold and trapped her.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2aktpnl2lhx",
+  "text": "Lonely in her dark loch, she borrowed the Pearl to light it up.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1410,6 +2580,18 @@
   "from": "characters"
  },
  {
+  "key": "28ba3zgr8p4",
+  "text": "Mountain Shepherds.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2er3aeg30oe",
+  "text": "Mudge the Cook.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1bmp49jvjrw",
   "text": "Mudge.",
   "kind": "prompt",
@@ -1418,6 +2600,18 @@
  {
   "key": "27g3uy8w4uf",
   "text": "Nessie, Queen of the Loch.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "ukygxfo3y",
+  "text": "Nessie's oldest friend, the jolly Loch Ness ferry captain.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "fmuafaxzuv",
+  "text": "Ogre Farmers.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1440,8 +2634,32 @@
   "from": "characters"
  },
  {
+  "key": "1ml4anhnec",
+  "text": "Once he knows you want to help her, he steers your boat to the Pearl.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1enhujiedya",
+  "text": "Pay his toll or solve his riddle and he becomes a friend!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "11qrgjfoelr",
   "text": "Puffer.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "j47wx4ruob",
+  "text": "Rested and smiling.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2bt8n1q3n3c",
+  "text": "Rides with the young hero and grows bigger as you go!",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1458,6 +2676,42 @@
   "from": "characters"
  },
  {
+  "key": "22rcj992bms",
+  "text": "She gave the Pearl back, and now she has friends to visit.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "9b5tf0x16h",
+  "text": "Shepherds and climbers of Ben Nevis, warm again in woolly hats.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1ozr3m97gn7",
+  "text": "Shining teal and smiling.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "27vvofyazvt",
+  "text": "Sleepy guards at Edinburgh Castle.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "7mv1ulf5u",
+  "text": "Small ogres in saucepan helmets who do whatever the King says.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2e704l197tg",
+  "text": "Snow Sweepers.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "16ch3wvp2gx",
   "text": "Snow Troll.",
   "kind": "prompt",
@@ -1466,6 +2720,12 @@
  {
   "key": "jx5j8byp2a",
   "text": "Snowy Mistwalker.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1643kbczogz",
+  "text": "Soft green weed full of flowers that lifts the heroes back up to the sun.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1482,14 +2742,158 @@
   "from": "characters"
  },
  {
+  "key": "haqgjlsosn",
+  "text": "The baby dragon who hatches at Edinburgh Castle.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1skpktmyush",
   "text": "The Castle Guards.",
   "kind": "prompt",
   "from": "characters"
  },
  {
+  "key": "2evfljeoljo",
+  "text": "The great Dragon Mother of the Cairngorms.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1s3gbxsb0fy",
+  "text": "The grey Pearl grows them around Nessie to hold it tight.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2021e7j7oc5",
+  "text": "The Mist made him cold to the bones, and dragon eggs are warm.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "om9b54e153",
+  "text": "The Mist took all the colour, so he grabs every shiny thing.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "7muojg34hz",
+  "text": "The ogre clan, back on their farms.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "xm6krgdi0q",
+  "text": "The Ogre King.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "161y4j9dadl",
+  "text": "The ogres stole her eggs!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "20q4cg3i9qj",
+  "text": "The oldest dragon of all, asleep in the Ring of Standing Stones.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "15o91zh26p1",
+  "text": "The other hungry twin.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "8ks2z8yhzc",
+  "text": "The other twin cook.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1h3n6lx6zn4",
+  "text": "The saucepans are cooking pots again.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "yw1c7kde7b",
+  "text": "The steam-engine dragon who pulls the Dragon Express.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1old4p6uy3q",
+  "text": "They line the Royal Mile at the end.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2208d3h1n8i",
+  "text": "They point the safe way.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1qxhrz8cmg4",
   "text": "Thistle.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "8f1nw8i2mf",
+  "text": "Three villagers lost in the Glencoe fog.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "29l2a5vlqry",
+  "text": "Tiptoe so he stays asleep!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "15h9gleazzu",
+  "text": "Trail Cairns.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "22hx8dv58yx",
+  "text": "Untie her knots and she carries you over the water.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1ihlbw2j55r",
+  "text": "Villagers.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "j97i3u9sdr",
+  "text": "Wake them and they hold the gate.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1emozfzcqi2",
+  "text": "Warm and jolly at last.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2ev2c0j03f4",
+  "text": "Warm gold lantern-lights that float ahead and light the way.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "253d3xc4b75",
+  "text": "Warm it together to set her free!",
   "kind": "prompt",
   "from": "characters"
  },
@@ -1618,6 +3022,24 @@
   "text": "West!",
   "kind": "chatter",
   "from": "compass"
+ },
+ {
+  "key": "1rzmqjf9bwx",
+  "text": "Pick your hero, grown-up!",
+  "kind": "prompt",
+  "from": "create"
+ },
+ {
+  "key": "1zkyucen3nz",
+  "text": "Pick your hero!",
+  "kind": "prompt",
+  "from": "create"
+ },
+ {
+  "key": "1vmaqhuy4fm",
+  "text": "Tap a hero to hear about them.",
+  "kind": "prompt",
+  "from": "create"
  },
  {
   "key": "2glqfk0it8z",
@@ -1938,8 +3360,80 @@
   "from": "dash"
  },
  {
+  "key": "dtpub1fzcf",
+  "text": "+1 spark for Ember!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "22q3vygzfcl",
+  "text": "+2 sparks for Ember!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "2977mxzt0io",
+  "text": "+3 sparks for Ember!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1yjvzr5l8iu",
+  "text": "+4 sparks for Ember!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "6wcy3xll3y",
+  "text": "+5 sparks for Ember!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "13txq0tmfau",
+  "text": "+6 sparks for Ember!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "19g3ma9vv4d",
+  "text": "+7 sparks for Ember!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "6if81q347j",
+  "text": "+8 sparks for Ember!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "kjyxrxcf35",
+  "text": "+9 sparks for Ember!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1fp0s0fznxv",
   "text": "0 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "27fq3ajh0zk",
+  "text": "0 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "hcluarhz9v",
+  "text": "1 heart for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "v5kkz18gfh",
+  "text": "1 heart for every foe in the line!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -1956,8 +3450,32 @@
   "from": "dice"
  },
  {
+  "key": "k1mz1hunnm",
+  "text": "1 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1gqpx98pva8",
   "text": "1 star!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "11zrx43nikp",
+  "text": "10 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "70sld6oeqr",
+  "text": "10 hearts for every foe in the line!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "17bfx96zvug",
+  "text": "10 hearts off!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -1968,8 +3486,56 @@
   "from": "dice"
  },
  {
+  "key": "ij683g8xvd",
+  "text": "10 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1yr5epj7f3a",
+  "text": "11 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "18ar1t0ths",
+  "text": "11 hearts for every foe in the line!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "29hpq86eef0",
+  "text": "11 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "24xprdo1e5h",
   "text": "11 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "13lx06uoolv",
+  "text": "11 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "11iob8adxi",
+  "text": "12 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "ny1u6wage1",
+  "text": "12 hearts for every foe in the line!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "2agdxzvrw01",
+  "text": "12 hearts off!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -1980,14 +3546,92 @@
   "from": "dice"
  },
  {
+  "key": "28u76siaj3k",
+  "text": "12 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "f4arh9xuu8",
+  "text": "13 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "a12boa4scc",
+  "text": "13 hearts for every foe in the line!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "23zl1fwzswi",
+  "text": "13 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1zjh2jarxml",
   "text": "13 left",
   "kind": "chatter",
   "from": "dice"
  },
  {
+  "key": "2bqwy13hm12",
+  "text": "13 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1b7aqhyxh9",
+  "text": "14 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "gvy4c1z956",
+  "text": "14 hearts for every foe in the line!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "206d80va06m",
+  "text": "14 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "28cqpc2xwus",
   "text": "14 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "o99evbsrg9",
+  "text": "14 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "rqj4xeijl3",
+  "text": "15 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "a6a5hvnueh",
+  "text": "16 hearts off!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "2g77qrwbrk6",
+  "text": "2 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1xnhmpn3eni",
+  "text": "2 hearts for every foe in the line!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2004,8 +3648,26 @@
   "from": "dice"
  },
  {
+  "key": "1rjsexfx3cn",
+  "text": "2 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1cmus7y0e7k",
   "text": "2 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "13v54zy3rik",
+  "text": "3 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "snrv3t5uc",
+  "text": "3 hearts for every foe in the line!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2022,8 +3684,26 @@
   "from": "dice"
  },
  {
+  "key": "b1yomqempp",
+  "text": "3 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "ax3gvylvwd",
   "text": "3 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "sjecy7amp3",
+  "text": "4 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1ekpjhjib0d",
+  "text": "4 hearts for every foe in the line!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2040,8 +3720,26 @@
   "from": "dice"
  },
  {
+  "key": "1rqmw1pm30c",
+  "text": "4 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "qn8g75fee3",
   "text": "4 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "8aickdv9rk",
+  "text": "5 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "2cpvkvauika",
+  "text": "5 hearts for every foe in the line!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2058,8 +3756,26 @@
   "from": "dice"
  },
  {
+  "key": "2chgua1f1uy",
+  "text": "5 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "14mh62tju2g",
   "text": "5 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "7sn2d1ulcr",
+  "text": "6 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "2rs3y87b3h",
+  "text": "6 hearts for every foe in the line!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2076,8 +3792,26 @@
   "from": "dice"
  },
  {
+  "key": "di7qy7jthj",
+  "text": "6 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1obtdx0jkig",
   "text": "6 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1nrn30msyao",
+  "text": "7 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "15j2ucplbnt",
+  "text": "7 hearts for every foe in the line!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2094,8 +3828,26 @@
   "from": "dice"
  },
  {
+  "key": "1gg8ax87xnh",
+  "text": "7 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1ovxy3lt10y",
   "text": "7 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1r0ina3h4we",
+  "text": "8 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "11snjoqdd7w",
+  "text": "8 hearts for every foe in the line!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2112,8 +3864,26 @@
   "from": "dice"
  },
  {
+  "key": "65p5a9eytb",
+  "text": "8 left.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "1bfxnseqte7",
   "text": "8 stars!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1bytm4ajhn0",
+  "text": "9 hearts for every foe around her!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1vazi198d8i",
+  "text": "9 hearts for every foe in the line!",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2126,6 +3896,12 @@
  {
   "key": "edawmkffx0",
   "text": "9 left",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "4c9fycmwfy",
+  "text": "9 left.",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2148,8 +3924,26 @@
   "from": "dice"
  },
  {
+  "key": "269ijbhblah",
+  "text": "Ice foes melt: double!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
   "key": "bh4sow4wk",
   "text": "Missed!",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "5an53l23j8",
+  "text": "No stars this time.",
+  "kind": "chatter",
+  "from": "dice"
+ },
+ {
+  "key": "1wftsdvqiyz",
+  "text": "No stars this time...",
   "kind": "chatter",
   "from": "dice"
  },
@@ -2280,6 +4074,12 @@
   "from": "element"
  },
  {
+  "key": "18ncouaqzyo",
+  "text": "1 die fewer.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
   "key": "1habh2wt0yj",
   "text": "2 dice!",
   "kind": "chatter",
@@ -2346,6 +4146,60 @@
   "from": "element"
  },
  {
+  "key": "27mxamv4jik",
+  "text": "Earth: 1 die.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "x64u86fxd7",
+  "text": "Earth: 2 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1e61qzrz4nx",
+  "text": "Earth: 3 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "wet7kee7tf",
+  "text": "Earth: 4 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1wrj1uw6dhs",
+  "text": "Earth: 5 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "i5afo7372x",
+  "text": "Earth: 6 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "28roryzxnno",
+  "text": "Earth: 7 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1kvl0lfq8rc",
+  "text": "Earth: 8 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "11lq58f4xsq",
+  "text": "Earth: 9 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
   "key": "xtps8pioys",
   "text": "Fire has the most dice.",
   "kind": "prompt",
@@ -2354,6 +4208,60 @@
  {
   "key": "je328u4dmk",
   "text": "Fire melts ice!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "z0884nx3o3",
+  "text": "Fire: 1 die.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1c3rc888ztd",
+  "text": "Fire: 2 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "20z7bvg8m4r",
+  "text": "Fire: 3 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1ak3v7iyx0b",
+  "text": "Fire: 4 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "256arwgxlli",
+  "text": "Fire: 5 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1clveozoijk",
+  "text": "Fire: 6 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "2ea6u43d34i",
+  "text": "Fire: 7 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "g23lhh6c20",
+  "text": "Fire: 8 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1kuj54c5159",
+  "text": "Fire: 9 dice.",
   "kind": "chatter",
   "from": "element"
  },
@@ -2370,6 +4278,60 @@
   "from": "element"
  },
  {
+  "key": "f9zng3b0ud",
+  "text": "Ice: 1 die.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "2cg0ffb78o4",
+  "text": "Ice: 2 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1mulbr1n6a3",
+  "text": "Ice: 3 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "100i175d2c2",
+  "text": "Ice: 4 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "17yzr8v2j3o",
+  "text": "Ice: 5 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "xgzl9c1fla",
+  "text": "Ice: 6 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "2aix91msr26",
+  "text": "Ice: 7 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "2cvoz1cnzgt",
+  "text": "Ice: 8 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1h4wbvt6kn0",
+  "text": "Ice: 9 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
   "key": "1cnuypr0kmm",
   "text": "Water has the most dice.",
   "kind": "prompt",
@@ -2378,6 +4340,60 @@
  {
   "key": "1jaeig4cbz3",
   "text": "Water puts out fire!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "wb1oi5jrju",
+  "text": "Water: 1 die.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "grx0ccrb25",
+  "text": "Water: 2 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "bsyqwjnnw7",
+  "text": "Water: 3 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "yp4vmgcb97",
+  "text": "Water: 4 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "hlamx550nc",
+  "text": "Water: 5 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "2ggufnul5wc",
+  "text": "Water: 6 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "ovxojbxwbq",
+  "text": "Water: 7 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "zqb62rbbm6",
+  "text": "Water: 8 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1lav8h3ep1d",
+  "text": "Water: 9 dice.",
   "kind": "chatter",
   "from": "element"
  },
@@ -2391,6 +4407,60 @@
   "key": "27xth5nyspa",
   "text": "Wind has the most dice.",
   "kind": "prompt",
+  "from": "element"
+ },
+ {
+  "key": "1ru85d6vhy7",
+  "text": "Wind: 1 die.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "19nwozf1n7l",
+  "text": "Wind: 2 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "b59z0ezymj",
+  "text": "Wind: 3 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "18onxeqoup1",
+  "text": "Wind: 4 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1uvv6dhukjj",
+  "text": "Wind: 5 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "24snaxu2cfp",
+  "text": "Wind: 6 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "d2b8om8ugz",
+  "text": "Wind: 7 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1b3vtry4g44",
+  "text": "Wind: 8 dice.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "hui5jfen4u",
+  "text": "Wind: 9 dice.",
+  "kind": "chatter",
   "from": "element"
  },
  {
@@ -4188,6 +6258,690 @@
   "from": "foe bump"
  },
  {
+  "key": "1d9m12wv961",
+  "text": "Crumbly Wall.",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "6umai0lpxh",
+  "text": "Weak to Earth!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "179quochts7",
+  "text": "Weak to Fire!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "2e80dvdjx8q",
+  "text": "Weak to Ice!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "2b4js0wh7od",
+  "text": "Weak to Water!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1xb8kpxg7wb",
+  "text": "Weak to Wind!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "os8imsy6vc",
+  "text": "Bog Mistwalker rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1jz37znpu1k",
+  "text": "Bog Mistwalker rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1gzy0xptjx6",
+  "text": "Bog Mistwalker rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "116583t9bdj",
+  "text": "Bog Mistwalker rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2do0bxoid10",
+  "text": "Bog Mistwalker rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1xdi1rroiqt",
+  "text": "Bog Mistwalker rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "16hcs8z2n80",
+  "text": "Cairnie rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "18myrdko2pa",
+  "text": "Cairnie rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "371l13jv34",
+  "text": "Cairnie rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "ngz7zsecyh",
+  "text": "Cairnie rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "21h0h4qiz9n",
+  "text": "Cairnie rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "15cw156l5s3",
+  "text": "Cairnie rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1wi1e373vzg",
+  "text": "Captain Rattlebones rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2efy9ue06r9",
+  "text": "Captain Rattlebones rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1wrnsj60mdh",
+  "text": "Captain Rattlebones rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "qdmjfe7ll8",
+  "text": "Captain Rattlebones rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1o7d6e3cwco",
+  "text": "Captain Rattlebones rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "24nyzx4gay4",
+  "text": "Captain Rattlebones rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1carblxfyg0",
+  "text": "Crumbly Wall rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "252pcsdme3b",
+  "text": "Crumbly Wall rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "3e1sr3h7hl",
+  "text": "Crumbly Wall rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1k2refx728s",
+  "text": "Crumbly Wall rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1lwi2xc4mqy",
+  "text": "Crumbly Wall rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "vx9v8gsfku",
+  "text": "Crumbly Wall rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "7ex1s8igpw",
+  "text": "Fudge rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "atko05up9b",
+  "text": "Fudge rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "6tevsauk9f",
+  "text": "Fudge rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "s85a8pz93m",
+  "text": "Fudge rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "i5u2p04etl",
+  "text": "Fudge rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2bh3lkirl5c",
+  "text": "Fudge rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "15xpmi1wah7",
+  "text": "Gloom Tentacle rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "162vp7wtti1",
+  "text": "Gloom Tentacle rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "223bbrx7xpy",
+  "text": "Gloom Tentacle rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "16tvig9ivgd",
+  "text": "Gloom Tentacle rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "amn87c3rfx",
+  "text": "Gloom Tentacle rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2cyfvlk4eo0",
+  "text": "Gloom Tentacle rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2e4h58jpxbb",
+  "text": "Gorm the Giant rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "bp136bekxj",
+  "text": "Gorm the Giant rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "11inyved7yp",
+  "text": "Gorm the Giant rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2ck28kwe6f7",
+  "text": "Gorm the Giant rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "x2m05fngui",
+  "text": "Gorm the Giant rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1tbwgswln9c",
+  "text": "Gorm the Giant rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "22sa87c3z1e",
+  "text": "Grumbleguts rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "hvrir4uxg8",
+  "text": "Grumbleguts rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "l5biue08e",
+  "text": "Grumbleguts rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "ys9ipefd57",
+  "text": "Grumbleguts rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "9v6f21s9x8",
+  "text": "Grumbleguts rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "116r6vqrkhx",
+  "text": "Grumbleguts rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "27by4no5pct",
+  "text": "King Bogroot rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "6mligtv2na",
+  "text": "King Bogroot rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1ghls8i3e8j",
+  "text": "King Bogroot rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "279o5orklq1",
+  "text": "King Bogroot rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "zqzxb9kjee",
+  "text": "King Bogroot rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "crxy0roa2o",
+  "text": "King Bogroot rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "72lj5t1nlg",
+  "text": "Mistwalker rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2co98keuukd",
+  "text": "Mistwalker rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2eri0topos3",
+  "text": "Mistwalker rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "iyt5e3a6qc",
+  "text": "Mistwalker rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1xr0iacxt6w",
+  "text": "Mistwalker rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "bngcjuqyqx",
+  "text": "Mistwalker rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "6f4bg7kbpo",
+  "text": "Mudge rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "27zqwdkcz7t",
+  "text": "Mudge rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "77ztjfbou1",
+  "text": "Mudge rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1mc2ly7u9th",
+  "text": "Mudge rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1waix8swm2p",
+  "text": "Mudge rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "yceels05wu",
+  "text": "Mudge rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1xri6iazmyv",
+  "text": "Nessie rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "49ggh1t58b",
+  "text": "Nessie rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "r728kdtg6k",
+  "text": "Nessie rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "760o7oj98h",
+  "text": "Nessie rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2f45vqkxgci",
+  "text": "Nessie rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "u3ibyrun0q",
+  "text": "Nessie rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "pmg5dji756",
+  "text": "Nessie's tail rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "6mn3wf184q",
+  "text": "Nessie's tail rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "ftg7eafn6q",
+  "text": "Nessie's tail rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1coz22rbib9",
+  "text": "Nessie's tail rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2181h9lhwat",
+  "text": "Nessie's tail rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "29edx3fiq11",
+  "text": "Nessie's tail rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1mx6sffx7q4",
+  "text": "Ogre Grunt rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1g90ub8euo3",
+  "text": "Ogre Grunt rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "y1tlcuc1vs",
+  "text": "Ogre Grunt rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "22vcam6qvut",
+  "text": "Ogre Grunt rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1clgf7nuv15",
+  "text": "Ogre Grunt rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "46i1zzzoxm",
+  "text": "Ogre Grunt rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "e9fw4gbpoh",
+  "text": "Snow Troll rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "284yezapbuh",
+  "text": "Snow Troll rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "h4psjs8rhg",
+  "text": "Snow Troll rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "nc79ehqahc",
+  "text": "Snow Troll rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1m43cp2xuot",
+  "text": "Snow Troll rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1wjg0lbl7y",
+  "text": "Snow Troll rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "r49kqeelte",
+  "text": "Snowy Mistwalker rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1msotzi60nn",
+  "text": "Snowy Mistwalker rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1ji2b6i2sz7",
+  "text": "Snowy Mistwalker rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2awjoovoj4e",
+  "text": "Snowy Mistwalker rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2cx5pdn6psd",
+  "text": "Snowy Mistwalker rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "90x9t3tvf4",
+  "text": "Snowy Mistwalker rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1krm8seebgc",
+  "text": "The Mist creature rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "158ud63qjkf",
+  "text": "The Mist creature rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "12s0gszuvg1",
+  "text": "The Mist creature rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "w6px8sry2l",
+  "text": "The Mist creature rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2d7222rxzex",
+  "text": "The Mist creature rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1qxhy3mynch",
+  "text": "The Mist creature rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "1uwbn9v7wp5",
+  "text": "Wisp rolls 1 Mist die!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "134cxbvh93g",
+  "text": "Wisp rolls 2 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "12g4zycxyfb",
+  "text": "Wisp rolls 3 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "2eu7cddpqo0",
+  "text": "Wisp rolls 4 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "a465wd9cdj",
+  "text": "Wisp rolls 5 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
+  "key": "tqdhqjd1x5",
+  "text": "Wisp rolls 6 Mist dice!",
+  "kind": "foe",
+  "from": "foe dice"
+ },
+ {
   "key": "g4xmup2c20",
   "text": "Bog Mistwalker's turn!",
   "kind": "foe",
@@ -4282,6 +7036,120 @@
   "text": "Tap one to see its card.",
   "kind": "hint",
   "from": "foes"
+ },
+ {
+  "key": "12mig3tr8pi",
+  "text": "All the villagers are found!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "jjez5zewsz",
+  "text": "Bring it home!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "1qfzujbzl6n",
+  "text": "Get a hero there to win!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "1qluqoghtkg",
+  "text": "Get both heroes there!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "224m9cp6b7l",
+  "text": "Get there to win.",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "nw8xyk9yji",
+  "text": "Last one!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "w15ffyckpk",
+  "text": "Light it to win!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "1xssx2sjxj0",
+  "text": "One hero there wins!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "1r457cige0s",
+  "text": "One more warm-up together and Nessie is free!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "zkv55r8bar",
+  "text": "Stand on one and wake her!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "dnn2ic7ngy",
+  "text": "The gold square is next to the boat.",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "170dk88hcjb",
+  "text": "The gold square is the finish!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "5je41gd2kg",
+  "text": "The gold square is the way out.",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "2e6ugiwmf1n",
+  "text": "The gold squares are next to Selkie's stone.",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "1nx6618exbu",
+  "text": "The gold squares are next to the nest.",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "9d4tfkldhm",
+  "text": "The gold squares are Stirling town.",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "22dcp034h4z",
+  "text": "The last stone glows gold!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "ekyigzo17u",
+  "text": "The water gate glows gold!",
+  "kind": "hint",
+  "from": "gold"
+ },
+ {
+  "key": "22x01l5dta",
+  "text": "Walk onto a gold square, next to the Living Map, to catch it and win!",
+  "kind": "hint",
+  "from": "gold"
  },
  {
   "key": "tpfkvvk2zx",
@@ -4446,10 +7314,148 @@
   "from": "haggis"
  },
  {
+  "key": "1z7ct8kw6nd",
+  "text": "How to play! Each round, the Mist Die says when the Mist creatures go. On your turn, move, then do one thing: attack, use your power, rest, or use something next to you. Pick the right element to get 3 more dice! Fill Ember's meter with sparks, then ROAR. When a square turns gold, stand on it to win!",
+  "kind": "prompt",
+  "from": "help card"
+ },
+ {
   "key": "1utop8hsq1m",
   "text": "The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!",
   "kind": "story",
   "from": "helper reel"
+ },
+ {
+  "key": "1tur8fjc52j",
+  "text": "A fisher boy from Skye with a pocket full of flat stones.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "at40vbewla",
+  "text": "A wild girl from Loch Lomond who talks to plants.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "i80mfwdba7",
+  "text": "Big, strong and hard to knock down.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "c0s4gw99s1",
+  "text": "Brave and fiery!",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "qxnjl5t4uu",
+  "text": "Carries the Living Map and glides on the wind.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "145g291fpjz",
+  "text": "Chris.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "1xo38phiuhf",
+  "text": "Her brambles hold the Mist creatures still!",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "b7343bhq5m",
+  "text": "Her hammer hits every foe around her!",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "21d5vcp8b1m",
+  "text": "Her Healing Rune gives both heroes hearts back.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "24j23l8ijli",
+  "text": "His shield blocks 1 heart of every bump.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "178qyl9yq2q",
+  "text": "His tunes make his partner faster and stronger!",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "pptaqy9ki5",
+  "text": "Jess.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "1217e7oppw6",
+  "text": "Julia.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "bszr26sowu",
+  "text": "Lydia.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "g1i3di8xyh",
+  "text": "Nolan.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "1ioh3rivsv5",
+  "text": "Rides Ember the baby dragon.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "1kwtkl1sl57",
+  "text": "Sarah.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "1j5tcwzp7uj",
+  "text": "Snow and water magic.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "1aiffk9hq5y",
+  "text": "The blacksmith who shovels coal for the Dragon Express.",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "15z7hs2ia23",
+  "text": "The fastest hero, and he can wade through water!",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "1y7zrjdkxqh",
+  "text": "The fastest hero!",
+  "kind": "prompt",
+  "from": "hero card"
+ },
+ {
+  "key": "15tfrhctl49",
+  "text": "The piper of Edinburgh Castle.",
+  "kind": "prompt",
+  "from": "hero card"
  },
  {
   "key": "1fko4wak2rd",
@@ -4790,6 +7796,12 @@
  {
   "key": "6fumglno07",
   "text": "Not yet!",
+  "kind": "prompt",
+  "from": "map"
+ },
+ {
+  "key": "6mzu7zybv5",
+  "text": "Or tap a place you saved to play it again.",
   "kind": "prompt",
   "from": "map"
  },
@@ -8922,6 +11934,102 @@
   "from": "record"
  },
  {
+  "key": "vcmiclr433",
+  "text": "How to earn it: Badge: Element Rainbow.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "293cy9wpars",
+  "text": "How to earn it: Badge: Gold Rush.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "12974fa7h2x",
+  "text": "How to earn it: Badge: Quick as the Wind.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "uva75r3t1g",
+  "text": "How to earn it: Badge: Treasure Hunter.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1w4e4m08zuu",
+  "text": "How to earn it: Chest in Scenario 1.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1u3iqr41ico",
+  "text": "How to earn it: Chest in Scenario 10.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "oif5abtvtg",
+  "text": "How to earn it: Chest in Scenario 11.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "f84pzexim9",
+  "text": "How to earn it: Chest in Scenario 12.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1cm9fsfxcbv",
+  "text": "How to earn it: Chest in Scenario 2.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1nxbzorakj6",
+  "text": "How to earn it: Chest in Scenario 3.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "13igzgk8mga",
+  "text": "How to earn it: Chest in Scenario 4.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "q3tucbmtep",
+  "text": "How to earn it: Chest in Scenario 5.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "7oohi9n4jo",
+  "text": "How to earn it: Chest in Scenario 6.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1up4xikpzz0",
+  "text": "How to earn it: Chest in Scenario 7.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1o9acqy9urv",
+  "text": "How to earn it: Chest in Scenario 8.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "14pkd0qkzrr",
+  "text": "How to earn it: Chest in Scenario 9.",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
   "key": "i9uxlol053",
   "text": "It gives the Bog Boots.",
   "kind": "prompt",
@@ -8984,6 +12092,12 @@
  {
   "key": "9fyse1j1r9",
   "text": "Never Give Up!",
+  "kind": "prompt",
+  "from": "record"
+ },
+ {
+  "key": "1vyjqf4wymv",
+  "text": "Nobody knows what is inside yet.",
   "kind": "prompt",
   "from": "record"
  },
@@ -9090,8 +12204,26 @@
   "from": "record"
  },
  {
+  "key": "khd556hrb",
+  "text": "The dragons are sending a helper.",
+  "kind": "story",
+  "from": "retreat"
+ },
+ {
+  "key": "19oeyob441n",
+  "text": "The Mist was too thick this time, so the heroes went back to camp for cocoa.",
+  "kind": "story",
+  "from": "retreat"
+ },
+ {
   "key": "24hxxoqkyh2",
   "text": "The Mist was too thick this time, so the heroes went back to camp for cocoa. The dragons are sending a helper. Try again!",
+  "kind": "story",
+  "from": "retreat"
+ },
+ {
+  "key": "1mzgbzbhhcw",
+  "text": "Try again!",
   "kind": "story",
   "from": "retreat"
  },
@@ -13614,6 +16746,1164 @@
   "from": "s9 say"
  },
  {
+  "key": "2453ttdny44",
+  "text": "A gold medal!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "13mou026liu",
+  "text": "A new best!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "erwm3qjt7s",
+  "text": "A silver medal!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "omwbhobykh",
+  "text": "It gives the Ember Stone.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "z7kr84znrn",
+  "text": "It gives the Frost Crystal.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1oega95ewsz",
+  "text": "It gives the Golden Eagle Feather.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1843w0dbkq9",
+  "text": "It gives the Grannie's Bannock.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "12fr525fhm4",
+  "text": "It gives the Knotwork Pebble.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1l7hlxydx4v",
+  "text": "It gives the Lucky White Heather.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1anywcxoo90",
+  "text": "It gives the Selkie Shell.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1il7bt8ueqz",
+  "text": "It gives the Tartan Shield.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "14s6jwx04qh",
+  "text": "It gives you the Ember Stone.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1b8pcgu2jvp",
+  "text": "It gives you the Frost Crystal.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "155hkrbjzwk",
+  "text": "It gives you the Golden Eagle Feather.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1spgbfvh3jp",
+  "text": "It gives you the Grannie's Bannock.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "10dtzvb8izg",
+  "text": "It gives you the Knotwork Pebble.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "dkvq2h1tfg",
+  "text": "It gives you the Lucky White Heather.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "e7vl0v2cms",
+  "text": "It gives you the Selkie Shell.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "11hy8he4oew",
+  "text": "It gives you the Tartan Shield.",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "270a6xzw4id",
+  "text": "New badge: Act 1 Champion!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "wf6szkwjhp",
+  "text": "New badge: Act 2 Champion!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1avrk8clf5n",
+  "text": "New badge: Better Than Ever!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1ban55gsqow",
+  "text": "New badge: Double Roar!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1w9e7lyaw2v",
+  "text": "New badge: Dragon Friends!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1lfjmubby1p",
+  "text": "New badge: Element Expert!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "4mr1hvg0rl",
+  "text": "New badge: Element Rainbow!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "8p7dejmxaw",
+  "text": "New badge: Every Chest!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "p6zugfmaa0",
+  "text": "New badge: Gold Rush!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "25upcf5yl7e",
+  "text": "New badge: High Five Friends!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1agsqigyavk",
+  "text": "New badge: Just Us Two!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2638m21m374",
+  "text": "New badge: Mighty Throw!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2b01nfygfza",
+  "text": "New badge: Mist Buster!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1fenrbt23zw",
+  "text": "New badge: Mist Popper!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "3xcwxntgn9",
+  "text": "New badge: Never Give Up!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1uo65qn57sn",
+  "text": "New badge: Quick as the Wind!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2bbzywh6c3y",
+  "text": "New badge: Tough as Granite!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1kbb66y74s",
+  "text": "New badge: Treasure Hunter!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "8jy16kkdse",
+  "text": "New badge: Triple Double!!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "136d3vcpcbe",
+  "text": "Your score is 10!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1gtznwx34t0",
+  "text": "Your score is 100!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1aa1ntn8w7d",
+  "text": "Your score is 105!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1q360kayfpl",
+  "text": "Your score is 110!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1ozygt1g2z",
+  "text": "Your score is 115!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "w67syofglo",
+  "text": "Your score is 120!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "w8nwb6uwuk",
+  "text": "Your score is 125!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "25tswyzkiv4",
+  "text": "Your score is 130!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "272bs3une4p",
+  "text": "Your score is 135!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "28qx9hh6r5m",
+  "text": "Your score is 140!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "29nm01b83wg",
+  "text": "Your score is 145!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "qpn06tntab",
+  "text": "Your score is 15!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "qdwnqrr61x",
+  "text": "Your score is 150!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1tsctsg74gg",
+  "text": "Your score is 155!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "a5naqbxo6a",
+  "text": "Your score is 160!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "zshwax76cs",
+  "text": "Your score is 165!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1erq423nyuv",
+  "text": "Your score is 170!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1979yzq43ge",
+  "text": "Your score is 175!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "25wayycv4sz",
+  "text": "Your score is 180!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2ej5nqqaqd4",
+  "text": "Your score is 185!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1dwh4me95av",
+  "text": "Your score is 190!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "183bxi9nbqc",
+  "text": "Your score is 195!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "eitsxnigwg",
+  "text": "Your score is 20!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "yondhjwsl0",
+  "text": "Your score is 200!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1yvzkyq4fhd",
+  "text": "Your score is 205!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "3b4mz1fhui",
+  "text": "Your score is 210!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "ixks48p5vi",
+  "text": "Your score is 215!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "26j9219y70a",
+  "text": "Your score is 220!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "20og6jcsqsa",
+  "text": "Your score is 225!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "4h11dd3c2a",
+  "text": "Your score is 230!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "92dkcojq37",
+  "text": "Your score is 235!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1ktmskwe2c0",
+  "text": "Your score is 240!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "o8frfy02hj",
+  "text": "Your score is 245!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1fn11j76tr4",
+  "text": "Your score is 25!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "4qzaqr2d73",
+  "text": "Your score is 250!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "7d6rqz2vpb",
+  "text": "Your score is 255!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "jv8ofcvkz3",
+  "text": "Your score is 260!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "24pkdmlrnny",
+  "text": "Your score is 265!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "h8amkzz01d",
+  "text": "Your score is 270!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1k7voikfmco",
+  "text": "Your score is 275!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1kd88n6czct",
+  "text": "Your score is 280!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "23t7eexqrgn",
+  "text": "Your score is 285!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1y05ztb440l",
+  "text": "Your score is 290!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1pnmjrl7ywb",
+  "text": "Your score is 295!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "9vzypfljrd",
+  "text": "Your score is 30!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "b9sn0pcofj",
+  "text": "Your score is 300!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "15rehto5bnl",
+  "text": "Your score is 305!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "16xhtzp5vjl",
+  "text": "Your score is 310!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "5gkdkoyps3",
+  "text": "Your score is 315!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "22b2roh86iz",
+  "text": "Your score is 320!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1aeuy1r2i8i",
+  "text": "Your score is 325!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "y7v99m7gnb",
+  "text": "Your score is 330!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "24hh97sq7ue",
+  "text": "Your score is 335!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2adoovw20xa",
+  "text": "Your score is 340!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "3djepcxayp",
+  "text": "Your score is 345!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "qkwr42zgzu",
+  "text": "Your score is 35!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "14x7g7ocbvu",
+  "text": "Your score is 350!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1s09c2y6sl7",
+  "text": "Your score is 355!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "la8sod9yym",
+  "text": "Your score is 360!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "29d9rntkm6q",
+  "text": "Your score is 365!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "5xp7eyw232",
+  "text": "Your score is 370!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1w1ta470yk",
+  "text": "Your score is 375!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1bthkehc1h9",
+  "text": "Your score is 380!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "sc87k7bvt8",
+  "text": "Your score is 385!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "21d9r6yp8n3",
+  "text": "Your score is 390!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2aim6e5fsha",
+  "text": "Your score is 395!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1tf09k3g1hg",
+  "text": "Your score is 40!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2bknezmg6lw",
+  "text": "Your score is 400!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "23ywqjpk8o8",
+  "text": "Your score is 405!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "15dwt2p58su",
+  "text": "Your score is 410!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "13zqybuiru0",
+  "text": "Your score is 415!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "211b40elxe7",
+  "text": "Your score is 420!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "sb291l2vjv",
+  "text": "Your score is 425!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "3khfilf4hz",
+  "text": "Your score is 430!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "ly7m3cocjv",
+  "text": "Your score is 435!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "ja42qfoqnw",
+  "text": "Your score is 440!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2eqtm8hi31w",
+  "text": "Your score is 445!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1nykj3khqwl",
+  "text": "Your score is 45!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "zbmrkwq8j3",
+  "text": "Your score is 450!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1xw4qpvybzg",
+  "text": "Your score is 455!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2e8cbrvqs3q",
+  "text": "Your score is 460!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "10hezmh1v74",
+  "text": "Your score is 465!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2bcu6gqiv15",
+  "text": "Your score is 470!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "24pv81kvlmg",
+  "text": "Your score is 475!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "9ihpgu96gj",
+  "text": "Your score is 480!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "57ln53j01i",
+  "text": "Your score is 485!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "298f9dx5z5i",
+  "text": "Your score is 490!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "yxcn6xs6t3",
+  "text": "Your score is 495!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1sorox668n2",
+  "text": "Your score is 5!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "2fx4t7galhy",
+  "text": "Your score is 50!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1hvqyd2lh5n",
+  "text": "Your score is 500!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1sjdk2eewrl",
+  "text": "Your score is 505!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "20m3gq9id5b",
+  "text": "Your score is 510!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "24jd8cfyvxl",
+  "text": "Your score is 515!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1r916yysbi1",
+  "text": "Your score is 520!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "240fyh1f50w",
+  "text": "Your score is 525!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "205rqcmxqpf",
+  "text": "Your score is 530!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "27rta0ksy1m",
+  "text": "Your score is 535!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "sfq3656o3w",
+  "text": "Your score is 540!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "ahjn0qa27l",
+  "text": "Your score is 545!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "7pkhnkl23e",
+  "text": "Your score is 55!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "h95ecrbuis",
+  "text": "Your score is 550!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "23d1cwvvx0l",
+  "text": "Your score is 555!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1c1fuikp6jj",
+  "text": "Your score is 560!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "ubtk4l9ypo",
+  "text": "Your score is 565!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "26nwali2ho2",
+  "text": "Your score is 570!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "giowftvg4g",
+  "text": "Your score is 575!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "18dff8hi2sd",
+  "text": "Your score is 580!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "zkkcalu4sf",
+  "text": "Your score is 585!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "jignh2owse",
+  "text": "Your score is 590!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1jp6rlno43z",
+  "text": "Your score is 595!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "udjl39t57e",
+  "text": "Your score is 60!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "1irhs4z8e54",
+  "text": "Your score is 600!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "8qjaix0ve3",
+  "text": "Your score is 65!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "13w7nm9ekj3",
+  "text": "Your score is 70!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "hj9opm6lkh",
+  "text": "Your score is 75!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "dqcx83srcm",
+  "text": "Your score is 80!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "17jvt1bqj35",
+  "text": "Your score is 85!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "217dyjuavz7",
+  "text": "Your score is 90!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "cuacs816w0",
+  "text": "Your score is 95!",
+  "kind": "story",
+  "from": "score"
+ },
+ {
+  "key": "27uyah19h0t",
+  "text": "Each one works once per adventure.",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "2cgos0jp2vo",
+  "text": "Play a Dragon Card?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "23wrgikwyjd",
+  "text": "Play Ogre Fog in Glencoe again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "160lqx3uc0l",
+  "text": "Play Queen of the Loch again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "1p5llf95m67",
+  "text": "Play Rescue the Unicorn again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "17gxn7rlglk",
+  "text": "Play Siege of the Island Castle again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "hrnofokszm",
+  "text": "Play The Battle of Urquhart Castle again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "15c3oh6gopd",
+  "text": "Play The Dragon Express again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "27b4zlcdr95",
+  "text": "Play The Dragon Mother again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "2pudfpxije",
+  "text": "Play The Fairy Pools of Skye again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "1nawh9frp0o",
+  "text": "Play The Giant of Ben Nevis again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "bbjjme8rq4",
+  "text": "Play The Ring of Standing Stones again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "1tb9vhiiseu",
+  "text": "Play The Sleeping Castle again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "q08z3x5v2k",
+  "text": "Play The Troll's Toll again?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "1ytq9ueavnr",
+  "text": "Start a brand new adventure?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "155axpn1o1y",
+  "text": "Start this adventure again from the very beginning?",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "20z7lo5oe7x",
+  "text": "Your saved game will be gone.",
+  "kind": "prompt",
+  "from": "sheet"
+ },
+ {
+  "key": "13i6hndc9ae",
+  "text": "Move up to 1 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "6pcfwwmraf",
+  "text": "Move up to 1 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "18mps40224u",
+  "text": "Move up to 2 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "fnpujjmzrn",
+  "text": "Move up to 2 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "2cqh3fsyzwk",
+  "text": "Move up to 3 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "bxe71k453t",
+  "text": "Move up to 3 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "detpg0kpgd",
+  "text": "Move up to 4 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "26nchjhtg6p",
+  "text": "Move up to 4 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "2420091mvhl",
+  "text": "Move up to 5 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "8hh6bblmuf",
+  "text": "Move up to 5 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "1ocighqxgmp",
+  "text": "Move up to 6 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "1c98arepyba",
+  "text": "Move up to 6 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "yn233551fx",
+  "text": "Move up to 7 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "7fcuhsnlgd",
+  "text": "Move up to 7 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "wnnjab7ixy",
+  "text": "Move up to 8 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "kvxy4mquut",
+  "text": "Move up to 8 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "psor3pmlmz",
+  "text": "Move up to 9 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "1adjhl2sela",
+  "text": "Move up to 9 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
   "key": "28qsg6f8z4i",
   "text": "A dragon is pulling a steam train over the great bridge, and it is falling asleep!",
   "kind": "story",
@@ -15132,8 +19422,32 @@
   "from": "ui"
  },
  {
+  "key": "1x9jfa9y650",
+  "text": "A Mist creature is right next to it.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "2cuqvywnku5",
+  "text": "Bonk it away first!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "184itl38qm3",
   "text": "Brambles grab it!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "sg4imce4ez",
+  "text": "Ember is ready!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "28hvldtkmby",
+  "text": "Ember is ready.",
   "kind": "hint",
   "from": "ui"
  },
@@ -15144,8 +19458,56 @@
   "from": "ui"
  },
  {
+  "key": "10ij7qqugsd",
+  "text": "Ember's meter: 0 of 6 sparks.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "tgtelg9f69",
+  "text": "Ember's meter: 1 of 6 sparks.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "2c0np5avz1k",
+  "text": "Ember's meter: 2 of 6 sparks.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1kri1xcc4px",
+  "text": "Ember's meter: 3 of 6 sparks.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1eaj82lcrtu",
+  "text": "Ember's meter: 4 of 6 sparks.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "17400x8sbi2",
+  "text": "Ember's meter: 5 of 6 sparks.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1z43m60ahz3",
+  "text": "Ember's meter: 6 of 6 sparks.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "1t3sdvqaj3v",
   "text": "Every foe in it loses the stars you throw, and ice foes lose double!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "vkvtuq2dov",
+  "text": "Every spark on the dice fills it!",
   "kind": "hint",
   "from": "ui"
  },
@@ -15198,8 +19560,200 @@
   "from": "ui"
  },
  {
+  "key": "15nlhemvhp5",
+  "text": "It is 1 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1dj79mpdywb",
+  "text": "It is 10 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1jf4dvoaqbr",
+  "text": "It is 11 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "233qp2g8fv9",
+  "text": "It is 12 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "17wbk3ulbp6",
+  "text": "It is 13 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "18qhx8g0jto",
+  "text": "It is 14 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "17xpsckmurk",
+  "text": "It is 15 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "12j1e0snz5z",
+  "text": "It is 16 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "cjl5sw1wat",
+  "text": "It is 2 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "irl7kbqug2",
+  "text": "It is 3 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "dqqwmmsivy",
+  "text": "It is 4 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "266l41lvmhd",
+  "text": "It is 5 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "30by91s27g",
+  "text": "It is 6 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "jto7mbb5vi",
+  "text": "It is 7 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1civ46z20tf",
+  "text": "It is 8 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "t5rtwdizts",
+  "text": "It is 9 steps away.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "z83azpeqar",
+  "text": "It's Angus's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "h4e97q5wec",
+  "text": "It's Callum's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "komdqdebdn",
+  "text": "It's Chris's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "ffujdd12el",
+  "text": "It's Effie's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "14vqigf3sha",
+  "text": "It's Flora's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "21royu028j",
+  "text": "It's Hamish's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "28fn57sxzl9",
+  "text": "It's Isla's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "3p7kf3bkxp",
+  "text": "It's Jess's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "24ryyb6bq5n",
+  "text": "It's Julia's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1xqy1slay4b",
+  "text": "It's Lydia's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "227b4vss0c5",
+  "text": "It's Morag's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1sfl4jtgaxc",
+  "text": "It's Nolan's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "b8plvayaz8",
+  "text": "It's Rory's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "2ffc596035v",
+  "text": "It's Sarah's turn.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "e26k5rh3e3",
   "text": "Look for super strong!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "pogzmam7yy",
+  "text": "Next turn, walk onto the chest to open it!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "47dbtfyeg4",
+  "text": "On the young hero's turn, tap ROAR!",
   "kind": "hint",
   "from": "ui"
  },
@@ -15216,14 +19770,44 @@
   "from": "ui"
  },
  {
+  "key": "4bsunyk797",
+  "text": "Pick one action, or tap Done.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1shdm0kks17",
+  "text": "Pick one action.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "22y9uy9eogb",
+  "text": "Puzzle time!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "13e7z9flabs",
   "text": "Rest to get 2 hearts back.",
   "kind": "hint",
   "from": "ui"
  },
  {
+  "key": "xjir55sxgn",
+  "text": "ROAR!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "1saclcaa4kd",
   "text": "Roll the dice!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "nq1p04t1he",
+  "text": "Stars hit, sparks wake Ember.",
   "kind": "hint",
   "from": "ui"
  },
@@ -15252,8 +19836,32 @@
   "from": "ui"
  },
  {
+  "key": "8x8r29pdx",
+  "text": "Tap a glowing square!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "thov137n9h",
+  "text": "Tap a red foe to attack it!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "oielopoyr4",
+  "text": "Tap an arrow to pick a direction!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "1j413pa5x5h",
   "text": "Tap an arrow!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1g2rhwbh2f4",
+  "text": "Tap any foe for Ember to ROAR at!",
   "kind": "hint",
   "from": "ui"
  },
@@ -15270,14 +19878,38 @@
   "from": "ui"
  },
  {
+  "key": "t85zl5x92z",
+  "text": "Tap Puzzle to hear it again.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "9m4kp10g30",
   "text": "Tap the big Roll button!",
   "kind": "hint",
   "from": "ui"
  },
  {
+  "key": "2e6lm9of9fx",
+  "text": "Tap the big Throw button!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "10igc501bum",
+  "text": "Tap the foe to toss your caber at!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "a9whxvl02i",
   "text": "Tap the foe with the red ring!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "220em8lyy1p",
+  "text": "Tap to wake it up.",
   "kind": "hint",
   "from": "ui"
  },
@@ -15332,6 +19964,30 @@
  {
   "key": "4s9f0yol5i",
   "text": "Tap where to glide!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "12p3dz7u7ss",
+  "text": "The board fell asleep!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "o7mny7nf0e",
+  "text": "The young hero taps the glowing square.",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1dja9nmkzeb",
+  "text": "Throw the dice!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1rplxrscfxa",
+  "text": "Throw the dragon dice!",
   "kind": "hint",
   "from": "ui"
  },
@@ -15434,6 +20090,24 @@
  {
   "key": "1u00vqf1ung",
   "text": "Walk next to the villager to find them!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "1ht09m26dj8",
+  "text": "Walk onto the chest to open it!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "159pj7dwpsd",
+  "text": "Welcome back, heroes!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
+  "key": "2cc38t66mxw",
+  "text": "Welcome back!",
   "kind": "hint",
   "from": "ui"
  },

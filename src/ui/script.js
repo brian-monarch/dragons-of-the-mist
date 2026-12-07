@@ -72,3 +72,26 @@ export function foeAttackLine(type, what, hero, dmg, shield) {
   s += dmg ? ` Ouch, ${dmg} heart${dmg > 1 ? 's' : ''}.` : ' No hearts lost!';
   return s;
 }
+
+// ---------------------------------------------------------------- lines main.js builds, shared with tools/voice/collect.mjs
+import { FOES, HEROES, ELEMENT_INFO, weakTo } from '../engine/data.js';
+
+// a banner is read as its title and its small line: "Round 3. Gorm is fastest, so Gorm goes first!"
+const endStop = t => /[.!?…]["'”’)]*$/.test(t) ? t : t + '.';
+export const bannerSay = (title, sub) => [title, sub].filter(Boolean).map(t => endStop(String(t).replace(/<[^>]*>/g, '').trim())).join(' ');
+
+// a Mist creature throws its dice (the tray shows who at; the bump line right after says who too)
+export const foeRollSay = (who, n) => `${who} rolls ${n} Mist ${n === 1 ? 'die' : 'dice'}!`;
+
+// tapping a Mist creature: its name and what beats it, as the card shows
+export function foeCardSay(type, el) {
+  const d = FOES[type]; if (!d) return '';
+  if (d.friend || d.thing) return `${d.name}.`;
+  const w = ELEMENT_INFO[weakTo(el)];
+  return `${d.name}. Weak to ${w.name}! ${w.why}`;
+}
+// tapping a hero's card in play
+export const heroCardSay = (id, name) => `${name}. ${HEROES[id].blurb}`;
+
+// the first time the board appears, a short how-to-play (the card itself has the full rules)
+export const HELP_CARD_SAY = 'How to play! Each round, the Mist Die says when the Mist creatures go. On your turn, move, then do one thing: attack, use your power, rest, or use something next to you. Pick the right element to get 3 more dice! Fill Ember\'s meter with sparks, then ROAR. When a square turns gold, stand on it to win!';
