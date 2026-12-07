@@ -4,14 +4,14 @@
 // A round, board-game style:
 //   1. Turn order: heroes go fastest first (Speed on the hero card), then the Mist creatures.
 //   2. On your turn: MOVE once (or stay), then pick ONE ACTION (attack, power, use, rest), then THROW the dragon dice.
-//   3. Mist creatures move and bump you (a fixed number, shown ahead of time). The Mist Clock goes up 1.
+//   3. Mist creatures move and bump you: they throw Mist dice (how many is shown ahead of time). The Mist Clock goes up 1.
 // Attacks: pick one of your 5 elements and throw its dice (1-3, from the hero card), +3 dice if it beats the foe's
 // element, -1 if it is weak. The dragon die: star (1 heart), double star (2 hearts), or spark (fills Ember's meter).
 // 6 sparks: the young hero can call Ember's Roar (3 hearts off any foe).
 
 import { COLS, ROWS, DIRS, ORTHO, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt,
   objectsAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING } from './grid.js';
-import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, STRONG_BONUS, WEAK_PENALTY, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, ITEMS, TREASURE_OF, dieFace } from './data.js';
+import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, STRONG_BONUS, WEAK_PENALTY, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, ITEMS, TREASURE_OF, dieFace, mistDieFace } from './data.js';
 import { rand, shuffle } from './rng.js';
 
 export const MIST_MAX = 8;
@@ -394,6 +394,14 @@ function finish(state, result, ev) {
 
 // ---------------------------------------------------------------- dice
 
+// A Mist creature throws n Mist dice. In the foe preview (a throwaway copy) the dice are not thrown: each counts
+// as its average (1 heart), so the preview never gives away the real throw and footprints stay the same.
+export function rollMistDice(state, n) {
+  const faces = [];
+  for (let i = 0; i < Math.max(0, n); i++) faces.push(state.preview ? 1 : mistDieFace(rand(state)));
+  return faces;
+}
+
 export function rollDice(state, n) {
   const faces = [];
   for (let i = 0; i < Math.max(0, n); i++) faces.push(dieFace(rand(state)));
@@ -437,8 +445,8 @@ export function bestElement(state, hero, foe, extra = 0) {
   return best;
 }
 
-// How hard a foe bumps a hero: a fixed number, shown on the board before the foes' turn.
-// Small foes bump 1, big ones 2; +1 if the foe's element beats the hero's main element, -1 if it is weak (never below 1).
+// How many Mist dice a foe throws when it bumps a hero (shown on the board before the foes' turn; each die takes
+// 1 heart on average). Small foes throw 1, big ones 2; +1 if the foe's element beats the hero's main element, -1 if it is weak (never below 1).
 export function foeBump(state, foe, hero) {
   const m = matchup(foe.el, hero.main);
   return { n: Math.max(1, foe.dice - 1 + (m > 0 ? 1 : 0)), m };
@@ -551,7 +559,8 @@ function foeAct(state, sc, f, ev) {
     if (target) {
       if (state.shield.dragon) { ev.push({ e: 'block', hero: target.slot, by: 'dragonshield', from: f.uid }); return; }
       const { n, m } = foeBump(state, f, target);
-      const stars = n;
+      const faces = rollMistDice(state, n);
+      const stars = faces.reduce((a, b) => a + b, 0);
       const p = partnerOf(state, target);
       const apart = dist(p.x, p.y, target.x, target.y) > 2;
       let extra = 0;
@@ -560,7 +569,7 @@ function foeAct(state, sc, f, ev) {
       if (target.id === 'hamish' && stars > 0) shield = Math.min(stars, HAMISH_SHIELD);
       if (target.block > target.blockUsed && stars > shield) { const b = Math.min(stars - shield, target.block - target.blockUsed); shield += b; target.blockUsed += b; }
       const dmg = Math.max(0, stars - shield) + (stars > 0 ? extra : 0);
-      ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, bump: n, stars, m, shield, dmg, el: f.el });
+      ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, bump: n, faces, stars, m, shield, dmg, el: f.el });
       if (dmg > 0) hurtHero(state, target, dmg, ev, f.uid);
       else ev.push({ e: 'block', hero: target.slot, by: shield ? 'shield' : 'miss', from: f.uid });
       if (state.shield.prickles) damageFoe(state, f, 1, ev, 'prickles');
@@ -608,6 +617,7 @@ export function previewFoes(state) {
   const before = new Map(sim.foes.map(f => [f.uid, [f.x, f.y]]));
   const ev = [];
   sim.phase = 'foes';
+  sim.preview = true; // Mist dice count as their average here (see rollMistDice)
   foePhase(sim, ev); // the real foe turn, played on a throwaway copy (dice there are throwaway too)
   for (const e of ev) {
     if (e.e === 'foemove') { const it = out.get(e.uid) || {}; it.path = (it.path || []).concat(e.path); out.set(e.uid, it); }

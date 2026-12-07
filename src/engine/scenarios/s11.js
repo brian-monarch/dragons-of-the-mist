@@ -10,7 +10,7 @@
 // Choice (when the last wall falls): rest at the castle (heal up now, and both heroes start the finale with
 // 2 extra hearts, but the Mist creeps 1 closer) or press on (both heroes walk 1 extra square, and Nessie has
 // 1 fewer Gloom Tentacle in the finale).
-import { addFoe, addObject, placeHero, say, setChoice, heal, hurtHero, damageFoe, pushMist, freeSpotNear } from '../game.js';
+import { addFoe, addObject, placeHero, say, setChoice, heal, hurtHero, damageFoe, rollMistDice, pushMist, freeSpotNear } from '../game.js';
 import { dist, cheb, key, inBounds, terrainAt, canEnterTerrain, heroAt, foeAt, ROWS, COLS } from '../grid.js';
 
 export const TUNE = { wallHp: 3, gormHit: 3, gormAt: 2, bogrootHp: 6, every: 2, tailHurt: 2, sorcha: 1, soupAt: 3, soup: 2, pressMove: 1 };
@@ -240,9 +240,10 @@ function sweep(state, ev) {
     ev.push({ e: 'tailsweep', tiles, y: tiles[0][1] });
     for (const h of state.heroes) {
       if (!tiles.some(([x, y]) => x === h.x && y === h.y)) continue;
-      const shield = h.id === 'hamish' ? 1 : 0;
-      const dmg = Math.max(0, TUNE.tailHurt - shield);
-      ev.push({ e: 'foeattack', uid: 0, hero: h.slot, bump: TUNE.tailHurt, stars: TUNE.tailHurt, m: 0, shield, dmg, el: 'water', what: 'tail' });
+      const faces = rollMistDice(state, TUNE.tailHurt), stars = faces.reduce((a, b) => a + b, 0);
+      const shield = h.id === 'hamish' ? Math.min(1, stars) : 0;
+      const dmg = Math.max(0, stars - shield);
+      ev.push({ e: 'foeattack', uid: 0, hero: h.slot, bump: TUNE.tailHurt, faces, stars, m: 0, shield, dmg, el: 'water', what: 'tail' });
       if (dmg > 0) hurtHero(state, h, dmg, ev, 0);
       if (state.phase === 'over') return;
     }

@@ -8,7 +8,7 @@ import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
 import { victoryShow, animateVictoryCard } from './celebrate.js';
 import { maybePokeEmber, maybeMeetHaggis, placeHaggis, haggisLine, isChristmas, startSnow, putSantaHat, HAGGIS_TOTAL } from './eggs.js';
-import { ICON, heroFace as plainFace, dragonDie, SPARK_ICON } from './icons.js';
+import { ICON, heroFace as plainFace, dragonDie, mistDie, SPARK_ICON } from './icons.js';
 import { faceSVG, hasArt, artURL } from './art.js';
 const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
@@ -475,7 +475,7 @@ function intentText(st, f, plan) {
   const it = (plan || previewFoes(st)).find(x => x.uid === f.uid);
   if (!it) return FOES[f.type].hp >= 8 ? 'Watch out: this one has its own tricks!' : 'Waiting.';
   const steps = it.path.length ? `Moves ${it.path.length} square${it.path.length > 1 ? 's' : ''}` : 'Stays put';
-  const tgt = it.target != null ? `, then bumps ${st.heroes[it.target].name} for ${it.dmg} heart${it.dmg === 1 ? '' : 's'}` : '';
+  const tgt = it.target != null ? `, then rolls ${it.bump} Mist ${it.bump === 1 ? 'die' : 'dice'} at ${st.heroes[it.target].name}` : '';
   return `${steps}${tgt}${it.summon ? ', and calls a helper!' : '.'}`;
 }
 
@@ -535,7 +535,8 @@ function renderSeq() {
     if (it.f) {
       const now = st.foeBlock || (st.phase !== 'hero' && st.phase !== 'quest' && st.phase !== 'choice' && st.phase !== 'dash');
       const done = playing && !st.foeBlock && foeAt >= 0 && cur > it.last;
-      return `<span class="oc ${now ? 'now' : done ? 'done' : ''}" aria-label="Mist creatures">${ICON.mist}</span>`;
+      const face = st.mistRoll != null ? ['first', 'middle', 'last'][st.mistRoll] : null;
+      return `<span class="oc foe ${now ? 'now' : done ? 'done' : ''}" aria-label="Mist creatures${face ? ', ' + DIE_LABEL[face].toLowerCase() : ''}">${face ? `<span class="sp">${speedIcon(face)}</span><span class="mb">${ICON.mist}</span>` : ICON.mist}</span>`;
     }
     const h = st.heroes[it.h];
     const now = playing && !st.foeBlock && it.h === st.active && cur === it.i;
@@ -687,12 +688,13 @@ function showCard(html) {
 }
 function howToPlayHTML() {
   return `<h2>How to play</h2>
-  <p><b>Each round</b> the Mist Die says when the Mist creatures go: first, in the middle, or last. The young hero goes before the grown-up. If the creatures go before you, spend a <b>Dash</b> to jump to the front (your Speed is how many Dashes you get). The Mist Clock goes up 1 every round. Finish the goal before it reaches 8!</p>
+  <p><b>Each round</b> the Mist Die says when the Mist creatures go: first (fast as a hare), in the middle (a Highland cow) or last (slow as a sloth). The young hero goes before the grown-up. If the creatures go before you, spend a <b>Dash</b> to jump to the front (your Speed is how many Dashes you get). The Mist Clock goes up 1 every round. Finish the goal before it reaches 8!</p>
   <p><b>On your turn:</b> move, then do ONE thing: attack, use your power, rest, or use something next to you (feed the fire, light a lamp, untie a knot, pick heather). <b>Free</b> any time: High Five, Dragon Cards, and opening a chest you walk onto.</p>
   <p><b>Attacking:</b> pick an element and throw its dice (your card shows 1 to 3). The right element gives you <b>3 more dice</b>. The wrong one takes 1 away.</p>
   <p class="dice-key"><span>${dragonDie(1, 'fire')} 1 heart</span><span>${dragonDie(2, 'fire')} 2 hearts</span><span>${dragonDie(0, 'fire')} a spark for Ember</span></p>
   <p><b>Ember's meter:</b> ${SPARKS_FULL} sparks fill it. Then the young hero can ROAR: ${ROAR_HEARTS} hearts off any foe.</p>
-  <p><b>Mist creatures</b> don't throw dice. The number over a foe shows how hard it will bump.</p>
+  <p><b>Mist creatures</b> throw their own dark <b>Mist dice</b> when they bump you: <span class="dice-key mist-key"><span>${mistDie(1)} 1 heart</span><span>${mistDie(2)} 2 hearts</span><span>${mistDie(0)} a miss</span></span> The number by a foe shows how many it will throw.</p>
+  <p><b>The Mist Die</b> shows how fast they are this round: a hare is <b>fast</b> (they go first), a Highland cow is <b>medium</b> (in the middle), a sloth is <b>slow</b> (they go last).</p>
   <p><b>Gold square:</b> when only one thing is left to do, the finish square turns gold. Get there to win!</p>
   ${elementWheelSVG()}
   <p class="tiny muted">Fire melts Ice · Ice freezes Wind · Wind blows away Earth · Earth soaks up Water · Water puts out Fire</p>`;
@@ -1237,8 +1239,12 @@ function afterEvents() {
 // ---------------------------------------------------------------- the Mist Die and Dash
 const DIE_SAY = (face, kid) => face === 'first' ? 'The Mist creatures go first!'
   : face === 'middle' ? `The Mist creatures go in the middle, after ${kid}!` : 'The Mist creatures go last. Heroes first!';
-const DIE_LABEL = { first: 'FIRST', middle: 'MIDDLE', last: 'LAST' };
-function dieFaceHTML(face) { return `<span class="md-face ${face}">${ICON.mist}<b>${DIE_LABEL[face]}</b></span>`; }
+// Each face shows how fast the Mist creatures are this round: a hare (fast: they go first), a Highland cow
+// (medium: in the middle) or a sloth (slow: they go last).
+const DIE_LABEL = { first: 'FAST', middle: 'MEDIUM', last: 'SLOW' };
+const SPEED_ICON = { first: 'speed_fast', middle: 'speed_medium', last: 'speed_slow' };
+const speedIcon = face => ICON[SPEED_ICON[face]] || ICON.mist;
+function dieFaceHTML(face) { return `<span class="md-face ${face}">${speedIcon(face)}<b>${DIE_LABEL[face]}</b></span>`; }
 async function mistDieRoll(e) {
   const st = app.state, faces = ['first', 'middle', 'last'];
   const b = $('banner');
@@ -1485,7 +1491,7 @@ async function playEventList(evs) {
         sc.spotlight(fo);
         if (!slowFoes()) break;
         // who it is, where it will walk and who it will bump, before it does it
-        sc.showIntents([{ from: e.from, path: e.path, target: e.target, dmg: e.dmg }]);
+        sc.showIntents([{ from: e.from, path: e.path, target: e.target, dice: e.bump }]);
         sfx.groan();
         sc.floatText(e.from[0], e.from[1], name, '#c2334f', 1.6);
         sc.hop(fo, 1, 0.35);
@@ -1512,6 +1518,7 @@ async function playEventList(evs) {
           await sc.tween(0.35, k => { const b = fo.userData.body || fo; b.scale.set(1 + k * 0.12, 1 + k * 0.12, 1 + k * 0.12); });
           const b = fo.userData.body || fo; b.scale.set(1, 1, 1);
         }
+        if (e.faces && e.faces.length) await foeDiceRoll(e, f, h, slow);
         if (fo) { sfx.groan(); await sc.lunge(fo, h.x, h.y); }
         if (slow) sc.showIntents(null);
         const res = foeAttackLine(f && f.type, e.what, h.name, e.dmg, e.shield);
@@ -1957,6 +1964,35 @@ async function attackRoll(e, h, f, what) {
   renderChips();
   await app.scene.wait(popped ? 1.6 : 1.4);
   tray.hidden = true; tray.classList.remove('drama');
+}
+// A Mist creature throws its Mist dice at a hero: dark violet dice tumble, land one by one with a running count
+// of hearts (a puff of mist is a miss), then the shield, if any, and how many hearts it takes.
+async function foeDiceRoll(e, f, h, slow) {
+  const tray = $('dice'), n = e.faces.length;
+  const who = e.what === 'tail' ? "Nessie's tail" : (FOE_SHORT[f && f.type] || 'The Mist creature');
+  $('dice-title').innerHTML = `<span class="clash-say">${who} rolls ${n} Mist ${n === 1 ? 'die' : 'dice'} at ${h.name}!</span>`;
+  $('dice-result').innerHTML = '';
+  $('dice-row').innerHTML = e.faces.map(() => `<span class="die big mdie spin">${mistDie(null)}</span>`).join('');
+  tray.hidden = false; tray.classList.add('drama', 'foe'); tray.style.transform = `scale(${slow ? 1 : 0.85})`;
+  sfx.tap();
+  await app.scene.wait(slow ? 0.75 : 0.4);
+  const dice = $('dice-row').children;
+  let hearts = 0;
+  for (let i = 0; i < n; i++) {
+    const v = e.faces[i];
+    dice[i].outerHTML = `<span class="die big mdie ${v ? 'hit' : 'miss'}">${mistDie(v)}</span>`;
+    hearts += v;
+    if (v) sfx.groan(); else sfx.tap();
+    $('dice-result').innerHTML = `<span class="count foe">${ICON.heart}<b>${hearts}</b></span>`;
+    await app.scene.wait(slow ? 0.26 : 0.12);
+  }
+  let verdict;
+  if (!e.stars) verdict = `<span class="verdict miss">Just mist! A miss!</span>`;
+  else if (e.shield && !e.dmg) verdict = `<span class="verdict good">${h.name}'s shield blocks it all!</span>`;
+  else verdict = `<span class="verdict hurt">${e.shield ? `Shield blocks ${e.shield}. ` : ''}${e.dmg} heart${e.dmg === 1 ? '' : 's'}!</span>`;
+  $('dice-result').innerHTML = verdict;
+  await app.scene.wait(slow ? 1.0 : 0.55);
+  tray.hidden = true; tray.classList.remove('drama', 'foe');
 }
 function sc_shake() { if (!app.save.settings.calm) app.scene.shakeCam(0.15); }
 

@@ -49,7 +49,7 @@ def main(args):
         iid, path = a.split('=', 1)
         if iid not in ids:
             sys.exit(f'unknown icon id {iid!r}')
-        img = square(cut_out(path), 256 if iid.startswith('vehicle-') else 192)
+        img = square(cut_out(path), 256 if iid.startswith(('vehicle-', 'icon-speed_')) else 192)
         img.save(os.path.join(OUT, iid + '.webp'), 'WEBP', quality=88, method=6)
         if os.path.abspath(path) != os.path.abspath(os.path.join(SRC, iid + '.png')):
             shutil.copy(path, os.path.join(SRC, iid + '.png'))

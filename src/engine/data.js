@@ -55,6 +55,11 @@ export const TREASURE_OF = { 2: ['shell', false, [0, 7]], 3: ['feather', true, [
 export const DIE_FACES = [1, 1, 2, 0, 0, 0];
 export function dieFace(r) { return DIE_FACES[Math.min(5, Math.floor(r * 6))]; }
 
+// The Mist die: what a Mist creature throws when it bumps a hero. 1 mist puff (a miss), 4 claws, 1 double claw:
+// on average exactly 1 heart a die, so N dice take N hearts on average, the same as the old fixed bump of N.
+export const MIST_DIE_FACES = [0, 1, 1, 1, 1, 2];
+export function mistDieFace(r) { return MIST_DIE_FACES[Math.min(5, Math.floor(r * 6))]; }
+
 export const HEROES = {
   rory: {
     id: 'rory', role: 'Dragon Rider', slot: 0, move: 4, speed: 3, hearts: 7, main: 'fire',

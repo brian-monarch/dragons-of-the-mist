@@ -88,7 +88,7 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 ## 4. Core rules for the screen
 
-**A round (board-game style).** 1) Roll the **Mist Die**: the Mist creatures go **first**, in the **middle** (after the young hero, before the grown-up) or **last** (one face each). 2) The heroes go young hero, then grown-up. A hero the creatures would go before may spend a **Dash** token to jump to the very front; a hero's **Speed** is how many Dash tokens they get per adventure (Isla 4, Rory 3, Morag 2, Hamish 1), and treasures can add more. Nobody is asked when a Dash would not help. 3) On the **Mist creatures' turn** they act one at a time, strongest first: each moves and bumps an adjacent hero. Foes never roll: every foe shows its fixed bump (hearts) ahead of time. Dragon-card shields last until the creatures have had their go. 4) The **Mist Clock** goes up 1. A turn-order strip at the top of the screen always shows this round's order and each hero's Dashes left.
+**A round (board-game style).** 1) Roll the **Mist Die**: the Mist creatures go **first** (a hare: fast), in the **middle** (a Highland cow: medium; after the young hero, before the grown-up) or **last** (a sloth: slow) (one face each). 2) The heroes go young hero, then grown-up. A hero the creatures would go before may spend a **Dash** token to jump to the very front; a hero's **Speed** is how many Dash tokens they get per adventure (Isla 4, Rory 3, Morag 2, Hamish 1), and treasures can add more. Nobody is asked when a Dash would not help. 3) On the **Mist creatures' turn** they act one at a time, strongest first: each moves and bumps an adjacent hero. When a foe bumps (or grabs, throws a snowball, or Nessie's tail sweeps) it throws **Mist dice**: dark violet dice with 1 mist puff (a miss), 4 one-heart faces and 1 two-heart face, so each die takes 1 heart on average. It throws as many dice as its old fixed bump (small foes 1, big 2, +1 if its element beats the hero's), so the odds match the old fixed hits; the number of dice shows ahead of time. Shields and blocks then take hearts off the total. Dragon-card shields last until the creatures have had their go. 4) The **Mist Clock** goes up 1. A turn-order strip at the top of the screen always shows this round's order and each hero's Dashes left.
 
 **A turn: Move, then Act.** **1. Tap your hero** to start. **2. Move** once, up to your Move (tap a glowing circle) or **Stay here**. **3. Pick ONE action:** Attack (tap an adjacent foe), Power, Use (an object next to you), **Rest** (+2 hearts), **ROAR** (young hero, when Ember's meter is full) or Done. An attack ends with throwing the dragon dice (tap Throw or swipe up). Free any time: Dragon Card, High Five, opening a chest you walk onto.
 
@@ -106,7 +106,7 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **Picking an element.** Tapping a foe opens one sheet: the foe and its hearts, 5 element tokens with their dice pips, the dice you are about to throw, Ember's meter and one big **Throw N dice!** button. The foe's hearts glow when the throw is more likely than not to pop it. No percentages on screen.
 
-**See the foes.** Tap any foe to open its card (hearts, element, next move). Footprints on the board show where each foe will walk on the Mist creatures' turn and a red ring shows who it will bump (worked out exactly from the rules, since foes never act randomly). The **Foes** chip lists every foe with hearts, its next move and the best element to use. The board itself stays clear: no heart bars over the foes.
+**See the foes.** Tap any foe to open its card (hearts, element, next move). Footprints on the board show where each foe will walk on the Mist creatures' turn and a red ring shows who it will bump and how many Mist dice it will throw (worked out from the rules: where foes walk is never random, only their dice). The **Foes** chip lists every foe with hearts, its next move and the best element to use. The board itself stays clear: no heart bars over the foes.
 
 **Treasures.** Scenarios 2–9 each hide one chest in a far corner or edge of the board, somewhere the heroes would not naturally go, so fetching it is a risky detour. Walk onto it to open it (free). Secret chests (3, 5, 7, 9) only show as a faint twinkle until a hero stands next to them. The treasure is kept (in the team's bag) only if you open the chest **and win** the scenario. Open it and Retreat, and it hops back in its chest; win without opening it, and the chest is still there next time:
 
@@ -125,7 +125,7 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **Hearts.** Each hero has their own hearts. At 0 a hero is "Too tired!": back up at half hearts and the Mist Clock moves up 1. No one is ever out.
 
-**Foes act after both heroes.** Each foe moves toward the nearest hero by the shortest path and bumps for its damage if next to one. Foes never act randomly, so the grown-up can plan.
+**Foes act after both heroes.** Each foe moves toward the nearest hero by the shortest path and bumps with its Mist dice if next to one. Where foes walk is never random, so the grown-up can plan.
 
 **Dragon Cards.** Each dragon woken gives one card, usable once per scenario, by either hero, as a free action. (List in §7.)
 
@@ -274,7 +274,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Map Quest:** Read the map key: follow the hoofprint symbols to Sorcha.
 - **Goal:** Untie 3 knots of the net (Use action on each knot), then **one** hero reaches the boat at A1, back down the shore (before the flood cuts it off): Sorcha gallops back and carries the other (Sorcha's Ride).
 - **The sneaking level.** This is the one scenario that can be won without a fight. Sneak all the way (no lunch, ogres never wake) for the **Quiet as a Mouse** sticker.
-- **Foes:** Mudge & Fudge asleep (sleeping ogres can't be attacked). A **Noise meter** fills by 1 for every hit within 3 squares of a sleeping ogre (fights far away are quiet; the meter no longer rises by itself); at 4 they wake. 4 Mistwalkers. Extra Mistwalkers squelch out at Mist steps 2–6.
+- **Foes:** Mudge & Fudge asleep (sleeping ogres can't be attacked). A **Noise meter** fills by 1 for every hit within 3 squares of a sleeping ogre (fights far away are quiet; the meter no longer rises by itself); at 5 they wake. 4 Mistwalkers. Extra Mistwalkers squelch out at Mist steps 2–6.
 - **Twist:** The loch rises in the Mist. One island square floods each round.
 - **Choice (at start):** **Give the ogres your packed lunch** (−2 Courage; they stay asleep the whole scenario and remember the kindness) or **Sneak past** (keep your Courage; the Noise meter is live).
 - **Dragon woken:** **Thistle**, a purple, prickly dragon hidden in the heather. **Card — Thistle's Prickles:** for one round, any foe that hits a hero takes 1 back.
