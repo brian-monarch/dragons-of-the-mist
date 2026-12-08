@@ -100,7 +100,7 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 
 **Elements (the 5-way wheel).** Fire melts **Ice** · Ice freezes **Wind** · Wind blows away **Earth** · Earth soaks up **Water** · Water puts out **Fire**. Every element beats one, is weak to one and is neutral to two. Every foe has one element (Mistwalkers are Wind, trolls and ogres Earth, Bogroot Water, Rattlebones Ice).
 
-**Dragon dice (decided Dec 5, 2026).** There is ONE kind of die, coloured like the element you throw. Its six faces: **2 stars, 1 double star, 3 sparks**. Every star is 1 heart off the foe (a double star is 2). Sparks hit nothing, but each one fills a cell of **Ember's meter**.
+**Dragon dice (decided Dec 5, 2026).** There is ONE kind of die, coloured like the element you throw. Its six faces: **3 stars, 1 double star, 2 sparks** (changed Dec 8, was 2 stars and 3 sparks). Every star is 1 heart off the foe (a double star is 2). Sparks hit nothing, but each one fills a cell of **Ember's meter**.
 
 **Dice per element.** Every hero card shows 1–3 dice beside each element: rating 5 → 3 dice, 3–4 → 2 dice, 1–2 → 1 die. Treasures add +1 die to their element. **Right element** (it beats the foe): **+3 dice**, shown as gold-rimmed dice and the line "Fire melts ice! 3 more dice!". **Wrong element** (the foe beats it): **−1 die** (always at least 1).
 
@@ -162,7 +162,7 @@ Every outcome screen ends with **Next time...**: the next scenario's creature as
 
 ### Foes (⚖ starting stats)
 
-Freed forms (shown on the Characters page once that land's dragon wakes): Mistwalkers → villagers (1), Snowy → mountain shepherds (5), Bog → fisher folk (7), Rattlebones → Captain Rab the ferry captain (10), Grumbleguts → the Bridge-Keeper (2), Mudge & Fudge → inn cooks (9), Ogre Grunts → ogre farmers (11), Bogroot → Chief Bogroot (11), Gorm → Gorm the Gentle (5), Snow Trolls → snow-sweepers (9), tentacles → waterweed (12), Nessie → freed Nessie (12). Ogre Grunts in Scenario 8 have 6 hearts. Scenario 10's Light reaches 2 squares.
+Freed forms (shown on the Characters page once that land's dragon wakes): Mistwalkers → villagers (1), Snowy → mountain shepherds (5), Bog → fisher folk (7), Rattlebones → Captain Rab the ferry captain (10), Grumbleguts → the Bridge-Keeper (2), Mudge & Fudge → inn cooks (9), Ogre Grunts → ogre farmers (11), Bogroot → Chief Bogroot (11), Gorm → Gorm the Gentle (5), Snow Trolls → snow-sweepers (9), tentacles → waterweed (12), Nessie → freed Nessie (12). Ogre Grunts in Scenario 8 have 4 hearts. Scenario 10's Light reaches 2 squares.
 
 | Foe | Look (Pixar-toy) | HP | Move | Hit | Behaviour | Beat or befriend |
 |---|---|---|---|---|---|---|
@@ -276,7 +276,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Map Quest:** Read the map key: follow the hoofprint symbols to Sorcha.
 - **Goal:** Untie 3 knots of the net (Use action on each knot), then **one** hero stands next to the boat at A1 (the gold square, B1), back down the shore (before the flood cuts it off): Sorcha gallops back and carries the other (Sorcha's Ride).
 - **The sneaking level.** This is the one scenario that can be won without a fight. Sneak all the way (no lunch, ogres never wake) for the **Quiet as a Mouse** sticker.
-- **Foes:** Mudge & Fudge asleep (sleeping ogres can't be attacked). A **Noise meter** fills by 1 for every hit within 3 squares of a sleeping ogre (fights far away are quiet; the meter no longer rises by itself); at 5 they wake. 4 Mistwalkers. Extra Mistwalkers squelch out at Mist steps 2–6.
+- **Foes:** Mudge & Fudge asleep (sleeping ogres can't be attacked). A **Noise meter** fills by 1 for every hit within 3 squares of a sleeping ogre (fights far away are quiet; the meter no longer rises by itself); at 5 they wake. 4 Mistwalkers. Extra Mistwalkers squelch out at Mist steps 1–6 (a Bog Mistwalker at step 1 since Dec 8).
 - **Twist:** The loch rises in the Mist. One island square floods each round.
 - **Choice (at start):** **Give the ogres your packed lunch** (−2 Courage; they stay asleep the whole scenario and remember the kindness) or **Sneak past** (keep your Courage; the Noise meter is live).
 - **Dragon woken:** **Thistle**, a purple, prickly dragon hidden in the heather. **Card — Thistle's Prickles:** for one round, any foe that hits a hero takes 1 back.
@@ -299,7 +299,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Story link:** Bogroot stomped north out of Glencoe; the Living Map now glows on Ben Nevis.
 - **Map Quest:** Climb the zig-zag path by grid squares: B2 → B4 → D4 → D6 → E7.
 - **Goal:** Climb to Gorm (D9) and make friends (heather pillow) or beat him (10 HP).
-- **Foes:** Snowy Mistwalkers (ice) and Mistwalkers (wind). Gorm never swats: each round he sleep-aims a snowball, shown as a **blue square** one round ahead. Step off it to dodge (neutral dice, Hamish's shield works).
+- **Foes:** Snowy Mistwalkers (ice) and Mistwalkers (wind), 2 at the start (Dec 8). Gorm never swats: each round he sleep-aims a snowball, shown as a **blue square** one round ahead. Step off it to dodge (neutral dice, Hamish's shield works).
 - **Twist:** **Avalanche!** Heroes slide down one row, a Snowy Mistwalker tumbles in, and Gorm's snowballs get big (they splash a plus shape).
 - **Choice (after the quest):** **Gather heather** (3 glowing patches; stand next to one and tap Pick, which is your action; a Snowy Mistwalker naps by the top patch at C8 and must be bonked first; then tap Pillow at Gorm) or **Be brave** (fight Gorm).
 - **Dragon woken:** **Frost**, asleep in the summit cairn. **Card — Frost's Freeze:** all foes skip their next move.
@@ -321,7 +321,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 
 #### 7 · The Fairy Pools of Skye — Isle of Skye · fly North-West (biplane) · target 75% (built: 76%)
 - **Arrive:** "The Fairy Pools are the clearest blue water in Scotland. Every pool is a secret doorway, and a sea dragon is hiding in one of them."
-- **Map Quest:** Grid squares to the three Star Pebbles: one on the ground at G6, two glowing inside Bog Mistwalkers (6 hearts each). Walk next to a pebble to pick it up.
+- **Map Quest:** Grid squares to the three Star Pebbles: one on the ground at G6, two glowing inside Bog Mistwalkers (7 hearts each). Walk next to a pebble to pick it up.
 - **Goal:** Gather 3 Star Pebbles (bonk a glowing Mistwalker and its pebble pops out). The first pebble shows a picture (fish, seashell, moon, star or heart). Stand next to a pool stone to turn it over; the stone with the matching picture is Selkie's pool. Tap Wake Selkie there.
 - **Foes:** A Bog Mistwalker rises from a far pool every round. **Captain Rattlebones** jumps out of a pool at the vision: "No peeking! The Gloom Pearl is a SECRET!"
 - **Twist (campaign midpoint):** At Mist 4 or the second pebble, a pool shows Nessie crying, the Gloom Pearl grey on her crown. Morag hears her sad song. "Is Nessie bad... or trapped?"
@@ -336,7 +336,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Board:** Castle courtyard at the top, the gatehouse at D4, a one-lane stone bridge down to the shore, the loch all round.
 - **Goal:** The Clan Banner flies 6 rounds. A round counts when it ends with no foe next to the banner (one rule; standing guard no longer cancels a foe).
 - **The lever:** Pull it (an action) and the portcullis drops: foes can't get through for 2 rounds (heroes can). It rests 2 rounds before it can drop again. Bogroot smashes it open if he reaches it.
-- **Foes:** A Mistwalker and an Ogre Grunt (3 hearts here) march up from the shore every round. Bogroot arrives on round 2 (12 hearts, calls more grunts).
+- **Foes:** A Mistwalker and an Ogre Grunt (4 hearts here) march up from the shore every round. Bogroot arrives on round 2 (14 hearts, calls more grunts).
 - **Twist:** Bog Mistwalkers wade in through the water gate at the back, one every round. Two fronts.
 - **Choice (at the twist):** **Defend the bridge** (the clan splashes everyone on the bridge into the loch, no more shore waves, Bogroot loses 3 hearts now and is bruised for Scenario 9) or **Defend the tower** (+1 banner round now). About 76% vs 71%.
 - **Dragon woken:** **Granite**, carved beside the gate. **Card — Granite's Wall:** foes next to you are stuck for a round.
@@ -349,7 +349,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Map Quest:** Grid squares: the three ogre camps B2, F4, A6.
 - **Goal:** Walk next to an egg to pick it up (you move 1 slower while carrying), and bring it next to the nest at D8. Three eggs.
 - **Foes:** A guard at each camp (Ogre Grunt, Mudge, Fudge); a guard chases you once its egg is taken. Snow Trolls on Mist 2, 3 and 5. **Campaign memory:** if you left lunch for Mudge & Fudge in Scenario 3, they won't fight.
-- **Twist:** The eggs hatch! Babies can't be carried but follow the hero who walks next to them (up to 3 squares a turn); once that hero is next to the nest, the baby runs for a free side of the nest. Guards have 7 hearts (Dec 7). Bogroot climbs up (6 hearts, 2 fewer if you defended the bridge in 8).
+- **Twist:** The eggs hatch! Babies can't be carried but follow the hero who walks next to them (up to 3 squares a turn); once that hero is next to the nest, the baby runs for a free side of the nest. Guards have 9 hearts (Dec 8). Bogroot climbs up (8 hearts, 2 fewer if you defended the bridge in 8).
 - **Choice (at the twist):** **Chase Bogroot** (bonk him now; he's gone from Scenario 11; the egg furthest from the nest rolls into a snowdrift for Ailsa to find, so you need 2) or **Save every egg** (he stomps off to Urquhart; bring all 3; sticker). About 65% vs 80%.
 - **Dragon woken:** **Ailsa, the Dragon Mother.** **Card — Mother's Wing:** both heroes heal 3 and the Mist goes back 1.
 - **Reward:** Shard 9, the **Dragon Mother's Flame** (finale), **Ember grows to Big Dragon.**
@@ -358,7 +358,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark."
 - **Map Quest:** Grid squares, in lighting order round the ring: B3, B6, D8, F6, F3.
 - **Goal:** Light all 5 stones in order (the next one glows). Tap Light from up to 2 squares away, or puff dragon fire at it. **A stone won't light while a Mist creature is next to it** (bonk it away first). A Mistwalker next to the **newest** flame after the creatures' turn blows it out, unless as many heroes stand guard beside it.
-- **Foes:** A Mistwalker and a Wisp to start; one more creeps out of the trees every round (a Wisp every third). They head for the newest flame. **Captain Rattlebones' last stand** at the twist.
+- **Foes:** A Mistwalker and a Wisp to start; one more creeps out of the trees every round (a Wisp every third), and two on rounds 4 and 7 (Dec 8). They head for the newest flame. **Captain Rattlebones' last stand** at the twist.
 - **Twist:** The lit stones shine the Living Map into the sky; the centre stone cracks open and **Old Fergus** steps out ("Grandpa!" if Isla plays: Isla's hook): "The Gloom Pearl falls only when two heroes strike it together."
 - **Choice:** **Chase the fleeing Mistwalkers** (free villagers: sticker; both heroes move +1) or **Keep the stones lit** (the flames lit now can't be blown out; finale: the Pearl needs 1 fewer hit). About 74% vs 65%.
 - **Dragon woken:** **Stonewing**, the oldest dragon of all. **Card — Stonewing's Glow:** recharge every power.
@@ -368,8 +368,8 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "The ruined castle on the shore of Loch Ness is Nessie's front door. Every monster that's left is waiting there."
 - **Map Quest:** Plan the attack with grid squares (no compass): the three crumbly walls C3, E5, D7, then the water gate F9.
 - **Board:** The castle ruins on their point in the loch. The loch runs down the east side (F–G); the courtyard (rows 8–9) stands up on its rock. Three old walls cross the board, each with **two crumbly stones** side by side (pale, cracked, a gold ring underneath): C3+D3, D5+E5, C7+D7. The water gate (a stone arch with steps down into the loch) is at F9. Sorcha waits on the shore at A1.
-- **Goal:** Bonk both crumbly stones of every wall (3 hearts each; the heroes bash side by side), then get a hero to the water gate (it turns into the gold finish square once the last wall falls).
-- **Foes:** A Mistwalker and an Ogre Grunt behind the walls; a Bog Mistwalker wades out of the loch beside the heroes every other round until the walls are down. **Ogre King Bogroot** (6 hearts, calls grunts) guards the water gate, unless you chased him in the Cairngorms (then two grunts stand there instead).
+- **Goal:** Bonk both crumbly stones of every wall (4 hearts each; the heroes bash side by side), then get a hero to the water gate (it turns into the gold finish square once the last wall falls).
+- **Foes:** A Mistwalker and an Ogre Grunt behind the walls; a Bog Mistwalker wades out of the loch beside the heroes every third round until the walls are down. **Ogre King Bogroot** (6 hearts, calls grunts) guards the water gate, unless you chased him in the Cairngorms (then two grunts stand there instead).
 - **Payoff (campaign memory):** **Grumbleguts** (befriended at Stirling) holds up one stone of the first wall, so only one is left to bonk. **Gorm** (pillow pal) throws a boulder at the next wall on round 2 (3 hearts off a stone). **Mudge & Fudge** (fed at Loch Lomond) bring soup on round 3: 2 hearts each. **Sorcha** heals the most tired hero 1 heart every round.
 - **Twist:** Nessie's tail rises from the loch. Every round it sweeps one row of the shore (2 hearts to a hero in it, 1 to a foe), shown a round ahead as a glowing blue row: step off it.
 - **Choice (when the last wall falls):** **Rest at the castle** (everyone heals up now and starts the finale with 2 extra hearts, but the Mist creeps 1 closer) or **Press on** (both heroes run 1 extra square; the finale has 1 fewer Gloom Tentacle).
@@ -383,7 +383,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "The water of Loch Ness is dark and deep. Somewhere below, a Pearl is glowing, and a great shape is moving. All your dragons are with you. Dive!"
 - **Board:** The muddy, weedy floor of the loch with a few round boulders; bubbles drift up. The heroes start at the top (C9, E9).
 - **Phase 1: Find Nessie (the Map Quest).** Nessie hides under one of the squares A1–F6. The young hero taps a square and the ripples answer: **warm** (2 squares away or closer, an orange ring), **cold** (a blue ring) or **SPLASH** (found her: she dives off to a new spot 2–3 squares away). Three splashes and she rises. Every 5 taps the Mist creeps 1 closer.
-- **Phase 2: The Gloom Tentacles.** Nessie settles at D4 with **3 Gloom Tentacles** (4 hearts each) around her; kindness removes one each (the Star Pebble gift at Skye, Press On at Urquhart), never fewer than 2. A World Mist of 3 or more adds a little one (1 heart). Tentacles never move, but grab any hero within 2 squares (1 heart, 2 if their element beats the hero's). All tentacles are loch water, so Earth is the element to use. A Bog Mistwalker drifts in every round from round 2.
+- **Phase 2: The Gloom Tentacles.** Nessie settles at D4 with **3 Gloom Tentacles** (5 hearts each) around her; kindness removes one each (the Star Pebble gift at Skye, Press On at Urquhart), never fewer than 2. A World Mist of 3 or more adds a little one (1 heart). Tentacles never move, but grab any hero within 2 squares (1 heart, 2 if their element beats the hero's). All tentacles are loch water, so Earth is the element to use. A Bog Mistwalker drifts in every round from round 2.
 - **Phase 3: The Pearl.** When the last tentacle is gone, Nessie's crown opens. The Pearl only cracks when **both heroes strike it in the same round** (any throw with a star, Fire Puff or a Roar counts; Old Fergus's clue). It needs **2 cracks** (1 if the stones at Clava were kept lit). The **Dragon Mother's Flame** (Ailsa's gift) is a sure strike, once, for a hero next to Nessie.
 - **Twist (Mist 4):** the Pearl pulses: one more tentacle grows (if the crown is still shut) and Nessie's tail starts sweeping a row each round (shown a round ahead).
 - **Win:** The Pearl cracks before Mist step 8. "The Gloom Pearl breaks into twelve little lights, and they zoom away to the twelve dragons. Nessie blinks, and smiles a shy smile."

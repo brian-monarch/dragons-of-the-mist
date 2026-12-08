@@ -50,9 +50,9 @@ export const TREASURE_OF = { 2: ['shell', false, [0, 7]], 3: ['feather', true, [
   5: ['crystal', true, [6, 0]], 6: ['emberstone', false, [3, 0]], 7: ['pebble', true, [6, 6]], 8: ['shield', false, [5, 7]],
   9: ['bannock', true, [0, 7]] };
 
-// The dragon die: 2 stars, 1 double star, 3 sparks. A face is the hearts it takes off: 1, 2, or 0 for a spark
+// The dragon die: 3 stars, 1 double star, 2 sparks (Brian, Dec 8). A face is the hearts it takes off: 1, 2, or 0 for a spark
 // (a spark goes into Ember's meter instead).
-export const DIE_FACES = [1, 1, 2, 0, 0, 0];
+export const DIE_FACES = [1, 1, 1, 2, 0, 0];
 export function dieFace(r) { return DIE_FACES[Math.min(5, Math.floor(r * 6))]; }
 
 // The Mist die: what a Mist creature throws when it bumps a hero. 1 mist puff (a miss), 4 claws, 1 double claw:

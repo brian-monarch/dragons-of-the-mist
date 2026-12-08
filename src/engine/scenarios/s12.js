@@ -3,7 +3,7 @@
 //   1. Find Nessie: she hides under one of the loch squares A1 to F6. The young hero taps a square; the ripples
 //      say warm (2 squares away or closer), cold, or SPLASH (found her! she dives off to a spot close by).
 //      Three splashes and she rises. Every 5 taps the Mist creeps 1 closer.
-//   2. The Gloom Tentacles: 3 of them with 4 hearts (one fewer for the Star Pebble gift at Skye or for pressing on
+//   2. The Gloom Tentacles: 3 of them with 5 hearts (one fewer for the Star Pebble gift at Skye or for pressing on
 //      at Urquhart; never fewer than 2), plus a little one (1 heart) when the World Mist is 3 or more. Each grabs a hero up
 //      to 2 squares away. They are all loch water, so Earth is the element to use.
 //   3. The Pearl: once the last tentacle is gone, Nessie's crown opens. The Pearl only cracks when BOTH heroes
@@ -16,7 +16,7 @@ import { rand } from '../rng.js';
 import { matchup } from '../data.js';
 import { dist, cheb, key, inBounds, terrainAt, canEnterTerrain, heroAt, foeAt, ROWS, COLS } from '../grid.js';
 
-export const TUNE = { tentacles: 3, tentacleHp: 4, littleHp: 1, reach: 2, cracks: 2, tapsPerMist: 5, splashes: 3, warm: 2, every: 1, tailHurt: 2, restHearts: 2 };
+export const TUNE = { tentacles: 3, tentacleHp: 5, littleHp: 1, reach: 2, cracks: 2, tapsPerMist: 5, splashes: 3, warm: 2, every: 1, tailHurt: 2, restHearts: 2 };
 
 const LAIR = [3, 3];                     // D4, where Nessie settles once she rises
 // where the tentacles grow, nearest the heroes first

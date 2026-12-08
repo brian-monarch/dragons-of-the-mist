@@ -11,9 +11,8 @@ export const POINTS = { foe: 10, boss: 50, chest: 50, heart: 5, round: 20, full:
 
 // Par rounds (a typical winning game, from the simulator) and the silver/gold scores for each scenario.
 // Re-run `node sim/medals.mjs` after changing a scenario and paste its table here.
-export const PAR = { 1: 5, 2: 7, 3: 7, 4: 6, 5: 7, 6: 7, 7: 7, 8: 6, 9: 7, 10: 6, 11: 7, 12: 6 };
-export const MEDAL_AT = { 1: [190, 200], 2: [230, 260], 3: [230, 270], 4: [220, 260], 5: [210, 270], 6: [220, 270],
-  7: [210, 240], 8: [260, 300], 9: [210, 280], 10: [220, 230], 11: [200, 240], 12: [210, 290] };
+export const PAR = {1: 5, 2: 6, 3: 7, 4: 5, 5: 7, 6: 6, 7: 6, 8: 6, 9: 7, 10: 6, 11: 7, 12: 6};
+export const MEDAL_AT = {1: [190,200], 2: [230,270], 3: [240,280], 4: [210,250], 5: [210,270], 6: [210,250], 7: [200,220], 8: [260,300], 9: [200,280], 10: [220,230], 11: [200,240], 12: [210,290]};
 
 export function scoreFor(state) {
   const r = state.outcome && state.outcome.result;

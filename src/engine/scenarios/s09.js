@@ -9,8 +9,8 @@
 import { addFoe, addObject, placeHero, say, setChoice, freeSpotNear } from '../game.js';
 import { dist, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, ORTHO, DIRS, ROWS, nextTo, standSquares } from '../grid.js';
 
-// Dec 7 (one thing per square): babies must reach a side of the nest (they run for it once their hero is there); guards have 7 hearts
-export const TUNE = { need: 3, slow: 1, guardHp: 7, bogrootHp: 6, bruise: 2, follow: 3, trollSteps: [3, 5] };
+// Dec 7 (one thing per square): babies must reach a side of the nest (they run for it once their hero is there); guards have 9 hearts (Dec 8)
+export const TUNE = { need: 3, slow: 1, guardHp: 9, bogrootHp: 8, bruise: 2, follow: 3, trollSteps: [3, 5] };
 
 const NEST = [3, 7];                              // D8
 const CAMPS = [[1, 1], [5, 3], [0, 5]];           // B2, F4, A6

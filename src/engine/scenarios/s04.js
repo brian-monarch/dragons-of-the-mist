@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, isSolid, FRIENDLY, BLOCKING, ORTHO, DIRS, COLS, ROWS } from '../grid.js';
 
-export const TUNE = { rest: true, bogrootHp: 10, lurkers: 3, grunts: 1, followSteps: 3, summon: false, spawns: [5, 6] };
+export const TUNE = { rest: true, bogrootHp: 11, lurkers: 3, grunts: 1, followSteps: 3, summon: false, spawns: [5, 6] };
 
 const EXITS = [[5, 8], [6, 8]];
 const VILLAGERS = [[1, 4], [6, 2], [2, 6]]; // B5, G3, C7 (Dec 8: G3 was E4, so 3-step villagers don't finish by round 4)

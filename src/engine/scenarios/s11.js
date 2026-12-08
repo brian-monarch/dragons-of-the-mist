@@ -1,8 +1,8 @@
 // Scenario 11 · The Battle of Urquhart Castle (Loch Ness shore). Target 62%. Act 3 finale.
 // The ruined castle stands on a point in the loch. Three old walls cross the board, and each has two crumbly
-// stones side by side (3 hearts each, 6 a wall). Bonk both to bring a wall down: the heroes bash side by side.
+// stones side by side (4 hearts each, 8 a wall). Bonk both to bring a wall down: the heroes bash side by side.
 // Then reach the water gate at F9: Nessie's front door.
-// Bog Mistwalkers wade out of the loch every round. Ogre King Bogroot guards the courtyard (unless you chased him
+// Bog Mistwalkers wade out of the loch every third round. Ogre King Bogroot guards the courtyard (unless you chased him
 // off in the Cairngorms).
 // Friends come back (campaign memory): Grumbleguts holds up one stone of the first wall, Gorm throws a boulder at a wall,
 // Mudge & Fudge bring soup, and Sorcha heals the most tired hero every round.
@@ -13,7 +13,7 @@
 import { addFoe, addObject, placeHero, say, setChoice, heal, hurtHero, damageFoe, rollMistDice, pushMist, freeSpotNear } from '../game.js';
 import { dist, cheb, key, inBounds, terrainAt, canEnterTerrain, heroAt, foeAt, ROWS, COLS } from '../grid.js';
 
-export const TUNE = { wallHp: 3, gormHit: 3, gormAt: 2, bogrootHp: 6, every: 2, tailHurt: 2, sorcha: 1, soupAt: 3, soup: 2, pressMove: 1 };
+export const TUNE = { wallHp: 4, gormHit: 3, gormAt: 2, bogrootHp: 6, every: 3, tailHurt: 2, sorcha: 1, soupAt: 3, soup: 2, pressMove: 1 };
 
 const WALLS = [[[2, 2], [3, 2]], [[3, 4], [4, 4]], [[2, 6], [3, 6]]];   // C3+D3, D5+E5, C7+D7: the crumbly stones of each wall
 const GATE = [5, 8];                      // F9, the water gate

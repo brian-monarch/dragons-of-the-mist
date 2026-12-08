@@ -145,14 +145,14 @@ export const HOWTO_PAGES = [
   },
   {
     title: 'The dragon die',
-    say: 'Every die has six sides. Two stars, one double star, and three sparks. A star takes 1 heart off the foe. A double star takes 2!',
+    say: 'Every die has six sides. Three stars, one double star, and two sparks. A star takes 1 heart off the foe. A double star takes 2!',
     html: () => `<div class="ht-faces">${DIE_FACES.map(f => `<i class="hdie">${dragonDie(f, 'fire')}</i>`).join('')}</div>
       <div class="ht-key">
         <div><i class="hdie sm">${dragonDie(1, 'fire')}</i><span><b>Star</b> = 1 heart off the foe</span></div>
         <div><i class="hdie sm">${dragonDie(2, 'fire')}</i><span><b>Double star</b> = 2 hearts off</span></div>
         <div><i class="hdie sm">${dragonDie(0, 'fire')}</i><span><b>Spark</b> = fills Ember's meter</span></div>
       </div>
-      <p>Every die has 6 sides: <b>2 stars, 1 double star and 3 sparks</b>.</p>
+      <p>Every die has 6 sides: <b>3 stars, 1 double star and 2 sparks</b>.</p>
       <p class="ht-mist">The Mist creatures throw dark <b>Mist dice</b> back: <i class="hdie sm">${mistDie(1)}</i> 1 heart, <i class="hdie sm">${mistDie(2)}</i> 2 hearts, <i class="hdie sm">${mistDie(0)}</i> a miss!</p>`,
   },
   {

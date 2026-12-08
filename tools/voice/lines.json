@@ -7272,8 +7272,8 @@
   "from": "how to play"
  },
  {
-  "key": "hods728vbk",
-  "text": "Every die has six sides. Two stars, one double star, and three sparks. A star takes 1 heart off the foe. A double star takes 2!",
+  "key": "16ksii1rxzu",
+  "text": "Every die has six sides. Three stars, one double star, and two sparks. A star takes 1 heart off the foe. A double star takes 2!",
   "kind": "prompt",
   "from": "how to play"
  },
@@ -14502,8 +14502,8 @@
   "from": "s5 goal"
  },
  {
-  "key": "shjq8shr5i",
-  "text": "Bonk Gorm: 1 hearts left",
+  "key": "1ut6p000r1m",
+  "text": "Bonk Gorm: 1 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -14516,18 +14516,6 @@
  {
   "key": "11xkufx3wwa",
   "text": "Bonk Gorm: 10 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "186uxi70clr",
-  "text": "Bonk Gorm: 11 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "s0vttofzbb",
-  "text": "Bonk Gorm: 11 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -14558,12 +14546,6 @@
  {
   "key": "2fd3pw9nglc",
   "text": "Bonk Gorm: 3 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "1y68scy6c0c",
-  "text": "Bonk Gorm: 3 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -14702,12 +14684,6 @@
  {
   "key": "szzuxeqhml",
   "text": "Your goal: Bonk Gorm: 10 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "28eni92854a",
-  "text": "Your goal: Bonk Gorm: 11 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -16182,6 +16158,18 @@
   "from": "s9 goal"
  },
  {
+  "key": "69a67bx9rr",
+  "text": "Bonk Bogroot: 7 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1fu6porddo7",
+  "text": "Bonk Bogroot: 8 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
   "key": "r1vaqcpiio",
   "text": "Carrying an egg: 1 square slower",
   "kind": "prompt",
@@ -16256,6 +16244,18 @@
  {
   "key": "ywcdwvhppa",
   "text": "Your goal: Bonk Bogroot: 6 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "c8h6qvi94l",
+  "text": "Your goal: Bonk Bogroot: 7 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "2gi7k0jed5n",
+  "text": "Your goal: Bonk Bogroot: 8 hearts left",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -16430,6 +16430,12 @@
  {
   "key": "1mlo1s2bj21",
   "text": "The last baby dragon snuggles into the nest!",
+  "kind": "story",
+  "from": "s9 say"
+ },
+ {
+  "key": "290ig3hhzfa",
+  "text": "The last egg is home! The nest is full and warm.",
   "kind": "story",
   "from": "s9 say"
  },
