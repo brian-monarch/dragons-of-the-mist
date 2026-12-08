@@ -1,0 +1,53 @@
+# Downloads the free sound effects (Kenney, CC0) and music (Kevin MacLeod, CC BY 4.0) the game uses,
+# turns them into small mono mp3s and commits them to the branch it runs on.
+# Run it from GitHub: Actions → "Fetch sounds and music" → Run workflow.
+name: Fetch sounds and music
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: fetch-sounds
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download and convert
+        run: |
+          set -e
+          mkdir -p /tmp/dl assets/sfx/src assets/music
+          # Kenney packs (CC0): find the zip link on each asset page
+          for pack in casino-audio impact-sounds rpg-audio interface-sounds; do
+            page=$(curl -sfL "https://kenney.nl/assets/$pack")
+            zip=$(echo "$page" | grep -oE '(https://kenney\.nl)?/media/pages/assets/[^"]+\.zip' | head -1)
+            case "$zip" in /*) zip="https://kenney.nl$zip";; esac
+            echo "$pack -> $zip"
+            curl -sfL "$zip" -o "/tmp/dl/$pack.zip"
+            mkdir -p "/tmp/dl/$pack" && unzip -q -o "/tmp/dl/$pack.zip" -d "/tmp/dl/$pack"
+            mkdir -p "assets/sfx/src/$pack"
+            find "/tmp/dl/$pack" -iname '*.ogg' -o -iname '*.wav' | while read -r f; do
+              n=$(basename "${f%.*}")
+              ffmpeg -nostdin -loglevel error -y -i "$f" -ac 1 -ar 44100 -b:a 64k "assets/sfx/src/$pack/$n.mp3"
+            done
+            find "/tmp/dl/$pack" -iname 'license*.txt' | head -1 | xargs -I{} cp {} "assets/sfx/src/$pack/License.txt" || true
+          done
+          # Kevin MacLeod (CC BY 4.0): first 62 s of each track, mono, gentle fade out
+          for t in "Teller of the Tales" "Celtic Impulse" "Achaidh Cheide"; do
+            u="https://incompetech.com/music/royalty-free/mp3-royaltyfree/$(echo "$t" | sed 's/ /%20/g').mp3"
+            slug=$(echo "$t" | tr 'A-Z ' 'a-z-')
+            curl -sfL "$u" -o "/tmp/dl/$slug.mp3" || { echo "missing: $t"; continue; }
+            ffmpeg -nostdin -loglevel error -y -i "/tmp/dl/$slug.mp3" -t 62 -af "afade=t=in:d=0.3,afade=t=out:st=59:d=3" -ac 1 -ar 44100 -b:a 64k "assets/music/$slug.mp3"
+            ffprobe -v error -show_entries format=duration -of csv=p=0 "/tmp/dl/$slug.mp3" | xargs echo "$t full length:"
+          done
+          du -sh assets/sfx/src/* assets/music
+      - name: Commit
+        run: |
+          git config user.name "sounds bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/sfx assets/music
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -m "Sounds: fetch Kenney sound effects and Kevin MacLeod music"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
