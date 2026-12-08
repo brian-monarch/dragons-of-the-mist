@@ -16,15 +16,14 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Download and convert
         run: |
-          set -e
           mkdir -p /tmp/dl assets/sfx/src assets/music
           # Kenney packs (CC0): find the zip link on each asset page
           for pack in casino-audio impact-sounds rpg-audio interface-sounds; do
-            page=$(curl -sfL "https://kenney.nl/assets/$pack")
+            page=$(curl -sfL "https://kenney.nl/assets/$pack") || { echo "$pack: page not reachable"; continue; }
             zip=$(echo "$page" | grep -oE '(https://kenney\.nl)?/media/pages/assets/[^"]+\.zip' | head -1)
             case "$zip" in /*) zip="https://kenney.nl$zip";; esac
             echo "$pack -> $zip"
-            curl -sfL "$zip" -o "/tmp/dl/$pack.zip"
+            [ -n "$zip" ] && curl -sfL "$zip" -o "/tmp/dl/$pack.zip" || { echo "$pack: no download"; continue; }
             mkdir -p "/tmp/dl/$pack" && unzip -q -o "/tmp/dl/$pack.zip" -d "/tmp/dl/$pack"
             mkdir -p "assets/sfx/src/$pack"
             find "/tmp/dl/$pack" -iname '*.ogg' -o -iname '*.wav' | while read -r f; do
@@ -41,7 +40,7 @@ jobs:
             ffmpeg -nostdin -loglevel error -y -i "/tmp/dl/$slug.mp3" -t 62 -af "afade=t=in:d=0.3,afade=t=out:st=59:d=3" -ac 1 -ar 44100 -b:a 64k "assets/music/$slug.mp3"
             ffprobe -v error -show_entries format=duration -of csv=p=0 "/tmp/dl/$slug.mp3" | xargs echo "$t full length:"
           done
-          du -sh assets/sfx/src/* assets/music
+          du -sh assets/sfx/src/* assets/music || true
       - name: Commit
         run: |
           git config user.name "sounds bot"
