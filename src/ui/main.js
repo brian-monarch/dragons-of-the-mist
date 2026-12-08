@@ -25,7 +25,7 @@ import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
-export const VERSION = '0.9.5 · Glencoe villagers walk 3';
+export const VERSION = '0.9.6 · Sorcha carries Morag at once';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -1484,7 +1484,15 @@ async function playEventList(evs) {
         if (fo) { const from = fo.position.clone(), to = sc.w(e.x, e.y); await sc.tween(0.15, k => fo.position.lerpVectors(from, to, k)); }
         break;
       }
-      case 'rune': case 'unicorn': sfx.heal(); break;
+      case 'rune': sfx.heal(); break;
+      case 'unicorn': {
+        // Sorcha carries the hero to the chosen square right away (like Isla's glide), with a sparkle where they land
+        sfx.travel();
+        await sc.arc(sc.heroObjs[e.hero], e.to[0], e.to[1], 2.0, 0.9);
+        sc.puff(e.to[0], e.to[1], ['#ffffff', '#e8a0c8', '#cbb6f0']);
+        sfx.heal();
+        break;
+      }
       case 'smash': {
         // Anvil Smash (a hero's power), or a crumbly wall stone in Urquhart Castle coming down
         sfx.hit(); sc.shakeCam(0.25);

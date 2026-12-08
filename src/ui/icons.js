@@ -78,15 +78,21 @@ function starPath(x, y, r) {
   for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; p += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); }
   return `<path d="${p}Z" fill="#fff" stroke="rgba(0,0,0,.18)" stroke-width="1.2" stroke-linejoin="round"/>`;
 }
+// An ember spark: a little flame with two flecks of fire jumping off it (what fills Ember's meter).
 export function sparkGlyph(x, y, r) {
-  return `<path d="M${x} ${y - r}C${x + r * .18} ${y - r * .2} ${x + r * .2} ${y - r * .18} ${x + r} ${y}C${x + r * .2} ${y + r * .18} ${x + r * .18} ${y + r * .2} ${x} ${y + r}C${x - r * .18} ${y + r * .2} ${x - r * .2} ${y + r * .18} ${x - r} ${y}C${x - r * .2} ${y - r * .18} ${x - r * .18} ${y - r * .2} ${x} ${y - r}Z" fill="#f4efff" stroke="#6c4fa0" stroke-width="1.6"/>`;
+  const t = `transform="translate(${x} ${y}) scale(${r})"`;
+  const fleck = (fx, fy, s) => `<path d="M${fx} ${fy - s}L${fx + s * .35} ${fy - s * .35}L${fx + s} ${fy}L${fx + s * .35} ${fy + s * .35}L${fx} ${fy + s}L${fx - s * .35} ${fy + s * .35}L${fx - s} ${fy}L${fx - s * .35} ${fy - s * .35}Z" fill="#ffe27a"/>`;
+  return `<g ${t}><path d="M0 -1C.25 -.55 .75 -.35 .72 .25C.68 .72 .36 .95 0 .95C-.36 .95 -.72 .72 -.72 .25C-.72 -.12 -.46 -.3 -.36 -.58C-.24 -.32 -.14 -.22 -.08 -.16C-.02 -.5 -.1 -.76 0 -1Z" fill="#ff9a2a" stroke="#fff3c4" stroke-width=".09" stroke-linejoin="round"/>`
+    + `<path d="M.02 -.32C.22 -.08 .42 .16 .4 .46C.38 .72 .21 .84 0 .84C-.21 .84 -.4 .72 -.4 .46C-.4 .2 -.16 .04 .02 -.32Z" fill="#ffe27a"/>`
+    + `<ellipse cx="0" cy=".58" rx=".17" ry=".2" fill="#fffbe6"/>`
+    + fleck(.78, -.78, .2) + fleck(-.84, -.5, .14) + '</g>';
 }
 export function dragonDie(face, el = 'fire', plus = false) {
   const col = DIE_COL[el] || DIE_COL.fire;
   let g = '';
   if (face === 1) g = starPath(30, 31, 15);
   else if (face === 2) g = starPath(21, 23, 10.5) + starPath(39, 39, 10.5);
-  else if (face === 0) g = `<circle cx="30" cy="30" r="17" fill="#8a6bb8"/>` + sparkGlyph(30, 30, 12);
+  else if (face === 0) g = `<circle cx="30" cy="30" r="19" fill="#5a2418"/>` + sparkGlyph(30, 31, 14);
   return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="5" width="54" height="54" rx="13" fill="rgba(0,0,0,.28)"/><rect x="3" y="2" width="54" height="54" rx="13" fill="${col}"/><rect x="7" y="5" width="46" height="20" rx="9" fill="#fff" opacity=".16"/>${plus ? '<rect x="4" y="3" width="52" height="52" rx="12" fill="none" stroke="#f6cf6a" stroke-width="4"/>' : ''}${g}</svg>`;
 }
 // The Mist die: what a Mist creature throws when it bumps a hero. Dark misty violet, so it never looks like a
@@ -102,4 +108,4 @@ export function mistDie(face) {
   else if (face === 0) g = '<path d="M14 34c1-5 7-7 10-4 2-5 10-5 12 1 5-1 8 4 5 7H16c-4 0-5-3-2-4z" fill="#e9e4f5" opacity=".95"/><path d="M15 44h22M20 22h16" stroke="#e9e4f5" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>';
   return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="5" width="54" height="54" rx="13" fill="rgba(0,0,0,.3)"/><rect x="3" y="2" width="54" height="54" rx="13" fill="#56497a"/><rect x="3" y="2" width="54" height="26" rx="13" fill="#7a6a9e" opacity=".55"/><path d="M8 14c6-5 14-2 20-6 6 4 16 1 24 6" stroke="#fff" stroke-width="3" fill="none" opacity=".18" stroke-linecap="round"/>${g}</svg>`;
 }
-export const SPARK_ICON = `<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#8a6bb8"/>${sparkGlyph(15, 15, 9)}</svg>`;
+export const SPARK_ICON = `<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#5a2418"/>${sparkGlyph(15, 16, 10)}</svg>`;
