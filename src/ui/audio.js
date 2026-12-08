@@ -137,9 +137,13 @@ function noise(dur, vol = 0.2, freq = 1200, delay = 0, q = 1) {
 // name → files (one is picked at random each time, at a slightly different pitch, so 50 dice rolls never sound
 // the same). Files are tiny mono mp3s; the bytes are kept so a fresh audio context (see rebuild) can decode again.
 const SFX = 'assets/sfx/';
-// Kenney "Impact Sounds" (CC0): soft wooden taps, a firmer wooden knock, a cushioned thump and a small click
-const five = n => [1, 2, 3, 4, 5].map(i => `${n}-${i}`);
-const SAMPLES = { step: five('step'), land: five('land'), thud: five('thud'), click: five('click') };
+// Kenney "Impact Sounds" (CC0): soft wooden taps, a firmer wooden knock, a cushioned thump and a small click;
+// Kenney "Casino Audio" (CC0): dice shaken in the hand (trimmed to 0.8 s), a handful of dice thrown, one die thrown
+const nums = (n, k = 5) => Array.from({ length: k }, (_, i) => `${n}-${i + 1}`);
+const SAMPLES = {
+  step: nums('step'), land: nums('land'), thud: nums('thud'), click: nums('click'),
+  shake: nums('shake', 3), throw: nums('throw', 3), die: nums('die', 4),
+};
 const bytes = new Map();   // file → Promise<ArrayBuffer>
 let decoded = new Map();   // file → AudioBuffer (for the current context)
 function fetchBytes(url) {
@@ -255,6 +259,7 @@ export const sfx = {
   thud: () => sample('thud', 0.8, 0, 0.05) || tone(110 + Math.random() * 20, 0.12, 'sine', 0.22, -30),
   // the dice rattling in the hand: a quick flurry of little clicks, each at its own pitch
   diceShake: () => {
+    if (sample('shake', 0.7)) return;
     let t = 0;
     for (let i = 0; i < 8; i++) {
       if (!sampleAt('click', 0.25 + Math.random() * 0.25, t, 1.25 + Math.random() * 0.4)) return tone(660, 0.07, 'triangle', 0.15);
@@ -263,9 +268,12 @@ export const sfx = {
   },
   // the dice hitting the table: a knock, then two little bounces
   diceLand: () => {
+    if (sample('throw', 0.75)) return;
     if (!sampleAt('land', 0.6, 0, 1.2 + Math.random() * 0.1)) return tone(440, 0.06, 'triangle', 0.14);
     sampleAt('click', 0.35, 0.08 + Math.random() * 0.03, 1.4); sampleAt('click', 0.2, 0.17 + Math.random() * 0.04, 1.5);
   },
+  // the single Mist Die hitting the table
+  dieLand: () => sample('die', 0.75) || sfx.diceLand(),
   // one die settling
   dieTick: () => sample('click', 0.4, 0, 0.12) || tone(660, 0.07, 'triangle', 0.15),
   good: () => { tone(523, 0.12, 'triangle', 0.2); tone(784, 0.18, 'triangle', 0.2, 0, 0.1); },

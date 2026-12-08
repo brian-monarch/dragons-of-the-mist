@@ -1302,7 +1302,7 @@ async function mistDieRoll(e) {
     await new Promise(r => setTimeout(r, (70 + i * 18) * k));
   }
   const d = $('md-die'); d.innerHTML = dieFaceHTML(e.face); d.style.transform = ''; d.classList.add('landed');
-  sfx.diceLand();
+  sfx.dieLand();
   if (e.face === 'first') { sfx.mist(); if (!app.save.settings.calm) app.scene.shakeCam(0.2); } else sfx.good();
   const line = DIE_SAY(e.face, st.heroes[0].name);
   $('md-say').textContent = line;
