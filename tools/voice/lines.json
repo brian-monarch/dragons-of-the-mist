@@ -7296,8 +7296,8 @@
   "from": "how to play"
  },
  {
-  "key": "1jinem4ebjg",
-  "text": "Only one thing fits on a square. Walk around people, Mist creatures and things. To find or pick something up, walk next to it. Next to means touching a side, not a corner. To use something, stand next to it and tap its button. Treasure chests are different: walk right onto a chest and it opens by itself, for free!",
+  "key": "220gmeltl85",
+  "text": "Only one thing fits on a square. Mist creatures and rocks block your way, but friends step aside to let you walk past. You just can't stop on their square. To find or pick something up, walk next to it. Next to means touching a side, not a corner. To use something, stand next to it and tap its button. Treasure chests are different: walk right onto a chest and it opens by itself, for free!",
   "kind": "prompt",
   "from": "how to play"
  },
@@ -14304,12 +14304,6 @@
   "from": "s4 goal"
  },
  {
-  "key": "z4ue4j1hfc",
-  "text": "Your goal: Villagers safe 1 of 3",
-  "kind": "prompt",
-  "from": "s4 goal"
- },
- {
   "key": "211ifo4rqod",
   "text": "Your goal: Villagers safe 1 of 3 · 1 following",
   "kind": "prompt",
@@ -19476,6 +19470,12 @@
   "from": "ui"
  },
  {
+  "key": "1foedx7ggxh",
+  "text": "Pick another one!",
+  "kind": "hint",
+  "from": "ui"
+ },
+ {
   "key": "4bsunyk797",
   "text": "Pick one action, or tap Done.",
   "kind": "hint",
@@ -19700,12 +19700,6 @@
  {
   "key": "1wnjmxoubjm",
   "text": "Too far!",
-  "kind": "hint",
-  "from": "ui"
- },
- {
-  "key": "1h5wbk19rzp",
-  "text": "Walk around it!",
   "kind": "hint",
   "from": "ui"
  },

@@ -108,3 +108,20 @@ test('nobody ever shares a square (chests and ground marks aside)', async () => 
     }
   }
 });
+
+// Friends step aside (Brian, Dec 8 2026): a hero walks past a villager, dragon or unicorn but never stops on them;
+// rocks and Mist creatures still block.
+test('heroes walk past friendly characters but not through obstacles or foes', () => {
+  const s = mk();
+  const h = s.heroes[0];
+  s.foes = []; s.objects = [];
+  s.heroes[1].x = 6; s.heroes[1].y = 8;
+  h.x = 2; h.y = 3;
+  s.objects.push({ id: 900, type: 'lost', x: 2, y: 4 });
+  let r = reachable(s, h, 2);
+  assert.ok(!r.has(2 + 4 * 7), 'never stops on the villager');
+  assert.ok(r.has(2 + 5 * 7), 'walks past the villager');
+  s.objects[0].type = 'knot';
+  r = reachable(s, h, 2);
+  assert.ok(!r.has(2 + 5 * 7) || r.get(2 + 5 * 7).cost > 2, 'a knot blocks the straight path');
+});

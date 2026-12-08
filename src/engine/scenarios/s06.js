@@ -7,7 +7,7 @@
 import { addFoe, addObject, placeHero, say, setChoice, knockOff, pushMist } from '../game.js';
 import { dist, cheb, key, terrainAt, inBounds, ROWS } from '../grid.js';
 
-export const TUNE = { need: 4, needUnhooked: 4, unhookMist: 1, spawnFrom: 1, ogreAt: 3, walkerHp: 2, doubleAt: [], slowMist: 1, ogreHp: 4 };
+export const TUNE = { need: 4, needUnhooked: 4, unhookMist: 1, spawnFrom: 1, ogreAt: 3, walkerHp: 2, doubleAt: [5], slowMist: 1, ogreHp: 4 };
 
 const PUFFER = [3, 7];   // D8
 const LAMP = [3, 8];     // D9, the very front of the engine

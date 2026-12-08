@@ -136,9 +136,9 @@ export const HOWTO_PAGES = [
   },
   {
     title: 'One on a square',
-    say: 'Only one thing fits on a square. Walk around people, Mist creatures and things. To find or pick something up, walk next to it. Next to means touching a side, not a corner. To use something, stand next to it and tap its button. Treasure chests are different: walk right onto a chest and it opens by itself, for free!',
+    say: 'Only one thing fits on a square. Mist creatures and rocks block your way, but friends step aside to let you walk past. You just can\'t stop on their square. To find or pick something up, walk next to it. Next to means touching a side, not a corner. To use something, stand next to it and tap its button. Treasure chests are different: walk right onto a chest and it opens by itself, for free!',
     html: () => `<div class="ht-steps"><div class="ht-step"><span class="ht-ico">${ICON.boot}</span><b>Walk around</b></div><div class="ht-step"><span class="ht-ico">${ICON.coin}</span><b>Chest: walk on</b></div></div>
-      <p><b>Only one thing fits on a square.</b> Walk around people, Mist creatures and things. Isla can glide over them!</p>
+      <p><b>Only one thing fits on a square.</b> Walk around Mist creatures and things (Isla can glide over them). Friends like villagers, dragons and the unicorn step aside to let you past, but you can't stop on their square.</p>
       <p><b>Find or pick something up</b> (a villager, an egg, a pebble, the map): walk <b>next to it</b>. Next to means touching a side, not a corner.</p>
       <p><b>Use something</b> (untie a knot, light a stone): stand next to it and tap its button. That is your one thing.</p>
       <p><b>Treasure chests</b> are different: walk right <b>onto</b> a chest and it opens by itself, for free!</p>`,

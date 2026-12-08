@@ -82,6 +82,10 @@ export function isSolid(state, o) {
   if (state.heroes.some(h => h.carrying === o.id)) return false;
   return true;
 }
+// Friendly characters (sleeping dragons, the unicorn, villagers, a befriended troll or giant, baby dragons, guards) step
+// aside for a hero just like a partner: you can walk past them, but you never stop on their square.
+export const FRIENDLY = new Set(['sleepdragon', 'sorcha', 'lost', 'trollfriend', 'gormfriend', 'fergus', 'baby', 'guard']);
+export function friendlyAt(state, x, y) { return state.objects.find(o => o.x === x && o.y === y && FRIENDLY.has(o.type) && isSolid(state, o)) || null; }
 export function blockingObjectAt(state, x, y) { return state.objects.find(o => o.x === x && o.y === y && isSolid(state, o)) || null; }
 // Is anyone or anything (other than a chest or a mark on the ground) on this square?
 export function occupied(state, x, y) { return !!(heroAt(state, x, y) || foeAt(state, x, y) || blockingObjectAt(state, x, y)); }
@@ -103,8 +107,8 @@ export function canEnterTerrain(state, x, y, who) {
 }
 
 // BFS of reachable tiles for a hero given step budget. Bog stops movement (not for Flora). Nobody walks through a Mist
-// creature or a standing object (flying over them is Isla's Glide; Sorcha's ride jumps too). Your partner steps aside to
-// let you by, but you never stop on their square. A wader (Callum) may cross up to `wade` water squares per move but
+// creature or an obstacle (flying over them is Isla's Glide; Sorcha's ride jumps too). Your partner and friendly
+// characters (FRIENDLY) step aside to let you by, but you never stop on their square. A wader (Callum) may cross up to `wade` water squares per move but
 // never stops in water.
 export function reachable(state, hero, steps) {
   const res = new Map();
@@ -122,9 +126,12 @@ export function reachable(state, hero, steps) {
       const nx = cur.x + DIRS[d][0], ny = cur.y + DIRS[d][1];
       if (!inBounds(nx, ny)) continue;
       let w = cur.w;
+      let pass = false; // a friendly character is standing here: walk past, don't stop
       if (!canEnterTerrain(state, nx, ny, hero)) {
-        if (!(wade && terrainAt(state, nx, ny) === 'water' && !blockingObjectAt(state, nx, ny) && w < wade)) continue;
-        w++;
+        const t0 = terrainAt(state, nx, ny), solids = state.objects.filter(o => o.x === nx && o.y === ny && isSolid(state, o));
+        if (solids.length && solids.every(o => FRIENDLY.has(o.type)) && t0 && !BLOCKING.has(t0) && (t0 !== 'water' || hero.swims)) pass = true;
+        else if (wade && terrainAt(state, nx, ny) === 'water' && !blockingObjectAt(state, nx, ny) && w < wade) w++;
+        else continue;
       }
       if (foeAt(state, nx, ny)) continue;
       const t = terrainAt(state, nx, ny);
@@ -135,7 +142,7 @@ export function reachable(state, hero, steps) {
       if (seen.has(sk) && seen.get(sk) <= c) continue;
       seen.set(sk, c);
       const node = { x: nx, y: ny, cost: c, path: cur.path.concat([[nx, ny]]), w };
-      if (w === cur.w) { // a square you can stand on (not mid-wade)
+      if (w === cur.w && !pass) { // a square you can stand on (not mid-wade, not a friend's square)
         const prev = res.get(k);
         if (!prev || prev.cost > c) res.set(k, { x: nx, y: ny, cost: c, path: node.path });
       }
