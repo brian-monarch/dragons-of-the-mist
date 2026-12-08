@@ -714,14 +714,17 @@ export class BoardScene {
   }
   wait(s) { return this.tween(s, () => {}); }
 
-  async walk(obj, path, speed = 0.18) {
+  // onStep(i, last) runs as the piece lands on each square (for footstep sounds)
+  async walk(obj, path, speed = 0.18, onStep = null) {
     obj.userData.moving = true;
-    for (const [x, y] of path) {
+    for (let i = 0; i < path.length; i++) {
+      const [x, y] = path[i];
       const from = obj.position.clone(), to = this.w(x, y);
       const ang = Math.atan2(to.x - from.x, to.z - from.z);
       obj.rotation.y = ang;
       const y0 = from.y, y1 = this.baseY(x, y);
       await this.tween(speed, k => { obj.position.lerpVectors(from, to, k); obj.position.y = y0 + (y1 - y0) * k + Math.sin(k * Math.PI) * 0.18; });
+      if (onStep) onStep(i, i === path.length - 1);
     }
     const last = path[path.length - 1];
     obj.position.y = last ? this.baseY(last[0], last[1]) : 0;

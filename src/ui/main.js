@@ -12,7 +12,7 @@ import { ICON, heroFace as plainFace, dragonDie, mistDie, SPARK_ICON } from './i
 import { faceSVG, hasArt, artURL } from './art.js';
 const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
-import { sfx, unlockAudio, setSound, startDrone, stopDrone } from './audio.js';
+import { sfx, unlockAudio, setSound, setMusic, startDrone, stopDrone, startMusic } from './audio.js';
 import { speak, setVoice, stop as stopVoice, preload, voiceOn, busy as voiceBusy } from './narrator.js';
 import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY } from './script.js';
 import { loadSave, writeSave, fixNames } from './save.js';
@@ -25,7 +25,7 @@ import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
-export const VERSION = '0.9.2 · Save and continue mid-adventure';
+export const VERSION = '0.9.3 · Board sounds and music';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -42,9 +42,12 @@ window.__dotmAct = a => act(a);
 window.__dotmFast = k => { app.fast = k; if (app.scene) app.scene.timeScale = k; };
 
 // ---------------------------------------------------------------- screens
+// screens with music (the board has none: startDrone stops it)
+const MUSIC_SCREENS = new Set(['scr-title', 'scr-create', 'scr-map', 'scr-story']);
 function show(id) {
   for (const s of document.querySelectorAll('.screen')) if (!s.classList.contains('dim')) s.classList.remove('show');
   if (id) $(id).classList.add('show');
+  if (MUSIC_SCREENS.has(id)) startMusic('home');
 }
 function overlay(id, on) { $(id).classList.toggle('show', on); }
 
@@ -161,9 +164,9 @@ function updateSignin() {
 
 function applySettings() {
   const st = app.save.settings;
-  setSound(st.sound); setVoice(st.voice);
+  setSound(st.sound); setMusic(st.music !== false); setVoice(st.voice);
   document.body.classList.toggle('calm', st.calm);
-  $('set-sound').checked = st.sound; $('set-voice').checked = st.voice; $('set-calm').checked = st.calm;
+  $('set-sound').checked = st.sound; $('set-music').checked = st.music !== false; $('set-voice').checked = st.voice; $('set-calm').checked = st.calm;
   for (const b of document.querySelectorAll('#set-foes button')) b.classList.toggle('on', b.dataset.v === (st.foes || 'slow'));
 }
 
@@ -787,7 +790,7 @@ function wireUI() {
   $('btn-map-title').onclick = () => {
     sfx.tap(); stopVoice(); $('map-wrap').onclick = null; titleBoard(); show('scr-title'); updateTitle();
   };
-  for (const [id, k] of [['set-sound', 'sound'], ['set-voice', 'voice'], ['set-calm', 'calm']]) {
+  for (const [id, k] of [['set-sound', 'sound'], ['set-music', 'music'], ['set-voice', 'voice'], ['set-calm', 'calm']]) {
     $(id).onchange = e => { app.save.settings[k] = e.target.checked; applySettings(); app.scene.calm = app.save.settings.calm; persist(); };
   }
   $('set-foes').addEventListener('click', e => {
@@ -1295,10 +1298,11 @@ async function mistDieRoll(e) {
   const tumble = app.save.settings.calm ? 3 : 9;
   for (let i = 0; i < tumble; i++) {
     const d = $('md-die'); d.innerHTML = dieFaceHTML(faces[(i + e.v + 1) % 3]); d.style.transform = `rotate(${(i % 2 ? -1 : 1) * (14 - i)}deg) scale(${1 - (i % 2) * 0.06})`;
-    sfx.tap();
+    if (!i) sfx.diceShake();
     await new Promise(r => setTimeout(r, (70 + i * 18) * k));
   }
   const d = $('md-die'); d.innerHTML = dieFaceHTML(e.face); d.style.transform = ''; d.classList.add('landed');
+  sfx.diceLand();
   if (e.face === 'first') { sfx.mist(); if (!app.save.settings.calm) app.scene.shakeCam(0.2); } else sfx.good();
   const line = DIE_SAY(e.face, st.heroes[0].name);
   $('md-say').textContent = line;
@@ -1409,8 +1413,8 @@ async function playEventList(evs) {
       case 'skipturn': await bubble(`${st.heroes[e.hero].name} is busy waking the guards!`); break;
       case 'move': {
         const o = sc.heroObjs[e.hero];
-        sfx.step();
-        await sc.walk(o, e.path, e.slide ? 0.12 : 0.17);
+        // a soft wooden tap on each square and a firmer one where the piece is set down
+        await sc.walk(o, e.path, e.slide ? 0.12 : 0.17, (i, last) => last ? sfx.land() : e.slide ? null : sfx.step());
         break;
       }
       case 'eggfound': sfx.good(); break;
@@ -1550,10 +1554,10 @@ async function playEventList(evs) {
         const fo = sc.foeObjs.get(e.uid);
         if (fo && slowFoes()) {
           // one heavy step at a time, with a footstep for each
-          for (const p of e.path) { sfx.step(); await sc.walk(fo, [p], 0.34); }
+          for (const p of e.path) await sc.walk(fo, [p], 0.34, () => sfx.thud());
           sc.showIntents(null);
           await sc.wait(0.25);
-        } else if (fo) await sc.walk(fo, e.path, 0.22);
+        } else if (fo) await sc.walk(fo, e.path, 0.22, (i, last) => last && sfx.thud());
         break;
       }
       case 'foeattack': {
@@ -1998,7 +2002,7 @@ async function attackRoll(e, h, f, what) {
   const extra = e.m > 0 ? Math.min(3, e.faces.length) : 0, firstPlus = e.faces.length - extra;
   $('dice-row').innerHTML = e.faces.map((_, i) => dieHTML(1, e.el, i >= firstPlus, 'spin')).join('');
   tray.hidden = false; tray.classList.add('drama'); tray.style.transform = 'scale(1)';
-  sfx.tap();
+  sfx.diceShake();
   await app.scene.wait(0.85);
   const dice = $('dice-row').children;
   let hearts = 0, sparks = 0;
@@ -2006,6 +2010,7 @@ async function attackRoll(e, h, f, what) {
   for (let i = 0; i < e.faces.length; i++) {
     const v = e.faces[i];
     dice[i].outerHTML = dieHTML(v, e.el, i >= firstPlus, v ? 'star' : 'spark');
+    if (!i) sfx.diceLand();
     if (v) { hearts += v; sfx.good(); } else { sparks++; sfx.spark ? sfx.spark() : sfx.tap(); }
     $('dice-result').innerHTML = tally();
     await app.scene.wait(0.24);
@@ -2034,7 +2039,7 @@ async function foeDiceRoll(e, f, h, slow) {
   $('dice-result').innerHTML = '';
   $('dice-row').innerHTML = e.faces.map(() => `<span class="die big mdie spin">${mistDie(null)}</span>`).join('');
   tray.hidden = false; tray.classList.add('drama', 'foe'); tray.style.transform = `scale(${slow ? 1 : 0.85})`;
-  sfx.tap();
+  sfx.diceShake();
   await app.scene.wait(slow ? 0.75 : 0.4);
   const dice = $('dice-row').children;
   let hearts = 0;
@@ -2042,7 +2047,8 @@ async function foeDiceRoll(e, f, h, slow) {
     const v = e.faces[i];
     dice[i].outerHTML = `<span class="die big mdie ${v ? 'hit' : 'miss'}">${mistDie(v)}</span>`;
     hearts += v;
-    if (v) sfx.groan(); else sfx.tap();
+    if (!i) sfx.diceLand();
+    if (v) sfx.groan(); else sfx.dieTick();
     $('dice-result').innerHTML = `<span class="count foe">${ICON.heart}<b>${hearts}</b></span>`;
     await app.scene.wait(slow ? 0.26 : 0.12);
   }
@@ -2177,6 +2183,7 @@ async function showOutcome() {
   // victory (already saved above): the Victory Show on the board, then the card. A tap skips to the card.
   sfx.victory();
   await victoryShow(app.scene, { dragon: sc.dragon, calm: app.save.settings.calm });
+  startMusic('victory'); // a lively tune under the victory card (dips while Adam cheers)
   const full = r === 'full';
   $('outcome-badge').innerHTML = ICON[res.medal === 'gold' ? 'medalGold' : res.medal === 'silver' ? 'medalSilver' : 'medalBronze'];
   $('outcome-title').textContent = full ? 'Full Victory!' : 'Misty Victory!';

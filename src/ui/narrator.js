@@ -2,7 +2,7 @@
 // Lines recorded by our storyteller (Adam, via tools/voice) play as clips from assets/voice/<NARRATOR>/.
 // A line is looked up whole first, then sentence by sentence; anything not recorded falls back to the
 // device voice (prefers British English), so a new or unusual line is never silent.
-import { audioCtx, wakeAudio } from './audio.js';
+import { audioCtx, wakeAudio, duckMusic } from './audio.js';
 import { spokenText, voiceKey, splitSentences } from './voicekey.js';
 
 const NARRATOR = 'adam'; // folder under assets/voice/, matches "narrator" in tools/voice/voices.json
@@ -58,7 +58,7 @@ export function preload(text) {
 
 export function setVoice(on) { enabled = on; if (!on) stop(); }
 export function stop() {
-  token++;
+  token++; duckMusic(false);
   if (current) { try { current.stop(); } catch {} current = null; }
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
@@ -134,6 +134,7 @@ function speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) {
   parts = parts || [{ text: t, start: 0, clip: null }];
   for (const p of parts) if (p.clip) load(p.clip).catch(() => {}); // fetch them all at once
 
+  duckMusic(true);
   return (async () => {
     for (let i = 0; i < parts.length && my === token; i++) {
       const p = parts[i];
@@ -146,7 +147,7 @@ function speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) {
         if (my === token) { await deviceSay(p.text, { rate, pitch, onWord, offset: p.start }); wakeAudio(); }
       }
     }
-    if (talking === my) talking = -1;
+    if (talking === my) { talking = -1; duckMusic(false); }
     // if the voice failed or ended suspiciously fast, still give readers minMs to read
     const left = minMs - (Date.now() - t0);
     if (left > 0) await new Promise(r => setTimeout(r, left));

@@ -922,3 +922,7 @@ button.sticker-wrap.award { background: none; border: 0; padding: 0; font-family
 .ht-speeds b { color: #4a3f66; font-size: 14px; } .ht-speeds small { color: var(--muted); font-size: 12px; }
 .ht-mist .hdie { vertical-align: middle; }
 .mist-key { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; vertical-align: middle; }
+
+/* music and sound credits in Settings */
+.credits { margin-top: 14px; line-height: 1.4; }
+.credits a { color: inherit; }

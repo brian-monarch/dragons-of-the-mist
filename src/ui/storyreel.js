@@ -7,7 +7,7 @@ import { artURL, hasArt } from './art.js';
 import { ART_MANIFEST } from './art-manifest.js';
 import { ICON } from './icons.js';
 import { speak, stop as stopVoice, voiceOn, preload } from './narrator.js';
-import { sfx, startTheme, stopTheme, unlockAudio, stopDrone } from './audio.js';
+import { sfx, startTheme, stopTheme, unlockAudio, stopDrone, startMusic, musicWanted } from './audio.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -114,7 +114,9 @@ export function playReel(panels, { mood = 'warm', calm = false } = {}) {
   const r = root();
   const stage = $('reel-stage');
   let i = -1, token = 0, paused = false, wordTimer = null, advTimer = null;
-  unlockAudio(); stopDrone(); startTheme(mood);
+  unlockAudio(); stopDrone();
+  // recorded music if it loads (and Music is on); the old synth harp only if the recording can't load
+  if (musicWanted()) startMusic(mood === 'misty' ? 'misty' : 'story', () => startTheme(mood));
   r.hidden = false; r.classList.toggle('calm', calm);
   $('reel-bars').innerHTML = panels.map(() => '<span><i></i></span>').join('');
   return new Promise(resolve => {
