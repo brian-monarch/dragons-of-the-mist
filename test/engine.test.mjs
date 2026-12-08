@@ -126,22 +126,23 @@ test('heroes walk past friendly characters but not through obstacles or foes', (
   assert.ok(!r.has(2 + 5 * 7) || r.get(2 + 5 * 7).cost > 2, 'a knot blocks the straight path');
 });
 
-// Glencoe villagers (Brian, Dec 8): once found, they walk the same 2 squares toward the way out at the end of every
+// Glencoe villagers (Brian, Dec 8): once found, they walk the same 3 squares toward the way out at the end of every
 // round (never after a single hero's turn), step past heroes but never stop on one, never wander backwards, and a
 // Mist creature next to one scares them still unless a hero is beside them.
-test('Glencoe villagers walk 2 squares a round, sensibly', () => {
+test('Glencoe villagers walk 3 squares a round, sensibly', () => {
   const sc = SCENARIOS[4];
   const s = createGame({ scenario: sc, heroes: [{ id: 'rory' }, { id: 'hamish' }], seed: 5 });
   s.fog = {}; s.foes = [];
-  const v = s.objects.find(o => o.type === 'lost' && o.x === 4 && o.y === 3); // E4
+  const v = s.objects.find(o => o.type === 'lost' && o.x === 6 && o.y === 2); // G3
+  v.x = 4; v.y = 2; // E3
   for (const o of s.objects) if (o.type === 'lost' && o !== v) o.gone = o.saved = true;
   v.found = true; v.leader = 0;
   s.heroes[0].x = 0; s.heroes[0].y = 0; s.heroes[1].x = 1; s.heroes[1].y = 0;
   const ev = [];
   sc.onTurnEnd(s, s.heroes[0], ev);
-  assert.deepEqual([v.x, v.y], [4, 3], 'no walking after a single hero turn');
+  assert.deepEqual([v.x, v.y], [4, 2], 'no walking after a single hero turn');
   sc.onRoundEnd(s, ev);
-  assert.deepEqual([v.x, v.y], [4, 5], 'walks exactly 2 squares north toward F9');
+  assert.deepEqual([v.x, v.y], [4, 5], 'walks exactly 3 squares north toward F9');
   // a hero standing in the way: the villager steps past but doesn't stop on them
   s.heroes[0].x = 4; s.heroes[0].y = 6;
   sc.onRoundEnd(s, ev);
@@ -150,7 +151,8 @@ test('Glencoe villagers walk 2 squares a round, sensibly', () => {
   // scared: a Mistwalker next to a villager freezes them, unless a hero stands beside
   const s2 = createGame({ scenario: sc, heroes: [{ id: 'rory' }, { id: 'hamish' }], seed: 5 });
   s2.fog = {}; s2.foes = [];
-  const w = s2.objects.find(o => o.type === 'lost' && o.x === 4 && o.y === 3);
+  const w = s2.objects.find(o => o.type === 'lost' && o.x === 6 && o.y === 2);
+  w.x = 4; w.y = 3;
   for (const o of s2.objects) if (o.type === 'lost' && o !== w) o.gone = o.saved = true;
   w.found = true;
   s2.heroes[0].x = 0; s2.heroes[0].y = 0; s2.heroes[1].x = 1; s2.heroes[1].y = 0;

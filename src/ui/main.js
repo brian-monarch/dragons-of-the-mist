@@ -25,7 +25,7 @@ import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 
-export const VERSION = '0.9.4 · Steady Glencoe villagers';
+export const VERSION = '0.9.5 · Glencoe villagers walk 3';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',

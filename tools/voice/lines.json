@@ -14244,14 +14244,8 @@
   "from": "s4 goal"
  },
  {
-  "key": "76ap7e5pdw",
-  "text": "Found villagers walk 2 steps to the way out at the end of every round.",
-  "kind": "prompt",
-  "from": "s4 goal"
- },
- {
-  "key": "10vulhh2z7k",
-  "text": "Villagers safe 0 of 3 · 1 following.",
+  "key": "17z90l39xgp",
+  "text": "From the round after you find them, villagers walk 3 steps to the way out at the end of every round.",
   "kind": "prompt",
   "from": "s4 goal"
  },
@@ -14412,8 +14406,8 @@
   "from": "s4 reel"
  },
  {
-  "key": "1nj7yuqfo45",
-  "text": "Your quest: find the three lost villagers. Each one walks to the way out, two steps every round. Stay beside them to keep them brave!",
+  "key": "t380v4sz7c",
+  "text": "Your quest: find the three lost villagers. Each one walks to the way out, three steps every round. Stay beside them to keep them brave!",
   "kind": "story",
   "from": "s4 reel"
  },

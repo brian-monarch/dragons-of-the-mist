@@ -2,10 +2,10 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, isSolid, FRIENDLY, BLOCKING, ORTHO, DIRS, COLS, ROWS } from '../grid.js';
 
-export const TUNE = { bogrootHp: 10, lurkers: 3, grunts: 1, followSteps: 2, summon: false, spawns: [5, 6] };
+export const TUNE = { rest: true, bogrootHp: 10, lurkers: 3, grunts: 1, followSteps: 3, summon: false, spawns: [5, 6] };
 
 const EXITS = [[5, 8], [6, 8]];
-const VILLAGERS = [[1, 4], [4, 3], [2, 6]];
+const VILLAGERS = [[1, 4], [6, 2], [2, 6]]; // B5, G3, C7 (Dec 8: G3 was E4, so 3-step villagers don't finish by round 4)
 const FALLS = [[6, 6], [6, 7], [6, 8]];
 
 export default {
@@ -98,10 +98,11 @@ export default {
 
   onTurnEnd(state, hero, ev) { findVillagers(state, ev); },
 
-  // At the end of every round, each found villager walks the same number of squares toward the way out
-  // (Brian, Dec 8: steady villagers who head somewhere sensible).
+  // At the end of every round, each found villager walks the same number of squares (3) toward the way out
+  // (Brian, Dec 8: steady villagers who head somewhere sensible). The round they're found they catch their breath.
   onRoundEnd(state, ev) {
     for (const v of state.objects.filter(o => o.type === 'lost' && o.found && !o.saved)) {
+      if (TUNE.rest && v.foundRound === state.round) continue; // just found: they catch their breath and set off next round
       // a Mist creature next to a villager scares them still, unless a hero is right beside them to be brave with
       const scary = state.foes.find(f => f.hp > 0 && !f.lurk && !f.heavy && dist(f.x, f.y, v.x, v.y) <= 1);
       const brave = state.heroes.some(h => dist(h.x, h.y, v.x, v.y) === 1);
@@ -155,7 +156,7 @@ export default {
     const found = state.objects.filter(o => o.type === 'lost' && o.found).length;
     const scared = state.objects.some(o => o.type === 'lost' && o.scared && !o.saved);
     return [...(scared ? [{ icon: 'villager', text: 'A villager is too scared to move!', done: false }] : []), { icon: 'villager', text: `Villagers safe ${state.flags.saved}/3` + (found > state.flags.saved ? ` · ${found - state.flags.saved} following` : ''), done: state.flags.saved >= 3 },
-      { icon: 'villager', text: `Found villagers walk ${TUNE.followSteps} steps to the way out at the end of every round. A Mist creature next to one scares them still, unless a hero is beside them.`, rule: true, done: false }];
+      { icon: 'villager', text: `From the round after you find them, villagers walk ${TUNE.followSteps} steps to the way out at the end of every round. A Mist creature next to one scares them still, unless a hero is beside them.`, rule: true, done: false }];
   },
 
   aiTargets(state, hero) {
@@ -225,7 +226,7 @@ function findVillagers(state, ev) {
     if (v.type !== 'lost' || v.found || state.fog[key(v.x, v.y)]) continue;
     const h = state.heroes.find(h => dist(h.x, h.y, v.x, v.y) === 1);
     if (h) {
-      v.found = true; v.leader = h.slot;
+      v.found = true; v.leader = h.slot; v.foundRound = state.round;
       ev && ev.push({ e: 'found', id: v.id, hero: h.slot });
       ev && say(ev, 'You found a lost villager! "Thank you! I know the way out now!"');
     }
