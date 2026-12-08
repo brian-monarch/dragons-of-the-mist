@@ -37,7 +37,7 @@ export default {
 
   setup(state) {
     placeHero(state, 0, 5, 0);
-    placeHero(state, 1, 6, 1);
+    placeHero(state, 1, 6, 0); // G1 (G2 is a tree)
     addObject(state, { type: 'sorcha', x: SORCHA[0], y: SORCHA[1], block: true });
     KNOTS.forEach(([x, y], i) => addObject(state, { type: 'knot', x, y, block: true, use: true, useLabel: 'Untie' }));
     addObject(state, { type: 'boat', x: BOAT[0], y: BOAT[1] });

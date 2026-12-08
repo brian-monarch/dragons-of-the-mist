@@ -111,8 +111,8 @@ const INTRO = {
       { cast: [{ art: 'ogre', x: 62, y: 65, h: 22, anim: 'walk-r' }, { art: 'corrie', x: 30, y: 46, h: 12, anim: 'sleep', wade: 0.15 }], fx: ['zzz'], mist: 0.6,
         text: 'Ogre Grunts in saucepan helmets and grumbly rock piles called Cairnies hide in the fog. And behind the waterfall, a cloud dragon called Corrie is dreaming.' },
     ],
-    quest: { title: 'Lead the villagers home', steps: [{ icon: 'villager', text: 'Find the 3 lost villagers' }, { icon: 'boot', text: 'Lead them to the exit' }] },
-    say: 'Your quest: find the three lost villagers. They follow the closest hero. Lead them all out of the valley!' },
+    quest: { title: 'Lead the villagers home', steps: [{ icon: 'villager', text: 'Find the 3 lost villagers' }, { icon: 'boot', text: 'Keep them safe on the way out' }] },
+    say: 'Your quest: find the three lost villagers. Each one walks to the way out, two steps every round. Stay beside them to keep them brave!' },
   5: { bg: 'bennevis', time: 'day',
     beats: [
       { cast: [{ art: 'bogroot', x: 48, y: 66, h: 30, anim: 'walk-r', wade: 0.06 }], mist: 0.5,

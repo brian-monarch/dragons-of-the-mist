@@ -138,6 +138,8 @@ export default {
     for (const [x, y] of broken) {
       state.tiles[key(x, y)] = 'water';
       for (const h of state.heroes) if (h.x === x && h.y === y) { const t = nearestDry(state, x, y); ev.push({ e: 'move', hero: h.slot, path: [t], slide: true }); h.x = t[0]; h.y = t[1]; }
+      // a Mist creature on the crumbling bridge scrambles to the bank too (only Grumbleguts falls in, below)
+      for (const f of state.foes) if (f.hp > 0 && f.x === x && f.y === y && f.type !== 'grumbleguts' && !f.swims) { const t = nearestDry(state, x, y); if (!t) continue; f.x = t[0]; f.y = t[1]; ev.push({ e: 'foemove', uid: f.uid, path: [t] }); }
     }
     ev.push({ e: 'terrain', tiles: broken, to: 'water' });
     const troll = state.foes.find(f => f.type === 'grumbleguts' && f.hp > 0);

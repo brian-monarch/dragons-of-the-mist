@@ -32,7 +32,7 @@ export const CAST = [
 
   { id: 'sorcha', kind: 'friend', name: 'Sorcha the Unicorn', in: [3, 11], el: 'water', blurb: 'Guardian of Loch Lomond. Untie her knots and she carries you over the water.' },
   { id: 'guard', kind: 'friend', name: 'The Castle Guards', in: [1], el: 'earth', blurb: 'Sleepy guards at Edinburgh Castle. Wake them and they hold the gate.' },
-  { id: 'villager', kind: 'friend', name: 'Lost Villagers', in: [4], el: 'wind', blurb: 'Three villagers lost in the Glencoe fog. Find them and they follow you out.' },
+  { id: 'villager', kind: 'friend', name: 'Lost Villagers', in: [4], el: 'wind', blurb: 'Three villagers lost in the Glencoe fog. Find them and they walk to the way out.' },
   { id: 'fergus', kind: 'friend', name: 'Old Fergus', in: [10], el: 'earth', blurb: "Isla's grandfather, the very first mapmaker. He knows the stones' secret." },
 
   // Every Mist creature is a Mist victim. `freed`: who they really are, and the adventure whose win frees them

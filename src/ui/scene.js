@@ -440,7 +440,7 @@ export class BoardScene {
       if (ob.type === 'egg') o.userData.wobble = 0.3 + (state.flags.hatch || 0) * 0.5;
       if (ob.type === 'sorcha') o.userData.free = !!ob.free;
       if (ob.type === 'lost') { o.userData.found = !!ob.found; o.userData.scared = !!ob.scared; }
-      let vis = !fogged(ob.x, ob.y);
+      let vis = !fogged(ob.x, ob.y) || (ob.type === 'lost' && ob.found); // a found villager stays in sight, even walking into the fog
       if (ob.hidden) vis = state.phase === 'quest' && state.quest && state.quest.showObjects === ob.type;
       if (ob.hiddenUntil) vis = vis && (ob.hiddenUntil === 'woken' ? !!state.flags.woken : !!state.twisted);
       if (ob.type === 'lamp') { o.userData.lit = !!ob.lit; o.userData.ready = !!ob.use; }

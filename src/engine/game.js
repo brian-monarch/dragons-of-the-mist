@@ -647,7 +647,7 @@ export function previewFoes(state) {
     if (!it && (f.asleep || f.lurk)) continue;
     const def = FOES[f.type];
     res.push({ uid: f.uid, from: before.get(f.uid), path: (it && it.path) || [], target: it && it.target != null ? it.target : null,
-      bump: (it && it.bump) || 0, dmg: (it && it.dmg) || 0, m: (it && it.m) || 0, el: f.el, summon: !!(def.summonEvery && (f.age + 1) % def.summonEvery === 0) });
+      bump: (it && it.bump) || 0, dmg: (it && it.dmg) || 0, m: (it && it.m) || 0, el: f.el, summon: !!(def.summonEvery && !f.noSummon && (f.age + 1) % def.summonEvery === 0) });
   }
   return res;
 }

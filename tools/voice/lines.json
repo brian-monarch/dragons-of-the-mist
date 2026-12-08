@@ -2346,8 +2346,8 @@
   "from": "characters"
  },
  {
-  "key": "16jz4kvo75z",
-  "text": "Find them and they follow you out.",
+  "key": "1s82517k48y",
+  "text": "Find them and they walk to the way out.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -14238,38 +14238,50 @@
   "from": "s4 choice"
  },
  {
-  "key": "18qaeav5uwf",
-  "text": "Villagers safe 0 of 3 · 1 following",
+  "key": "155rpor5o0h",
+  "text": "A Mist creature next to one scares them still, unless a hero is beside them.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "17jexw2t2uz",
-  "text": "Villagers safe 0 of 3 · 2 following",
+  "key": "76ap7e5pdw",
+  "text": "Found villagers walk 2 steps to the way out at the end of every round.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "s28wcykkga",
-  "text": "Villagers safe 0 of 3 · 3 following",
+  "key": "10vulhh2z7k",
+  "text": "Villagers safe 0 of 3 · 1 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "kx21q2opz1",
-  "text": "Villagers safe 1 of 3 · 1 following",
+  "key": "b80vvtvblx",
+  "text": "Villagers safe 0 of 3 · 2 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "dvoaszmdf2",
-  "text": "Villagers safe 1 of 3 · 2 following",
+  "key": "1ta12xibtef",
+  "text": "Villagers safe 0 of 3 · 3 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "2fb1z2r97qm",
-  "text": "Villagers safe 2 of 3 · 1 following",
+  "key": "1z5rg2hqkbi",
+  "text": "Villagers safe 1 of 3 · 1 following.",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "1irhc5vkc3p",
+  "text": "Villagers safe 1 of 3 · 2 following.",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "1l61lsxu77u",
+  "text": "Villagers safe 2 of 3 · 1 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
@@ -14280,50 +14292,50 @@
   "from": "s4 goal"
  },
  {
-  "key": "1h09tbbbewd",
-  "text": "Your goal: Villagers safe 0 of 3",
+  "key": "27ig74bhe4c",
+  "text": "Your goal: Villagers safe 0 of 3 · 1 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "wr3cvkjz0u",
-  "text": "Your goal: Villagers safe 0 of 3 · 1 following",
+  "key": "1v6wsvj7a0e",
+  "text": "Your goal: Villagers safe 0 of 3 · 2 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "22qjfar9unx",
-  "text": "Your goal: Villagers safe 0 of 3 · 2 following",
+  "key": "1m6mytqjy16",
+  "text": "Your goal: Villagers safe 0 of 3 · 3 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "13y74k56i14",
-  "text": "Your goal: Villagers safe 0 of 3 · 3 following",
+  "key": "1uy2f5qbhdy",
+  "text": "Your goal: Villagers safe 0 of 3.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "211ifo4rqod",
-  "text": "Your goal: Villagers safe 1 of 3 · 1 following",
+  "key": "24otlzip16a",
+  "text": "Your goal: Villagers safe 1 of 3 · 1 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "18f5s0qox6i",
-  "text": "Your goal: Villagers safe 1 of 3 · 2 following",
+  "key": "1l79awjn9ft",
+  "text": "Your goal: Villagers safe 1 of 3 · 2 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "12tkr0u8ufp",
-  "text": "Your goal: Villagers safe 2 of 3",
+  "key": "12f2wjfjz40",
+  "text": "Your goal: Villagers safe 2 of 3 · 1 following.",
   "kind": "prompt",
   "from": "s4 goal"
  },
  {
-  "key": "21q4oxcs87t",
-  "text": "Your goal: Villagers safe 2 of 3 · 1 following",
+  "key": "19cur5b55h6",
+  "text": "Your goal: Villagers safe 2 of 3.",
   "kind": "prompt",
   "from": "s4 goal"
  },
@@ -14400,8 +14412,8 @@
   "from": "s4 reel"
  },
  {
-  "key": "17cs5n8wuvc",
-  "text": "Your quest: find the three lost villagers. They follow the closest hero. Lead them all out of the valley!",
+  "key": "1nj7yuqfo45",
+  "text": "Your quest: find the three lost villagers. Each one walks to the way out, two steps every round. Stay beside them to keep them brave!",
   "kind": "story",
   "from": "s4 reel"
  },
@@ -14421,12 +14433,6 @@
   "key": "hhqdtr8e7b",
   "text": "All 3 villagers are safe! Hooray!",
   "kind": "story",
-  "from": "s4 say"
- },
- {
-  "key": "2bahgv2x4qh",
-  "text": "Bring me eggs!",
-  "kind": "foe",
   "from": "s4 say"
  },
  {
@@ -14460,8 +14466,8 @@
   "from": "s4 say"
  },
  {
-  "key": "1xzgqfjwlgx",
-  "text": "The Living Map glows and the fog thins along the safe path! Find the 3 lost villagers: walk next to one, and they will hurry to the way out at F9.",
+  "key": "1oguavgfn1i",
+  "text": "The Living Map glows and the fog thins along the safe path! Find the 3 lost villagers: walk next to one, and at the end of every round they walk to the way out at F9.",
   "kind": "story",
   "from": "s4 say"
  },
@@ -16040,6 +16046,12 @@
  {
   "key": "2b06h30u2bf",
   "text": "Bogroot tumbles into the loch with a SPLOSH! \"This isn't over! I still have my sack of eggs!\" He swims away east.",
+  "kind": "foe",
+  "from": "s8 say"
+ },
+ {
+  "key": "2bahgv2x4qh",
+  "text": "Bring me eggs!",
   "kind": "foe",
   "from": "s8 say"
  },
