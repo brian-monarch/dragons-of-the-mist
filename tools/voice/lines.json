@@ -774,20 +774,20 @@
   "from": "award"
  },
  {
-  "key": "2b4bwvc2c3x",
-  "text": "Pack it before an adventure and play it when you need it: Push the Mist Clock back 1.",
+  "key": "2bd392wnlwe",
+  "text": "Pack it before an adventure and play it when you need it: Push the Mist Clock back 1, and both heroes get a gold die on their next throw.",
   "kind": "prompt",
   "from": "award"
  },
  {
-  "key": "1lwl8741l5s",
-  "text": "Pack it before an adventure and play it when you need it: Recharge every power.",
+  "key": "tm036pyxkm",
+  "text": "Pack it before an adventure and play it when you need it: Recharge every power, and both heroes get a gold die on their next throw.",
   "kind": "prompt",
   "from": "award"
  },
  {
-  "key": "1sm2nw1owe0",
-  "text": "Pack it before an adventure and play it when you need it: This round, foes that bump you take 1.",
+  "key": "5kn0qc3fpk",
+  "text": "Pack it before an adventure and play it when you need it: This round, foes that bump you take 1, and every Mist creature throws a black die.",
   "kind": "prompt",
   "from": "award"
  },
@@ -954,12 +954,6 @@
   "from": "badge"
  },
  {
-  "key": "1l50h5s34nk",
-  "text": "Bonk foes a little harder.",
-  "kind": "prompt",
-  "from": "badge"
- },
- {
   "key": "2acm7ip0tz4",
   "text": "Callum, pick one.",
   "kind": "prompt",
@@ -1100,6 +1094,12 @@
  {
   "key": "1obncax2gbi",
   "text": "Nolan, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "18jq1jcibut",
+  "text": "One of your dice is always gold.",
   "kind": "prompt",
   "from": "badge"
  },
@@ -2178,6 +2178,18 @@
   "from": "bubble"
  },
  {
+  "key": "5ffrv07i98",
+  "text": "A cheeky imp made of coal smoke.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1ajgwgwj48t",
+  "text": "A cheery wee helper with a tiny shovel.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "29oqc15orbw",
   "text": "A cloud dragon hiding behind the waterfall in Glencoe.",
   "kind": "prompt",
@@ -2186,6 +2198,18 @@
  {
   "key": "27n7jzjlovf",
   "text": "A cold, sneaky Mist flame.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2xdwh03maj",
+  "text": "A dark water-horse with a mane of waterweed.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "17wekdl2feh",
+  "text": "A giant grey stag made of mist.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -2208,6 +2232,12 @@
   "from": "characters"
  },
  {
+  "key": "9x22ba1zu3",
+  "text": "A shining silver horse who gives the heroes rides across the water.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "11v7ag8w145",
   "text": "A silver sea dragon asleep in one of the Fairy Pools of Skye.",
   "kind": "prompt",
@@ -2226,6 +2256,12 @@
   "from": "characters"
  },
  {
+  "key": "1y4dztph3bf",
+  "text": "A storm spirit from the sea, with blue skin and seaweed hair.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "3f4mvdu8hg",
   "text": "A twin ogre.",
   "kind": "prompt",
@@ -2234,6 +2270,12 @@
  {
   "key": "c80odbbb5g",
   "text": "Ailsa the Dragon Mother.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1sbc3oygwt8",
+  "text": "An empty suit of armour, clanking about the castle.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -2490,6 +2532,24 @@
   "from": "characters"
  },
  {
+  "key": "1eq82eytbln",
+  "text": "He guards the glen and will not let anyone out!",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "gic7e7xalz",
+  "text": "He hides in the coal tender and blows soot in your eyes.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "z8v52ietvw",
+  "text": "He keeps Puffer's fire just right.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "i41d4qosl2",
   "text": "He keeps shouting that the Pearl is a SECRET.",
   "kind": "prompt",
@@ -2502,8 +2562,38 @@
   "from": "characters"
  },
  {
+  "key": "cpt7brt31b",
+  "text": "He leads lost walkers safely home.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1so95g9puc4",
   "text": "He makes the soup for the big bonfire feast.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "ilt995bhc1",
+  "text": "He polishes it every morning and waves to the dragons.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "14o44b1ph83",
+  "text": "He rides the waves into the castle.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "8i3hmgh2qh",
+  "text": "He sings the waves to sleep, so every fishing boat comes home safe.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2b2ilmn8amn",
+  "text": "He tries to trick you into riding into the pools!",
   "kind": "prompt",
   "from": "characters"
  },
@@ -2558,6 +2648,12 @@
  {
   "key": "1x0ysb1wa47",
   "text": "It went cold and trapped her.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "j31q6b8dm7",
+  "text": "Keeper of the Calm Sea.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -2700,6 +2796,12 @@
   "from": "characters"
  },
  {
+  "key": "hl040do3my",
+  "text": "Sir Clank.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "27vvofyazvt",
   "text": "Sleepy guards at Edinburgh Castle.",
   "kind": "prompt",
@@ -2708,6 +2810,18 @@
  {
   "key": "7mv1ulf5u",
   "text": "Small ogres in saucepan helmets who do whatever the King says.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "hlruz240zi",
+  "text": "Smudge the Soot Bogle.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "2e2b824xg20",
+  "text": "Smudge the Stoker.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -2726,6 +2840,12 @@
  {
   "key": "jx5j8byp2a",
   "text": "Snowy Mistwalker.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1j8g072o3ye",
+  "text": "Snowy white with golden antlers.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -2754,8 +2874,20 @@
   "from": "characters"
  },
  {
+  "key": "2byzyu2gn9j",
+  "text": "The Blue Man of the Minch.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "1skpktmyush",
   "text": "The Castle Guards.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "62lttuvigj",
+  "text": "The castle's kind old knight, back inside his armour.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -2768,6 +2900,24 @@
  {
   "key": "1s3gbxsb0fy",
   "text": "The grey Pearl grows them around Nessie to hold it tight.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "l0jsrs8683",
+  "text": "The Grey Stag.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "1bhn4shpcso",
+  "text": "The Kelpie.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "uag9xwwcx2",
+  "text": "The Mist got inside it!",
   "kind": "prompt",
   "from": "characters"
  },
@@ -2826,8 +2976,20 @@
   "from": "characters"
  },
  {
+  "key": "1ue7era75uz",
+  "text": "The Silver Kelpie.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
   "key": "yw1c7kde7b",
   "text": "The steam-engine dragon who pulls the Dragon Express.",
+  "kind": "prompt",
+  "from": "characters"
+ },
+ {
+  "key": "12iccjz0yi0",
+  "text": "The White Stag of Glencoe.",
   "kind": "prompt",
   "from": "characters"
  },
@@ -4074,74 +4236,20 @@
   "from": "done check"
  },
  {
-  "key": "ef82smeqpp",
-  "text": "1 dice!",
+  "key": "1rulicr18iu",
+  "text": "2 black dice.",
   "kind": "chatter",
   "from": "element"
  },
  {
-  "key": "18ncouaqzyo",
-  "text": "1 die fewer.",
+  "key": "1kmuuuejy3i",
+  "text": "2 gold dice!",
   "kind": "chatter",
   "from": "element"
  },
  {
-  "key": "1habh2wt0yj",
-  "text": "2 dice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "v7timdk1p5",
-  "text": "3 dice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "9jmveiewmj",
-  "text": "3 more dice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "wod5iofmbm",
-  "text": "4 dice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "1jrfgb6wq0t",
-  "text": "5 dice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "ejel1k4nlq",
-  "text": "6 dice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "2aalcf3i111",
-  "text": "7 dice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "mjcw1aerqc",
-  "text": "8 dice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "jb52mu547h",
-  "text": "9 dice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "18xyp15bmg0",
-  "text": "Earth has the most dice.",
+  "key": "1kdnhb2dzbr",
+  "text": "Earth is your best throw.",
   "kind": "prompt",
   "from": "element"
  },
@@ -4188,26 +4296,8 @@
   "from": "element"
  },
  {
-  "key": "28roryzxnno",
-  "text": "Earth: 7 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "1kvl0lfq8rc",
-  "text": "Earth: 8 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "11lq58f4xsq",
-  "text": "Earth: 9 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "xtps8pioys",
-  "text": "Fire has the most dice.",
+  "key": "2d4jm65kwaa",
+  "text": "Fire is your best throw.",
   "kind": "prompt",
   "from": "element"
  },
@@ -4254,32 +4344,14 @@
   "from": "element"
  },
  {
-  "key": "2ea6u43d34i",
-  "text": "Fire: 7 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "g23lhh6c20",
-  "text": "Fire: 8 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "1kuj54c5159",
-  "text": "Fire: 9 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
   "key": "1gdm4gt6mne",
   "text": "Ice freezes the wind!",
   "kind": "chatter",
   "from": "element"
  },
  {
-  "key": "2a5mjnp0vqo",
-  "text": "Ice has the most dice.",
+  "key": "1wl3sdwxncg",
+  "text": "Ice is your best throw.",
   "kind": "prompt",
   "from": "element"
  },
@@ -4320,26 +4392,8 @@
   "from": "element"
  },
  {
-  "key": "2aix91msr26",
-  "text": "Ice: 7 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "2cvoz1cnzgt",
-  "text": "Ice: 8 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "1h4wbvt6kn0",
-  "text": "Ice: 9 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "1cnuypr0kmm",
-  "text": "Water has the most dice.",
+  "key": "29bu4a0kz9x",
+  "text": "Water is your best throw.",
   "kind": "prompt",
   "from": "element"
  },
@@ -4386,32 +4440,14 @@
   "from": "element"
  },
  {
-  "key": "ovxojbxwbq",
-  "text": "Water: 7 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "zqb62rbbm6",
-  "text": "Water: 8 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "1lav8h3ep1d",
-  "text": "Water: 9 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
   "key": "1vgly8vgfk3",
   "text": "Wind blows the dirt away!",
   "kind": "chatter",
   "from": "element"
  },
  {
-  "key": "27xth5nyspa",
-  "text": "Wind has the most dice.",
+  "key": "15i4x7ho72r",
+  "text": "Wind is your best throw.",
   "kind": "prompt",
   "from": "element"
  },
@@ -4452,26 +4488,20 @@
   "from": "element"
  },
  {
-  "key": "d2b8om8ugz",
-  "text": "Wind: 7 dice.",
-  "kind": "chatter",
-  "from": "element"
+  "key": "19d6kski9rp",
+  "text": "\"Climb on!\" says Nessie. Up, up through the water she swims, faster and faster, until... SPLASH! She bursts out of Loch Ness just as the sun comes up over the hills.",
+  "kind": "story",
+  "from": "epilogue"
  },
  {
-  "key": "1b3vtry4g44",
-  "text": "Wind: 8 dice.",
-  "kind": "chatter",
-  "from": "element"
+  "key": "1as95fsrhht",
+  "text": "And all at once, every last Mist creature turns back too. Mistwalkers become villagers, Wisps become Glimmers, grumbly Cairnies become friendly cairns. Colour floods back into the heather!",
+  "kind": "story",
+  "from": "epilogue"
  },
  {
-  "key": "hui5jfen4u",
-  "text": "Wind: 9 dice.",
-  "kind": "chatter",
-  "from": "element"
- },
- {
-  "key": "12x836g7n7m",
-  "text": "Back in Edinburgh, the villagers line the Royal Mile. Chief Bogroot builds the biggest bonfire Scotland has ever seen, Mudge and Fudge cook a feast, and everyone the Mist let go is dancing!",
+  "key": "2eg88c6gobx",
+  "text": "Back in Edinburgh, everyone gathers round the biggest bonfire Scotland has ever seen. Mudge and Fudge cook a feast, the pipes play, and fireworks burst over the castle!",
   "kind": "story",
   "from": "epilogue"
  },
@@ -4482,326 +4512,380 @@
   "from": "epilogue"
  },
  {
-  "key": "23bqxf5x071",
-  "text": "Callum and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "dn7m0sf8c9",
+  "text": "Callum and Angus, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "ejoamrim37",
-  "text": "Callum and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1sanit64hwo",
+  "text": "Callum and Chris, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "ryw45wqtyb",
-  "text": "Callum and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1xwkbrgv7cy",
+  "text": "Callum and Effie, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1hl94pj879v",
-  "text": "Callum and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1q0gfie84m9",
+  "text": "Callum and Hamish, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1viowdbuk2s",
-  "text": "Callum and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1ktw7y5wzti",
+  "text": "Callum and Jess, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1ybgludjucu",
-  "text": "Callum and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "blnxdx5t0w",
+  "text": "Callum and Morag, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "2z7jelrtg1",
-  "text": "Callum and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1k3xp4xr5s0",
+  "text": "Callum and Sarah, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1r49sqzna8u",
-  "text": "Flora and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "23z3g59qojn",
+  "text": "CRACK! The Gloom Pearl splits, and all the grey gloom pours out of Nessie in a great purple cloud that rushes away. Her dark scales melt like snow, and underneath she shines teal and gold!",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "6jk8glvyuv",
-  "text": "Flora and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1m29u5yhpgq",
+  "text": "Ember looks right at you, Callum. Everyone is waiting. Tap ROAR!",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "fytsg5ggrp",
-  "text": "Flora and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "kop1xpmp53",
+  "text": "Ember looks right at you, Flora. Everyone is waiting. Tap ROAR!",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "3u3fbant5z",
-  "text": "Flora and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1wl2l1em1eb",
+  "text": "Ember looks right at you, Isla. Everyone is waiting. Tap ROAR!",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "173te3tb3ll",
-  "text": "Flora and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "128q6222wzh",
+  "text": "Ember looks right at you, Julia. Everyone is waiting. Tap ROAR!",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "2eyct9couan",
-  "text": "Flora and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "15qefarserx",
+  "text": "Ember looks right at you, Lydia. Everyone is waiting. Tap ROAR!",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "n70q9phsr4",
-  "text": "Flora and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "21d2wg1c3xz",
+  "text": "Ember looks right at you, Nolan. Everyone is waiting. Tap ROAR!",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "14nztt2dxca",
-  "text": "Gorm the Gentle gives rides over the mountains, Grumbleguts mends every bridge, and the Glimmers float along the roads at night to light the way home.",
+  "key": "t9w56b0cfd",
+  "text": "Ember looks right at you, Rory. Everyone is waiting. Tap ROAR!",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1gf3lxkhx9u",
-  "text": "Isla and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "g90xou4ast",
+  "text": "Flora and Angus, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "8qpf05ko2f",
-  "text": "Isla and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "vthq5qmjwo",
+  "text": "Flora and Chris, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "174u1ieac8w",
-  "text": "Isla and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "244dgprtmus",
+  "text": "Flora and Effie, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "quqt0x44ne",
-  "text": "Isla and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1gq8eiszeoj",
+  "text": "Flora and Hamish, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "15oof2vlpqi",
-  "text": "Isla and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "19ea3grkeeu",
+  "text": "Flora and Jess, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "zs0x35firn",
-  "text": "Isla and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1tvzkijn8hr",
+  "text": "Flora and Morag, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1s1u101onif",
-  "text": "Isla and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "135h6ny7n0i",
+  "text": "Flora and Sarah, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "2ayikxxpm8p",
-  "text": "Julia and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "blcj7t38tm",
+  "text": "Isla and Angus, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "5ephfda0jq",
-  "text": "Julia and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "26rfn0v17sl",
+  "text": "Isla and Chris, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "tjj1ccna2l",
-  "text": "Julia and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1hiqs29oywg",
+  "text": "Isla and Effie, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1s948yiuinb",
-  "text": "Julia and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "28fqkcsk9bf",
+  "text": "Isla and Hamish, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "2ep1pxl835s",
-  "text": "Julia and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "ah4mf1lvhw",
+  "text": "Isla and Jess, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1nwp51ihg4d",
-  "text": "Julia and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1ep3wq4g96l",
+  "text": "Isla and Morag, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "49slr75qeu",
-  "text": "Julia and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1lzvdv2kdvn",
+  "text": "Isla and Sarah, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1vj85o9q4lx",
-  "text": "Lydia and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "16cokutqhx1",
+  "text": "Julia and Angus, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "ndwpcx667n",
-  "text": "Lydia and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1aul6ec7qsb",
+  "text": "Julia and Chris, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "2djg6m5up2e",
-  "text": "Lydia and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "muai3n4zzn",
+  "text": "Julia and Effie, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "2997x6tffwc",
-  "text": "Lydia and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "28uh7ie6xa4",
+  "text": "Julia and Hamish, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "2bkn3o3h1uz",
-  "text": "Lydia and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "jze946cnuf",
+  "text": "Julia and Jess, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1zn9v2p0yxz",
-  "text": "Lydia and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "25kco1jdjox",
+  "text": "Julia and Morag, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "2g08puq3d38",
-  "text": "Lydia and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "i9p1iom8w9",
+  "text": "Julia and Sarah, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "zvha3d20e9",
-  "text": "Nessie gives the Heart of Alba back, and the dragons carry it home to the Ring of Stones at Clava, where it glows warm and bright once more.",
+  "key": "1sr17acs6gu",
+  "text": "Lydia and Angus, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "grz57yyhso",
-  "text": "Nolan and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "28ld69hrz0u",
+  "text": "Lydia and Chris, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "nxw4ywasj1",
-  "text": "Nolan and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "nvjbvhtury",
+  "text": "Lydia and Effie, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "1enwf5cuoxq",
-  "text": "Nolan and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1iwymgftxbd",
+  "text": "Lydia and Hamish, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "11w65czdlix",
-  "text": "Nolan and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "zyottw0xrv",
+  "text": "Lydia and Jess, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "n1mcpfl6ae",
-  "text": "Nolan and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "299wb8mq87m",
+  "text": "Lydia and Morag, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "wsvad7e8",
-  "text": "Nolan and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "2cyuvv5ltf7",
+  "text": "Lydia and Sarah, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "21p6vvjfbgd",
-  "text": "Nolan and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "276cl89rj7d",
+  "text": "Made for Nolan and Chris, with love. Christmas 2026.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "24xvcyk9tgj",
-  "text": "Rory and Angus, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "1m0q7xnp362",
+  "text": "Nessie gives you one of her shining scales. Captain Rab promises to sail out and visit her every single day, so Nessie will never be lonely again.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "32f6tknlgo",
-  "text": "Rory and Chris, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "16voms0rzpv",
+  "text": "Nolan and Angus, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "v6i1mvyvaa",
-  "text": "Rory and Effie, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "zn2wysybk4",
+  "text": "Nolan and Chris, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "130qt5d4uzx",
-  "text": "Rory and Hamish, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "116rumq9avn",
+  "text": "Nolan and Effie, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "2a0xguquwow",
-  "text": "Rory and Jess, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "26t5zqokiyw",
+  "text": "Nolan and Hamish, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "ssvygm28kg",
-  "text": "Rory and Morag, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "202i4cyyplt",
+  "text": "Nolan and Jess, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "h7od4mc72n",
-  "text": "Rory and Sarah, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "key": "400eerm5xl",
+  "text": "Nolan and Morag, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "27ns2dbotbh",
-  "text": "She gives you one of her shining scales. Captain Rab promises to sail out and visit her every single day, so Nessie will never be lonely again.",
+  "key": "otzopuw5s5",
+  "text": "Nolan and Sarah, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
-  "key": "rcos9rwcut",
-  "text": "The grey Mist lifts from the whole of Scotland, glen by glen. Colour floods back into the heather, and all twelve dragons wake up and stretch.",
+  "key": "1wh1q09hzvz",
+  "text": "Rory and Angus, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "lw8wz14wnf",
+  "text": "Rory and Chris, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "b8t8rqz6xl",
+  "text": "Rory and Effie, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1tscjt700b5",
+  "text": "Rory and Hamish, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "uuw740fdsy",
+  "text": "Rory and Jess, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "189w8u6l8h0",
+  "text": "Rory and Morag, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "2ftf54rce1y",
+  "text": "Rory and Sarah, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.",
   "kind": "story",
   "from": "epilogue"
  },
  {
   "key": "vxoq0yam99",
   "text": "The Pearl shines gold again. Nessie blinks her big eyes. \"I only wanted to light up my loch so somebody would come and see me,\" she says softly. \"I'm sorry. Thank you for being brave together.\"",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "1vtu5q9uq1x",
+  "text": "The warm Pearl sends a wave of golden light across the Living Map, place by place. Sir Clank waves from Edinburgh, the White Stag bows in Glencoe, the Silver Kelpie splashes in Skye. Every boss the Mist took is free again!",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "ipb7u0ocds",
+  "text": "Then the sky fills with wings. Every dragon you woke comes flying: Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite, Ailsa and old Stonewing, each one shining its own bright colour. And leading them all is Ember, big and strong!",
+  "kind": "story",
+  "from": "epilogue"
+ },
+ {
+  "key": "o90yuqt647",
+  "text": "What a ROAR! The dragons carry the Heart of Alba home to the Ring of Stones at Clava, where it glows warm and bright once more.",
   "kind": "story",
   "from": "epilogue"
  },
@@ -6708,6 +6792,18 @@
   "from": "foe turn"
  },
  {
+  "key": "2dgqct80u8y",
+  "text": "Sir Clank's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "10f1358i8px",
+  "text": "Smudge's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
   "key": "24vfimmalcx",
   "text": "Snow Troll's turn!",
   "kind": "foe",
@@ -6716,6 +6812,24 @@
  {
   "key": "13kwr9spupw",
   "text": "Snowy Mistwalker's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "fpf2gnm0y0",
+  "text": "The Blue Man's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "2brxzn5jkfx",
+  "text": "The Grey Stag's turn!",
+  "kind": "foe",
+  "from": "foe turn"
+ },
+ {
+  "key": "2conp0w6mso",
+  "text": "The Kelpie's turn!",
   "kind": "foe",
   "from": "foe turn"
  },
@@ -7236,8 +7350,8 @@
   "voice": "haggis"
  },
  {
-  "key": "1z7ct8kw6nd",
-  "text": "How to play! Each round, the Mist Die says when the Mist creatures go. On your turn, move, then do one thing: attack, use your power, rest, or use something next to you. Pick the right element to get 3 more dice! Fill Ember's meter with sparks, then ROAR. When a square turns gold, stand on it to win!",
+  "key": "1wfotdqaj4f",
+  "text": "How to play! Each round, the Mist Die says when the Mist creatures go. On your turn, move, then do one thing: attack, use your power, rest, or use something next to you. Pick the right element to turn 2 dice gold! Fill Ember's meter with sparks, then ROAR. When a square turns gold, stand on it to win!",
   "kind": "prompt",
   "from": "help card"
  },
@@ -7530,8 +7644,8 @@
   "from": "how to play"
  },
  {
-  "key": "1mm9tt0v0n3",
-  "text": "The right element adds 3 gold dice! The wrong one takes 1 away. Fire melts ice, so Rory throws fire at a snowy foe.",
+  "key": "6r4n76inps",
+  "text": "The right element turns 2 of your dice gold. Gold dice have more double stars! The wrong element turns 2 dice black: no double stars. Fire melts ice, so Rory throws fire at a snowy foe.",
   "kind": "prompt",
   "from": "how to play"
  },
@@ -7542,8 +7656,8 @@
   "from": "how to play"
  },
  {
-  "key": "ntjdha3hhg",
-  "text": "Your hero card shows 1, 2 or 3 dice for each element. Pick the element you want to throw.",
+  "key": "22fa7szx43k",
+  "text": "Your hero card shows 5, 4, 3, 2 and 1 dice: your best element always has 5. Pick the element you want to throw.",
   "kind": "prompt",
   "from": "how to play"
  },
@@ -8280,8 +8394,8 @@
   "from": "outcome"
  },
  {
-  "key": "10rimx1lvn2",
-  "text": "Bogroot and his ogres blink and smile: the Mist has let them go.",
+  "key": "12tkkr9tki7",
+  "text": "Bogroot blinks and smiles: the Mist has let him go.",
   "kind": "story",
   "from": "outcome"
  },
@@ -8520,8 +8634,8 @@
   "from": "outcome"
  },
  {
-  "key": "2217yezr2dq",
-  "text": "Her warm wings melt the Mist off Mudge, Fudge and the Snow Trolls.",
+  "key": "1t2g12fmyr1",
+  "text": "Her warm wings melt the Mist off Fudge, and the twins are together again!",
   "kind": "story",
   "from": "outcome"
  },
@@ -11022,14 +11136,14 @@
   "from": "pack"
  },
  {
-  "key": "1q38cr1h26n",
-  "text": "Push the Mist Clock back 1.",
+  "key": "1qs8mfndcc8",
+  "text": "Push the Mist Clock back 1, and both heroes get a gold die on their next throw.",
   "kind": "prompt",
   "from": "pack"
  },
  {
-  "key": "207ig2m2508",
-  "text": "Recharge every power.",
+  "key": "1sf26gwyinh",
+  "text": "Recharge every power, and both heroes get a gold die on their next throw.",
   "kind": "prompt",
   "from": "pack"
  },
@@ -11238,8 +11352,8 @@
   "from": "pack"
  },
  {
-  "key": "tkekssxncl",
-  "text": "This round, foes that bump you take 1.",
+  "key": "1t0c1lhxtm4",
+  "text": "This round, foes that bump you take 1, and every Mist creature throws a black die.",
   "kind": "prompt",
   "from": "pack"
  },
@@ -11304,8 +11418,8 @@
   "from": "power"
  },
  {
-  "key": "9ubvnx87di",
-  "text": "Throw Fire dice at every foe next to you at once!",
+  "key": "13vees6n344",
+  "text": "Throw 4 Fire dice at every foe next to you at once!",
   "kind": "hint",
   "from": "power"
  },
@@ -11424,8 +11538,8 @@
   "from": "prologue"
  },
  {
-  "key": "23f5qw21qip",
-  "text": "Everyone the Mist touched went grey, grumpy and muddled. Villagers became Mistwalkers, groaning \"Mmmisty...\". Trolls, ogres, giants and even a kazoo-playing captain got misty too. They are not bad. The Mist is whispering to them.",
+  "key": "22lvdpe2ex6",
+  "text": "Everyone the Mist touched went grey, grumpy and muddled. Villagers became Mistwalkers, groaning \"Mmmisty...\". Trolls, ogres, giants, a suit of armour and even a kazoo-playing captain got misty too. They are not bad. The Mist is whispering to them.",
   "kind": "story",
   "from": "prologue"
  },
@@ -12342,6 +12456,12 @@
   "from": "s1 say"
  },
  {
+  "key": "u34shljup0",
+  "text": "Clank, clank! A misty suit of armour marches out of the Great Hall. It is Sir Clank, lost in the Mist!",
+  "kind": "foe",
+  "from": "s1 say"
+ },
+ {
   "key": "16ts8e9fatc",
   "text": "Crack! Almost there!",
   "kind": "story",
@@ -12402,12 +12522,6 @@
   "from": "s1 say"
  },
  {
-  "key": "jvfnltgu5m",
-  "text": "Toot toot! Captain Rattlebones marches in with his kazoo!",
-  "kind": "foe",
-  "from": "s1 say"
- },
- {
   "key": "14m7s2fnwnr",
   "text": "You found the egg! Stay next to it, and keep the Mist creatures away from it, so it can hatch.",
   "kind": "story",
@@ -12444,6 +12558,12 @@
   "from": "s10 goal"
  },
  {
+  "key": "210ejb0d540",
+  "text": "Guard the newest flame.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
   "key": "1nvyorn3mfe",
   "text": "Light it from up to 2 squares away.",
   "kind": "prompt",
@@ -12476,6 +12596,36 @@
  {
   "key": "26o5v2p5iic",
   "text": "Next: the glowing stone at F6.",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "cgy3njke8l",
+  "text": "Pop Captain Rattlebones to light the last stone: 1 hearts left",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "tud56v10a2",
+  "text": "Pop Captain Rattlebones to light the last stone: 2 hearts left",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "23pdm540hif",
+  "text": "Pop Captain Rattlebones to light the last stone: 3 hearts left",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "15apx7y357x",
+  "text": "Pop Captain Rattlebones to light the last stone: 4 hearts left",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "10859l2r6nt",
+  "text": "Pop Captain Rattlebones to light the last stone: 5 hearts left",
   "kind": "prompt",
   "from": "s10 goal"
  },
@@ -12546,8 +12696,8 @@
   "from": "s10 reel"
  },
  {
-  "key": "ju98icfxe3",
-  "text": "And Captain Rattlebones is here for his last stand. He thinks you want to hurt Nessie, so he guards her secret, kazoo and all.",
+  "key": "2afko2aaof",
+  "text": "And Captain Rattlebones is leading the Mist creatures, kazoo and all. He thinks you want to hurt Nessie, so the last stone will not light until he is popped.",
   "kind": "story",
   "from": "s10 reel"
  },
@@ -12624,8 +12774,14 @@
   "from": "s10 say"
  },
  {
-  "key": "22nx1070tpf",
-  "text": "Rattle rattle, TOOOT! Captain Rattlebones marches in for his last stand. \"Nobody touches Nessie's secret! Blow out those candles, lads!\"",
+  "key": "jxpd4ym432",
+  "text": "Rattle rattle, TOOOT! Captain Rattlebones is here, leading the Mist creatures. \"Nobody lights these candles! Nessie's secret stays secret!\" The last stone will not light until he is popped.",
+  "kind": "foe",
+  "from": "s10 say"
+ },
+ {
+  "key": "28c5ml94q5f",
+  "text": "Rattle rattle! Toot!",
   "kind": "foe",
   "from": "s10 say"
  },
@@ -12864,14 +13020,14 @@
   "from": "s11 reel"
  },
  {
-  "key": "2dg71lwiojj",
-  "text": "Ogre grunts and Mistwalkers are lined up behind three old castle walls, and Ogre King Bogroot is guarding the water gate.",
+  "key": "u7w74wfdnd",
+  "text": "Ogre grunts and Mistwalkers are lined up behind three old castle walls, and Ogre King Bogroot is stomping round the courtyard. He is coming for you!",
   "kind": "story",
   "from": "s11 reel"
  },
  {
-  "key": "1zh4qdgyrpx",
-  "text": "Ogre grunts and Mistwalkers are lined up behind three old castle walls. Bogroot is not here: you chased him off in the Cairngorms!",
+  "key": "7qkswul51m",
+  "text": "Ogre grunts and Mistwalkers are lined up behind three old castle walls. And Ogre King Bogroot is back, still sore from the Cairngorms, and he is coming for you!",
   "kind": "story",
   "from": "s11 reel"
  },
@@ -12927,6 +13083,12 @@
   "key": "rvpyzndzu6",
   "text": "No time to lose! You both run 1 extra square, and Nessie will have one fewer Gloom Tentacle when you dive.",
   "kind": "story",
+  "from": "s11 say"
+ },
+ {
+  "key": "1m46fm1twao",
+  "text": "Ogre King Bogroot is stomping round the courtyard, and he has seen you! \"Nobody gets to Nessie!\"",
+  "kind": "foe",
   "from": "s11 say"
  },
  {
@@ -13248,6 +13410,24 @@
   "from": "s12 goal"
  },
  {
+  "key": "5w8uzw834h",
+  "text": "Warm the Pearl together: 0 of 2",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "d1yl7gfjy0",
+  "text": "Warm the Pearl together: 0 of 2.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "c87gjz2w23",
+  "text": "Warm the Pearl together: 1 of 2.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
   "key": "u2qkd7yk23",
   "text": "Your goal: Find Nessie: splashes 0 of 3.",
   "kind": "prompt",
@@ -13316,12 +13496,6 @@
  {
   "key": "x3gte4a0jl",
   "text": "Your goal: Warm the Pearl together: 0 of 2.",
-  "kind": "prompt",
-  "from": "s12 goal"
- },
- {
-  "key": "22bygm0rpwl",
-  "text": "Your goal: Warm the Pearl together: 1 of 2.",
   "kind": "prompt",
   "from": "s12 goal"
  },
@@ -13830,8 +14004,20 @@
   "from": "s12 say"
  },
  {
+  "key": "251yat5wsmc",
+  "text": "Glooom! The Pearl fights back! A Gloom Tentacle grows back. Every round the Pearl is not warmed together, another one grows. Quick!",
+  "kind": "foe",
+  "from": "s12 say"
+ },
+ {
   "key": "jskd1imalz",
   "text": "Glooom... and one more Gloom Tentacle grows!",
+  "kind": "foe",
+  "from": "s12 say"
+ },
+ {
+  "key": "phfz3e34wl",
+  "text": "Glooom... another tentacle grows back!",
   "kind": "foe",
   "from": "s12 say"
  },
@@ -13898,6 +14084,12 @@
  {
   "key": "2ebkxl3tdzk",
   "text": "The tentacle melts away into bubbles! One more to go.",
+  "kind": "story",
+  "from": "s12 say"
+ },
+ {
+  "key": "195ur4lha34",
+  "text": "The tentacle melts into bubbles! Now warm the Pearl together!",
   "kind": "story",
   "from": "s12 say"
  },
@@ -14664,14 +14856,14 @@
   "from": "s4 say"
  },
  {
-  "key": "1d2jjwfviz3",
-  "text": "Mmmisty... a Mistwalker drifts down from the mountain!",
+  "key": "2a548f5x9cf",
+  "text": "Hrrraaough! A giant grey stag made of mist leaps down from the crags and blocks the way out! But look... a secret path behind the waterfall!",
   "kind": "foe",
   "from": "s4 say"
  },
  {
-  "key": "1t4jobol6o",
-  "text": "STOMP STOMP! Ogre King Bogroot blocks the way out! \"Nobody leaves MY glen!\" But look... a secret path behind the waterfall!",
+  "key": "1d2jjwfviz3",
+  "text": "Mmmisty... a Mistwalker drifts down from the mountain!",
   "kind": "foe",
   "from": "s4 say"
  },
@@ -14742,6 +14934,18 @@
   "from": "s5 goal"
  },
  {
+  "key": "186uxi70clr",
+  "text": "Bonk Gorm: 11 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "s0vttofzbb",
+  "text": "Bonk Gorm: 11 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "1c3iorp4azd",
   "text": "Bonk Gorm: 12 hearts left",
   "kind": "prompt",
@@ -14754,8 +14958,38 @@
   "from": "s5 goal"
  },
  {
-  "key": "17z3e33mnip",
-  "text": "Bonk Gorm: 2 hearts left",
+  "key": "1ge0ak623sc",
+  "text": "Bonk Gorm: 13 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "nm3a8knqr6",
+  "text": "Bonk Gorm: 13 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1blc4i6tiu3",
+  "text": "Bonk Gorm: 14 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "d9orrclcfq",
+  "text": "Bonk Gorm: 14 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "2bvkam06k79",
+  "text": "Bonk Gorm: 16 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1xfweg3lvub",
+  "text": "Bonk Gorm: 16 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -14766,14 +15000,8 @@
   "from": "s5 goal"
  },
  {
-  "key": "2fd3pw9nglc",
-  "text": "Bonk Gorm: 3 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "57uke6k7pi",
-  "text": "Bonk Gorm: 4 hearts left",
+  "key": "1y68scy6c0c",
+  "text": "Bonk Gorm: 3 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -14910,6 +15138,12 @@
   "from": "s5 goal"
  },
  {
+  "key": "28eni92854a",
+  "text": "Your goal: Bonk Gorm: 11 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "1vzr1tt69z8",
   "text": "Your goal: Bonk Gorm: 11 hearts left.",
   "kind": "prompt",
@@ -14924,6 +15158,42 @@
  {
   "key": "2kyzly0p95",
   "text": "Your goal: Bonk Gorm: 12 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1on8oxi3kuf",
+  "text": "Your goal: Bonk Gorm: 13 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "vg72rf3tmo",
+  "text": "Your goal: Bonk Gorm: 13 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "ndh3rasi0s",
+  "text": "Your goal: Bonk Gorm: 14 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "2d9qhuis945",
+  "text": "Your goal: Bonk Gorm: 14 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "2ehemd9vext",
+  "text": "Your goal: Bonk Gorm: 16 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1qjaeh0qy8a",
+  "text": "Your goal: Bonk Gorm: 16 hearts left.",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -15126,12 +15396,6 @@
   "from": "s5 reel"
  },
  {
-  "key": "edc6m5ren9",
-  "text": "After Glencoe, Ogre King Bogroot stomped away north, grumbling. Now the Living Map glows on the tallest mountain in all of Britain: Ben Nevis!",
-  "kind": "story",
-  "from": "s5 reel"
- },
- {
   "key": "2b6r694ehoe",
   "text": "Frost the ice dragon is fast asleep in a pile of stones by the giant. Snowy Mistwalkers are sliding down the path.",
   "kind": "story",
@@ -15140,6 +15404,12 @@
  {
   "key": "k1tzdff7w6",
   "text": "Snoring on the very top is Gorm the Giant. The Mist gives him bad dreams, and when he rolls over in his sleep, he throws GIANT snowballs!",
+  "kind": "story",
+  "from": "s5 reel"
+ },
+ {
+  "key": "5r4gbrkc5s",
+  "text": "The White Stag of Glencoe is free, and the lost villagers are home. Now the Living Map glows on the tallest mountain in all of Britain: Ben Nevis!",
   "kind": "story",
   "from": "s5 reel"
  },
@@ -15492,6 +15762,12 @@
   "from": "s6 say"
  },
  {
+  "key": "e6gn05pakh",
+  "text": "Hee hee! Soot in your eye!",
+  "kind": "foe",
+  "from": "s6 say"
+ },
+ {
   "key": "1h8lzfqaqk8",
   "text": "Mmmisty... a Mistwalker climbs up the side of the train!",
   "kind": "foe",
@@ -15510,6 +15786,12 @@
   "from": "s6 say"
  },
  {
+  "key": "1s9p4p38cc9",
+  "text": "Puff! A little imp made of coal smoke hops out of the coal tender. It is Smudge the Soot Bogle! \"Hee hee! Ogre King Bogroot says STOP THIS TRAIN!\"",
+  "kind": "foe",
+  "from": "s6 say"
+ },
+ {
   "key": "1wgvyun7ryq",
   "text": "Shovel, shovel! Puffer's fire roars. Chuff chuff!",
   "kind": "story",
@@ -15519,12 +15801,6 @@
   "key": "29rfgudnrq5",
   "text": "The lamp blazes bright! It shines a path through the Mist, and Puffer can see the track again!",
   "kind": "story",
-  "from": "s6 say"
- },
- {
-  "key": "c5wj4ltl49",
-  "text": "THUD! An Ogre Grunt jumps onto the engine from a tree. \"Ogre King Bogroot says STOP THIS TRAIN!\"",
-  "kind": "foe",
   "from": "s6 say"
  },
  {
@@ -15888,27 +16164,27 @@
   "from": "s7 say"
  },
  {
+  "key": "26fyzvxxt7w",
+  "text": "Neeeigh... come for a ride...",
+  "kind": "foe",
+  "from": "s7 say"
+ },
+ {
   "key": "1a2voza1yrv",
   "text": "Pop! A Star Pebble flies out of the Mistwalker and into your hand!",
   "kind": "story",
   "from": "s7 say"
  },
  {
-  "key": "111o2ne1yei",
-  "text": "Rattle rattle, toot! Captain Rattlebones jumps out of a pool. \"No peeking! The Gloom Pearl is a SECRET!\"",
-  "kind": "foe",
-  "from": "s7 say"
- },
- {
-  "key": "28c5ml94q5f",
-  "text": "Rattle rattle! Toot!",
-  "kind": "foe",
-  "from": "s7 say"
- },
- {
   "key": "w6ox5i9tm0",
   "text": "Sarah hears a sad song in the water. Is Nessie bad... or is she trapped?",
   "kind": "story",
+  "from": "s7 say"
+ },
+ {
+  "key": "17jxsbrex0j",
+  "text": "Splash! A dark horse with a mane of waterweed rises out of a pool. It is the Kelpie! \"Neeeigh! No peeking! The Gloom Pearl is a SECRET!\"",
+  "kind": "foe",
   "from": "s7 say"
  },
  {
@@ -16284,15 +16560,21 @@
   "from": "s8 say"
  },
  {
-  "key": "1cscjkrfspn",
-  "text": "Splash! Bog Mistwalkers are wading in through the water gate at the back of the castle. Two fronts!",
-  "kind": "story",
-  "from": "s8 say"
- },
- {
   "key": "1fdk779ww3l",
   "text": "Stomp, stomp! More of Bogroot's army marches onto the bridge!",
   "kind": "foe",
+  "from": "s8 say"
+ },
+ {
+  "key": "spyeuymgrn",
+  "text": "Storm and spray! Storm and spray!",
+  "kind": "foe",
+  "from": "s8 say"
+ },
+ {
+  "key": "zdl9o6o6bs",
+  "text": "The Blue Man is tugging at the banner! It can't fly this round. Bonk the foe away from the banner!",
+  "kind": "story",
   "from": "s8 say"
  },
  {
@@ -16332,6 +16614,12 @@
   "from": "s8 say"
  },
  {
+  "key": "hfrr9cwldq",
+  "text": "Whoosh! A storm spirit with blue skin and seaweed hair rides a wave in through the water gate at the back. It is the Blue Man of the Minch! \"Storm and spray!\" Two fronts!",
+  "kind": "foe",
+  "from": "s8 say"
+ },
+ {
   "key": "17o8ga69orp",
   "text": "High in the snowy Cairngorms sleeps Ailsa, the great Dragon Mother. Her nest is empty. The ogres stole her eggs.",
   "kind": "story",
@@ -16346,6 +16634,12 @@
  {
   "key": "1iocf5lc4cf",
   "text": "Bonk Bogroot: 1 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1wxr1v16po6",
+  "text": "Bonk Bogroot: 10 hearts left",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -16388,6 +16682,12 @@
  {
   "key": "1fu6porddo7",
   "text": "Bonk Bogroot: 8 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "tzfrxhsiik",
+  "text": "Bonk Bogroot: 9 hearts left",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -16440,6 +16740,12 @@
   "from": "s9 goal"
  },
  {
+  "key": "3fkcgfrj2t",
+  "text": "Your goal: Bonk Bogroot: 10 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
   "key": "21z86fegst8",
   "text": "Your goal: Bonk Bogroot: 2 hearts left",
   "kind": "prompt",
@@ -16478,6 +16784,12 @@
  {
   "key": "2gi7k0jed5n",
   "text": "Your goal: Bonk Bogroot: 8 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "put5wbi1lf",
+  "text": "Your goal: Bonk Bogroot: 9 hearts left",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -16668,8 +16980,8 @@
   "from": "s9 say"
  },
  {
-  "key": "qy5lbg3zf6",
-  "text": "You grab the egg right from under Mudge's nose! Now carry it to the nest.",
+  "key": "13650yaj2rq",
+  "text": "You grab the egg right from under the Snow Troll's nose! Now carry it to the nest.",
   "kind": "story",
   "from": "s9 say"
  },
@@ -17850,6 +18162,12 @@
   "from": "tease"
  },
  {
+  "key": "1on03llfyi2",
+  "text": "And what has antlers made of mist?",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
   "key": "1sixrcpup6n",
   "text": "Can two heroes warm it together?",
   "kind": "story",
@@ -17904,6 +18222,18 @@
   "from": "tease"
  },
  {
+  "key": "22wd06xfac7",
+  "text": "Something with a mane of waterweed is hiding in the Fairy Pools...",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
+  "key": "1cz7l6oukiz",
+  "text": "Splash!",
+  "kind": "story",
+  "from": "tease"
+ },
+ {
   "key": "1ofvdmh6kxx",
   "text": "Stomp, stomp.",
   "kind": "story",
@@ -17934,20 +18264,8 @@
   "from": "tease"
  },
  {
-  "key": "14pfrwch74k",
-  "text": "Toot!",
-  "kind": "story",
-  "from": "tease"
- },
- {
   "key": "adoykizn1s",
   "text": "Two hungry ogres are stirring a giant soup pot by Loch Lomond.",
-  "kind": "story",
-  "from": "tease"
- },
- {
-  "key": "2nqmzshp5r",
-  "text": "Who is playing a kazoo by the Fairy Pools?",
   "kind": "story",
   "from": "tease"
  },
@@ -17994,12 +18312,6 @@
   "from": "token reel"
  },
  {
-  "key": "1qnjpql696h",
-  "text": "+1 die when your element beats the foe.",
-  "kind": "story",
-  "from": "treasure"
- },
- {
   "key": "23srbs0d03r",
   "text": "+1 Earth die on every attack.",
   "kind": "story",
@@ -18008,6 +18320,12 @@
  {
   "key": "2ct4pxn5usx",
   "text": "+1 Fire die on every attack.",
+  "kind": "story",
+  "from": "treasure"
+ },
+ {
+  "key": "7qty54a819",
+  "text": "+1 gold die when your element beats the foe.",
   "kind": "story",
   "from": "treasure"
  },
@@ -19386,8 +19704,8 @@
   "from": "ui"
  },
  {
-  "key": "24e6skf6qix",
-  "text": "Ember puffs fire down a line of 3 squares.",
+  "key": "279xp2afxz9",
+  "text": "Ember throws 3 Fire dice down a line of 3 squares.",
   "kind": "hint",
   "from": "ui"
  },
@@ -19434,8 +19752,8 @@
   "from": "ui"
  },
  {
-  "key": "1t3sdvqaj3v",
-  "text": "Every foe in it loses the stars you throw, and ice foes lose double!",
+  "key": "f331bumwop",
+  "text": "Every foe in it loses the stars, and ice foes lose double!",
   "kind": "hint",
   "from": "ui"
  },
