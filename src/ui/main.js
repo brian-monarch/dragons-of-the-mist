@@ -1979,12 +1979,13 @@ function bubble(text, foe = false, ms = null) {
     const b = $('bubble');
     $('bubble-text').textContent = text;
     b.classList.toggle('foe', foe);
+    b.classList.add('skip'); // tappable only while it holds up the story; after that taps go through to the board
     b.hidden = false; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
     const p = speak(text);
     const k = app.fast ?? 1;
     const wait = (ms ?? Math.min(4200, 900 + text.length * 38)) * k;
     let done = false;
-    const fin = () => { if (done) return; done = true; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, 1600); res(); };
+    const fin = () => { if (done) return; done = true; b.classList.remove('skip'); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, 1600); res(); };
     // the next thing waits until the narrator has finished the line (a tap on the bubble skips ahead),
     // so a line is never cut off in the middle by the next pop-up
     const spoken = voiceOn() && k >= 1 ? Promise.race([p, new Promise(r => setTimeout(r, 12000))]) : null;
@@ -1992,7 +1993,7 @@ function bubble(text, foe = false, ms = null) {
     b.onclick = () => { stopVoice(); fin(); };
   });
 }
-function bubbleQuick(text, say = true) { const b = $('bubble'); $('bubble-text').textContent = text; b.classList.remove('foe'); b.hidden = false; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, say ? 1800 : 1100); if (say) speak(text); }
+function bubbleQuick(text, say = true) { const b = $('bubble'); $('bubble-text').textContent = text; b.classList.remove('foe', 'skip'); b.hidden = false; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.hidden = true; }, say ? 1800 : 1100); if (say) speak(text); }
 // what happens when you walk next to something you are looking for
 const FIND_HINT = {
   lost: 'Walk next to the villager to find them!',

@@ -146,6 +146,7 @@ button { font-family: inherit; }
 .goal-list .goal span:not(.meter) { flex: 1; }
 .bubble { position: absolute; top: calc(112px + var(--safe-top)); left: 12px; right: 12px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 12px 14px; font-size: 17px; line-height: 1.35; box-shadow: var(--shadow); animation: pop .25s ease; font-weight: 600; }
 .bubble.foe { background: #eef0f3; }
+.bubble:not(.skip) { pointer-events: none; } /* a hint never swallows the tap on the square under it */
 .quest:not([hidden]) + .bubble { top: calc(200px + var(--safe-top)); }
 
 .quest { position: absolute; top: calc(112px + var(--safe-top)); cursor: pointer; left: 12px; right: 12px; display: flex; gap: 10px; align-items: center; background: var(--heather-soft); border: 2px solid var(--heather); border-radius: 18px; padding: 12px 14px; font-size: 18px; font-weight: 800; color: #4b3675; box-shadow: var(--shadow); }

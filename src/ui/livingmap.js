@@ -240,7 +240,7 @@ export function mapSVG(progress, { highlight = null } = {}) {
       s += `<circle r="7.5" fill="#e9ece6" stroke="#7d887f" stroke-width="1.3"/><text y="3" text-anchor="middle" class="lm-num locked">${id}</text></g></g>`;
       continue;
     }
-    s += `<circle r="20" fill="transparent"/>`; // big tap target
+    s += `<circle r="${state === 'open' ? 26 : 20}" fill="transparent"/>`; // big tap target (an open place: a finger-sized 48 px+ even on a small phone)
     if (state === 'open') s += `<circle r="18" class="lm-pulse"/>`;
     s += `<circle r="14.5" fill="#fffaf0" stroke="${ring}" stroke-width="3"/>`;
     if (hasArt(dragon)) s += `<image href="${artURL(dragon, true)}" x="-13" y="-12" width="26" height="26" clip-path="url(#lm-face${id})" class="${state === 'done' ? '' : 'lm-sleep'}"/>`;
