@@ -1,9 +1,9 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
-import { createGame, apply, clone, options, activeHero, partnerOf, canHighFive, goalOf, scenarioDef, guardedNow,
-  SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, reachable, key, COLS, ROWS, dist,
-  attackDice, bestElement, BOSS_OF, finishSquares, glideTiles, lineTiles, EMBER, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, matchup, blockingObjectAt } from '../engine/index.js';
+import { createGame, apply, clone, options, activeHero, partnerOf, goalOf, scenarioDef, guardedNow,
+  SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, key, COLS, ROWS, dist,
+  attackDice, bestElement, BOSS_OF, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
-import { castGalleryHTML, castCardHTML, castCardSay, castName, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
+import { castGalleryHTML, castCardHTML, castCardSay, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
 import { victoryShow, animateVictoryCard, freedShow } from './celebrate.js';
@@ -17,9 +17,8 @@ import { speak, speakAll, setVoice, stop as stopVoice, preload, voiceOn, busy as
 import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY, FREED_SAY } from './script.js';
 import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
-import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
-  ACT_OF, ACT_END, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, isReplay, badgeDef } from '../engine/index.js';
-import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, itemIcon, badgeIcon, awardInfo, awardTile, awardCardHTML, awardSay, recordAward } from './record.js';
+import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
+import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, awardInfo, awardTile, awardCardHTML, awardSay, recordAward } from './record.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';

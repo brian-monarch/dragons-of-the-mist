@@ -499,20 +499,6 @@ export function makeHeatherPatch() {
   return root;
 }
 
-export function makeCoal() {
-  const root = new THREE.Group();
-  root.add(mesh(CYL(), mat('#5a4a3a'), [0, 0.14, 0], [0.32, 0.28, 0.32]));
-  root.add(mesh(TORUS(), mat('#8a6a3a', { metalness: 0.5 }), [0, 0.28, 0], [0.32, 0.32, 0.2], [Math.PI / 2, 0, 0]));
-  const lumps = [];
-  for (let i = 0; i < 5; i++) {
-    const m = mesh(geo('rock', () => new THREE.DodecahedronGeometry(0.45, 0)), mat('#2a2a2e', { flatShading: true, emissive: '#ff6a2a', emissiveIntensity: 0.15 }), [Math.cos(i * 1.3) * 0.14, 0.32 + (i % 2) * 0.06, Math.sin(i * 1.3) * 0.14], 0.16);
-    root.add(m); lumps.push(m);
-  }
-  const glow = glowRing('#ff9a4a'); root.add(glow);
-  root.userData.update = (t) => { glow.visible = !!root.userData.ready; glow.material.opacity = 0.4 + Math.sin(t * 4) * 0.3; };
-  return root;
-}
-
 export function makeLamp() {
   const root = new THREE.Group();
   root.add(mesh(CYL(), mat('#3a3a42', { metalness: 0.5 }), [0, 0.4, 0], [0.04, 0.8, 0.04]));

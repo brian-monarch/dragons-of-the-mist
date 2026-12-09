@@ -11,7 +11,7 @@
 // 2 extra hearts, but the Mist creeps 1 closer) or press on (both heroes walk 1 extra square, and Nessie has
 // 1 fewer Gloom Tentacle in the finale).
 import { addFoe, addObject, placeHero, say, setChoice, heal, hurtHero, damageFoe, rollMistDice, pushMist, freeSpotNear } from '../game.js';
-import { dist, cheb, key, inBounds, terrainAt, canEnterTerrain, heroAt, foeAt, ROWS, COLS } from '../grid.js';
+import { cheb, key, inBounds, terrainAt, canEnterTerrain, heroAt, foeAt, ROWS, COLS } from '../grid.js';
 
 export const TUNE = { wallHp: 3, gormHit: 3, gormAt: 2, bogrootHp: 5, bruise: 2, wideTail: true, every: 4, tailHurt: 2, sorcha: 1, soupAt: 3, soup: 2, pressMove: 1 };
 

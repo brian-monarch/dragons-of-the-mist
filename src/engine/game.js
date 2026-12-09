@@ -9,10 +9,9 @@
 // element, -1 if it is weak. The dragon die: star (1 heart), double star (2 hearts), or spark (fills Ember's meter).
 // 6 sparks: the young hero can call Ember's Roar (3 hearts off any foe).
 
-import { COLS, ROWS, DIRS, ORTHO, sides, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt,
-  objectsAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING, blockingObjectAt, occupied } from './grid.js';
-import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, GOLD_GOOD, BLACK_BAD, DICE_CAP, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, GOLD_FACES, BLACK_FACES, ITEMS, TREASURE_OF, dieFace, mistDieFace } from './data.js';
-import { rand, shuffle } from './rng.js';
+import { COLS, ROWS, DIRS, ORTHO, sides, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING, blockingObjectAt, occupied } from './grid.js';
+import { HEROES, POWERS, FOES, EMBER, ELEMENTS, matchup, GOLD_GOOD, BLACK_BAD, DICE_CAP, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, GOLD_FACES, BLACK_FACES, ITEMS, TREASURE_OF, dieFace, mistDieFace } from './data.js';
+import { rand } from './rng.js';
 
 export const MIST_MAX = 8;
 export const FULL_VICTORY_MAX_MIST = 5;

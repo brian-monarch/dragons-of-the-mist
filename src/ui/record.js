@@ -1,6 +1,6 @@
 // The Record Book (title Menu) and the "Pack your bag" screen before each adventure.
 // Both are tap-only and narrated: Nolan is 6, so one big picture per thing, one sentence per tap.
-import { ITEMS, DRAGON_CARDS, DRAGONS, TREASURE_OF, SCENARIOS, PLACES, BADGES, MEDAL_AT, PACK_DRAGONS, PACK_ITEMS, stickerDef,
+import { ITEMS, DRAGON_CARDS, DRAGONS, TREASURE_OF, SCENARIOS, BADGES, MEDAL_AT, PACK_DRAGONS, PACK_ITEMS, stickerDef,
   ownedItems, ownedDragons, validPack } from '../engine/index.js';
 import { ICON } from './icons.js';
 import { hasArt, artURL } from './art.js';

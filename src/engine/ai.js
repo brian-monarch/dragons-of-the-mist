@@ -1,10 +1,9 @@
 // "Reasonable family" bot. Used by the headless simulator and by the in-game Hint button.
 // It plays sensibly but makes kid-style mistakes at a configurable rate.
-import { options, activeHero, partnerOf, scenarioDef, aliveFoes, canHighFive, bestElement, glideTiles, attackDice,
+import { options, activeHero, partnerOf, scenarioDef, aliveFoes, canHighFive, bestElement, glideTiles,
   adjacentFoes, skimTargets, snareTargets, tuneTiles } from './game.js';
-import { dist, key, ORTHO, DIRS, lineTiles, foeAt, inBounds, canEnterTerrain, heroAt, distanceField, terrainAt } from './grid.js';
+import { dist, key, ORTHO, lineTiles, foeAt, inBounds, canEnterTerrain, distanceField } from './grid.js';
 import { EMBER } from './data.js';
-import { rand, pick } from './rng.js';
 
 // RNG for the bot is separate from game RNG so hints never change the game's dice.
 function botRand(bot) { bot.s = (bot.s * 1103515245 + 12345) & 0x7fffffff; return bot.s / 0x7fffffff; }

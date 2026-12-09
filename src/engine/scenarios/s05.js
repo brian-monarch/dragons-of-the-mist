@@ -3,7 +3,7 @@
 // Snowballs are shown one round ahead (a glowing square): step off it to dodge.
 // Choice: be brave and bonk Gorm, or gather 3 heather for a pillow and win a friend.
 // Twist: an avalanche slides everyone back down the slope, and the snowballs get bigger.
-import { addFoe, addObject, placeHero, say, setChoice, hurtHero, foeDice, rollDice, partnerOf, rollMistDice } from '../game.js';
+import { addFoe, addObject, placeHero, say, setChoice, hurtHero, partnerOf, rollMistDice } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, terrainAt, ROWS } from '../grid.js';
 
 export const TUNE = { gormHp: 12, throwRange: 6, snowDice: 2, startWalkers: 2, slide: 1, bigAfterTwist: true, avalancheWalkers: 0 };

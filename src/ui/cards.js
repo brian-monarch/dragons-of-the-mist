@@ -3,7 +3,6 @@ import { HEROES, FOES, POWERS, ELEMENTS, ELEMENT_INFO, ITEMS, weakTo, diceFor, e
 import { ICON, heroFace, dragonDie, mistDie } from './icons.js';
 import { faceSVG, cardArtHTML } from './art.js';
 
-const pips = (n, color, max = 5) => Array.from({ length: max }, (_, i) => `<i class="pip ${i < n ? 'on' : ''}" style="${i < n ? `background:${color}` : ''}"></i>`).join('');
 
 // One row per element with the dice you throw in it (1-3, plus a treasure's extra die).
 export function elementRows(elements, main, live = null) {
