@@ -453,7 +453,7 @@ function renderChips() {
     (first.meter != null ? `<span class="meter"><i style="width:${Math.round(first.meter * 100)}%"></i></span>` : '') +
     `<span class="n">${goals.length - left.length}/${goals.length}</span></button>`;
   if (st.phase === 'quest') h += `<button class="chip quest-chip" id="chip-quest" aria-label="Read the puzzle">${ICON.star}<span>Puzzle</span></button>`;
-  if (st.ember !== 'egg') h += emberChip(st.sparks);
+  if (st.ember !== 'egg' && st.phase !== 'quest') h += emberChip(st.sparks); // puzzle time: room for the goal's words
   const seen = visibleFoes(st);
   if (seen.length && st.phase !== 'quest') h += `<button class="chip foe-chip" id="chip-foes" aria-label="See the Mist creatures">${ICON.mist}<span>${seen.length}</span></button>`;
   $('chips').innerHTML = h;
