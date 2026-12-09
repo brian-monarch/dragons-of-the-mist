@@ -2,7 +2,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, isSolid, FRIENDLY, BLOCKING, ORTHO, DIRS, COLS, ROWS } from '../grid.js';
 
-export const TUNE = { rest: true, bogrootHp: 11, lurkers: 3, grunts: 1, followSteps: 3, summon: false, spawns: [5, 6] };
+export const TUNE = { rest: true, stagHp: 9, lurkers: 3, grunts: 1, followSteps: 3, summon: false, spawns: [5, 6] };
 
 const EXITS = [[5, 8], [6, 8]];
 const VILLAGERS = [[1, 4], [6, 2], [2, 6]]; // B5, G3, C7 (Dec 8: G3 was E4, so 3-step villagers don't finish by round 4)
@@ -127,12 +127,11 @@ export default {
   },
 
   onTwist(state, ev) {
-    const b = addFoe(state, 'bogroot', 5, 7, { hp: TUNE.bogrootHp, heavy: true, noSummon: !TUNE.summon }, ev);
-    if (b) { b.maxHp = TUNE.bogrootHp; }
+    addFoe(state, 'stag', 5, 7, { hp: TUNE.stagHp }, ev); // this scenario's boss
     for (const [x, y] of FALLS) { state.tiles[key(x, y)] = 'cobble'; state.fog[key(x, y)] = false; }
     ev.push({ e: 'terrain', tiles: FALLS, to: 'cobble' });
     ev.push({ e: 'unfogmany', tiles: FALLS });
-    say(ev, 'STOMP STOMP! Ogre King Bogroot blocks the way out! "Nobody leaves MY glen!" But look... a secret path behind the waterfall!', 'bogroot');
+    say(ev, 'Hrrraaough! A giant grey stag made of mist leaps down from the crags and blocks the way out! But look... a secret path behind the waterfall!', 'stag');
     setChoice(state, {
       id: 'split',
       prompt: 'Split up to cover two paths, or stay together?',

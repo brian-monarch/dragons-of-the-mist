@@ -51,7 +51,7 @@ export default {
       const guard = GUARDS[i];
       if (lunch && guard !== 'ogre') return; // Mudge and Fudge remember your sandwiches
       const g = addFoe(state, guard, x + (x < 3 ? 1 : -1), y, { hp: TUNE.guardHp, goal: around(x, y), camp: i });
-      if (g) g.maxHp = TUNE.guardHp;
+      if (g) g.maxHp = g.hp;
     });
     state.flags.saved = 0;
     state.flags.need = TUNE.need;
@@ -127,7 +127,7 @@ export default {
     }
     const hp = TUNE.bogrootHp - (state.campaign.flags && state.campaign.flags['s8.bridge'] ? TUNE.bruise : 0);
     const bg = addFoe(state, 'bogroot', 3, 0, { hp, heavy: true, untargetable: true, goal: [[3, 1]] }, ev);
-    if (bg) bg.maxHp = hp;
+    if (bg) bg.maxHp = bg.hp;
     say(ev, `STOMP! Ogre King Bogroot climbs up the mountain${hp < TUNE.bogrootHp ? ', still sore from the castle bridge' : ''}. "Those babies are MINE!"`, 'bogroot');
     setChoice(state, {
       id: 'bogroot',

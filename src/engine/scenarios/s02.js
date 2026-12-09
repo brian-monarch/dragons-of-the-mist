@@ -44,7 +44,7 @@ export default {
     placeHero(state, 0, 2, 0);
     placeHero(state, 1, 4, 0);
     const troll = addFoe(state, 'grumbleguts', 3, 4, { hp: TUNE.trollHp, heavy: true, swims: true });
-    troll.maxHp = TUNE.trollHp;
+    troll.maxHp = troll.hp;
     const starts = [[1, 6], [5, 6], [6, 6], [0, 1]];
     for (let i = 0; i < TUNE.startWalkers; i++) addFoe(state, 'mistwalker', starts[i][0], starts[i][1]);
     // the gate Cairnies sleep until a hero comes close, then bump, but never leave the gate

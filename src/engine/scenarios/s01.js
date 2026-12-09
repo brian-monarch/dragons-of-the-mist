@@ -4,7 +4,7 @@ import { dist, coordName, nextTo, standSquares, occupied } from '../grid.js';
 
 export const TUNE = {
   startWalkers: 1,
-  rattleHp: 3,
+  clankHp: 3,
   hatchRounds: 4,
 };
 
@@ -157,8 +157,9 @@ export default {
     if (!best) best = freeSquareNear(state, 2, 5);
     addObject(state, { type: 'livingmap', x: best[0], y: best[1] });
     ev.push({ e: 'mapflies', x: best[0], y: best[1] });
-    const r = addFoe(state, 'rattlebones', 0, 8, { hp: TUNE.rattleHp, noSummon: true }, ev); // first visit: he only marches, no kazoo friends yet
-    if (r) say(ev, 'Toot toot! Captain Rattlebones marches in with his kazoo!', 'rattlebones');
+    // this scenario's boss: the castle's old knight, lost in the Mist (he turns back into himself when you win)
+    const r = addFoe(state, 'clank', 0, 8, { hp: TUNE.clankHp }, ev);
+    if (r) say(ev, 'Clank, clank! A misty suit of armour marches out of the Great Hall. It is Sir Clank, lost in the Mist!', 'clank');
   },
 
   checkWin(state) {

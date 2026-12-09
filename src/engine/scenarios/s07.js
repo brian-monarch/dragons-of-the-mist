@@ -7,7 +7,7 @@ import { addFoe, addObject, placeHero, say, setChoice, partnerOf } from '../game
 import { dist, key, ROWS, nextTo, standSquares } from '../grid.js';
 import { rand } from '../rng.js';
 
-export const TUNE = { need: 3, rightPools: 4, carrierHp: 7, giftDist: 2, riseFrom: 1, riseEvery: 1, rattleHp: 15, whistleEvery: 3, riseMinDist: 3 };
+export const TUNE = { need: 3, rightPools: 4, carrierHp: 7, giftDist: 2, riseFrom: 1, riseEvery: 1, kelpieHp: 13, whistleEvery: 3, riseMinDist: 3 };
 
 export const SYMBOLS = ['fish', 'shell', 'moon', 'star', 'heart'];
 export const SYMBOL_NAMES = { fish: 'fish', shell: 'seashell', moon: 'moon', star: 'star', heart: 'heart' };
@@ -132,8 +132,8 @@ const SCENARIO = {
     const morag = state.heroes.find(h => h.id === 'morag');
     say(ev, 'The pools go still. In the water you see a picture: Nessie, deep under Loch Ness, crying. The Gloom Pearl glows grey on her crown.');
     say(ev, `${morag ? morag.name + ' hears' : 'You hear'} a sad song in the water. Is Nessie bad... or is she trapped?`);
-    const r = addFoe(state, 'rattlebones', 3, 7, { hp: TUNE.rattleHp }, ev);
-    if (r) say(ev, 'Rattle rattle, toot! Captain Rattlebones jumps out of a pool. "No peeking! The Gloom Pearl is a SECRET!"', 'rattlebones');
+    const r = addFoe(state, 'kelpie', 3, 7, { hp: TUNE.kelpieHp }, ev); // this scenario's boss
+    if (r) say(ev, 'Splash! A dark horse with a mane of waterweed rises out of a pool. It is the Kelpie! "Neeeigh! No peeking! The Gloom Pearl is a SECRET!"', 'kelpie');
     setChoice(state, {
       id: 'nessie',
       prompt: 'Nessie looks so sad. Throw a Star Pebble into the pool for her?',

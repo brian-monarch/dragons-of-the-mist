@@ -15,12 +15,19 @@ export function beats(a, b) { return ELEMENT_INFO[a] && ELEMENT_INFO[a].beats ==
 export function weakTo(el) { return ELEMENTS.find(e => ELEMENT_INFO[e].beats === el); }
 // +1 strong, -1 weak, 0 neutral, attacker element vs defender element
 export function matchup(att, def) { return beats(att, def) ? 1 : beats(def, att) ? -1 : 0; }
-export const STRONG_BONUS = 3;   // extra dice when your element beats theirs ("Fire melts ice! 3 more dice!")
-export const WEAK_PENALTY = 1;   // one die fewer when their element beats yours (never below 1)
+// Gold and black dice (Brian, Dec 9 2026). The right element turns 2 of your dice GOLD (a gold die has a second double star
+// where a spark was). The wrong element turns 2 of your dice BLACK (a black die has a spark where its double star was).
+// A gold and a black cancel out. Never more than DICE_CAP dice in a throw: an extra die past that turns one gold instead.
+export const GOLD_GOOD = 2;      // gold dice when your element beats theirs ("Fire melts ice! 2 gold dice!")
+export const BLACK_BAD = 2;      // black dice when their element beats yours
+export const DICE_CAP = 6;       // most dice in one throw
+export const STRONG_BONUS = GOLD_GOOD; // old names, kept for any old import
+export const WEAK_PENALTY = BLACK_BAD;
 export const SPARKS_FULL = 6;    // sparks that fill Ember's meter
 export const ROAR_HEARTS = 3;    // Ember's Roar: hearts off one foe
-// Dice a hero throws in an element, from the 1-5 rating on the hero card: 5 -> 3 dice, 3-4 -> 2, 1-2 -> 1.
-export function diceFor(rating) { return rating >= 5 ? 3 : rating >= 3 ? 2 : rating >= 1 ? 1 : 0; }
+// Dice a hero throws in an element = the 1-5 number on the hero card. Every hero has a 5-4-3-2-1 ladder: 5 in their own
+// element, 4 in the one that beats their weakness (plan B), 1 in the element that beats them.
+export function diceFor(rating) { return Math.max(0, Math.min(5, rating || 0)); }
 
 // Treasures: found in a chest hidden in each scenario 2-9, kept (in the team's bag) once you open it AND win.
 // Before each scenario every hero packs up to 2 of them.
@@ -37,7 +44,7 @@ export const ITEMS = {
   bannock:   { id: 'bannock', name: "Grannie's Bannock", heart: 1, help: '+1 heart, always.' },
   // badge rewards (Record Book): earned, never found in a chest
   boots:     { id: 'boots', name: 'Bog Boots', move: 1, badge: true, help: 'Walk 1 more square every turn.' },
-  brooch:    { id: 'brooch', name: 'Thistle Brooch', strong: 1, badge: true, help: '+1 die when your element beats the foe.' },
+  brooch:    { id: 'brooch', name: 'Thistle Brooch', strong: 1, badge: true, help: '+1 gold die when your element beats the foe.' },
   quaich:    { id: 'quaich', name: 'Silver Quaich', rest: 1, badge: true, help: 'Resting heals 1 more heart.' },
   acorn:     { id: 'acorn', name: 'Golden Acorn', cool: 1, badge: true, help: 'Your power is ready 1 turn sooner.' },
 };
@@ -53,17 +60,20 @@ export const TREASURE_OF = { 2: ['shell', false, [0, 7]], 3: ['feather', true, [
 // The dragon die: 3 stars, 1 double star, 2 sparks (Brian, Dec 8). A face is the hearts it takes off: 1, 2, or 0 for a spark
 // (a spark goes into Ember's meter instead).
 export const DIE_FACES = [1, 1, 1, 2, 0, 0];
-export function dieFace(r) { return DIE_FACES[Math.min(5, Math.floor(r * 6))]; }
+export const GOLD_FACES = [1, 1, 1, 2, 2, 0];   // a spark became a second double star
+export const BLACK_FACES = [1, 1, 1, 0, 0, 0];  // the double star became a spark
+export function dieFace(r, kind = 'n') { const f = kind === 'g' ? GOLD_FACES : kind === 'b' ? BLACK_FACES : DIE_FACES; return f[Math.min(5, Math.floor(r * 6))]; }
 
 // The Mist die: what a Mist creature throws when it bumps a hero. 1 mist puff (a miss), 4 claws, 1 double claw:
 // on average exactly 1 heart a die, so N dice take N hearts on average, the same as the old fixed bump of N.
 export const MIST_DIE_FACES = [0, 1, 1, 1, 1, 2];
-export function mistDieFace(r) { return MIST_DIE_FACES[Math.min(5, Math.floor(r * 6))]; }
+export const MIST_BLACK_FACES = [0, 1, 1, 1, 1, 0]; // a dragon blackened it: the double claw became a puff of mist
+export function mistDieFace(r, black = false) { return (black ? MIST_BLACK_FACES : MIST_DIE_FACES)[Math.min(5, Math.floor(r * 6))]; }
 
 export const HEROES = {
   rory: {
     id: 'rory', role: 'Dragon Rider', slot: 0, move: 4, speed: 3, hearts: 7, main: 'fire',
-    elements: { fire: 5, earth: 3, wind: 2, ice: 2, water: 1 },
+    elements: { fire: 5, earth: 4, wind: 3, ice: 2, water: 1 },
     names: ['Rory', 'Nolan'], // the only names: the narrator has a recording of each
     cloaks: ['#d9643a', '#3a7bd9', '#7a4bc4'],
     power: 'firepuff',
@@ -72,7 +82,7 @@ export const HEROES = {
   },
   isla: {
     id: 'isla', role: 'Sky Pathfinder', slot: 0, move: 4, speed: 4, hearts: 6, main: 'wind',
-    elements: { wind: 5, ice: 3, water: 2, fire: 2, earth: 1 },
+    elements: { wind: 5, fire: 4, water: 3, earth: 2, ice: 1 },
     names: ['Isla', 'Lydia', 'Julia'],
     cloaks: ['#2f9c8f', '#e0a93a', '#d65f8c'],
     power: 'glide',
@@ -81,7 +91,7 @@ export const HEROES = {
   },
   hamish: {
     id: 'hamish', role: 'Shield of the Glen', slot: 1, move: 3, speed: 1, hearts: 10, main: 'earth',
-    elements: { earth: 5, ice: 3, water: 2, fire: 2, wind: 1 },
+    elements: { earth: 5, ice: 4, fire: 3, water: 2, wind: 1 },
     names: ['Hamish', 'Chris'],
     cloaks: ['#3f7d4e', '#9c3b3b', '#36598f'],
     power: 'caber',
@@ -90,7 +100,7 @@ export const HEROES = {
   },
   morag: {
     id: 'morag', role: 'Frost Rune-Weaver', slot: 1, move: 3, speed: 2, hearts: 8, main: 'ice',
-    elements: { ice: 5, water: 4, wind: 2, earth: 1, fire: 1 },
+    elements: { ice: 5, water: 4, wind: 3, earth: 2, fire: 1 },
     names: ['Morag', 'Sarah', 'Jess'],
     cloaks: ['#6a5acd', '#2e8b9a', '#c25a7c'],
     power: 'rune',
@@ -100,7 +110,7 @@ export const HEROES = {
   // the four heroes added in December 2026 (open from the start, same name buttons as the first four)
   callum: {
     id: 'callum', role: 'Loch Skimmer', slot: 0, move: 4, speed: 5, hearts: 6, main: 'water',
-    elements: { water: 5, wind: 3, fire: 2, ice: 2, earth: 1 },
+    elements: { water: 5, wind: 4, ice: 3, fire: 2, earth: 1 },
     names: ['Callum', 'Nolan'],
     cloaks: ['#2b7fb8', '#e07b39', '#3d8f5a'],
     power: 'skim', wade: 1,
@@ -110,7 +120,7 @@ export const HEROES = {
   },
   flora: {
     id: 'flora', role: 'Heather Keeper', slot: 0, move: 4, speed: 2, hearts: 8, main: 'earth',
-    elements: { earth: 5, water: 3, ice: 3, fire: 1, wind: 1 },
+    elements: { earth: 5, ice: 4, water: 3, fire: 2, wind: 1 },
     names: ['Flora', 'Julia', 'Lydia'],
     cloaks: ['#8a5bb0', '#c9a227', '#c2573e'],
     power: 'snare', surefoot: true,
@@ -120,7 +130,7 @@ export const HEROES = {
   },
   angus: {
     id: 'angus', role: 'The Piper', slot: 1, move: 3, speed: 3, hearts: 8, main: 'wind',
-    elements: { wind: 5, fire: 3, water: 2, earth: 2, ice: 1 },
+    elements: { wind: 5, fire: 4, water: 3, earth: 2, ice: 1 },
     names: ['Angus', 'Chris'],
     cloaks: ['#2f5d9e', '#7a3b8f', '#a33a3a'],
     power: 'tune', fiveReach: 2,
@@ -130,7 +140,7 @@ export const HEROES = {
   },
   effie: {
     id: 'effie', role: 'Dragon Smith', slot: 1, move: 3, speed: 2, hearts: 10, main: 'fire',
-    elements: { fire: 5, earth: 4, wind: 2, water: 1, ice: 1 },
+    elements: { fire: 5, earth: 4, ice: 3, wind: 2, water: 1 },
     names: ['Effie', 'Sarah', 'Jess'],
     cloaks: ['#b5502f', '#4a6b8a', '#6b8e3a'],
     power: 'smash', smith: true,
@@ -144,7 +154,7 @@ export const KID_HEROES = ['rory', 'isla', 'callum', 'flora'];
 export const GROWN_HEROES = ['hamish', 'morag', 'angus', 'effie'];
 
 export const POWERS = {
-  firepuff: { name: 'Fire Puff', icon: 'fire', el: 'fire', needsDir: true, cooldown: 2, help: 'Ember puffs fire down a line of 3 squares. Every foe in it loses the stars you throw, and ice foes lose double!' },
+  firepuff: { name: 'Fire Puff', icon: 'fire', el: 'fire', needsDir: true, cooldown: 2, help: 'Ember throws 3 Fire dice down a line of 3 squares. Every foe in it loses the stars, and ice foes lose double!' },
   glide: { name: 'Glide', icon: 'wind', el: 'wind', needsTile: true, cooldown: 2, help: 'Fly up to 4 more squares, over water, walls and foes!' },
   mapread: { name: 'Map Read', icon: 'map', cooldown: 0, help: 'Read the map to clear the fog nearby.' },
   caber: { name: 'Caber Toss', icon: 'caber', el: 'earth', needsTarget: true, cooldown: 2, help: 'Roll Earth dice +2 and knock the foe back 2 squares!' },
@@ -152,7 +162,7 @@ export const POWERS = {
   skim: { name: 'Skimming Stone', icon: 'skim', needsRanged: true, range: 3, cooldown: 2, help: 'Skim a stone at a foe up to 3 squares away in a straight line!' },
   snare: { name: 'Bramble Snare', icon: 'snare', needsFar: true, range: 3, cooldown: 2, help: 'Vines grab a foe up to 3 squares away: it skips its next move and bump.' },
   tune: { name: 'Rousing Tune', icon: 'tune', needsTile: true, cooldown: 2, help: 'Your partner moves right now, and gets 1 more die on their next throw!' },
-  smash: { name: 'Anvil Smash', icon: 'smash', el: 'fire', cooldown: 2, help: 'Throw Fire dice at every foe next to you at once!' },
+  smash: { name: 'Anvil Smash', icon: 'smash', el: 'fire', cooldown: 2, help: 'Throw 4 Fire dice at every foe next to you at once!' },
   unicorn: { name: 'Unicorn Call', icon: 'unicorn', needsTile: true, cooldown: 99, help: 'Sorcha carries a hero far away and heals 1.' },
 };
 
@@ -177,22 +187,33 @@ export const FOES = {
   bogroot: { name: 'Ogre King Bogroot', el: 'water', hp: 10, move: 2, dice: 3, boss: true, summonEvery: 3, says: 'Bring me eggs!' },
   gorm: { name: 'Gorm the Giant', el: 'ice', hp: 12, move: 0, dice: 3, boss: true, says: 'Zzzz... SNOWBALL!' },
   snowtroll: { name: 'Snow Troll', el: 'ice', hp: 4, move: 1, dice: 2, says: 'Grrr-brrr!' },
+  // the five bosses added on Dec 9 2026 (one boss per scenario, freed when you win it: BOSS_OF)
+  clank: { name: 'Sir Clank', el: 'ice', hp: 4, move: 1, dice: 2, boss: true, says: 'Clank... clank... halt!' },
+  stag: { name: 'The Grey Stag', el: 'wind', hp: 8, move: 3, dice: 3, boss: true, heavy: true, says: 'Hrrraaough!' },
+  smudge: { name: 'Smudge the Soot Bogle', el: 'fire', hp: 5, move: 2, dice: 2, boss: true, summonEvery: 3, summons: 'wisp', says: 'Hee hee! Soot in your eye!' },
+  kelpie: { name: 'The Kelpie', el: 'water', hp: 8, move: 3, dice: 3, boss: true, swims: true, summonEvery: 2, summons: 'bogwalker', says: 'Neeeigh... come for a ride...' },
+  blueman: { name: 'The Blue Man of the Minch', el: 'wind', hp: 9, move: 2, dice: 3, boss: true, heavy: true, swims: true, summonEvery: 3, summons: 'bogwalker', says: 'Storm and spray! Storm and spray!' },
   tentacle: { name: 'Gloom Tentacle', el: 'water', hp: 3, move: 0, dice: 2, reach: 2, says: 'Gloooom...' },
   // not creatures: a crumbly bit of the old castle wall at Urquhart (bonk it down), and Nessie herself in the finale
   ruinwall: { name: 'Crumbly Wall', el: 'earth', hp: 6, move: 0, dice: 0, thing: true, says: 'Crrrumble...' },
   nessie: { name: 'Nessie, Queen of the Loch', el: 'water', hp: 2, move: 0, dice: 0, boss: true, friend: true, says: 'Mmmm... my Pearl...' },
 };
 
+// Each scenario's boss (Brian, Dec 9 2026): when you win the scenario, its boss turns back into its true self.
+// The ordinary Mist creatures stay misty until the very end (scenario 12).
+export const BOSS_OF = { 1: 'clank', 2: 'grumbleguts', 3: 'mudge', 4: 'stag', 5: 'gorm', 6: 'smudge', 7: 'kelpie', 8: 'blueman',
+  9: 'fudge', 10: 'rattlebones', 11: 'bogroot', 12: 'nessie' };
+
 // Dragon Cards: once-per-scenario free actions from woken dragons.
 export const DRAGON_CARDS = {
-  ember: { name: "Ember's Warm Puff", help: 'Push the Mist Clock back 1.' },
+  ember: { name: "Ember's Warm Puff", help: 'Push the Mist Clock back 1, and both heroes get a gold die on their next throw.' },
   bramble: { name: "Bramble's Splash", help: 'Push every foe next to a hero 2 squares away.' },
-  thistle: { name: "Thistle's Prickles", help: 'This round, foes that bump you take 1.' },
+  thistle: { name: "Thistle's Prickles", help: 'This round, foes that bump you take 1, and every Mist creature throws a black die.' },
   corrie: { name: "Corrie's Cloud", help: 'Foes lose track of you for a round.' },
   frost: { name: "Frost's Freeze", help: 'All foes skip their next move.' },
   puffer: { name: "Puffer's Steam", help: 'Blow away every foe within 2 squares.' },
   selkie: { name: "Selkie's Wave", help: 'Both heroes heal 3 and may swim this round.' },
   granite: { name: "Granite's Wall", help: 'Foes next to you are stuck for a round.' },
   ailsa: { name: "Mother's Wing", help: 'Both heroes heal 3 and the Mist goes back 1.' },
-  stonewing: { name: "Stonewing's Glow", help: 'Recharge every power.' },
+  stonewing: { name: "Stonewing's Glow", help: 'Recharge every power, and both heroes get a gold die on their next throw.' },
 };

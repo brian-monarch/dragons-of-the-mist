@@ -2,8 +2,8 @@
 // The ruined castle stands on a point in the loch. Three old walls cross the board, and each has two crumbly
 // stones side by side (4 hearts each, 8 a wall). Bonk both to bring a wall down: the heroes bash side by side.
 // Then reach the water gate at F9: Nessie's front door.
-// Bog Mistwalkers wade out of the loch every third round. Ogre King Bogroot guards the courtyard (unless you chased him
-// off in the Cairngorms).
+// Bog Mistwalkers wade out of the loch every third round. Ogre King Bogroot, this scenario's boss, comes for the heroes
+// (with fewer hearts if you chased him off in the Cairngorms). Once the last wall falls, the tail sweeps 2 rows.
 // Friends come back (campaign memory): Grumbleguts holds up one stone of the first wall, Gorm throws a boulder at a wall,
 // Mudge & Fudge bring soup, and Sorcha heals the most tired hero every round.
 // Twist: Nessie's tail rises out of the loch and sweeps a row of the shore every round, shown one round ahead.
@@ -13,7 +13,7 @@
 import { addFoe, addObject, placeHero, say, setChoice, heal, hurtHero, damageFoe, rollMistDice, pushMist, freeSpotNear } from '../game.js';
 import { dist, cheb, key, inBounds, terrainAt, canEnterTerrain, heroAt, foeAt, ROWS, COLS } from '../grid.js';
 
-export const TUNE = { wallHp: 4, gormHit: 3, gormAt: 2, bogrootHp: 6, every: 3, tailHurt: 2, sorcha: 1, soupAt: 3, soup: 2, pressMove: 1 };
+export const TUNE = { wallHp: 3, gormHit: 3, gormAt: 2, bogrootHp: 5, bruise: 2, wideTail: true, every: 4, tailHurt: 2, sorcha: 1, soupAt: 3, soup: 2, pressMove: 1 };
 
 const WALLS = [[[2, 2], [3, 2]], [[3, 4], [4, 4]], [[2, 6], [3, 6]]];   // C3+D3, D5+E5, C7+D7: the crumbly stones of each wall
 const GATE = [5, 8];                      // F9, the water gate
@@ -50,7 +50,7 @@ export default {
     const fl = (state.campaign && state.campaign.flags) || {}, fr = (state.campaign && state.campaign.friends) || {};
     WALLS.forEach((pair, i) => pair.forEach(([x, y]) => {
       const w = addFoe(state, 'ruinwall', x, y, { n: i, hp: TUNE.wallHp, asleep: true, deepSleep: true, heavy: true });
-      if (w) w.maxHp = TUNE.wallHp;
+      if (w) w.maxHp = w.hp;
     }));
     addObject(state, { type: 'watergate', x: GATE[0], y: GATE[1], block: false });
     if (state.campaign.unicorn) addObject(state, { type: 'sorcha', x: SORCHA[0], y: SORCHA[1], block: true, free: true });
@@ -58,10 +58,8 @@ export default {
     addFoe(state, 'wisp', 1, 3); // a cold Wisp over the castle ruins
     addFoe(state, 'ogre', 0, 5);
     addFoe(state, 'cairnie', 5, 5); // misty rubble: it wakes when you come close
-    if (!fl['s9.chase']) {
-      const b = addFoe(state, 'bogroot', 3, 8, { hp: TUNE.bogrootHp, heavy: true, goal: [[4, 8], [5, 7], [4, 7]] });
-      if (b) b.maxHp = TUNE.bogrootHp;
-    } else { addFoe(state, 'ogre', 3, 8, { goal: [[4, 8], [5, 7]] }); addFoe(state, 'ogre', 4, 7, { goal: [[5, 7], [4, 8]] }); }
+    // this scenario's boss: Bogroot comes for the heroes (bruised if you chased him off in the Cairngorms)
+    addFoe(state, 'bogroot', 3, 8, { hp: TUNE.bogrootHp - (fl['s9.chase'] ? TUNE.bruise : 0), heavy: true });
     state.flags.walls = 0;
     state.flags.troll = !!fr.grumbleguts;
     state.flags.gorm = !!fr.gorm;
@@ -93,7 +91,7 @@ export default {
     if (f.troll) say(ev, 'Look! Grumbleguts the troll is here, holding up one of the crumbly stones. "Friends cross for free!"', 'grumbleguts');
     if (f.gorm) say(ev, 'Far up the hill, Gorm the Giant is picking up a big boulder. "I help too!"', 'gorm');
     if (state.objects.some(o => o.type === 'sorcha')) say(ev, 'Sorcha the unicorn waits on the shore. Every round she heals the most tired hero.');
-    if (!f.bogroot) say(ev, 'You chased Bogroot away in the Cairngorms, so he is not here today!');
+    say(ev, f.bogroot ? 'Ogre King Bogroot is stomping round the courtyard, and he has seen you! "Nobody gets to Nessie!"' : 'Ogre King Bogroot is back, still sore from the Cairngorms. "Nobody gets to Nessie!"', 'bogroot');
   },
 
   onChoice(state, id, opt, ev) {
@@ -225,12 +223,17 @@ function laneTiles(state, y) {
   return out;
 }
 
-// aim at the row of a hero (taking turns between them), skipping wall rows
+// aim at the row of a hero (taking turns between them), skipping wall rows. Once the last wall is down the tail
+// thrashes wider: 2 rows (the hero's and the one nearer the loch), a dash for the water gate.
 function aimTail(state, ev) {
   const h = state.heroes[state.round % 2];
   let y = h.y;
   if (!laneTiles(state, y).length) y = Math.max(0, y - 1);
   state.danger = laneTiles(state, y);
+  if (TUNE.wideTail && !state.foes.some(f => f.type === 'ruinwall' && f.hp > 0)) {
+    const y2 = y + 1 < ROWS && laneTiles(state, y + 1).length ? y + 1 : y - 1;
+    if (y2 >= 0 && y2 !== y) state.danger = state.danger.concat(laneTiles(state, y2));
+  }
   ev.push({ e: 'aimtail', tiles: state.danger.slice(), y });
 }
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, apply, options, addFoe, SCENARIOS, HEROES, KID_HEROES, GROWN_HEROES, reachable, key,
+import { createGame, apply, options, addFoe, attackDice, SCENARIOS, HEROES, KID_HEROES, GROWN_HEROES, reachable, key,
   skimTargets, snareTargets, tuneTiles, canHighFive, typicalCampaign } from '../src/engine/index.js';
 
 // a board in the middle of a normal turn, with only the foes the test adds
@@ -19,7 +19,7 @@ test('four young heroes and four grown-ups, each with their own power and name b
   assert.deepEqual(KID_HEROES.length, 4); assert.deepEqual(GROWN_HEROES.length, 4);
   for (const id of [...KID_HEROES, ...GROWN_HEROES]) {
     const d = HEROES[id];
-    assert.equal(Object.values(d.elements).reduce((a, b) => a + b, 0), 13, `${id} element ratings add up to 13`);
+    assert.deepEqual(Object.values(d.elements).sort(), [1, 2, 3, 4, 5], `${id} has a 5-4-3-2-1 element ladder`);
     assert.ok(d.names.length >= 2, `${id} has name buttons`);
   }
   assert.ok(HEROES.callum.names.includes('Nolan')); assert.ok(HEROES.angus.names.includes('Chris'));
@@ -33,7 +33,7 @@ test("Callum skims a stone at a foe 3 squares away in a line", () => {
   assert.deepEqual(skimTargets(s, h), [near.uid]);
   apply(s, { t: 'power', power: 'skim', uid: near.uid });
   assert.equal(h.stage, 'roll');
-  assert.equal(h.pending.el, 'ice', 'picks the element that beats a wind Mistwalker');
+  assert.equal(h.pending.el, 'water', 'his own 5 Water dice beat 3 Ice dice with 2 gold against a wind Mistwalker');
   const ev = apply(s, { t: 'roll' });
   assert.ok(ev.some(e => e.e === 'roll' && e.kind === 'skim'));
   assert.equal(off.hp, off.maxHp);
@@ -88,4 +88,15 @@ test('a Cairnie sits still until a hero comes within 2 squares, and is too heavy
   assert.ok(c.asleep && c.heavy);
   const w = addFoe(s, 'wisp', 6, 8);
   assert.ok(w.swims, 'a Wisp floats over water');
+});
+
+test('element ladder: 2 gold dice for the right element, 2 black for the wrong one, never more than 6 dice', () => {
+  const s = board('rory', 'hamish');
+  const h = activate(s, 0);
+  const ice = addFoe(s, 'snowwalker', 0, 0), water = addFoe(s, 'bogwalker', 1, 0), wind = addFoe(s, 'mistwalker', 2, 0);
+  let d = attackDice(s, h, 'fire', ice); assert.equal(d.n, 5); assert.equal(d.gold, 2); assert.equal(d.black, 0);
+  d = attackDice(s, h, 'fire', water); assert.equal(d.n, 5); assert.equal(d.black, 2); assert.equal(d.gold, 0);
+  d = attackDice(s, h, 'fire', wind); assert.equal(d.n, 5); assert.equal(d.gold + d.black, 0);
+  h.goldUp = 1; d = attackDice(s, h, 'fire', water); assert.equal(d.black, 1, 'a gold and a black cancel out');
+  h.goldUp = 0; h.tuneDie = 3; d = attackDice(s, h, 'fire', wind); assert.equal(d.n, 6); assert.equal(d.gold, 2, 'dice past 6 turn gold');
 });

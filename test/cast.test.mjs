@@ -49,7 +49,8 @@ test('characters stay a "?" until you reach their adventure', async () => {
   const p = { done: { 1: 'full' }, retreats: { 2: 1 } };
   const by = id => CAST.find(c => c.id === id);
   assert.ok(castMet(by('rory'), p));
-  assert.ok(castMet(by('rattlebones'), p));
+  assert.ok(castMet(by('clank'), p));
+  assert.ok(!castMet(by('rattlebones'), p));
   assert.ok(castMet(by('grumbleguts'), p));
   assert.ok(!castMet(by('gorm'), p));
   assert.ok(castMet(by('gorm'), p, 5));

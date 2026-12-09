@@ -16,7 +16,7 @@ import { rand } from '../rng.js';
 import { matchup } from '../data.js';
 import { dist, cheb, key, inBounds, terrainAt, canEnterTerrain, heroAt, foeAt, ROWS, COLS } from '../grid.js';
 
-export const TUNE = { tentacles: 3, tentacleHp: 5, littleHp: 1, reach: 2, cracks: 2, tapsPerMist: 5, splashes: 3, warm: 2, every: 1, tailHurt: 2, restHearts: 2 };
+export const TUNE = { tentacles: 3, tentacleHp: 5, littleHp: 1, reach: 2, cracks: 2, tapsPerMist: 5, splashes: 3, warm: 2, every: 1, tailHurt: 2, restHearts: 2, regrowHp: 3, regrowMax: 2 };
 
 const LAIR = [3, 3];                     // D4, where Nessie settles once she rises
 // where the tentacles grow, nearest the heroes first
@@ -176,6 +176,7 @@ export default {
   onFoeDefeated(state, foe, ev) {
     if (foe.type !== 'tentacle') return;
     const left = state.foes.filter(f => f.type === 'tentacle' && f.hp > 0).length;
+    if (state.flags.open) { if (!left) say(ev, 'The tentacle melts into bubbles! Now warm the Pearl together!'); return; }
     if (left) { say(ev, `The tentacle melts away into bubbles! ${left === 1 ? 'One more to go.' : `${left} more to go.`}`); return; }
     if (state.flags.open) return;
     state.flags.open = true;
@@ -191,6 +192,15 @@ export default {
     const f = state.flags;
     if (f.strikes && f.strikes.length === 1) say(ev, 'Only one hero warmed the Pearl this round. Warm it together next time!');
     f.strikes = [];
+    // the Pearl fights back: every round it isn't cracked, a Gloom Tentacle grows back (never more than 2 at once)
+    if (f.open && !f.free && f.crackRound !== state.round && state.foes.filter(t => t.type === 'tentacle' && t.hp > 0).length < TUNE.regrowMax) {
+      const spot = ARMS.filter(([x, y]) => !foeAt(state, x, y) && !heroAt(state, x, y))
+        .sort((a, b) => Math.min(...state.heroes.map(h => dist(h.x, h.y, a[0], a[1]))) - Math.min(...state.heroes.map(h => dist(h.x, h.y, b[0], b[1]))))[0];
+      if (spot && addFoe(state, 'tentacle', spot[0], spot[1], { hp: TUNE.regrowHp, heavy: true, el: 'water' }, ev)) {
+        say(ev, f.toldRegrow ? 'Glooom... another tentacle grows back!' : 'Glooom! The Pearl fights back! A Gloom Tentacle grows back. Every round the Pearl is not warmed together, another one grows. Quick!', 'tentacle');
+        f.toldRegrow = true;
+      }
+    }
     if (f.tail) { sweep(state, ev); if (state.phase === 'over') return; }
     // Bog Mistwalkers drift in from the dark water
     if (f.risen && state.round >= 2 && state.round % TUNE.every === 0) {
@@ -207,7 +217,7 @@ export default {
       const spot = ARMS.find(([x, y]) => !foeAt(state, x, y) && !heroAt(state, x, y));
       if (spot) {
         const t = addFoe(state, 'tentacle', spot[0], spot[1], { hp: TUNE.tentacleHp, heavy: true }, ev);
-        if (t) { t.maxHp = TUNE.tentacleHp; say(ev, 'Glooom... and one more Gloom Tentacle grows!', 'tentacle'); }
+        if (t) { t.maxHp = t.hp; say(ev, 'Glooom... and one more Gloom Tentacle grows!', 'tentacle'); }
       }
     }
     state.flags.tail = true;
@@ -286,14 +296,14 @@ function rise(state, x, y, ev) {
   const f = state.flags;
   f.risen = true;
   const n = addFoe(state, 'nessie', LAIR[0], LAIR[1], { hp: 9, untargetable: true, heavy: true });
-  if (n) n.maxHp = 9;
+  if (n) n.maxHp = n.hp;
   ev.push({ e: 'nessierise', x, y, uid: n && n.uid, lx: LAIR[0], ly: LAIR[1] });
   say(ev, 'SPLASH! Nessie rises up out of the deep! The grey Gloom Pearl glows on her crown, and her sad eyes look at you.', 'nessie');
   for (let i = 0; i < f.arms + f.little; i++) {
     const [ax, ay] = ARMS[i];
     const hp = i < f.arms ? TUNE.tentacleHp : TUNE.littleHp;
     const t = addFoe(state, 'tentacle', ax, ay, { hp, heavy: true, el: 'water' }, ev);
-    if (t) t.maxHp = hp;
+    if (t) t.maxHp = t.hp;
   }
   say(ev, 'Gloooom... Gloom Tentacles curl up around her!', 'tentacle');
 }
@@ -309,6 +319,7 @@ function strike(state, slot, ev) {
   }
   f.strikes = [];
   f.cracks++;
+  f.crackRound = state.round;
   ev.push({ e: 'pearlcrack', n: f.cracks, of: f.need });
   if (f.cracks < f.need) { say(ev, 'WHOOSH! Together! The grey Pearl glows a little gold. Once more, together!'); return; }
   free(state, ev);

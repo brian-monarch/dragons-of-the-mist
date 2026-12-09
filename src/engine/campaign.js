@@ -252,7 +252,7 @@ export function applyOutcome(progress, scenario, state) {
 
 export const UPGRADES = [
   { id: 'move', name: '+1 Move', help: 'Walk one more square every turn.' },
-  { id: 'attack', name: '+1 Attack', help: 'Bonk foes a little harder.' },
+  { id: 'attack', name: 'Golden Touch', help: 'One of your dice is always gold.' }, // id kept for old saves
   { id: 'power', name: 'Power+', help: 'Your special power gets stronger.' },
 ];
 
@@ -272,6 +272,9 @@ export function typicalCampaign(id, packing = null) {
     if (PAIR_TOKENS[sid] && PAIR_TOKENS[sid].forId === id) p.tokens.push({ from: sid });
   }
   p.ember = id > 9 ? 'big' : id > 5 ? 'small' : id > 1 ? 'hatchling' : 'egg';
+  // after each act (scenarios 4, 8 and 11) every hero picks a badge; count the strongest pick, Golden Touch
+  const acts = Object.keys(ACT_END).filter(a => +a < id).length;
+  if (acts) for (const h of Object.keys(HEROES)) p.upgrades[h] = { attack: acts };
   p.unicorn = id > 3;
   // a typical family finds about two thirds of the treasures
   let k = 0;

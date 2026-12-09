@@ -9,9 +9,9 @@
 // element, -1 if it is weak. The dragon die: star (1 heart), double star (2 hearts), or spark (fills Ember's meter).
 // 6 sparks: the young hero can call Ember's Roar (3 hearts off any foe).
 
-import { COLS, ROWS, DIRS, ORTHO, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt,
+import { COLS, ROWS, DIRS, ORTHO, sides, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt,
   objectsAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING, blockingObjectAt, occupied } from './grid.js';
-import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, STRONG_BONUS, WEAK_PENALTY, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, ITEMS, TREASURE_OF, dieFace, mistDieFace } from './data.js';
+import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, GOLD_GOOD, BLACK_BAD, DICE_CAP, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, ITEMS, TREASURE_OF, dieFace, mistDieFace } from './data.js';
 import { rand, shuffle } from './rng.js';
 
 export const MIST_MAX = 8;
@@ -48,7 +48,7 @@ export function createGame(cfg) {
     foes: [],
     objects: [],
     highFived: 0,
-    shield: { dragon: false, prickles: false, hidden: false, frozen: false },
+    shield: { dragon: false, prickles: false, hidden: false, frozen: false, blackFoe: false },
     cards: camp.cards.map(id => ({ id, used: false })),
     ember: camp.ember,
     campaign: camp,
@@ -98,7 +98,7 @@ function makeHero(h, slot, camp) {
     kind: 'hero', id: h.id, slot, name: h.name || d.names[0], cloak: h.cloak || d.cloaks[0],
     x: 0, y: 0, main: d.main, elements, speed: d.speed, items, block, blockUsed: 0, luck, lastEl: null,
     hearts, maxHearts: hearts,
-    move: d.move + (up.move || 0) + moveUp, bonusDice: up.attack || 0, powerUp: up.power || 0,
+    move: d.move + (up.move || 0) + moveUp, bonusDice: 0, goldUp: up.attack || 0, goldNext: 0, powerUp: up.power || 0,
     strongUp, restUp, coolUp,
     dash: d.speed + dashUp, // Speed on the hero card = Dash tokens per adventure
     steps: 0, stage: 'wait', acted: false, moved: false, pending: null, cd: {}, skip: false, swims: false,
@@ -115,6 +115,7 @@ export function turnOrder(state) {
 // helpers for scenarios
 export function placeHero(state, slot, x, y) { state.heroes[slot].x = x; state.heroes[slot].y = y; }
 
+export const FOE_HEARTS = 1.3;
 export function addFoe(state, type, x, y, extra = {}, ev = null) {
   const d = FOES[type];
   const swims = extra.swims ?? !!d.swims;
@@ -127,7 +128,9 @@ export function addFoe(state, type, x, y, extra = {}, ev = null) {
   if (d.heavy) base.heavy = true;
   if (d.wakeRange) { base.asleep = true; base.wakeRange = d.wakeRange; }
   const f = Object.assign(base, extra);
-  if (extra.hp) f.maxHp = extra.hp;
+  // Mist creatures got tougher with the 5-4-3-2-1 dice (Dec 9 2026): every foe's hearts x FOE_HEARTS, rounded
+  if (!d.friend && f.hp > 1) f.hp = Math.round(f.hp * FOE_HEARTS);
+  f.maxHp = f.hp;
   state.foes.push(f);
   if (ev) ev.push({ e: 'spawn', uid: f.uid, type, x: f.x, y: f.y });
   return f;
@@ -300,7 +303,7 @@ function endFoeBlock(state, ev) {
   state.foeBlock = false;
   const sc = scenarioOf(state);
   if (sc.onFoesDone) sc.onFoesDone(state, ev); // what happens right after the creatures' go (a flame blown out...)
-  state.shield = { dragon: false, prickles: false, hidden: false, frozen: false };
+  state.shield = { dragon: false, prickles: false, hidden: false, frozen: false, blackFoe: false };
   state.foes = state.foes.filter(f => f.hp > 0);
 }
 function initRound(state, ev) {
@@ -368,7 +371,7 @@ function roundEnd(state, ev) {
   if (state.weather === 'sunny') heal(state, 1, ev, 'sun');
   if (sc.onRoundEnd) sc.onRoundEnd(state, ev);
   if (checkWin(state, ev)) return;
-  if (!state.init) state.shield = { dragon: false, prickles: false, hidden: false, frozen: false };
+  if (!state.init) state.shield = { dragon: false, prickles: false, hidden: false, frozen: false, blackFoe: false };
   const rate = sc.mistRate ? sc.mistRate(state) : 1;
   for (let i = 0; i < rate; i++) {
     pushMist(state, 1, ev, 'tick');
@@ -412,20 +415,35 @@ function finish(state, result, ev) {
 
 // A Mist creature throws n Mist dice. In the foe preview (a throwaway copy) the dice are not thrown: each counts
 // as its average (1 heart), so the preview never gives away the real throw and footprints stay the same.
-export function rollMistDice(state, n) {
+// black: how many of the n dice a dragon blackened (their double claw is a puff of mist); they are the last ones.
+export function rollMistDice(state, n, black = 0) {
   const faces = [];
-  for (let i = 0; i < Math.max(0, n); i++) faces.push(state.preview ? 1 : mistDieFace(rand(state)));
+  for (let i = 0; i < Math.max(0, n); i++) faces.push(state.preview ? 1 : mistDieFace(rand(state), i >= n - black));
   return faces;
 }
 
-export function rollDice(state, n) {
+// n dragon dice, the last `gold` of them gold and the `black` before those black (both never at once: they cancel).
+export function rollDice(state, n, gold = 0, black = 0) {
   const faces = [];
-  for (let i = 0; i < Math.max(0, n); i++) faces.push(dieFace(rand(state)));
+  for (let i = 0; i < Math.max(0, n); i++) faces.push(dieFace(rand(state), i >= n - gold ? 'g' : i >= n - gold - black ? 'b' : 'n'));
   return faces;
 }
 
-// Dice a hero throws in an element (shown on the hero card): 1-3 from the card's rating, +1 for a treasure of
-// that element, +1 for a badge or a scenario bonus.
+// Put a throw together: own dice (capped at DICE_CAP, every die past the cap turns one gold), plus gold and black.
+// A gold and a black cancel out. Returns { n, gold, black }.
+export function dicePool(hero, own, m, extraGold = 0) {
+  own = Math.max(1, own);
+  const over = Math.max(0, own - DICE_CAP);
+  const n = Math.min(own, DICE_CAP);
+  const gold = (m > 0 ? GOLD_GOOD + (hero.strongUp || 0) : 0) + (hero.goldUp || 0) + (hero.goldNext || 0) + over + extraGold;
+  const black = m < 0 ? BLACK_BAD : 0;
+  const net = gold - black;
+  return { n, gold: Math.max(0, Math.min(n, net)), black: Math.max(0, Math.min(n, -net)) };
+}
+// average hearts of a pool (hints and the bot)
+export function poolHearts(p) { return (p.n - p.gold - p.black) * 5 / 6 + p.gold * 7 / 6 + p.black * 3 / 6; }
+
+// Dice a hero throws in an element (shown on the hero card): the card's 1-5, +1 for a treasure of that element.
 export function elementDice(hero, el) {
   const d = HEROES[hero.id];
   const base = diceFor((d && d.elements[el]) || 0);
@@ -438,8 +456,8 @@ export function attackDice(state, hero, el, foe, extra = 0) {
   const { base, item } = elementDice(hero, el);
   const m = foe ? matchup(el, foe.el) : 0;
   const own = base + item + hero.bonusDice + (hero.tuneDie || 0) + extra;
-  const n = Math.max(1, own + (m > 0 ? STRONG_BONUS + (hero.strongUp || 0) : m < 0 ? -WEAK_PENALTY : 0));
-  return { n, m, own, base, item, upgrade: hero.bonusDice + extra };
+  const { n, gold, black } = dicePool(hero, own, m);
+  return { n, m, own, base, item, gold, black, upgrade: hero.bonusDice + extra };
 }
 
 // Chance (0..1) that n dragon dice take at least k hearts.
@@ -457,7 +475,7 @@ export function chanceAtLeast(n, k) {
 // best element against a foe (used by hints and the bot)
 export function bestElement(state, hero, foe, extra = 0) {
   let best = hero.main, bn = -1;
-  for (const el of ELEMENTS) { const { n } = attackDice(state, hero, el, foe, extra); if (n > bn) { bn = n; best = el; } }
+  for (const el of ELEMENTS) { const n = poolHearts(attackDice(state, hero, el, foe, extra)) + (el === hero.main ? 0.01 : 0); if (n > bn) { bn = n; best = el; } }
   return best;
 }
 
@@ -566,16 +584,17 @@ function foeAct(state, sc, f, ev) {
     if (f.asleep || f.lurk) return;
     const def = FOES[f.type];
     if (def.summonEvery && !f.noSummon && f.age % def.summonEvery === 0) {
-      const s = addFoe(state, f.type === 'bogroot' ? 'ogre' : 'mistwalker', f.x, f.y, {}, ev);
+      const s = addFoe(state, def.summons || (f.type === 'bogroot' ? 'ogre' : 'mistwalker'), f.x, f.y, {}, ev);
       if (s) say(ev, def.says, f.type);
     }
     if (!state.shield.frozen && !state.shield.hidden && f.move > 0) foeMove(state, f, ev);
     if (state.shield.hidden) return;
-    const target = state.heroes.filter(h => dist(h.x, h.y, f.x, f.y) === 1).sort((a, b) => a.hearts - b.hearts)[0];
+    const near = state.heroes.filter(h => dist(h.x, h.y, f.x, f.y) === 1).sort((a, b) => a.hearts - b.hearts);
+    const target = near.find(h => h.slot === f.focus) || near[0];
     if (target) {
       if (state.shield.dragon) { ev.push({ e: 'block', hero: target.slot, by: 'dragonshield', from: f.uid }); return; }
       const { n, m } = foeBump(state, f, target);
-      const faces = rollMistDice(state, n);
+      const faces = rollMistDice(state, n, state.shield.blackFoe ? 1 : 0);
       const stars = faces.reduce((a, b) => a + b, 0);
       const p = partnerOf(state, target);
       const apart = dist(p.x, p.y, target.x, target.y) > 2;
@@ -585,7 +604,7 @@ function foeAct(state, sc, f, ev) {
       if (target.id === 'hamish' && stars > 0) shield = Math.min(stars, HAMISH_SHIELD);
       if (target.block > target.blockUsed && stars > shield) { const b = Math.min(stars - shield, target.block - target.blockUsed); shield += b; target.blockUsed += b; }
       const dmg = Math.max(0, stars - shield) + (stars > 0 ? extra : 0);
-      ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, bump: n, faces, stars, m, shield, dmg, el: f.el });
+      ev.push({ e: 'foeattack', uid: f.uid, hero: target.slot, bump: n, faces, stars, m, shield, dmg, el: f.el, black: state.shield.blackFoe && n ? 1 : 0 });
       if (dmg > 0) hurtHero(state, target, dmg, ev, f.uid);
       else ev.push({ e: 'block', hero: target.slot, by: shield ? 'shield' : 'miss', from: f.uid });
       if (state.shield.prickles) damageFoe(state, f, 1, ev, 'prickles');
@@ -593,34 +612,85 @@ function foeAct(state, sc, f, ev) {
   }
 }
 
-// A Mist creature walks toward the heroes (or its goal squares). It never walks through anyone or anything.
+// The Mist Creature Rule (Brian, Dec 9 2026; Frosthaven basics, kid-sized). Every walking creature:
+//  1. picks a focus: the hero it can reach and bump in the fewest steps (tie: closer as the crow flies, then the young hero);
+//  2. walks the shortest way to a square next to its focus. It may pass through other creatures but never stops on one;
+//  3. can't get there this turn? It gets as close as it can along that path, and never ends farther away;
+//  4. already next to its focus? It stays put and bumps.
+//  5. Objective creatures (f.goal: the puffer, the banner, a flame...) use the objective as their focus, unless a hero is
+//     right next to them or stands in their way: then that hero is the focus.
+// It sets f.focus (a hero slot or null) for the bump and the preview.
 export function foeMove(state, f, ev, goalTiles = null) {
-  const goals = [];
-  const targets = goalTiles || f.goal || null; // f.goal: squares this foe walks to instead of chasing heroes
   const heroes = state.heroes;
-  if (targets) goals.push(...targets);
-  else for (const h of heroes) goals.push([h.x, h.y]);
-  const pass = (x, y) => canEnterTerrain(state, x, y, f) && (!foeAt(state, x, y) || (x === f.x && y === f.y));
-  const passGoal = (x, y) => pass(x, y) || heroes.some(h => h.x === x && h.y === y);
-  const field = distanceField(goals, passGoal);
-  const path = [];
+  const targets = goalTiles || f.goal || null;
+  const terr = (x, y) => canEnterTerrain(state, x, y, f);
+  // walking through: terrain ok, no hero in the way (other creatures are fine to pass)
+  const through = (x, y) => terr(x, y) && !heroAt(state, x, y);
+  const free = (x, y) => (x === f.x && y === f.y) || !foeAt(state, x, y);
+  const nextToHero = heroes.filter(h => dist(h.x, h.y, f.x, f.y) === 1);
+  f.focus = null;
+  let goals = null;
+  if (targets) {
+    if (nextToHero.length) { f.focus = nextToHero.sort((a, b) => a.hearts - b.hearts)[0].slot; return; }
+    // a hero standing on the way to the objective becomes the focus
+    const open = distanceField(targets, (x, y) => terr(x, y));
+    const shut = distanceField(targets, through);
+    const here = key(f.x, f.y);
+    if (open[here] < Infinity && shut[here] > open[here]) {
+      const blocker = heroes.filter(h => open[key(h.x, h.y)] < open[here]).sort((a, b) => dist(a.x, a.y, f.x, f.y) - dist(b.x, b.y, f.x, f.y))[0];
+      if (blocker) f.focus = blocker.slot;
+    }
+    if (f.focus === null) {
+      goals = targets.filter(([x, y]) => inBounds(x, y) && terr(x, y) && free(x, y));
+      if (!goals.length) goals = targets.filter(([x, y]) => inBounds(x, y) && terr(x, y)); // all taken: crowd as close as it can
+    }
+  }
+  if (!goals) {
+    if (f.focus === null) {
+      if (nextToHero.length) { f.focus = nextToHero.sort((a, b) => a.hearts - b.hearts)[0].slot; return; }
+      let best = null;
+      for (const h of heroes) {
+        const sq = sides(h.x, h.y).filter(([x, y]) => through(x, y) && free(x, y));
+        const fd = distanceField(sq, through)[key(f.x, f.y)];
+        const score = [fd, dist(h.x, h.y, f.x, f.y), h.slot];
+        if (!best || score[0] < best.s[0] || (score[0] === best.s[0] && (score[1] < best.s[1] || (score[1] === best.s[1] && score[2] < best.s[2])))) best = { h, s: score };
+      }
+      if (best) f.focus = best.h.slot;
+    }
+    const fh = heroes.find(h => h.slot === f.focus);
+    if (!fh) return;
+    if (dist(fh.x, fh.y, f.x, f.y) === 1) return;
+    goals = sides(fh.x, fh.y).filter(([x, y]) => through(x, y) && free(x, y));
+    // every square next to the focus is filled: head for the focus itself and stop as close as possible
+    if (!goals.length) goals = [[fh.x, fh.y]];
+  }
+  if (!goals.length) return;
+  const gset = new Set(goals.map(([x, y]) => key(x, y)));
+  const field = distanceField(goals, (x, y) => through(x, y) || gset.has(key(x, y)));
+  if (field[key(f.x, f.y)] === Infinity || field[key(f.x, f.y)] === 0) return;
+  // walk down the field (through other creatures), then back up to the last square nobody else stands on
+  const route = [];
+  let cx = f.x, cy = f.y;
   for (let s = 0; s < f.move; s++) {
-    if (!targets && heroes.some(h => dist(h.x, h.y, f.x, f.y) === 1)) break;
-    const here = field[key(f.x, f.y)];
+    const here = field[key(cx, cy)];
     if (here === 0) break;
-    let best = null, bestD = here;
+    let best = null, bestD = here, bestTie = Infinity;
     for (const d of ORTHO) {
-      const nx = f.x + DIRS[d][0], ny = f.y + DIRS[d][1];
-      if (!inBounds(nx, ny)) continue;
-      if (!canEnterTerrain(state, nx, ny, f) || foeAt(state, nx, ny) || heroAt(state, nx, ny)) continue;
+      const nx = cx + DIRS[d][0], ny = cy + DIRS[d][1];
+      if (!inBounds(nx, ny) || !through(nx, ny)) continue;
       const dd = field[key(nx, ny)];
-      if (dd < bestD) { bestD = dd; best = [nx, ny]; }
+      const tie = foeAt(state, nx, ny) ? 1 : 0; // on equal paths, prefer an open square
+      if (dd < bestD || (dd === bestD && dd < here && tie < bestTie)) { bestD = dd; best = [nx, ny]; bestTie = tie; }
     }
     if (!best) break;
-    f.x = best[0]; f.y = best[1];
-    path.push(best);
+    cx = best[0]; cy = best[1];
+    route.push(best);
   }
-  if (path.length) ev.push({ e: 'foemove', uid: f.uid, path });
+  while (route.length && foeAt(state, route[route.length - 1][0], route[route.length - 1][1])) route.pop();
+  if (!route.length) return;
+  const end = route[route.length - 1];
+  f.x = end[0]; f.y = end[1];
+  ev.push({ e: 'foemove', uid: f.uid, path: route });
 }
 
 // ---------------------------------------------------------------- foe preview
@@ -896,10 +966,10 @@ export function apply(state, a) {
         const f = state.foes.find(x => x.uid === a.uid && x.hp > 0);
         if (!f || h.acted || dist(f.x, f.y, h.x, h.y) !== 1 || f.untargetable) return ev;
         const el = ELEMENTS.includes(a.el) ? a.el : h.main;
-        const { n, m } = attackDice(state, h, el, f);
-        h.pending = { kind: 'attack', uid: f.uid, el, dice: n, m };
+        const { n, m, gold, black } = attackDice(state, h, el, f);
+        h.pending = { kind: 'attack', uid: f.uid, el, dice: n, m, gold, black };
         h.stage = 'roll';
-        ev.push({ e: 'aim', hero: h.slot, uid: f.uid, el, dice: n, m });
+        ev.push({ e: 'aim', hero: h.slot, uid: f.uid, el, dice: n, m, gold, black });
         return ev;
       }
       case 'power': {
@@ -971,7 +1041,7 @@ export function wakeUncovered(state, ev) {
 function resolveRoll(state, h, ev) {
   const p = h.pending; h.pending = null;
   const sc = scenarioOf(state);
-  const faces = rollDice(state, p.dice);
+  const faces = rollDice(state, p.dice, p.gold || 0, p.black || 0);
   const stars = faces.reduce((s, x) => s + x, 0);
   // sparks fill Ember's meter (only once Ember has hatched)
   const sparks = faces.filter(x => x === 0).length;
@@ -980,6 +1050,7 @@ function resolveRoll(state, h, ev) {
   const gained = state.sparks - before;
   state.stats.sparks = (state.stats.sparks || 0) + gained;
   h.tuneDie = 0; // the piper's extra die lasts one throw
+  h.goldNext = 0; // so does a dragon's gold die
   if (p.kind === 'attack' || p.kind === 'caber' || p.kind === 'skim' || p.kind === 'smash') {
     h.lastEl = p.el || h.lastEl;
     state.stats.els = state.stats.els || {};
@@ -994,13 +1065,13 @@ function resolveRoll(state, h, ev) {
   if (p.m < 0) state.stats.weak++;
   if (p.kind === 'attack' || p.kind === 'caber' || p.kind === 'skim') {
     const f = state.foes.find(x => x.uid === p.uid && x.hp > 0);
-    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, stars, m: p.m, uid: p.uid, hpBefore: f ? f.hp : 0, foeEl: f ? f.el : null, sparks: gained, meter: state.sparks });
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, gold: p.gold || 0, black: p.black || 0, stars, m: p.m, uid: p.uid, hpBefore: f ? f.hp : 0, foeEl: f ? f.el : null, sparks: gained, meter: state.sparks });
     if (f && stars > 0) damageFoe(state, f, smithHit(h, f, stars), ev, p.kind);
     else if (f) ev.push({ e: 'whoops', uid: f.uid });
     if (p.kind === 'caber' && f && f.hp > 0 && !f.heavy) knockback(state, f, h.x, h.y, 2 + h.powerUp, ev);
   }
   if (p.kind === 'smash') {
-    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: 'fire', faces, stars, m: 0, sparks: gained, meter: state.sparks });
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: 'fire', faces, gold: p.gold || 0, black: 0, stars, m: 0, sparks: gained, meter: state.sparks });
     ev.push({ e: 'smash', hero: h.slot, uids: p.uids });
     for (const uid of p.uids) {
       const f = state.foes.find(x => x.uid === uid && x.hp > 0);
@@ -1010,7 +1081,7 @@ function resolveRoll(state, h, ev) {
     }
   }
   if (p.kind === 'firepuff') {
-    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: 'fire', faces, stars, m: 0, sparks: gained, meter: state.sparks });
+    ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: 'fire', faces, gold: p.gold || 0, black: 0, stars, m: 0, sparks: gained, meter: state.sparks });
     ev.push({ e: 'firepuff', hero: h.slot, dir: p.dir, tiles: p.tiles });
     for (const [x, y] of p.tiles) {
       if (state.fog[key(x, y)]) { state.fog[key(x, y)] = false; ev.push({ e: 'unfog', x, y }); }
@@ -1029,6 +1100,8 @@ function resolveRoll(state, h, ev) {
 export function puffHit(stars, f) { const m = matchup('fire', f.el); return m > 0 ? stars * 2 : Math.max(0, stars + m); }
 
 // Effie's Smith's Strength: double damage to things (a crumbly wall, a gate)
+const EMBER_PUFF = 3;  // Ember's own Fire dice for a Fire Puff
+const SMASH_DICE = 4;  // Effie's Anvil Smash
 function smithHit(h, f, dmg) { return h.smith && FOES[f.type] && FOES[f.type].thing ? dmg * 2 : dmg; }
 
 function usePower(state, h, a, ev) {
@@ -1038,20 +1111,21 @@ function usePower(state, h, a, ev) {
       if (!ORTHO.includes(a.dir)) return false;
       const em = EMBER[state.ember];
       const tiles = lineTiles(state, h.x, h.y, a.dir, em.puffLen + h.powerUp);
-      // Ember's whole fire: Rory's full Fire dice (+1 once Ember is Small, +2 when Big), at every foe in the line
-      const dice = Math.max(1, elementDice(h, 'fire').n + em.puffDice + h.bonusDice + (h.tuneDie || 0));
-      h.pending = { kind: 'firepuff', dir: a.dir, tiles, dice, el: 'fire', m: 0 };
+      // Ember's own fire: 3 Fire dice (4 once Ember is Small, 5 when Big), at every foe in the line
+      const pool = dicePool(h, EMBER_PUFF + em.puffDice + h.bonusDice + (h.tuneDie || 0), 0);
+      const dice = pool.n;
+      h.pending = { kind: 'firepuff', dir: a.dir, tiles, dice, gold: pool.gold, el: 'fire', m: 0 };
       h.cd.firepuff = Math.max(1, POWERS.firepuff.cooldown + 1 - (h.coolUp || 0));
-      ev.push({ e: 'aim', hero: h.slot, kind: 'firepuff', dir: a.dir, tiles, el: 'fire', dice, m: 0 });
+      ev.push({ e: 'aim', hero: h.slot, kind: 'firepuff', dir: a.dir, tiles, el: 'fire', dice, gold: pool.gold, m: 0 });
       return 'roll';
     }
     case 'caber': {
       const f = state.foes.find(x => x.uid === a.uid && x.hp > 0);
       if (!f || dist(f.x, f.y, h.x, h.y) !== 1) return false;
-      const { n, m } = attackDice(state, h, 'earth', f, 2 + h.powerUp);
-      h.pending = { kind: 'caber', uid: f.uid, el: 'earth', dice: n, m };
+      const { n, m, gold, black } = attackDice(state, h, 'earth', f, 2 + h.powerUp);
+      h.pending = { kind: 'caber', uid: f.uid, el: 'earth', dice: n, m, gold, black };
       h.cd.caber = Math.max(1, POWERS.caber.cooldown + 1 - (h.coolUp || 0));
-      ev.push({ e: 'aim', hero: h.slot, kind: 'caber', uid: f.uid, el: 'earth', dice: n, m });
+      ev.push({ e: 'aim', hero: h.slot, kind: 'caber', uid: f.uid, el: 'earth', dice: n, m, gold, black });
       return 'roll';
     }
     case 'glide': {
@@ -1066,10 +1140,10 @@ function usePower(state, h, a, ev) {
       const f = state.foes.find(x => x.uid === a.uid && x.hp > 0);
       if (!f || !skimTargets(state, h).includes(f.uid)) return false;
       const el = ELEMENTS.includes(a.el) ? a.el : bestElement(state, h, f);
-      const { n, m } = attackDice(state, h, el, f);
-      h.pending = { kind: 'skim', uid: f.uid, el, dice: n, m };
+      const { n, m, gold, black } = attackDice(state, h, el, f);
+      h.pending = { kind: 'skim', uid: f.uid, el, dice: n, m, gold, black };
       h.cd.skim = Math.max(1, POWERS.skim.cooldown + 1 - (h.coolUp || 0));
-      ev.push({ e: 'aim', hero: h.slot, kind: 'skim', uid: f.uid, el, dice: n, m });
+      ev.push({ e: 'aim', hero: h.slot, kind: 'skim', uid: f.uid, el, dice: n, m, gold, black });
       return 'roll';
     }
     case 'snare': {
@@ -1095,10 +1169,12 @@ function usePower(state, h, a, ev) {
     case 'smash': {
       const fs = adjacentFoes(state, h);
       if (!fs.length) return false;
-      const dice = Math.max(1, elementDice(h, 'fire').n + 1 + h.bonusDice + (h.tuneDie || 0) + (h.powerUp || 0));
-      h.pending = { kind: 'smash', uids: fs.map(f => f.uid), el: 'fire', dice, m: 0 };
+      // the hammer: 4 Fire dice at every foe next to her
+      const pool = dicePool(h, SMASH_DICE + h.bonusDice + (h.tuneDie || 0) + (h.powerUp || 0), 0);
+      const dice = pool.n;
+      h.pending = { kind: 'smash', uids: fs.map(f => f.uid), el: 'fire', dice, gold: pool.gold, m: 0 };
       h.cd.smash = Math.max(1, POWERS.smash.cooldown + 1 - (h.coolUp || 0));
-      ev.push({ e: 'aim', hero: h.slot, kind: 'smash', uids: fs.map(f => f.uid), el: 'fire', dice, m: 0 });
+      ev.push({ e: 'aim', hero: h.slot, kind: 'smash', uids: fs.map(f => f.uid), el: 'fire', dice, gold: pool.gold, m: 0 });
       return 'roll';
     }
     case 'rune': {
@@ -1135,9 +1211,9 @@ function usePower(state, h, a, ev) {
 
 function playCard(state, h, id, ev) {
   switch (id) {
-    case 'ember': pushMist(state, -1, ev, 'card'); break;
+    case 'ember': pushMist(state, -1, ev, 'card'); for (const hero of state.heroes) hero.goldNext = (hero.goldNext || 0) + 1; break;
     case 'bramble': for (const hero of state.heroes) for (const f of adjacentFoes(state, hero)) if (!f.heavy) knockback(state, f, hero.x, hero.y, 2, ev); break;
-    case 'thistle': state.shield.prickles = true; break;
+    case 'thistle': state.shield.prickles = true; state.shield.blackFoe = true; break;
     case 'corrie': state.shield.hidden = true; break;
     case 'frost': state.shield.frozen = true; break;
     case 'puffer':
@@ -1146,7 +1222,7 @@ function playCard(state, h, id, ev) {
     case 'selkie': heal(state, 3, ev, 'card'); for (const hero of state.heroes) hero.swims = true; break;
     case 'granite': state.shield.frozen = true; break;
     case 'ailsa': heal(state, 3, ev, 'card'); pushMist(state, -1, ev, 'card'); break;
-    case 'stonewing': for (const hero of state.heroes) hero.cd = {}; break;
+    case 'stonewing': for (const hero of state.heroes) { hero.cd = {}; hero.goldNext = (hero.goldNext || 0) + 1; } break;
   }
 }
 

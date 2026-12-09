@@ -8,7 +8,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, ROWS } from '../grid.js';
 
-export const TUNE = { need: 6, towerBonus: 1, gateRounds: 2, gateRest: 2, bogrootAt: 2, bogrootHp: 14, ogreEvery: 1, backFrom: 0, bridgeBonk: 2, ogreHp: 4 };
+export const TUNE = { need: 6, towerBonus: 1, gateRounds: 2, gateRest: 2, bogrootAt: 2, bogrootHp: 8, bluemanHp: 6, ogreEvery: 1, backFrom: 0, bridgeBonk: 2, ogreHp: 4 };
 
 const BANNER = [3, 6];       // D7, in the middle of the courtyard
 const LEVER = [4, 4];        // E5, just inside the gate
@@ -120,7 +120,7 @@ export default {
       if (state.flags.banner < state.flags.need) say(ev, `The Clan Banner flies! ${state.flags.need - state.flags.banner} more round${state.flags.need - state.flags.banner === 1 ? '' : 's'} to go.`);
     } else {
       ev.push({ e: 'bannertug', uid: pests[0].uid });
-      say(ev, `${pests[0].type === 'ogre' || pests[0].type === 'bogroot' ? 'An ogre' : 'A Mistwalker'} is tugging at the banner! It can't fly this round. Bonk the foe away from the banner!`);
+      say(ev, `${pests[0].type === 'ogre' || pests[0].type === 'bogroot' ? 'An ogre' : pests[0].type === 'blueman' ? 'The Blue Man' : 'A Mistwalker'} is tugging at the banner! It can't fly this round. Bonk the foe away from the banner!`);
     }
     // the gate creaks back up after a while
     if (state.flags.gateUntil && state.round >= state.flags.gateUntil) openGate(state, ev, false);
@@ -130,8 +130,8 @@ export default {
   },
 
   onTwist(state, ev) {
-    say(ev, 'Splash! Bog Mistwalkers are wading in through the water gate at the back of the castle. Two fronts!');
-    addFoe(state, 'bogwalker', BACK[0][0], BACK[0][1], { swims: true, goal: NEAR_BANNER }, ev);
+    say(ev, 'Whoosh! A storm spirit with blue skin and seaweed hair rides a wave in through the water gate at the back. It is the Blue Man of the Minch! "Storm and spray!" Two fronts!', 'blueman');
+    addFoe(state, 'blueman', BACK[0][0], BACK[0][1], { hp: TUNE.bluemanHp, goal: NEAR_BANNER }, ev); // this scenario's boss
     setChoice(state, {
       id: 'defend',
       prompt: 'Where should the clan help most?',

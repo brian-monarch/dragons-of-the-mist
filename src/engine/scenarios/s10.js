@@ -9,7 +9,7 @@
 import { addFoe, addObject, placeHero, say, setChoice } from '../game.js';
 import { dist, cheb, ROWS } from '../grid.js';
 
-export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 8, double: [4, 7], reach: 2 };
+export const TUNE = { stones: 5, walkersFrom: 1, every: 1, rattleHp: 4, double: [5], reach: 2 };
 
 const STONES = [[1, 2], [1, 5], [3, 7], [5, 5], [5, 2]]; // B3, B6, D8, F6, F3: once round the ring
 const CENTRE = [3, 4];                                    // D5, Fergus asleep in the centre stone
@@ -48,6 +48,9 @@ export default {
     addObject(state, { type: 'sleepdragon', dragon: 'stonewing', x: STONEWING[0], y: STONEWING[1], color: '#6c7b70', block: true });
     addFoe(state, 'mistwalker', 0, 7);
     addFoe(state, 'wisp', 6, 8); // a cold Wisp, drawn to the dark stones
+    // this scenario's boss leads the march from the start; the last stone won't light until he is popped
+    addFoe(state, 'rattlebones', 3, 2, { hp: TUNE.rattleHp });
+    state.flags.hot = -1;
     state.flags.lit = 0;
     state.flags.safe = 0;
     state.quest = {
@@ -65,6 +68,7 @@ export default {
   },
 
   onQuestSolved(state, ev) {
+    say(ev, 'Rattle rattle, TOOOT! Captain Rattlebones is here, leading the Mist creatures. "Nobody lights these candles! Nessie\'s secret stays secret!" The last stone will not light until he is popped.', 'rattlebones');
     say(ev, 'The first stone glows a little, waiting for fire. Get close to it, 2 squares away or nearer, and tap Light, or puff dragon fire at it. A stone will not light while a Mist creature is next to it: bonk it away first. Mist creatures also try to blow out the newest flame: stand guard next to it.');
   },
 
@@ -102,6 +106,7 @@ export default {
       if (blowers.length > guards.length) {
         newest.lit = false;
         state.flags.lit--;
+        state.flags.hot = newest.n; // the creatures stay to guard the dark stone (they never turn back)
         ev.push({ e: 'stoneout', id: newest.id, uid: blowers[0].uid });
         say(ev, `Whoooo! ${blowers[0].type === 'rattlebones' ? 'A kazoo blast' : 'A Mistwalker'} blows out the newest flame! Light it again, and stand guard next to it.`, blowers[0].type);
       }
@@ -111,9 +116,10 @@ export default {
 
   onRoundEnd(state, ev) {
     updateUse(state);
-    // Mistwalkers head for the flames; with none lit, they come for you
-    const nf = newestFlame(state);
-    for (const f of state.foes) if (f.hp > 0 && f.type !== 'rattlebones') f.goal = nf ? around(nf.x, nf.y) : null;
+    // Mistwalkers head for the stone that changed last: a new flame (to blow it out) or the stone they just blew out
+    // (to keep it dark). They never turn back to an older stone. With nothing to guard, they come for you.
+    const hot = state.objects.find(o => o.type === 'ringstone' && o.n === state.flags.hot && o.n >= state.flags.safe);
+    for (const f of state.foes) if (f.hp > 0 && f.type !== 'rattlebones') f.goal = hot ? around(hot.x, hot.y) : null;
     if (state.round >= TUNE.walkersFrom && state.round % TUNE.every === 0) {
       const e = EDGES[state.round % EDGES.length];
       if (state.round % 3 === 2) { addFoe(state, 'wisp', e[0], e[1], {}, ev); say(ev, 'Flicker-flicker! A Wisp floats in to blow out the flames!', 'wisp'); }
@@ -130,8 +136,6 @@ export default {
     ev.push({ e: 'fergus', x: CENTRE[0], y: CENTRE[1] });
     say(ev, `The lit stones shine the Living Map up into the sky! The centre stone cracks open, and out steps ${isla ? `Old Fergus, ${isla.name}'s grandpa!` : 'Old Fergus the mapmaker!'}`);
     say(ev, '"Thank you, heroes! Listen: the Pearl only warms up when two heroes give it dragon fire together. Then it can come home."', 'fergus');
-    const r = addFoe(state, 'rattlebones', 3, 0, { hp: TUNE.rattleHp }, ev);
-    if (r) { r.maxHp = TUNE.rattleHp; say(ev, 'Rattle rattle, TOOOT! Captain Rattlebones marches in for his last stand. "Nobody touches Nessie\'s secret! Blow out those candles, lads!"', 'rattlebones'); }
     setChoice(state, {
       id: 'stones',
       prompt: 'Some Mistwalkers are running away. Chase them, or guard the stones?',
@@ -143,6 +147,7 @@ export default {
   },
 
   onFoeDefeated(state, foe, ev) {
+    if (foe.type === 'rattlebones') updateUse(state);
     if (foe.type === 'rattlebones') say(ev, 'Captain Rattlebones drops his kazoo, and the Mist puffs off his coat. "You want to HELP Nessie? Why didn\'t you say so! Captain Rab, at your service. I\'ll sail you to her myself!"', 'rattlebones');
   },
 
@@ -152,7 +157,7 @@ export default {
   finishSay: 'The last stone glows gold! Light it to win!',
   finishSquares(state) {
     const next = nextStone(state);
-    return next && state.flags.lit === TUNE.stones - 1 ? [[next.x, next.y]] : null;
+    return next && state.flags.lit === TUNE.stones - 1 && !rattle(state) ? [[next.x, next.y]] : null;
   },
 
   goal(state) {
@@ -162,6 +167,8 @@ export default {
     if (next) out.push({ icon: 'star', text: `Next: the glowing stone at ${'ABCDEFG'[next.x]}${next.y + 1}. Light it from up to ${TUNE.reach} squares away`, done: false });
     if (next) out.push({ icon: 'bonk', text: 'A stone will not light with a Mist creature next to it', done: false, rule: true });
     if (f.lit > f.safe) out.push({ icon: 'mist', text: 'Guard the newest flame', done: false });
+    const r = rattle(state);
+    out.push({ icon: 'bonk', text: r ? `Pop Captain Rattlebones to light the last stone: ${r.hp} hearts left` : 'Captain Rattlebones is popped!', done: !r });
     return out;
   },
 
@@ -175,6 +182,8 @@ export default {
     // a Mist creature sitting by the next stone: bonk it first
     const sitters = next ? state.foes.filter(f => f.hp > 0 && !f.untargetable && dist(next.x, next.y, f.x, f.y) <= 1) : [];
     if (sitters.length) return sitters.flatMap(f => around(f.x, f.y));
+    const r = rattle(state);
+    if (r && (state.flags.lit >= TUNE.stones - 1 || dist(hero.x, hero.y, r.x, r.y) <= 2)) return around(r.x, r.y);
     if (next) return around(next.x, next.y);
     return null;
   },
@@ -185,10 +194,16 @@ export default {
 function around(x, y) { return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]; }
 function nextStone(state) { return state.objects.filter(o => o.type === 'ringstone' && !o.lit).sort((a, b) => a.n - b.n)[0] || null; }
 function newestFlame(state) { return state.objects.filter(o => o.type === 'ringstone' && o.lit && o.n >= state.flags.safe).sort((a, b) => b.n - a.n)[0] || null; }
-function updateUse(state) { const next = nextStone(state); for (const s of state.objects.filter(o => o.type === 'ringstone')) s.use = s === next; }
+function updateUse(state) { const next = nextStone(state); const wait = state.flags.lit === TUNE.stones - 1 && !!rattle(state); for (const s of state.objects.filter(o => o.type === 'ringstone')) s.use = s === next && !wait; }
 
+function rattle(state) { return state.foes.find(f => f.type === 'rattlebones' && f.hp > 0) || null; }
 function lightStone(state, stone, ev) {
   if (stone.lit || stone !== nextStone(state)) return;
+  if (state.flags.lit === TUNE.stones - 1 && rattle(state)) {
+    say(ev, 'The last stone stays cold! Captain Rattlebones is still tooting his kazoo. Pop him first!', 'rattlebones');
+    return;
+  }
+  state.flags.hot = stone.n;
   stone.lit = true;
   state.flags.lit++;
   updateUse(state);

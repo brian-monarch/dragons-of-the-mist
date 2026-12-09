@@ -7,7 +7,7 @@
 import { addFoe, addObject, placeHero, say, setChoice, knockOff, pushMist } from '../game.js';
 import { dist, cheb, key, terrainAt, inBounds, ROWS } from '../grid.js';
 
-export const TUNE = { need: 4, needUnhooked: 4, unhookMist: 1, spawnFrom: 1, ogreAt: 3, walkerHp: 2, doubleAt: [5], slowMist: 1, ogreHp: 4 };
+export const TUNE = { need: 4, needUnhooked: 4, unhookMist: 1, spawnFrom: 1, smudgeAt: 4, walkerHp: 2, doubleAt: [5], slowMist: 1, smudgeHp: 5 };
 
 const PUFFER = [3, 7];   // D8
 const LAMP = [3, 8];     // D9, the very front of the engine
@@ -201,10 +201,10 @@ function climbAboard(state, ev) {
   if (TUNE.doubleAt.includes(r)) { const g = FRONT[(r + 1) % FRONT.length]; addFoe(state, 'mistwalker', g[0], g[1], { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp }, ev); }
   state.flags.climbAt = FRONT[(r + 1) % FRONT.length];
   say(ev, 'Mmmisty... a Mistwalker climbs up the side of the train!', 'mistwalker');
-  if (r === TUNE.ogreAt && !state.flags.ogre) {
+  if (r === TUNE.smudgeAt && !state.flags.ogre) {
     state.flags.ogre = true;
-    const o = addFoe(state, 'ogre', 1, 8, { hp: TUNE.ogreHp }, ev);
-    if (o) say(ev, 'THUD! An Ogre Grunt jumps onto the engine from a tree. "Ogre King Bogroot says STOP THIS TRAIN!"', 'ogre');
+    const o = addFoe(state, 'smudge', 1, 8, { hp: TUNE.smudgeHp }, ev); // this scenario's boss
+    if (o) say(ev, 'Puff! A little imp made of coal smoke hops out of the coal tender. It is Smudge the Soot Bogle! "Hee hee! Ogre King Bogroot says STOP THIS TRAIN!"', 'smudge');
   }
 }
 
