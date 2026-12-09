@@ -1,0 +1,47 @@
+[
+ {
+  "id": "clank",
+  "change": "Sir Clank, a misty suit of armour from Edinburgh Castle: an old-fashioned knight's suit of steel armour with a round helmet and a tall red feather plume, but it is empty inside, and soft grey-violet Mist curls out of the visor and the joints. Two glowing violet eyes peep out of the visor. He holds a little wooden practice sword and a round shield painted with a gold thistle. Clanky, comical and a bit sad, not scary. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/rattlebones.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "stag",
+  "change": "The Grey Stag of Glencoe, a huge proud stag made of swirling grey-blue Mist, with big branching antlers wrapped in wisps of fog, glowing violet eyes and a shaggy misty chest, standing tall on a rocky ledge with a little purple heather. Grand and a little spooky, but not scary for a seven-year-old. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/rattlebones.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "smudge",
+  "change": "Smudge the Soot Bogle, a cheeky little imp made of puffy black coal smoke with glowing orange ember speckles, big glowing violet eyes, a wide mischievous grin, tiny pointy ears and stubby arms holding a little coal shovel, sitting on a lump of coal with sooty puffs around him. Naughty and funny, not scary. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/rattlebones.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "kelpie",
+  "change": "The Kelpie, the dark water-horse of Scottish legend: a sleek grey-green horse whose mane and tail are made of dripping waterweed and Mist, with glowing violet eyes, water swirling round his hooves and one front hoof raised. Mysterious and tricky, but not scary. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/rattlebones.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "blueman",
+  "change": "The Blue Man of the Minch, a storm spirit from the Scottish sea: a tall slim sea-man with pale blue skin, long wild seaweed hair and beard, glowing violet eyes and a cloak of sea spray and grey storm cloud, riding on a curling grey wave and holding a twisted driftwood staff. Theatrical and stormy, not scary. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "make",
+  "refs": "anchors/ogre.png,art-source/rattlebones.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ }
+]
