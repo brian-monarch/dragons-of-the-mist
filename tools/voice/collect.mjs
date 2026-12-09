@@ -269,9 +269,8 @@ for (const [k, ls] of Object.entries(HAGGIS_SAY)) for (const l of ls) add(l, HAG
   for (const it of Object.values(ITEMS)) S(`${it.name}. ${it.help}`, 'prompt', 'record');
   // picking an element to attack with
   for (const el of Object.values(ELEMENT_INFO)) {
-    for (let n = 1; n <= 9; n++) S(`${el.why} ${n} dice!`, 'chatter', 'element');
-    S(`Which element? ${el.name} has the most dice.`, 'prompt', 'element');
-    S(`${el.why} 3 more dice!`, 'chatter', 'element');
+    S(`Which element? ${el.name} is your best throw.`, 'prompt', 'element');
+    S(`${el.why} 2 gold dice!`, 'chatter', 'element');
   }
   S('Ember is ready to roar!', 'chatter', 'dice');
   S('The treasure hops back in its chest. Win the adventure to keep it!', 'story', 'outcome');
@@ -345,7 +344,7 @@ for (const [k, ls] of Object.entries(HAGGIS_SAY)) for (const l of ls) add(l, HAG
   for (const type of Object.keys(FOES)) for (const el of ELEMENTS) S(foeCardSay(type, el), 'prompt', 'foe card');
   add(HELP_CARD_SAY, 'prompt', 'help card');
   // the attack picker, tapping an element
-  for (const el of Object.values(ELEMENT_INFO)) { S(`${el.why} 1 die fewer.`, 'chatter', 'element'); for (let n = 1; n <= 9; n++) S(`${el.name}: ${n} ${n === 1 ? 'die' : 'dice'}.`, 'chatter', 'element'); }
+  for (const el of Object.values(ELEMENT_INFO)) { S(`${el.why} 2 black dice.`, 'chatter', 'element'); for (let n = 1; n <= 6; n++) S(`${el.name}: ${n} ${n === 1 ? 'die' : 'dice'}.`, 'chatter', 'element'); }
   // the Record Book, an item not found yet
   const where = [...SCENARIO_LIST.map(sc => `Chest in Scenario ${sc.id}`), ...BADGES.filter(b => b.reward).map(b => `Badge: ${b.name}`)];
   for (const w of where) for (const it of Object.keys(ITEMS)) S(awardSay(recordAward({ dataset: { item: it, where: w } })), 'prompt', 'record');

@@ -128,4 +128,19 @@ export function foeCardSay(type, el) {
 export const heroCardSay = (id, name) => `${name}. ${HEROES[id].blurb}`;
 
 // the first time the board appears, a short how-to-play (the card itself has the full rules)
-export const HELP_CARD_SAY = 'How to play! Each round, the Mist Die says when the Mist creatures go. On your turn, move, then do one thing: attack, use your power, rest, or use something next to you. Pick the right element to get 3 more dice! Fill Ember\'s meter with sparks, then ROAR. When a square turns gold, stand on it to win!';
+export const HELP_CARD_SAY = 'How to play! Each round, the Mist Die says when the Mist creatures go. On your turn, move, then do one thing: attack, use your power, rest, or use something next to you. Pick the right element to turn 2 dice gold! Fill Ember\'s meter with sparks, then ROAR. When a square turns gold, stand on it to win!';
+
+// Each scenario's boss turns back into their true self when you win it (Brian, Dec 9 2026). 12 = the finale reel.
+export const FREED_SAY = {
+  1: "Sir Clank is free! \"Thank you, young heroes! I shall guard Ember's castle forever.\"",
+  2: "Grumbleguts is free! \"Flowers! I've got flowers again! Friends always cross for free.\"",
+  3: "Mudge is free! \"I'm not hungry any more! Now, where's my brother Fudge?\"",
+  4: "The White Stag of Glencoe is free! He bows his golden antlers and leads the lost walkers home.",
+  5: "Gorm is free! \"I had the nicest dream. Climb on, wee ones!\"",
+  6: "Smudge is free! \"Sorry about the soot! Let me keep Puffer's fire just right.\"",
+  7: "The Kelpie is free! He shines silver. \"Hop on! I'll carry you over the water any time.\"",
+  8: "The Blue Man of the Minch is free! He sings the waves to sleep. \"Safe seas, heroes!\"",
+  9: "Fudge is free! \"Mudge! Brother! Let's make the biggest soup in Scotland!\"",
+  10: "Captain Rab is free! \"Now, who wants a boat ride to see Nessie?\"",
+  11: "Chief Bogroot is free! \"I'm warm! I'm WARM! A bonfire for everyone!\"",
+};

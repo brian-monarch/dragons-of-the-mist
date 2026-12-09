@@ -290,6 +290,7 @@ export const sfx = {
   mist: () => { noise(0.9, 0.12, 300, 0, 0.4); tone(98, 0.9, 'sine', 0.1, -20); },
   groan: () => { tone(160, 0.6, 'sawtooth', 0.05, -50); tone(164, 0.6, 'sine', 0.08, -50); },
   boom: () => { noise(0.8, 0.6, 120, 0, 0.5); tone(60, 0.7, 'sine', 0.5, -30); },
+  roar: () => { noise(1.0, 0.55, 420, 0, 0.6); tone(110, 0.9, 'sawtooth', 0.22, -40); tone(165, 0.8, 'sawtooth', 0.12, -50); },
   kazoo: () => { tone(330, 0.15, 'sawtooth', 0.1); tone(392, 0.15, 'sawtooth', 0.1, 0, 0.16); tone(370, 0.25, 'sawtooth', 0.1, -30, 0.32); },
   teamup: () => { [392, 523, 659, 784, 1046].forEach((f, i) => tone(f, 0.25, 'triangle', 0.16, 0, i * 0.06)); noise(0.4, 0.2, 2000, 0.25); },
   highfive: () => { noise(0.05, 0.4, 2500); tone(880, 0.1, 'triangle', 0.15, 200, 0.03); },

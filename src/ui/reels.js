@@ -273,32 +273,55 @@ export const ACT_REELS = {
 // The very end: after the Pearl cracks. The Mist lifts, everyone celebrates, and a red egg waits for next time.
 export function epilogueReel(ctx) {
   const both = `${ctx.names[0]} and ${ctx.names[1]}`;
-  const f = ctx.progress?.friends || {};
+  const kid = ctx.names[0];
   const foundAll = Object.keys(ctx.progress?.haggis || {}).length >= 12;
-  // everyone the Mist let go comes to the party, in their real, freed form
-  const friends = ['gorm_freed', 'grumbleguts_freed', 'mudge_freed', 'bogroot_freed'];
+  // "Dawn over Alba" (Brian, Dec 9 2026): Nessie changes before your eyes, carries you up to the sunrise, every dragon
+  // flies past, the young hero makes Ember ROAR, and the warm Pearl lights all of Scotland, place by place.
+  const heroes = heroCast(ctx, { x: 40, y: 50, h: 12, anim: 'bob' }, { x: 56, y: 49, h: 13, anim: 'bob', delay: 0.2 });
+  const freedBosses = ['clank_freed', 'grumbleguts_freed', 'mudge_freed', 'stag_freed', 'gorm_freed', 'smudge_freed', 'kelpie_freed',
+    'blueman_freed', 'fudge_freed', 'rab', 'bogroot_freed', 'nessie_freed'];
+  const spots = [[20, 30], [50, 26], [80, 30], [20, 48], [50, 44], [80, 48], [20, 66], [50, 62], [80, 66], [30, 84], [56, 82], [80, 86]];
+  const mapCast = freedBosses.map((art, i) => ({ art, x: spots[i][0], y: spots[i][1], h: 13, anim: 'pop', delay: 0.6 + i * 0.35, flip: i % 2 === 1 }));
   return [
+    { bg: 'deep', time: 'deep', cam: 'in', title: 'The Pearl cracks!', cast: [{ art: 'nessie_freed', from: 'nessie', x: 50, y: 70, h: 44, anim: 'pop' }],
+      fx: ['gloom', 'flash', 'sparkle'],
+      text: 'CRACK! The Gloom Pearl splits, and all the grey gloom pours out of Nessie in a great purple cloud that rushes away. Her dark scales melt like snow, and underneath she shines teal and gold!' },
     { bg: 'deep', time: 'deep', cam: 'in', title: 'Friend of the Loch', cast: [{ art: 'nessie_freed', x: 33, y: 66, h: 37, anim: 'bob' }], fx: ['sparkle', 'pearl'],
       text: 'The Pearl shines gold again. Nessie blinks her big eyes. "I only wanted to light up my loch so somebody would come and see me," she says softly. "I\'m sorry. Thank you for being brave together."' },
+    { bg: 'lochness', time: 'gold', cam: 'up', cast: [{ art: 'nessie_freed', x: 50, y: 74, h: 34, anim: 'rise', wade: 0.3 }, ...heroes], fx: ['rays', 'sparkle'],
+      text: '"Climb on!" says Nessie. Up, up through the water she swims, faster and faster, until... SPLASH! She bursts out of Loch Ness just as the sun comes up over the hills.' },
+    { bg: 'alba', time: 'gold', cam: 'out', title: 'Dragon Roll Call', fx: ['rays'],
+      cast: [{ art: 'bramble', x: 16, y: 26, h: 8, anim: 'fly' }, { art: 'thistle', x: 40, y: 20, h: 8, anim: 'fly', delay: 0.3, flip: true },
+        { art: 'corrie', x: 66, y: 24, h: 8, anim: 'fly', delay: 0.6 }, { art: 'frost', x: 86, y: 30, h: 8, anim: 'fly', delay: 0.9, flip: true },
+        { art: 'puffer', x: 22, y: 42, h: 8, anim: 'fly', delay: 1.2 }, { art: 'selkie', x: 78, y: 44, h: 8, anim: 'fly', delay: 1.5, flip: true },
+        { art: 'granite', x: 32, y: 58, h: 9, anim: 'fly', delay: 1.8 }, { art: 'ailsa', x: 68, y: 58, h: 11, anim: 'fly', delay: 2.1, flip: true },
+        { art: 'stonewing', x: 50, y: 36, h: 11, anim: 'fly', delay: 2.4 }, { art: 'ember_big', x: 50, y: 76, h: 20, anim: 'fly', delay: 2.9 }],
+      text: 'Then the sky fills with wings. Every dragon you woke comes flying: Bramble, Thistle, Corrie, Frost, Puffer, Selkie, Granite, Ailsa and old Stonewing, each one shining its own bright colour. And leading them all is Ember, big and strong!' },
+    { bg: 'alba', time: 'gold', cam: 'in', kicker: `${kid}'s turn!`, roar: true, fx: ['fire', 'sparkle'], glow: [50, 55],
+      cast: [{ art: 'ember_big', x: 50, y: 70, h: 40, anim: 'pop' }],
+      text: `Ember looks right at you, ${kid}. Everyone is waiting. Tap ROAR!` },
     { bg: 'clava', time: 'night', cam: 'up', cast: [{ art: 'stonewing', x: 30, y: 40, h: 13, anim: 'fly' }, { art: 'ailsa', x: 68, y: 44, h: 15, anim: 'fly', delay: 0.5, flip: true }], fx: ['pearl', 'fire'], glow: [50, 45],
-      text: 'Nessie gives the Heart of Alba back, and the dragons carry it home to the Ring of Stones at Clava, where it glows warm and bright once more.' },
+      text: 'What a ROAR! The dragons carry the Heart of Alba home to the Ring of Stones at Clava, where it glows warm and bright once more.' },
+    { bg: 'map', time: 'day', cam: 'in', title: 'Free at last!', cast: mapCast, fx: ['goldwave', 'sparkle'],
+      text: 'The warm Pearl sends a wave of golden light across the Living Map, place by place. Sir Clank waves from Edinburgh, the White Stag bows in Glencoe, the Silver Kelpie splashes in Skye. Every boss the Mist took is free again!' },
+    { bg: 'alba', time: 'gold', cam: 'right', fx: ['sparkle', 'goldwave'],
+      cast: [{ art: 'villager', from: 'mistwalker', x: 22, y: 66, h: 20, anim: 'pop' }, { art: 'glimmer', from: 'wisp', x: 50, y: 40, h: 10, anim: 'pop', delay: 0.4 },
+        { art: 'cairn', from: 'cairnie', x: 78, y: 66, h: 14, anim: 'pop', delay: 0.8, flip: true }, { art: 'ogre_freed', from: 'ogre', x: 40, y: 82, h: 18, anim: 'pop', delay: 1.2 },
+        { art: 'fisher', from: 'bogwalker', x: 64, y: 84, h: 18, anim: 'pop', delay: 1.6, flip: true }],
+      text: 'And all at once, every last Mist creature turns back too. Mistwalkers become villagers, Wisps become Glimmers, grumbly Cairnies become friendly cairns. Colour floods back into the heather!' },
     { bg: 'lochness', time: 'day', cam: 'out', cast: [{ art: 'rab', x: 28, y: 62, h: 22, anim: 'bob' }, { art: 'nessie_freed', x: 64, y: 72, h: 26, anim: 'bob', delay: 0.6, wade: 0.4, flip: true }], fx: ['sparkle'],
-      text: 'She gives you one of her shining scales. Captain Rab promises to sail out and visit her every single day, so Nessie will never be lonely again.' },
-    { bg: 'alba', time: 'gold', cam: 'right', fx: ['sparkle'],
-      cast: [{ art: 'frost', x: 26, y: 34, h: 10, anim: 'fly' }, { art: 'puffer', x: 72, y: 38, h: 10, anim: 'fly', delay: 0.4, flip: true }, { art: 'thistle', x: 34, y: 64, h: 15, anim: 'bob', delay: 0.8 }, { art: 'granite', x: 66, y: 63, h: 15, anim: 'bob', delay: 1.1, flip: true }],
-      text: 'The grey Mist lifts from the whole of Scotland, glen by glen. Colour floods back into the heather, and all twelve dragons wake up and stretch.' },
+      text: 'Nessie gives you one of her shining scales. Captain Rab promises to sail out and visit her every single day, so Nessie will never be lonely again.' },
     { bg: 'edinburgh', time: 'night', cam: 'up', fx: ['fire', 'confetti'], glow: [50, 30],
-      cast: [{ art: 'villager', x: 26, y: 66, h: 19, anim: 'bob' }, { art: 'guard', x: 74, y: 66, h: 22, anim: 'bob', delay: 0.3, flip: true },
-        ...friends.slice(2, 4).map((id, i) => ({ art: id, x: 40 + i * 22, y: 67, h: 24, anim: 'pop', delay: 0.6 + i * 0.3, flip: i === 1 }))],
-      text: 'Back in Edinburgh, the villagers line the Royal Mile. Chief Bogroot builds the biggest bonfire Scotland has ever seen, Mudge and Fudge cook a feast, and everyone the Mist let go is dancing!' },
-    { bg: 'alba', time: 'gold', cam: 'in', fx: ['sparkle'],
-      cast: [{ art: 'gorm_freed', x: 28, y: 66, h: 30, anim: 'pop' }, { art: 'grumbleguts_freed', x: 72, y: 66, h: 22, anim: 'pop', delay: 0.3, flip: true }, { art: 'glimmer', x: 50, y: 40, h: 8, anim: 'fly', delay: 0.6 }],
-      text: 'Gorm the Gentle gives rides over the mountains, Grumbleguts mends every bridge, and the Glimmers float along the roads at night to light the way home.' },
-    { bg: 'map', time: 'day', cam: 'in', cast: heroCast(ctx, { anim: 'bob' }, { anim: 'bob' }), fx: ['sparkle', 'hearts'],
-      text: `${both}, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.` },
+      cast: [{ art: 'villager', x: 20, y: 66, h: 19, anim: 'bob' }, { art: 'guard', x: 80, y: 66, h: 22, anim: 'bob', delay: 0.3, flip: true },
+        { art: 'mudge_freed', x: 36, y: 70, h: 22, anim: 'pop', delay: 0.6 }, { art: 'bogroot_freed', x: 52, y: 68, h: 26, anim: 'pop', delay: 0.9 }, { art: 'fudge_freed', x: 66, y: 70, h: 22, anim: 'pop', delay: 1.2, flip: true }],
+      text: 'Back in Edinburgh, everyone gathers round the biggest bonfire Scotland has ever seen. Mudge and Fudge cook a feast, the pipes play, and fireworks burst over the castle!' },
+    { bg: 'map', time: 'day', cam: 'in', title: 'Heroes of Alba', cast: heroCast(ctx, { anim: 'bob' }, { anim: 'bob' }), fx: ['sparkle', 'hearts', 'confetti'],
+      text: `${both}, you are the Heroes of Alba! The Living Map shines in full colour, every place named and every dragon awake.` },
     { bg: 'highlands', time: 'gold', cam: 'in', cast: [{ art: 'haggis', x: 50, y: 65, h: 20, anim: 'bob' }], fx: ['sparkle', 'hearts'],
       kicker: 'The wee haggis', voice: 'haggis', text: HAGGIS_SAY.bye[foundAll ? 1 : 0] },
-    { bg: 'cairngorms', time: 'day', cam: 'in', cast: [{ art: 'egg', x: 50, y: 58, h: 7, anim: 'wobble', shine: true }], fx: ['sparkle'], final: 'The End',
+    { bg: 'cairngorms', time: 'day', cam: 'in', cast: [{ art: 'egg', x: 50, y: 58, h: 7, anim: 'wobble', shine: true }], fx: ['sparkle'],
       text: 'But up in the Dragon Mother\'s nest, one egg is wobbling. Its shell is bright red, and nobody knows where it came from... A new adventure? Maybe one day.' },
+    { bg: 'alba', time: 'night', cam: 'in', fx: ['sparkle'], final: 'The End',
+      text: 'Made for Nolan and Chris, with love. Christmas 2026.' },
   ];
 }

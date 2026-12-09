@@ -5,6 +5,7 @@
 import { THREE } from './models.js';
 import { easeOutBack } from './scene.js';
 import { audioCtx } from './audio.js';
+import { artURL, hasArt } from './art.js';
 
 const lerp = (a, b, k) => a + (b - a) * k;
 
@@ -305,4 +306,30 @@ export function animateVictoryCard(sheet, badge, stickers, { calm = false } = {}
     }, 450);
     stickers.forEach((s, i) => setTimeout(() => { s.classList.remove('stk-wait'); s.classList.add('stk-in'); stings.peel(); }, 850 + i * 320));
   } catch { badge.classList.remove('pre'); stickers.forEach(s => s.classList.remove('stk-wait')); }
+}
+
+// A boss turns back into their true self (after each scenario win): the misty picture in a swirl of purple mist,
+// a gold burst, then the freed picture and their thank-you. Tap skips. say(text) narrates; resolves when done.
+export async function freedShow({ misty, freed, name, line, calm = false, say = null }) {
+  const host = document.createElement('div');
+  host.className = 'freed-show' + (calm ? ' calm' : '');
+  const pic = (id, cls) => hasArt(id) ? `<img class="${cls}" src="${artURL(id)}" alt="">` : `<span class="${cls} fs-blank">?</span>`;
+  host.innerHTML = `<div class="fs-ring"><i class="fs-mist m1"></i><i class="fs-mist m2"></i><i class="fs-mist m3"></i>${pic(misty, 'fs-from')}<i class="fs-burst"></i>${pic(freed, 'fs-to')}</div>
+    <p class="fs-name">${name}</p><p class="fs-line"></p><p class="fs-hint">Tap to go on</p>`;
+  document.body.appendChild(host);
+  let done = false, resolveIt;
+  const p = new Promise(r => { resolveIt = r; });
+  const end = () => { if (done) return; done = true; host.classList.add('out'); setTimeout(() => { host.remove(); resolveIt(); }, 350); };
+  host.addEventListener('pointerdown', () => { if (host.classList.contains('changed')) end(); else { host.classList.add('changed'); } });
+  try { stings.sweep(); } catch { /* no audio */ }
+  setTimeout(() => {
+    if (done) return;
+    host.classList.add('changed');
+    try { stings.roar && stings.fanfare('ember'); } catch { /* no audio */ }
+    host.querySelector('.fs-line').textContent = line;
+    const spoken = say ? say(line) : null;
+    Promise.resolve(spoken).then(() => setTimeout(end, 1400));
+    setTimeout(end, 9000); // never hold the victory card for long
+  }, calm ? 900 : 1900);
+  return p;
 }

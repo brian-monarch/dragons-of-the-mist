@@ -47,7 +47,9 @@ function castHTML(c, i) {
   const z = c.anim === 'sleep' ? `<span class="zzz" style="--d:${(c.delay || 0) + 0.8}s">z<b>z</b><i>z</i></span>` : '';
   const cls = `rc a-${c.anim || 'pop'}${c.wade ? ' wade' : ''}${air ? ' air' : ''}${c.shine ? ' shine' : ''}`;
   const m = ART_MANIFEST[c.art];
-  return `<div class="${cls}" style="${style}" data-x="${c.x}" data-h="${c.h}" data-ar="${(m.w / m.h).toFixed(3)}">${air || c.shine ? '' : '<i class="rc-sh"></i>'}${c.shine ? '<i class="rc-shine"></i>' : ''}<img src="${artURL(c.art)}" alt="" class="${c.flip ? 'flip' : ''}" draggable="false">${z}</div>`;
+  // from: a misty picture that melts away into this one (a Mist victim turning back into their true self)
+  const from = c.from && hasArt(c.from) ? `<img src="${artURL(c.from)}" alt="" class="rc-from ${c.flip ? 'flip' : ''}" draggable="false"><i class="rc-burst"></i>` : '';
+  return `<div class="${cls}${from ? ' morph' : ''}" style="${style}" data-x="${c.x}" data-h="${c.h}" data-ar="${(m.w / m.h).toFixed(3)}">${air || c.shine ? '' : '<i class="rc-sh"></i>'}${c.shine ? '<i class="rc-shine"></i>' : ''}${from}<img src="${artURL(c.art)}" alt="" class="${c.flip ? 'flip' : ''}${from ? ' rc-to' : ''}" draggable="false">${z}</div>`;
 }
 
 function fxHTML(fx = [], glow = [50, 60]) {
@@ -56,6 +58,10 @@ function fxHTML(fx = [], glow = [50, 60]) {
   if (fx.includes('hearts')) for (let i = 0; i < 8; i++) s += `<span class="fx-heart" style="left:${12 + i * 11}%;--d:${i * 0.4}s">${ICON.heart}</span>`;
   if (fx.includes('fire')) s += `<div class="fx-fire" style="--gx:${glow[0]}%;--gy:${glow[1]}%"></div>`;
   if (fx.includes('pearl')) s += '<div class="fx-pearl"></div>';
+  if (fx.includes('flash')) s += '<div class="fx-flash"></div>';
+  if (fx.includes('rays')) s += '<div class="fx-rays"></div>';
+  if (fx.includes('gloom')) for (let i = 0; i < 10; i++) s += `<span class="fx-gloom" style="left:${18 + (i * 41) % 64}%;top:${30 + (i * 23) % 40}%;--d:${(i * 0.17).toFixed(2)}s;--dx:${(i % 2 ? 1 : -1) * (120 + i * 30)}px"></span>`;
+  if (fx.includes('goldwave')) s += '<div class="fx-goldwave"></div>';
   if (fx.includes('confetti')) for (let i = 0; i < 30; i++) s += `<span class="fx-conf" style="left:${(i * 29) % 100}%;--d:${(i * 0.13) % 2}s;background:${['#e0703a', '#e8b64a', '#8a6bb8', '#4f86a8', '#5d8159', '#e2506b'][i % 6]}"></span>`;
   return s;
 }
@@ -113,7 +119,7 @@ addEventListener('resize', () => document.querySelectorAll('#reel-stage .rp').fo
 export function playReel(panels, { mood = 'warm', calm = false } = {}) {
   const r = root();
   const stage = $('reel-stage');
-  let i = -1, token = 0, paused = false, wordTimer = null, advTimer = null;
+  let i = -1, token = 0, paused = false, wordTimer = null, advTimer = null, roared = false;
   unlockAudio(); stopDrone();
   // recorded music if it loads (and Music is on); the old synth harp only if the recording can't load
   if (musicWanted()) startMusic(mood === 'misty' ? 'misty' : 'story', () => startTheme(mood));
@@ -145,7 +151,7 @@ export function playReel(panels, { mood = 'warm', calm = false } = {}) {
         if (my !== token || paused) return;
         clearInterval(wordTimer); light(1e9);
         bar.style.transition = 'width .3s'; bar.style.width = '100%';
-        if (p.final) { $('reel-go').hidden = false; $('reel-hint').hidden = true; return; }
+        if (p.final || p.roar) { $('reel-go').hidden = false; $('reel-hint').hidden = true; return; }
         advTimer = setTimeout(() => { if (my === token && !paused) go(i + 1); }, voiceOn() ? 900 : 600);
       });
     };
@@ -168,8 +174,9 @@ export function playReel(panels, { mood = 'warm', calm = false } = {}) {
       if (old) { old.classList.add('leaving'); setTimeout(() => old.remove(), 700); }
       $('reel-kicker').textContent = p.kicker || '';
       $('reel-text').innerHTML = captionHTML(p.text);
-      $('reel-go').hidden = true; $('reel-go').textContent = p.final || "Let's go!";
-      $('reel-hint').hidden = !!p.final;
+      $('reel-go').hidden = true; $('reel-go').textContent = p.roar ? 'ROAR!' : p.final || "Let's go!";
+      $('reel-go').classList.toggle('roar', !!p.roar);
+      $('reel-hint').hidden = !!(p.final || p.roar);
       if (p.fx?.includes('boom')) sfx.boom();
       else if (p.roll) sfx.mist();
       else if (p.fx?.includes('sparkle')) sfx.spark();
@@ -186,9 +193,20 @@ export function playReel(panels, { mood = 'warm', calm = false } = {}) {
     r.onclick = e => {
       if (e.target.closest('#reel-skip')) { sfx.tap(); return finish(); }
       if (e.target.closest('#reel-pause')) { sfx.tap(); return setPaused(!paused); }
+      if (e.target.closest('#reel-go') && panels[i].roar) {
+        // the young hero's big moment: Ember's ROAR shakes the whole picture, then the story goes on
+        if (roared) return;
+        roared = true; $('reel-go').hidden = true;
+        sfx.boom(); if (sfx.roar) sfx.roar();
+        const el = stage.lastElementChild; el.classList.add('roaring');
+        const w = document.createElement('div'); w.className = 'roar-word'; w.textContent = 'ROAR!'; el.appendChild(w);
+        const my = token;
+        setTimeout(() => { roared = false; if (my === token) go(i + 1); }, 1900);
+        return;
+      }
       if (e.target.closest('#reel-go')) { sfx.good(); return finish(); }
       if (e.target.closest('.reel-top')) return;
-      if (panels[i].final && !e.target.closest('#reel-go')) { if (paused) setPaused(false); return; }
+      if ((panels[i].final || panels[i].roar) && !e.target.closest('#reel-go')) { if (paused) setPaused(false); return; }
       sfx.tap();
       if (paused) { paused = false; r.classList.remove('paused'); $('reel-pause').innerHTML = '❚❚'; }
       go(e.clientX < window.innerWidth * 0.22 ? i - 1 : i + 1);

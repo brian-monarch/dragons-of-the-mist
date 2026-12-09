@@ -71,7 +71,8 @@ for (const k of Object.keys(ICON)) {
 }
 
 // The dragon die: face 1 = star, 2 = double star, 0 = spark (purple, fills Ember's meter). el colours the die;
-// plus = one of the extra dice for the right element (gold rim). face null = a blank die still tumbling.
+// kind: 'gold' (or true) = a GOLD die for the right element (a second double star where a spark was), 'black' = a BLACK
+// die for the wrong element (a spark where its double star was). face null = a blank die still tumbling.
 const DIE_COL = { fire: '#e0703a', water: '#3f8fd0', earth: '#a0703c', wind: '#8fa9bb', ice: '#5fb2dc' };
 function starPath(x, y, r) {
   let p = '';
@@ -87,13 +88,15 @@ export function sparkGlyph(x, y, r) {
     + `<ellipse cx="0" cy=".58" rx=".17" ry=".2" fill="#fffbe6"/>`
     + fleck(.78, -.78, .2) + fleck(-.84, -.5, .14) + '</g>';
 }
-export function dragonDie(face, el = 'fire', plus = false) {
-  const col = DIE_COL[el] || DIE_COL.fire;
+export function dragonDie(face, el = 'fire', kind = false) {
+  const gold = kind === true || kind === 'gold' || kind === 'g', black = kind === 'black' || kind === 'b';
+  const plus = gold;
+  const col = gold ? '#e2a91f' : black ? '#2b2733' : (DIE_COL[el] || DIE_COL.fire);
   let g = '';
   if (face === 1) g = starPath(30, 31, 15);
   else if (face === 2) g = starPath(21, 23, 10.5) + starPath(39, 39, 10.5);
   else if (face === 0) g = `<circle cx="30" cy="30" r="19" fill="#5a2418"/>` + sparkGlyph(30, 31, 14);
-  return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="5" width="54" height="54" rx="13" fill="rgba(0,0,0,.28)"/><rect x="3" y="2" width="54" height="54" rx="13" fill="${col}"/><rect x="7" y="5" width="46" height="20" rx="9" fill="#fff" opacity=".16"/>${plus ? '<rect x="4" y="3" width="52" height="52" rx="12" fill="none" stroke="#f6cf6a" stroke-width="4"/>' : ''}${g}</svg>`;
+  return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="5" width="54" height="54" rx="13" fill="rgba(0,0,0,.28)"/><rect x="3" y="2" width="54" height="54" rx="13" fill="${col}"/><rect x="7" y="5" width="46" height="20" rx="9" fill="#fff" opacity="${gold ? '.32' : '.16'}"/>${plus ? '<rect x="4" y="3" width="52" height="52" rx="12" fill="none" stroke="#fff1b8" stroke-width="3"/>' : black ? `<rect x="4.5" y="3.5" width="51" height="51" rx="12" fill="none" stroke="${DIE_COL[el] || DIE_COL.fire}" stroke-width="3"/>` : ''}${g}</svg>`;
 }
 // The Mist die: what a Mist creature throws when it bumps a hero. Dark misty violet, so it never looks like a
 // hero's dragon die. face 1 = one heart, 2 = two hearts (the hearts it takes), 0 = a puff of mist (a miss).
@@ -101,11 +104,16 @@ export function dragonDie(face, el = 'fire', plus = false) {
 function heartGlyph(x, y, r) {
   return `<path transform="translate(${x - r} ${y - r}) scale(${r / 18})" d="M18 33S3 24 3 13.5C3 8 7 4.5 11.8 4.5c2.9 0 5 1.6 6.2 3.6 1.2-2 3.3-3.6 6.2-3.6C29 4.5 33 8 33 13.5 33 24 18 33 18 33z" fill="#ff6b86" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>`;
 }
-export function mistDie(face) {
+// black: a dragon blackened it (its double claw became a puff of mist)
+export function mistDie(face, black = false) {
   let g = '';
   if (face === 1) g = heartGlyph(30, 31, 15);
   else if (face === 2) g = heartGlyph(21, 22, 11) + heartGlyph(39, 40, 11);
   else if (face === 0) g = '<path d="M14 34c1-5 7-7 10-4 2-5 10-5 12 1 5-1 8 4 5 7H16c-4 0-5-3-2-4z" fill="#e9e4f5" opacity=".95"/><path d="M15 44h22M20 22h16" stroke="#e9e4f5" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>';
-  return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="5" width="54" height="54" rx="13" fill="rgba(0,0,0,.3)"/><rect x="3" y="2" width="54" height="54" rx="13" fill="#56497a"/><rect x="3" y="2" width="54" height="26" rx="13" fill="#7a6a9e" opacity=".55"/><path d="M8 14c6-5 14-2 20-6 6 4 16 1 24 6" stroke="#fff" stroke-width="3" fill="none" opacity=".18" stroke-linecap="round"/>${g}</svg>`;
+  return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="5" width="54" height="54" rx="13" fill="rgba(0,0,0,.3)"/><rect x="3" y="2" width="54" height="54" rx="13" fill="${black ? '#1d1a22' : '#56497a'}"/><rect x="3" y="2" width="54" height="26" rx="13" fill="#7a6a9e" opacity=".55"/><path d="M8 14c6-5 14-2 20-6 6 4 16 1 24 6" stroke="#fff" stroke-width="3" fill="none" opacity=".18" stroke-linecap="round"/>${g}</svg>`;
 }
 export const SPARK_ICON = `<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#5a2418"/>${sparkGlyph(15, 16, 10)}</svg>`;
+
+// Which of n dice are gold or black, in the same order the rules throw them: the last `gold` are gold, the `black`
+// before those are black.
+export function diceKinds(n, gold = 0, black = 0) { return Array.from({ length: n }, (_, i) => i >= n - gold ? 'gold' : i >= n - gold - black ? 'black' : ''); }

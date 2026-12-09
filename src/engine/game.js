@@ -11,7 +11,7 @@
 
 import { COLS, ROWS, DIRS, ORTHO, sides, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt,
   objectsAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING, blockingObjectAt, occupied } from './grid.js';
-import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, GOLD_GOOD, BLACK_BAD, DICE_CAP, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, ITEMS, TREASURE_OF, dieFace, mistDieFace } from './data.js';
+import { HEROES, POWERS, FOES, EMBER, DRAGON_CARDS, ELEMENTS, matchup, GOLD_GOOD, BLACK_BAD, DICE_CAP, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, GOLD_FACES, BLACK_FACES, ITEMS, TREASURE_OF, dieFace, mistDieFace } from './data.js';
 import { rand, shuffle } from './rng.js';
 
 export const MIST_MAX = 8;
@@ -461,12 +461,13 @@ export function attackDice(state, hero, el, foe, extra = 0) {
 }
 
 // Chance (0..1) that n dragon dice take at least k hearts.
-export function chanceAtLeast(n, k) {
+export function chanceAtLeast(n, k, gold = 0, black = 0) {
   if (k <= 0) return 1;
   let dist = [1];
   for (let i = 0; i < n; i++) {
     const nd = new Array(dist.length + 2).fill(0);
-    dist.forEach((p, s) => { for (const f of DIE_FACES) nd[s + f] += p / DIE_FACES.length; });
+    const faces = i >= n - gold ? GOLD_FACES : i >= n - gold - black ? BLACK_FACES : DIE_FACES;
+    dist.forEach((p, s) => { for (const f of faces) nd[s + f] += p / faces.length; });
     dist = nd;
   }
   return dist.reduce((a, p, s) => a + (s >= k ? p : 0), 0);

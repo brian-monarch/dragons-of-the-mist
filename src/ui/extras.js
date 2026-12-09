@@ -1,5 +1,5 @@
 // Pages off the title menu: the Characters gallery (tap one for its card) and the How to Play guide (all about the dice).
-import { HEROES, FOES, ELEMENT_INFO, DRAGON_CARDS, SCENARIOS, SPARKS_FULL, ROAR_HEARTS, STRONG_BONUS, WEAK_PENALTY, DIE_FACES } from '../engine/index.js';
+import { HEROES, FOES, ELEMENT_INFO, DRAGON_CARDS, SCENARIOS, SPARKS_FULL, ROAR_HEARTS, GOLD_GOOD, BLACK_BAD, DICE_CAP, DIE_FACES, GOLD_FACES } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementRows, elementWheelSVG } from './cards.js';
 import { ICON, dragonDie, mistDie, SPARK_ICON } from './icons.js';
 import { hasArt, artURL, cardArtHTML } from './art.js';
@@ -122,7 +122,7 @@ export function castCardHTML(id, isFreed = false) {
 }
 
 // ---------------------------------------------------------------- How to Play
-const dice = (faces, el = 'fire', plus = 0) => faces.map((f, i) => `<i class="hdie${i >= faces.length - plus ? ' plus' : ''}">${dragonDie(f, el, i >= faces.length - plus)}</i>`).join('');
+const dice = (faces, el = 'fire', plus = 0, black = 0) => faces.map((f, i) => { const k = i >= faces.length - plus ? 'gold' : i >= faces.length - plus - black ? 'black' : ''; return `<i class="hdie${k === 'gold' ? ' plus' : ''}">${dragonDie(f, el, k)}</i>`; }).join('');
 
 export const HOWTO_PAGES = [
   {
@@ -157,18 +157,22 @@ export const HOWTO_PAGES = [
   },
   {
     title: 'How many dice?',
-    say: 'Your hero card shows 1, 2 or 3 dice for each element. Pick the element you want to throw.',
+    say: 'Your hero card shows 5, 4, 3, 2 and 1 dice: your best element always has 5. Pick the element you want to throw.',
     html: () => `<div class="ht-card">${elementRows(HEROES.rory.elements, HEROES.rory.main)}</div>
-      <p>Your hero card shows <b>1, 2 or 3 dice</b> for each element. This is Rory's card: Fire is his best, with 3 dice.</p>
+      <p>Your hero card shows <b>5, 4, 3, 2 and 1 dice</b>. This is Rory's card: Fire is always his best, with 5 dice. Earth is his plan B, with 4.</p>
       <p>When you attack, you pick which element to throw.</p>`,
   },
   {
     title: 'Pick the right element',
-    say: `The right element adds ${STRONG_BONUS} gold dice! The wrong one takes ${WEAK_PENALTY} away. Fire melts ice, so Rory throws fire at a snowy foe.`,
+    say: 'The right element turns 2 of your dice gold. Gold dice have more double stars! The wrong element turns 2 dice black: no double stars. Fire melts ice, so Rory throws fire at a snowy foe.',
     html: () => `<div class="ht-vs"><span class="ce">${ICON.el_fire}</span><b>VS</b><span class="ce">${ICON.el_ice}</span></div>
-      <div class="ht-row">${dice([1, 1, 1, 1, 1, 1], 'fire', 3)}</div>
-      <p class="ht-cap">Rory's 3 fire dice <b>+ 3 gold dice</b> = 6 dice!</p>
-      <p>The <b>right element adds ${STRONG_BONUS} gold dice</b>. The wrong one takes ${WEAK_PENALTY} away. Each foe's card says what it is weak to.</p>
+      <div class="ht-row">${dice([1, 1, 1, 2, 2], 'fire', 2)}</div>
+      <p class="ht-cap">Rory's 5 fire dice: <b>2 turn gold!</b></p>
+      <div class="ht-key">
+        <div><i class="hdie sm">${dragonDie(2, 'fire', 'gold')}</i><span><b>Gold die</b>: a spark became a double star</span></div>
+        <div><i class="hdie sm">${dragonDie(0, 'fire', 'black')}</i><span><b>Black die</b>: the double star became a spark</span></div>
+      </div>
+      <p>The <b>right element turns ${GOLD_GOOD} dice gold</b>. The wrong one turns ${BLACK_BAD} dice black. Never more than ${DICE_CAP} dice in one throw. Each foe's card says what it is weak to.</p>
       ${elementWheelSVG()}
       <p class="tiny muted">Fire melts Ice · Ice freezes Wind · Wind blows away Earth · Earth soaks up Water · Water puts out Fire</p>`,
   },
@@ -176,7 +180,7 @@ export const HOWTO_PAGES = [
     title: 'Throw!',
     say: 'Tap Throw, or swipe up, to throw your dice. Count the stars. That is how many hearts the foe loses. Try it!',
     html: () => `<p>Tap <b>Throw</b>, or <b>swipe up</b>, to throw your dice. Count the stars: that is how many hearts the foe loses.</p>
-      <div class="ht-row" id="ht-try-row">${dice([1, 0, 2, 0, 1, 0], 'fire', 3)}</div>
+      <div class="ht-row" id="ht-try-row">${dice([1, 0, 2, 1, 0], 'fire', 2)}</div>
       <p class="ht-cap" id="ht-try-say">Try it! Tap Throw.</p>
       <button class="btn primary ht-throw" id="ht-throw">Throw!</button>`,
   },
@@ -199,9 +203,10 @@ export const HOWTO_PAGES = [
 
 // A pretend throw for the guide (only the UI rolls here, so plain Math.random is fine).
 export function demoThrow() {
-  const faces = Array.from({ length: 6 }, () => DIE_FACES[Math.floor(Math.random() * 6)]);
+  // Rory's 5 Fire dice against an ice foe: the last 2 are gold
+  const faces = Array.from({ length: 5 }, (_, i) => (i >= 3 ? GOLD_FACES : DIE_FACES)[Math.floor(Math.random() * 6)]);
   const hearts = faces.reduce((a, f) => a + (f === 2 ? 2 : f === 1 ? 1 : 0), 0);
   const sparks = faces.filter(f => f === 0).length;
   const say = `${hearts} ${hearts === 1 ? 'heart' : 'hearts'} off the foe!${sparks ? ` And ${sparks} ${sparks === 1 ? 'spark' : 'sparks'} for Ember!` : ''}`;
-  return { html: dice(faces, 'fire', 3), say };
+  return { html: dice(faces, 'fire', 2), say };
 }
