@@ -56,7 +56,7 @@ export function prologueReel(ctx) {
       text: 'Wherever the Mist went, the dragons yawned... curled up... and fell fast asleep. Their fires went out, so nobody could warm the Pearl again, and the colour drained out of the land.' },
     { bg: 'highlands', time: 'night', grey: 0.6, mist: 0.9, cam: 'left',
       cast: [{ art: 'mistwalker', x: 30, y: 66, h: 21, anim: 'walk-r' }, { art: 'rattlebones', x: 70, y: 63, h: 19, anim: 'walk-l', delay: 0.5, flip: true }],
-      text: 'Everyone the Mist touched went grey, grumpy and muddled. Villagers became Mistwalkers, groaning "Mmmisty...". Trolls, ogres, giants and even a kazoo-playing captain got misty too. They are not bad. The Mist is whispering to them.' },
+      text: 'Everyone the Mist touched went grey, grumpy and muddled. Villagers became Mistwalkers, groaning "Mmmisty...". Trolls, ogres, giants, a suit of armour and even a kazoo-playing captain got misty too. They are not bad. The Mist is whispering to them.' },
     { bg: 'map', time: 'day', cam: 'in', grey: 0.7, mist: 0.5,
       cast: [{ art: 'fergus', x: 50, y: 64, h: 27, anim: 'vanish' }],
       text: 'Even the Living Map went blank. And old Fergus vanished into the mist.' },
@@ -117,8 +117,8 @@ const INTRO = {
     say: 'Your quest: find the three lost villagers. Each one walks to the way out, three steps every round. Stay beside them to keep them brave!' },
   5: { bg: 'bennevis', time: 'day',
     beats: [
-      { cast: [{ art: 'bogroot', x: 48, y: 66, h: 30, anim: 'walk-r', wade: 0.06 }], mist: 0.5,
-        text: 'After Glencoe, Ogre King Bogroot stomped away north, grumbling. Now the Living Map glows on the tallest mountain in all of Britain: Ben Nevis!' },
+      { cast: [{ art: 'snowwalker', x: 48, y: 66, h: 24, anim: 'walk-r', wade: 0.06 }], mist: 0.5,
+        text: 'The White Stag of Glencoe is free, and the lost villagers are home. Now the Living Map glows on the tallest mountain in all of Britain: Ben Nevis!' },
       { cast: [{ art: 'gorm', x: 44, y: 30, h: 21, anim: 'sleep', wade: 0.06 }], fx: ['zzz'],
         text: 'Snoring on the very top is Gorm the Giant. The Mist gives him bad dreams, and when he rolls over in his sleep, he throws GIANT snowballs!' },
       { cast: [{ art: 'frost', x: 76, y: 31, h: 11, anim: 'sleep' }, { art: 'snowwalker', x: 34, y: 62, h: 22, anim: 'walk-r', wade: 0.08 }], fx: ['zzz'],
@@ -179,7 +179,7 @@ const INTRO = {
           ? `${ctx.names[ctx.ids.indexOf('isla')]} gasps. The Living Map is pointing at the centre stone, the same way Grandpa Fergus always drew his maps. Could he be here?`
           : 'The Living Map is pointing at the centre stone. Somebody old and wise is fast asleep in there.' },
       { cast: [{ art: 'rattlebones', x: 58, y: 65, h: 26, anim: 'walk-l', flip: true }],
-        text: 'And Captain Rattlebones is here for his last stand. He thinks you want to hurt Nessie, so he guards her secret, kazoo and all.' },
+        text: 'And Captain Rattlebones is leading the Mist creatures, kazoo and all. He thinks you want to hurt Nessie, so the last stone will not light until he is popped.' },
     ],
     quest: { title: 'Light the stones', steps: [{ icon: 'fire', text: 'Light the 5 stones, in order' }, { icon: 'bonk', text: 'Bonk Mist creatures off the next stone' }, { icon: 'mist', text: 'Guard the newest flame' }] },
     say: 'Your quest: light all five standing stones, in order round the ring. A stone will not light with a Mist creature next to it, so bonk them away, and guard the newest flame!' },
@@ -187,11 +187,10 @@ const INTRO = {
     beats: [
       { cast: [{ art: 'tentacle', x: 70, y: 64, h: 27, anim: 'rise', wade: 0.15 }], mist: 0.6,
         text: "The ruined castle on the shore of Loch Ness is Nessie's front door. Every monster that's left is waiting there." },
-      { cast: (ctx) => ctx.progress?.flags?.['s9.chase'] ? [{ art: 'ogre', x: 34, y: 66, h: 22, anim: 'walk-r' }, { art: 'mistwalker', x: 66, y: 65, h: 21, anim: 'walk-l', delay: 0.4, flip: true }]
-        : [{ art: 'bogroot', x: 50, y: 66, h: 30, anim: 'walk-l', flip: true }],
+      { cast: [{ art: 'bogroot', x: 50, y: 66, h: 30, anim: 'walk-l', flip: true }],
         text: (ctx) => ctx.progress?.flags?.['s9.chase']
-          ? 'Ogre grunts and Mistwalkers are lined up behind three old castle walls. Bogroot is not here: you chased him off in the Cairngorms!'
-          : 'Ogre grunts and Mistwalkers are lined up behind three old castle walls, and Ogre King Bogroot is guarding the water gate.' },
+          ? 'Ogre grunts and Mistwalkers are lined up behind three old castle walls. And Ogre King Bogroot is back, still sore from the Cairngorms, and he is coming for you!'
+          : 'Ogre grunts and Mistwalkers are lined up behind three old castle walls, and Ogre King Bogroot is stomping round the courtyard. He is coming for you!' },
       { bg: 'glencoe', time: 'night', cast: [{ art: 'gorm', x: 26, y: 60, h: 32, anim: 'pop' }, { art: 'grumbleguts', x: 74, y: 61, h: 22, anim: 'pop', delay: 0.3, flip: true }, { art: 'sorcha', x: 50, y: 68, h: 19, anim: 'pop', delay: 0.6 }], fx: ['hearts'],
         text: 'But you are not alone. Every friend you made on your journey has come to help!' },
     ],

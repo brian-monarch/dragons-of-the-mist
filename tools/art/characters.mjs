@@ -23,6 +23,7 @@ export const BATCHES = [
   { n: 3, title: 'The twelve dragons', note: 'Attach Ember when you make the big dragons so they look like family.' },
   { n: 4, title: 'Act 2 and 3 bosses and the finale', note: '' },
   { n: 5, title: 'New heroes, new Mist creatures and freed forms (Dec 2026)', note: 'Made by Claude with the art workflow. Freed forms are edits of the misty picture.' },
+  { n: 6, title: 'One boss per scenario: five new bosses and their freed forms (Dec 9 2026)', note: 'Made by Claude with the art workflow. Freed forms are edits of the misty picture.' },
 ];
 
 // size = standing height on the board in tiles (a tile is 1). maxW caps very wide pictures.
@@ -146,6 +147,28 @@ export const CHARACTERS = [
     desc: 'A freed Gloom Tentacle turned into a tall ribbon of soft green flowering waterweed rising out of a small swirl of clear blue water, with little pink and white flowers along it and a gentle happy face near the top. Calm, pretty and friendly.' },
   { id: 'nessie_freed', soft: true, batch: 5, name: 'Nessie, freed', size: 2.2, maxW: 1.8, bg: 'white',
     desc: 'Nessie, the Loch Ness monster, freed: the same soft teal long-necked gentle queen with small flippers and a little silver crown, but now the Pearl in her crown glows warm gold, her skin shimmers with bright teal and silver, her big eyes are happy and sparkling, and she smiles a shy, happy smile.' },
+
+  // ---- batch 6: one boss per scenario (Dec 9 2026)
+  { id: 'clank', batch: 6, name: "Sir Clank (misty suit of armour)", size: 1.4, bg: 'white',
+    desc: "Sir Clank, a misty suit of armour from Edinburgh Castle: an old-fashioned knight's suit of steel armour with a round helmet and a tall red feather plume, but it is empty inside, and soft grey-violet Mist curls out of the visor and the joints. Two glowing violet eyes peep out of the visor. He holds a little wooden practice sword and a round shield painted with a gold thistle. Clanky, comical and a bit sad, not scary." },
+  { id: 'stag', batch: 6, name: "The Grey Stag", size: 1.9, maxW: 1.6, bg: 'white',
+    desc: "The Grey Stag of Glencoe, a huge proud stag made of swirling grey-blue Mist, with big branching antlers wrapped in wisps of fog, glowing violet eyes and a shaggy misty chest, standing tall on a rocky ledge with a little purple heather. Grand and a little spooky, but not scary for a seven-year-old." },
+  { id: 'smudge', batch: 6, name: "Smudge the Soot Bogle", size: 0.9, bg: 'white',
+    desc: "Smudge the Soot Bogle, a cheeky little imp made of puffy black coal smoke with glowing orange ember speckles, big glowing violet eyes, a wide mischievous grin, tiny pointy ears and stubby arms holding a little coal shovel, sitting on a lump of coal with sooty puffs around him. Naughty and funny, not scary." },
+  { id: 'kelpie', batch: 6, name: "The Kelpie", size: 1.7, maxW: 1.6, bg: 'white',
+    desc: "The Kelpie, the dark water-horse of Scottish legend: a sleek grey-green horse whose mane and tail are made of dripping waterweed and Mist, with glowing violet eyes, water swirling round his hooves and one front hoof raised. Mysterious and tricky, but not scary." },
+  { id: 'blueman', batch: 6, name: "The Blue Man of the Minch", size: 1.7, maxW: 1.6, bg: 'white',
+    desc: "The Blue Man of the Minch, a storm spirit from the Scottish sea: a tall slim sea-man with pale blue skin, long wild seaweed hair and beard, glowing violet eyes and a cloak of sea spray and grey storm cloud, riding on a curling grey wave and holding a twisted driftwood staff. Theatrical and stormy, not scary." },
+  { id: 'clank_freed', batch: 6, name: "Sir Clank, freed", size: 1.4, bg: 'white',
+    desc: "Sir Clank freed from the Mist: the same suit of steel armour, now polished and shining, with the visor raised to show a kind old knight's face inside: a grey moustache, rosy cheeks and twinkly eyes, smiling. The red feather plume is bouncy and bright. He waves hello with one gauntlet." },
+  { id: 'stag_freed', batch: 6, name: "The White Stag of Glencoe", size: 1.9, maxW: 1.6, bg: 'white',
+    desc: "The White Stag of Glencoe, freed from the Mist: the same big proud stag, now with a snowy white coat, shining golden antlers with tiny purple heather flowers caught in them, gentle warm brown eyes, standing calmly and bowing his head kindly." },
+  { id: 'smudge_freed', batch: 6, name: "Smudge the Stoker", size: 0.9, bg: 'white',
+    desc: "Smudge freed from the Mist: the same little imp, now a cheery warm-orange ember sprite with a soft cosy glow, a tiny flat cap and a little red neckerchief, holding his little coal shovel and grinning." },
+  { id: 'kelpie_freed', batch: 6, name: "The Silver Kelpie", size: 1.7, maxW: 1.6, bg: 'white',
+    desc: "The Kelpie freed from the Mist: the same horse, now shining silver-white with a flowing sea-green mane full of tiny shells and little white flowers, kind sparkling eyes, splashing happily in a little swirl of clear blue water." },
+  { id: 'blueman_freed', batch: 6, name: "Keeper of the Calm Sea", size: 1.7, maxW: 1.6, bg: 'white',
+    desc: "The Blue Man of the Minch freed from the Mist: the same blue sea spirit, now calm and smiling with kind eyes, seaweed hair decorated with little shells, sitting on a gentle smooth blue wave and playing a small wooden whistle." },
 
   // ---- board props: painted pieces that stand on the board (no base disc)
   { id: 'haggis', batch: 'props', name: 'Wee haggis', size: 0.65, bg: 'white', desc: "A wee wild haggis, the shy, cheeky little creature of Scottish legend, about the size of a football: a round, plump body of thick shaggy russet-and-ginger fur with lighter honey tips, a soft cream tummy patch, huge glossy amber eyes full of mischief, furry eyebrows, a tiny pink button nose, little rounded ears and a wide delighted grin with one wee buck tooth. Its left legs are shorter than its right legs (for running round hillsides). It wears a slightly too-big red tartan tam o'shanter with a fluffy pom-pom and a sprig of heather in the band. It has just popped up and is waving hello with one raised paw, standing on a small tuft of purple heather and moss." },

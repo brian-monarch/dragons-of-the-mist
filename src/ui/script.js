@@ -9,9 +9,9 @@ export const VICTORY_LINES = {
   6: 'Puffer roars awake and the Dragon Express steams safely over the bridge! From the window you can see the sea, and the misty Isle of Skye.',
   7: 'Selkie splashes awake with a silver smile. "Nessie is not bad," she sings. "The Gloom Pearl has trapped her. And Bogroot\'s army is marching to Eilean Donan castle!"',
   8: 'The Clan Banner flies high over the castle, and Granite the stone dragon stretches awake above the gate with a rumbly yawn!',
-  9: 'Ailsa, the great Dragon Mother, opens her golden eyes and curls around her babies. Ember snuggles in too: Ember is home, and grows into a big, strong dragon! Her warm wings melt the Mist off Mudge, Fudge and the Snow Trolls.',
+  9: 'Ailsa, the great Dragon Mother, opens her golden eyes and curls around her babies. Ember snuggles in too: Ember is home, and grows into a big, strong dragon! Her warm wings melt the Mist off Fudge, and the twins are together again!',
   10: 'All five stones blaze with dragon fire, and Stonewing, the oldest dragon of all, lifts off from the ring. The Mist falls off Captain Rattlebones: he is Captain Rab, Nessie\'s oldest friend, and he will sail you to her!',
-  11: 'The water gate of Urquhart Castle swings open, and every dragon you woke swoops down for the Dragon Roll Call! Bogroot and his ogres blink and smile: the Mist has let them go. The eleventh shard glows: the Living Map shows the way down under the loch.',
+  11: 'The water gate of Urquhart Castle swings open, and every dragon you woke swoops down for the Dragon Roll Call! Bogroot blinks and smiles: the Mist has let him go. The eleventh shard glows: the Living Map shows the way down under the loch.',
   12: 'The Pearl shines gold, and Nessie is free! She gives the Pearl back, the Mist lifts from the whole of Scotland, and every dragon is awake. You are Friends of the Loch!',
 };
 
@@ -28,10 +28,10 @@ export const RETREAT_TEXT = 'The Mist was too thick this time, so the heroes wen
 export const TEASE = {
   2: { art: 'grumbleguts', q: 'Somebody big is snoring under Stirling Bridge... and he LOVES shiny coins.' },
   3: { art: 'mudge', q: 'Two hungry ogres are stirring a giant soup pot by Loch Lomond. Who is trapped in their camp?' },
-  4: { art: 'ogre', q: 'Stomp, stomp. Something in a saucepan helmet is marching through the Glencoe fog.' },
+  4: { art: 'ogre', q: 'Stomp, stomp. Something in a saucepan helmet is marching through the Glencoe fog. And what has antlers made of mist?' },
   5: { art: 'gorm', q: 'The whole of Ben Nevis is snoring. Is that a mountain... or a GIANT?' },
   6: { art: 'puffer', q: 'A dragon is pulling a steam train over the great bridge, and it is falling asleep!' },
-  7: { art: 'rattlebones', q: 'Toot! Who is playing a kazoo by the Fairy Pools?' },
+  7: { art: 'selkie', q: 'Splash! Something with a mane of waterweed is hiding in the Fairy Pools...' },
   8: { art: 'bogroot', q: 'The Ogre King is marching on the island castle, with his sack of stolen eggs.' },
   9: { art: 'ailsa', q: 'High in the Cairngorms, the biggest dragon of all is waiting for her eggs to come home.' },
   10: { art: 'stonewing', q: 'The standing stones are humming. Something very old is about to wake.' },
@@ -79,7 +79,7 @@ export const HAGGIS_SAY = {
 // The Mist creatures' turn, one creature at a time (Settings: "Slow and exciting"). Short names keep the lines
 // quick to say; every line here and in foeAttackLine is recorded by the narrator (tools/voice/collect.mjs).
 export const FOE_SHORT = {
-  mistwalker: 'Mistwalker', snowwalker: 'Snowy Mistwalker', bogwalker: 'Bog Mistwalker', rattlebones: 'Captain Rattlebones',
+  mistwalker: 'Mistwalker', snowwalker: 'Snowy Mistwalker', bogwalker: 'Bog Mistwalker', rattlebones: 'Captain Rattlebones', clank: 'Sir Clank', stag: 'The Grey Stag', smudge: 'Smudge', kelpie: 'The Kelpie', blueman: 'The Blue Man',
   grumbleguts: 'Grumbleguts', ogre: 'Ogre Grunt', mudge: 'Mudge', fudge: 'Fudge', bogroot: 'King Bogroot', gorm: 'Gorm the Giant',
   snowtroll: 'Snow Troll', tentacle: 'Gloom Tentacle', ruinwall: 'Crumbly Wall', nessie: 'Nessie', wisp: 'Wisp', cairnie: 'Cairnie',
 };

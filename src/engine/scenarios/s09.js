@@ -4,17 +4,17 @@
 // Twist: the eggs hatch! Baby dragons can't be carried, but they follow the hero who walks next to them.
 // Choice (at the twist): chase Bogroot (beat him now; he is gone from Urquhart, but one egg rolls away into the
 // snow for Ailsa to find later) or save every egg (Bogroot stomps off to Loch Ness).
-// Campaign memory: Mudge & Fudge stay out of it if you left them lunch at Loch Lomond; the clan's bonks from
+// Campaign memory: Fudge stays out of it if you left them lunch at Loch Lomond; the clan's bonks from
 // the bridge at Eilean Donan leave Bogroot bruised (3 fewer hearts).
 import { addFoe, addObject, placeHero, say, setChoice, freeSpotNear } from '../game.js';
 import { dist, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, ORTHO, DIRS, ROWS, nextTo, standSquares } from '../grid.js';
 
 // Dec 7 (one thing per square): babies must reach a side of the nest (they run for it once their hero is there); guards have 9 hearts (Dec 8)
-export const TUNE = { need: 3, slow: 1, guardHp: 9, bogrootHp: 8, bruise: 2, follow: 3, trollSteps: [3, 5] };
+export const TUNE = { need: 3, slow: 1, guardHp: 12, bogrootHp: 8, bruise: 2, follow: 3, trollSteps: [3, 5] };
 
 const NEST = [3, 7];                              // D8
 const CAMPS = [[1, 1], [5, 3], [0, 5]];           // B2, F4, A6
-const GUARDS = ['ogre', 'mudge', 'fudge'];
+const GUARDS = ['ogre', 'snowtroll', 'fudge']; // Mudge is already free (scenario 3); Fudge is this scenario's boss
 const TROLLS = { 2: [6, 0], 3: [0, 0], 5: [6, 5], 6: [0, 3] };
 
 export default {
@@ -49,7 +49,7 @@ export default {
     CAMPS.forEach(([x, y], i) => {
       addObject(state, { type: 'egg', x, y, camp: i, block: false });
       const guard = GUARDS[i];
-      if (lunch && guard !== 'ogre') return; // Mudge and Fudge remember your sandwiches
+      if (lunch && guard === 'fudge') return; // Fudge remembers your sandwiches
       const g = addFoe(state, guard, x + (x < 3 ? 1 : -1), y, { hp: TUNE.guardHp, goal: around(x, y), camp: i });
       if (g) g.maxHp = g.hp;
     });
@@ -70,7 +70,7 @@ export default {
 
   onQuestSolved(state, ev) {
     say(ev, 'Walk next to an egg to pick it up, then carry it back next to the nest at D8. Eggs are heavy: you walk 1 square slower while you carry one.');
-    if (state.flags.lunchFriends) say(ev, 'Mudge and Fudge are here, but they remember your packed lunch at Loch Lomond. "We not fight our sandwich friends!" They wave and go for a nap.');
+    if (state.flags.lunchFriends) say(ev, 'Fudge is here, but he remembers your packed lunch at Loch Lomond. "Me not fight my sandwich friends!" He waves and goes for a nap.');
     if (state.campaign.tokens.includes('stoneshard')) {
       const m = state.heroes.find(h => h.id === 'morag');
       say(ev, m ? `The Lit Stone Shard from Clava glows in ${m.name}'s pocket. Her rune never needs to rest today!` : 'The Lit Stone Shard from Clava glows in your pocket.');
@@ -214,7 +214,7 @@ function gather(state, hero, ev) {
       hero.carrying = egg.id;
       ev.push({ e: 'eggpick', id: egg.id, hero: hero.slot });
       for (const g of state.foes) if (g.hp > 0 && g.camp === egg.camp) g.goal = null; // the guard gives chase
-      say(ev, egg.camp === 1 && !state.flags.lunchFriends ? 'You grab the egg right from under Mudge\'s nose! Now carry it to the nest.' : 'You pick up a warm dragon egg! Carry it back to the nest at D8.');
+      say(ev, egg.camp === 1 && !state.flags.lunchFriends ? 'You grab the egg right from under the Snow Troll\'s nose! Now carry it to the nest.' : 'You pick up a warm dragon egg! Carry it back to the nest at D8.');
     }
   }
   if (hero.carrying) {
