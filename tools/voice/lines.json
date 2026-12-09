@@ -15618,98 +15618,122 @@
   "from": "s6 goal"
  },
  {
-  "key": "20d7sfctedr",
-  "text": "Your goal: Chugs 0 of 4 · fed, but a Mistwalker is at Puffer!",
+  "key": "1i0ytjyeqrh",
+  "text": "Your goal: Chugs 0 of 5 · fed, but a Mistwalker is at Puffer!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "h0fkd7ghbg",
-  "text": "Your goal: Chugs 0 of 4 · fed, but light the lamp!",
+  "key": "yw328rdtca",
+  "text": "Your goal: Chugs 0 of 5 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "1uu29vksgny",
-  "text": "Your goal: Chugs 0 of 4 · feed the coal.",
+  "key": "3psaov71eb",
+  "text": "Your goal: Chugs 0 of 5 · feed the coal.",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "22242vom2ot",
-  "text": "Your goal: Chugs 0 of 4 · fire fed!",
+  "key": "ykto386dar",
+  "text": "Your goal: Chugs 0 of 5 · fire fed!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "1op4gk5j2v8",
-  "text": "Your goal: Chugs 1 of 4 · fed, but a Mistwalker is at Puffer!",
+  "key": "zkgu20k1wt",
+  "text": "Your goal: Chugs 1 of 5 · fed, but a Mistwalker is at Puffer!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "150ged274zt",
-  "text": "Your goal: Chugs 1 of 4 · fed, but light the lamp!",
+  "key": "1ff8mmi6rvx",
+  "text": "Your goal: Chugs 1 of 5 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "1kef9adyxb3",
-  "text": "Your goal: Chugs 1 of 4 · feed the coal.",
+  "key": "8wb4xng9x9",
+  "text": "Your goal: Chugs 1 of 5 · feed the coal.",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "2b8k9i1d31h",
-  "text": "Your goal: Chugs 1 of 4 · fire fed!",
+  "key": "1nvqmwnxso5",
+  "text": "Your goal: Chugs 1 of 5 · fire fed!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "7l07caivas",
-  "text": "Your goal: Chugs 2 of 4 · fed, but a Mistwalker is at Puffer!",
+  "key": "2cq9t7iu6qo",
+  "text": "Your goal: Chugs 2 of 5 · fed, but a Mistwalker is at Puffer!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "xe4t6064t4",
-  "text": "Your goal: Chugs 2 of 4 · fed, but light the lamp!",
+  "key": "4dlk8mv4ht",
+  "text": "Your goal: Chugs 2 of 5 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "8z3p8fsw14",
-  "text": "Your goal: Chugs 2 of 4 · feed the coal.",
+  "key": "1cn23pil0h2",
+  "text": "Your goal: Chugs 2 of 5 · feed the coal.",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "kjwaq2bgln",
-  "text": "Your goal: Chugs 2 of 4 · fire fed!",
+  "key": "p14vzdkrcj",
+  "text": "Your goal: Chugs 2 of 5 · fire fed!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "1e30mahhdtq",
-  "text": "Your goal: Chugs 3 of 4 · fed, but a Mistwalker is at Puffer!",
+  "key": "1e1r6hqjgcb",
+  "text": "Your goal: Chugs 3 of 5 · fed, but a Mistwalker is at Puffer!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "1s6jlrs9crq",
-  "text": "Your goal: Chugs 3 of 4 · fed, but light the lamp!",
+  "key": "dkj3ujnq76",
+  "text": "Your goal: Chugs 3 of 5 · fed, but light the lamp!",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "7pnrg4084v",
-  "text": "Your goal: Chugs 3 of 4 · feed the coal.",
+  "key": "27wxxt98rd3",
+  "text": "Your goal: Chugs 3 of 5 · feed the coal.",
   "kind": "prompt",
   "from": "s6 goal"
  },
  {
-  "key": "2769b9t4y0i",
-  "text": "Your goal: Chugs 3 of 4 · fire fed!",
+  "key": "e1dd31rab7",
+  "text": "Your goal: Chugs 3 of 5 · fire fed!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "2e8l0i6zxhh",
+  "text": "Your goal: Chugs 4 of 5 · fed, but a Mistwalker is at Puffer!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "10gces4id41",
+  "text": "Your goal: Chugs 4 of 5 · fed, but light the lamp!",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "bu5tda5c2d",
+  "text": "Your goal: Chugs 4 of 5 · feed the coal.",
+  "kind": "prompt",
+  "from": "s6 goal"
+ },
+ {
+  "key": "2eb6q4atz2t",
+  "text": "Your goal: Chugs 4 of 5 · fire fed!",
   "kind": "prompt",
   "from": "s6 goal"
  },
@@ -15792,8 +15816,8 @@
   "from": "s6 reel"
  },
  {
-  "key": "20ksuvccio4",
-  "text": "Your quest: help Puffer chug four times. Every round one hero shovels coal into the fire, and that is their action. Keep the Mistwalkers away from Puffer's nose!",
+  "key": "10qoyxwtyi1",
+  "text": "Your quest: help Puffer chug five times. Every round one hero shovels coal into the fire, and that is their action. Keep the Mistwalkers away from Puffer's nose!",
   "kind": "story",
   "from": "s6 reel"
  },
@@ -15836,6 +15860,12 @@
  {
   "key": "1watwcm953d",
   "text": "Chuff chuff! The train rolls on. 3 more to go!",
+  "kind": "story",
+  "from": "s6 say"
+ },
+ {
+  "key": "21ti2zsr7tg",
+  "text": "Chuff chuff! The train rolls on. 4 more to go!",
   "kind": "story",
   "from": "s6 say"
  },

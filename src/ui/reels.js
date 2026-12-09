@@ -135,7 +135,7 @@ const INTRO = {
         text: 'Mistwalkers are climbing onto the carriage roofs, cold Wisps are jumping out of the coal, and Bogroot\'s ogres are hiding in the trees. All aboard the Dragon Express!' },
     ],
     quest: { title: 'Keep the train going', steps: [{ icon: 'fire', text: 'Shovel coal every round (that is your action)' }, { icon: 'bonk', text: "Keep foes off Puffer's nose" }, { icon: 'star', text: 'Light the lamp if it gets dark' }] },
-    say: "Your quest: help Puffer chug four times. Every round one hero shovels coal into the fire, and that is their action. Keep the Mistwalkers away from Puffer's nose!" },
+    say: "Your quest: help Puffer chug five times. Every round one hero shovels coal into the fire, and that is their action. Keep the Mistwalkers away from Puffer's nose!" },
   7: { bg: 'skye', time: 'day',
     beats: [
       { cast: [{ art: 'ember_small', x: 50, y: 38, h: 14, anim: 'fly' }], fx: ['sparkle'],

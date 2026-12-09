@@ -7,7 +7,9 @@
 import { addFoe, addObject, placeHero, say, setChoice, knockOff, pushMist } from '../game.js';
 import { dist, cheb, key, terrainAt, inBounds, ROWS } from '../grid.js';
 
-export const TUNE = { need: 4, needUnhooked: 4, unhookMist: 1, spawnFrom: 1, smudgeAt: 4, walkerHp: 2, doubleAt: [5], slowMist: 1, smudgeHp: 5 };
+// need 5 (Dec 9 overnight check): with the Mist Creature Rule a hero in the narrow gap stops the walkers, and 4 chugs
+// were won in round 4 almost half the time. 5 chugs, no climber in round 1 and no double climb keep it a round 5-8 ride.
+export const TUNE = { need: 5, needUnhooked: 5, unhookMist: 1, spawnFrom: 2, smudgeAt: 4, walkerHp: 2, doubleAt: [], slowMist: 1, smudgeHp: 5 };
 
 const PUFFER = [3, 7];   // D8
 const LAMP = [3, 8];     // D9, the very front of the engine
@@ -52,7 +54,7 @@ export default {
     state.flags.chugs = 0;
     state.flags.need = TUNE.need;
     state.flags.fedRound = 0;
-    state.flags.climbAt = FRONT[1 % FRONT.length]; // where the next Mistwalker grabs the edge (shown as misty hands)
+    state.flags.climbAt = FRONT[TUNE.spawnFrom % FRONT.length]; // where the next Mistwalker grabs the edge (shown as misty hands)
     state.quest = {
       prompts: [
         'Grid squares! Puffer, the sleepy engine dragon, is at D8. Find D along the bottom, then go up to 8. Tap D8!',
@@ -196,11 +198,12 @@ function climbAboard(state, ev) {
   const r = state.round;
   if (r < TUNE.spawnFrom) return;
   const f = FRONT[r % FRONT.length];
-  if (r % 3 === 0) { addFoe(state, 'wisp', f[0], f[1], { goal: NEAR_PUFFER, move: 1 }, ev); say(ev, 'Flicker-flicker! A Wisp jumps out of the coal sparks. Water puts it out!', 'wisp'); }
+  const wisp = r % 3 === 0;
+  if (wisp) { addFoe(state, 'wisp', f[0], f[1], { goal: NEAR_PUFFER, move: 1 }, ev); say(ev, 'Flicker-flicker! A Wisp jumps out of the coal sparks. Water puts it out!', 'wisp'); }
   else addFoe(state, 'mistwalker', f[0], f[1], { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp }, ev);
   if (TUNE.doubleAt.includes(r)) { const g = FRONT[(r + 1) % FRONT.length]; addFoe(state, 'mistwalker', g[0], g[1], { goal: NEAR_PUFFER, move: 1, hp: TUNE.walkerHp }, ev); }
   state.flags.climbAt = FRONT[(r + 1) % FRONT.length];
-  say(ev, 'Mmmisty... a Mistwalker climbs up the side of the train!', 'mistwalker');
+  if (!wisp || TUNE.doubleAt.includes(r)) say(ev, 'Mmmisty... a Mistwalker climbs up the side of the train!', 'mistwalker');
   if (r === TUNE.smudgeAt && !state.flags.ogre) {
     state.flags.ogre = true;
     const o = addFoe(state, 'smudge', 1, 8, { hp: TUNE.smudgeHp }, ev); // this scenario's boss
