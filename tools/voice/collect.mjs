@@ -20,6 +20,7 @@ import { BADGES, DRAGONS, FOES, ELEMENTS, SPARKS_FULL, ROAR_HEARTS } from '../..
 import { HOWTO_PAGES, castName, castIntroSay, castCardSay } from '../../src/ui/extras.js';
 import { CAST } from '../../src/ui/cast.js';
 import { PACK_SAY } from '../../src/ui/record.js';
+import { RIDDLES } from '../../src/engine/scenarios/s02.js';
 
 const here = new URL('.', import.meta.url);
 const cast = JSON.parse(readFileSync(new URL('cast.json', here), 'utf8'));
@@ -78,6 +79,9 @@ for (const sc of SCENARIO_LIST) {
     }
   }
 }
+
+// every one of Grumbleguts' riddles (the bot only meets a few of them)
+for (const r of RIDDLES) { add(r.q, 'prompt', 's2 choice'); add(r.yes, 'foe', 's2 say'); }
 
 // the Mist creatures' bumps, for every hero name (main.js foeattack)
 {

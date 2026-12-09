@@ -14112,20 +14112,62 @@
   "from": "s2 choice"
  },
  {
-  "key": "14u18k5gn21",
-  "text": "Riddle me this! I have a neck but no head, and I wear a little cap. What am I?",
+  "key": "2cjepmqqoce",
+  "text": "Riddle me this! I get wetter and wetter the more I dry you. What am I? A towel, a fish, or the rain?",
   "kind": "prompt",
   "from": "s2 choice"
  },
  {
-  "key": "1om07mt35u1",
-  "text": "Riddle me this! What gets wetter and wetter the more it dries?",
+  "key": "273tf9riyza",
+  "text": "Riddle me this! I go up when the rain comes down. What am I? A frog, a balloon, or an umbrella?",
   "kind": "prompt",
   "from": "s2 choice"
  },
  {
-  "key": "18squbr9tn9",
-  "text": "Riddle me this! What has lots of keys but cannot open a single door?",
+  "key": "26blo7fm98y",
+  "text": "Riddle me this! I have a bed, but I never go to sleep. You can see me right now! What am I? A bear, a river, or a baby?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
+  "key": "1oiscfj5xob",
+  "text": "Riddle me this! I have a face and two hands, but no arms and no legs. What am I? A clock, a cat, or a cake?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
+  "key": "1gn12rxf6le",
+  "text": "Riddle me this! I have a head and a tail, but no body. And I am SHINY! What am I? A snake, a coin, or a fish?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
+  "key": "1ws24x9acsk",
+  "text": "Riddle me this! I have four legs and a back, but I never go for a walk. What am I? A horse, a chair, or a dog?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
+  "key": "w2pjuuhq8n",
+  "text": "Riddle me this! I have lots of bark, but I never say woof. What am I? A dog, a tree, or a duck?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
+  "key": "1x91eeg12cx",
+  "text": "Riddle me this! I have lots of ears, but I can't hear a thing. What am I? A bunny, an elephant, or corn?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
+  "key": "de6c53ed2",
+  "text": "Riddle me this! I have lots of keys, but I can't open a single door. What am I? A castle, a piano, or a guard?",
+  "kind": "prompt",
+  "from": "s2 choice"
+ },
+ {
+  "key": "2dq1qfomc0f",
+  "text": "Riddle me this! I have lots of teeth, but I never bite. What am I? A crocodile, a shark, or a comb?",
   "kind": "prompt",
   "from": "s2 choice"
  },
@@ -14174,6 +14216,12 @@
  {
   "key": "27nr64094d",
   "text": "Your goal: Cross the river 1 of 2.",
+  "kind": "prompt",
+  "from": "s2 goal"
+ },
+ {
+  "key": "1zt6k50t22e",
+  "text": "Your goal: Get past Grumbleguts (or use the stepping stones).",
   "kind": "prompt",
   "from": "s2 goal"
  },
@@ -14292,20 +14340,62 @@
   "from": "s2 say"
  },
  {
-  "key": "dc10hdk9zq",
-  "text": "Grrr... that's RIGHT! A bottle! Grumbleguts laughs so hard his nose wobbles. \"You can cross, clever friends!\"",
+  "key": "26gm6cj3c91",
+  "text": "Grrr... a CHAIR! That's RIGHT! Grumbleguts sits down so hard the bridge wobbles. You can cross!",
   "kind": "foe",
   "from": "s2 say"
  },
  {
-  "key": "1sylark46pk",
-  "text": "Grrr... that's RIGHT! A piano! Grumbleguts laughs so hard his nose wobbles. \"You can cross, clever friends!\"",
+  "key": "2brezmzuft2",
+  "text": "Grrr... a CLOCK! That's RIGHT! Tick tock, Grumbleguts says it's time to let you cross!",
   "kind": "foe",
   "from": "s2 say"
  },
  {
-  "key": "1aqc9sqvrua",
-  "text": "Grrr... that's RIGHT! A towel! Grumbleguts laughs so hard his nose wobbles. \"You can cross, clever friends!\"",
+  "key": "2dimtc98fiy",
+  "text": "Grrr... a COIN! That's RIGHT! Ooh, Grumbleguts loves shiny coins. You can cross!",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "1cw00tlfy88",
+  "text": "Grrr... a COMB! That's RIGHT! Grumbleguts combs his hairy nose to celebrate. You can cross!",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "20a64517yq9",
+  "text": "Grrr... a PIANO! That's RIGHT! Grumbleguts plays a very loud, very bad song. You can cross!",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "6krtio4r8g",
+  "text": "Grrr... a RIVER! That's RIGHT! The river under my bridge! Grumbleguts is very impressed. You can cross!",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "2batemmh19m",
+  "text": "Grrr... a TOWEL! That's RIGHT! Grumbleguts never uses one, so he is very smelly. You can cross!",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "1kuyf6agoq0",
+  "text": "Grrr... a TREE! That's RIGHT! Grumbleguts barks \"WOOF!\" and laughs at his own joke. You can cross!",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "1ac104au2si",
+  "text": "Grrr... an UMBRELLA! That's RIGHT! Grumbleguts never has one, so his hair is always soggy. You can cross!",
+  "kind": "foe",
+  "from": "s2 say"
+ },
+ {
+  "key": "dlcmwvqk9k",
+  "text": "Grrr... CORN! That's RIGHT! Grumbleguts shouts \"WHAT?\" into an ear of corn. It does not answer. You can cross!",
   "kind": "foe",
   "from": "s2 say"
  },

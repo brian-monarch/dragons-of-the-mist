@@ -1,6 +1,7 @@
 // Scenario 2 · The Troll's Toll (Stirling Bridge). Target 90%.
 import { addFoe, addObject, placeHero, say, setChoice, freeSquareNear } from '../game.js';
 import { dist, key, blockingObjectAt } from '../grid.js';
+import { pick } from '../rng.js';
 
 export const TUNE = { trollHp: 9, startWalkers: 2, gateHp: 5, tollCost: 3, riddleOdds: 0.7 };
 
@@ -10,11 +11,50 @@ const TOWN_ROW = 8;   // row 9: the town street. Both heroes there = win.
 
 const STONES = [[6, 3], [5, 3], [5, 4], [4, 4], [4, 5]];   // G4 F4 F5 E5 E6
 const BRIDGE = [[3, 3], [3, 4], [3, 5]];                    // D4 D5 D6
-const RIDDLES = [
-  { q: 'Riddle me this! I have a neck but no head, and I wear a little cap. What am I?', a: 'bottle', opts: [['bottle', '🍾 A bottle'], ['giraffe', '🦒 A giraffe'], ['snowman', '⛄ A snowman']] },
-  { q: 'Riddle me this! What has lots of keys but cannot open a single door?', a: 'piano', opts: [['castle', '🏰 A castle'], ['piano', '🎹 A piano'], ['jailer', '💂 A guard']] },
-  { q: 'Riddle me this! What gets wetter and wetter the more it dries?', a: 'towel', opts: [['towel', '🧺 A towel'], ['fish', '🐟 A fish'], ['rain', '🌧️ The rain']] },
+// Grumbleguts' riddles (one picked at random each time; a new one after a wrong guess). First-grade easy:
+// the question says the three answers out loud, so a young hero who can't read yet can still pick.
+// a: the right option; yes: what he says when the young hero gets it.
+export const RIDDLES = [
+  { q: 'Riddle me this! I have a face and two hands, but no arms and no legs. What am I? A clock, a cat, or a cake?', a: 'clock',
+    opts: [['clock', '⏰ A clock'], ['cat', '🐱 A cat'], ['cake', '🎂 A cake']],
+    yes: 'Grrr... a CLOCK! That\'s RIGHT! Tick tock, Grumbleguts says it\'s time to let you cross!' },
+  { q: 'Riddle me this! I have lots of bark, but I never say woof. What am I? A dog, a tree, or a duck?', a: 'tree',
+    opts: [['dog', '🐶 A dog'], ['tree', '🌳 A tree'], ['duck', '🦆 A duck']],
+    yes: 'Grrr... a TREE! That\'s RIGHT! Grumbleguts barks "WOOF!" and laughs at his own joke. You can cross!' },
+  { q: 'Riddle me this! I have lots of teeth, but I never bite. What am I? A crocodile, a shark, or a comb?', a: 'comb',
+    opts: [['crocodile', '🐊 A crocodile'], ['shark', '🦈 A shark'], ['comb', '🪮 A comb']],
+    yes: 'Grrr... a COMB! That\'s RIGHT! Grumbleguts combs his hairy nose to celebrate. You can cross!' },
+  { q: 'Riddle me this! I get wetter and wetter the more I dry you. What am I? A towel, a fish, or the rain?', a: 'towel',
+    opts: [['towel', '🛁 A towel'], ['fish', '🐟 A fish'], ['rain', '🌧️ The rain']],
+    yes: 'Grrr... a TOWEL! That\'s RIGHT! Grumbleguts never uses one, so he is very smelly. You can cross!' },
+  { q: 'Riddle me this! I have four legs and a back, but I never go for a walk. What am I? A horse, a chair, or a dog?', a: 'chair',
+    opts: [['horse', '🐴 A horse'], ['chair', '🪑 A chair'], ['dog', '🐶 A dog']],
+    yes: 'Grrr... a CHAIR! That\'s RIGHT! Grumbleguts sits down so hard the bridge wobbles. You can cross!' },
+  { q: 'Riddle me this! I have lots of ears, but I can\'t hear a thing. What am I? A bunny, an elephant, or corn?', a: 'corn',
+    opts: [['bunny', '🐰 A bunny'], ['elephant', '🐘 An elephant'], ['corn', '🌽 Corn']],
+    yes: 'Grrr... CORN! That\'s RIGHT! Grumbleguts shouts "WHAT?" into an ear of corn. It does not answer. You can cross!' },
+  { q: 'Riddle me this! I have a head and a tail, but no body. And I am SHINY! What am I? A snake, a coin, or a fish?', a: 'coin',
+    opts: [['snake', '🐍 A snake'], ['coin', '🪙 A coin'], ['fish', '🐟 A fish']],
+    yes: 'Grrr... a COIN! That\'s RIGHT! Ooh, Grumbleguts loves shiny coins. You can cross!' },
+  { q: 'Riddle me this! I have lots of keys, but I can\'t open a single door. What am I? A castle, a piano, or a guard?', a: 'piano',
+    opts: [['castle', '🏰 A castle'], ['piano', '🎹 A piano'], ['guard', '💂 A guard']],
+    yes: 'Grrr... a PIANO! That\'s RIGHT! Grumbleguts plays a very loud, very bad song. You can cross!' },
+  { q: 'Riddle me this! I go up when the rain comes down. What am I? A frog, a balloon, or an umbrella?', a: 'umbrella',
+    opts: [['frog', '🐸 A frog'], ['balloon', '🎈 A balloon'], ['umbrella', '☂️ An umbrella']],
+    yes: 'Grrr... an UMBRELLA! That\'s RIGHT! Grumbleguts never has one, so his hair is always soggy. You can cross!' },
+  { q: 'Riddle me this! I have a bed, but I never go to sleep. You can see me right now! What am I? A bear, a river, or a baby?', a: 'river',
+    opts: [['bear', '🐻 A bear'], ['river', '🌊 A river'], ['baby', '👶 A baby']],
+    yes: 'Grrr... a RIVER! That\'s RIGHT! The river under my bridge! Grumbleguts is very impressed. You can cross!' },
 ];
+
+// a riddle the troll hasn't asked yet this time (picked with the game's seeded dice)
+function pickRiddle(state) {
+  const last = state.flags.riddle;
+  const left = RIDDLES.map((_, i) => i).filter(i => i !== last);
+  state.flags.riddle = pick(state, left);
+  return RIDDLES[state.flags.riddle];
+}
+const riddleNow = state => RIDDLES[state.flags.riddle || 0];
 
 export default {
   id: 2,
@@ -99,7 +139,7 @@ export default {
         state.stickers.push('s2.toll');
         befriend(state, ev, 'Ooh, SHINY! Grumbleguts says thank you and steps aside. "Friends?"');
       } else if (opt === 'riddle') {
-        const r = RIDDLES[(state.flags.riddleTries || 0) % RIDDLES.length];
+        const r = pickRiddle(state);
         setChoice(state, { id: 'riddle', prompt: r.q, kid: true, options: r.opts.map(([oid, label]) => ({ id: oid, label, help: '' })) });
       } else {
         state.flags.fightTroll = true;
@@ -107,10 +147,10 @@ export default {
       }
     }
     if (id === 'riddle') {
-      const r = RIDDLES[(state.flags.riddleTries || 0) % RIDDLES.length];
+      const r = riddleNow(state);
       if (opt === r.a) {
         state.stickers.push('s2.riddle');
-        befriend(state, ev, `Grrr... that's RIGHT! A ${r.a}! Grumbleguts laughs so hard his nose wobbles. "You can cross, clever friends!"`);
+        befriend(state, ev, r.yes);
       } else {
         state.flags.riddleTries = (state.flags.riddleTries || 0) + 1;
         say(ev, 'Ha ha! Not quite! Come back and try another riddle.', 'grumbleguts');
@@ -190,7 +230,7 @@ export default {
   aiChoice(state, c, r) {
     if (c.id === 'troll') return r < 0.35 ? 'toll' : r < 0.82 ? 'riddle' : 'fight';
     if (c.id === 'riddle') {
-      const rd = RIDDLES[(state.flags.riddleTries || 0) % RIDDLES.length];
+      const rd = riddleNow(state);
       return r < TUNE.riddleOdds ? rd.a : c.options.find(o => o.id !== rd.a).id;
     }
     return null;

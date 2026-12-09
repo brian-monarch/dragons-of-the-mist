@@ -41,21 +41,25 @@ function buildMerged(byMat) {
   for (const [m, parts] of byMat) {
     let n = 0; for (const p of parts) n += p.count;
     const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    // painted vertex colours (the river's stepping stones): without them a vertexColors material draws black
+    const col = m.vertexColors ? new Float32Array(n * 3).fill(1) : null;
     let k = 0;
     for (const p of parts) {
-      const P = p.g.attributes.position, N = p.g.attributes.normal, U = p.g.attributes.uv, I = p.g.index;
+      const P = p.g.attributes.position, N = p.g.attributes.normal, U = p.g.attributes.uv, C = col && p.g.attributes.color, I = p.g.index;
       _n.getNormalMatrix(p.mat);
       for (let i = p.start; i < p.start + p.count; i++, k++) {
         const j = I ? I.getX(i) : i;
         _v.fromBufferAttribute(P, j).applyMatrix4(p.mat); pos[k * 3] = _v.x; pos[k * 3 + 1] = _v.y; pos[k * 3 + 2] = _v.z;
         if (N) { _v.fromBufferAttribute(N, j).applyMatrix3(_n).normalize(); nor[k * 3] = _v.x; nor[k * 3 + 1] = _v.y; nor[k * 3 + 2] = _v.z; }
         if (U) { uv[k * 2] = U.getX(j); uv[k * 2 + 1] = U.getY(j); }
+        if (C) { col[k * 3] = C.getX(j); col[k * 3 + 1] = C.getY(j); col[k * 3 + 2] = C.getZ(j); }
       }
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    if (col) geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     geo.computeBoundingSphere();
     out.add(new THREE.Mesh(geo, m));
   }
