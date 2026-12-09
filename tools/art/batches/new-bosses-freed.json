@@ -1,0 +1,52 @@
+[
+ {
+  "id": "clank_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Sir Clank freed from the Mist: the same suit of steel armour, now polished and shining, with the visor raised to show a kind old knight's face inside: a grey moustache, rosy cheeks and twinkly eyes, smiling. The red feather plume is bouncy and bright. He waves hello with one gauntlet. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/clank.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "stag_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. The White Stag of Glencoe, freed from the Mist: the same big proud stag, now with a snowy white coat, shining golden antlers with tiny purple heather flowers caught in them, gentle warm brown eyes, standing calmly and bowing his head kindly. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/stag.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "smudge_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Smudge freed from the Mist: the same little imp, now a cheery warm-orange ember sprite with a soft cosy glow, a tiny flat cap and a little red neckerchief, holding his little coal shovel and grinning. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/smudge.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "kelpie_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. The Kelpie freed from the Mist: the same horse, now shining silver-white with a flowing sea-green mane full of tiny shells and little white flowers, kind sparkling eyes, splashing happily in a little swirl of clear blue water. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/kelpie.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ },
+ {
+  "id": "blueman_freed",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. The Blue Man of the Minch freed from the Mist: the same blue sea spirit, now calm and smiling with kind eyes, seaweed hair decorated with little shells, sitting on a gentle smooth blue wave and playing a small wooden whistle. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "mode": "restyle",
+  "source": "art-source/blueman.png",
+  "refs": "anchors/ogre.png",
+  "takes": 2,
+  "model": "gemini-3-pro-image",
+  "size": "2K"
+ }
+]
