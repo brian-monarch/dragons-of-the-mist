@@ -1,0 +1,17 @@
+{
+  "id": "blueman",
+  "kind": "character",
+  "mode": "make",
+  "change": "The Blue Man of the Minch, a storm spirit from the Scottish sea: a tall slim sea-man with pale blue skin, long wild seaweed hair and beard, glowing violet eyes and a cloak of sea spray and grey storm cloud, riding on a curling grey wave and holding a twisted driftwood staff. Theatrical and stormy, not scary. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png",
+    "art-source/rattlebones.png"
+  ],
+  "source": null,
+  "takes": [
+    "../../../../../tmp/review/blueman/20261209-033333-take1.png",
+    "../../../../../tmp/review/blueman/20261209-033333-take2.png"
+  ]
+}
