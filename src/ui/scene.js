@@ -1,7 +1,7 @@
 // Three.js diorama: board, characters, highlights, effects. Knows nothing about rules beyond reading state.
 import { THREE, mat, mesh, makeHero, makeEmber, makeMistwalker, makeRattlebones, makeVillager, makeGuard, makeEgg,
   makeLivingMap, makeTile, fogTexture, makeBrute, makeSleepDragon, makeUnicorn, makeKnot, makeBoat, makeHoof, makeDecoy, makeExit,
-  makeHeatherPatch, makeCoal, makeLamp, makeChest, makePebble, makePoolStone,
+  makeHeatherPatch, makeLamp, makeChest, makePebble, makePoolStone,
   makeBanner, makeLever, roundedTileGeo, makePortcullis, makeRingStone, makeSpellStone, makeRuinWall, makeWaterGate, boardTex } from './models.js';
 import { COLS, ROWS, LETTERS, key } from '../engine/grid.js';
 import { FOES } from '../engine/index.js';
@@ -568,7 +568,9 @@ export class BoardScene {
   }
 
   // ---------------------------------------------------------------- highlights
-  clearMarks() { while (this.marks.children.length) this.marks.remove(this.marks.children[0]); }
+  clearMarks() {
+    while (this.marks.children.length) { const m = this.marks.children[0]; this.marks.remove(m); if (m.isInstancedMesh) m.dispose(); }
+  }
 
   markTiles(list, kind = 'move') {
     const colors = { danger: '#5fb3ff', move: '#ffffff', quest: '#c8b4ff', attack: '#e2506b', target: '#e8b64a', hint: '#e8b64a', path: '#e8b64a', warm: '#ff6a1a', cold: '#2f86e0' };
@@ -576,23 +578,31 @@ export class BoardScene {
     if (!MARK_GEO.disc) { MARK_GEO.disc = new THREE.CircleGeometry(0.33, 28); MARK_GEO.ring = new THREE.RingGeometry(0.28, 0.4, 28); }
     const g = kind === 'move' || kind === 'danger' || kind === 'warm' || kind === 'cold' ? MARK_GEO.disc : MARK_GEO.ring; // ripples: solid, easy to see
     const mm = MARK_MAT[kind] || (MARK_MAT[kind] = new THREE.MeshBasicMaterial({ color: colors[kind], transparent: true, opacity: kind === 'move' ? 0.62 : 0.9, depthWrite: false, depthTest: false }));
+    if (kind === 'move') {
+      // every glowing circle in two draws (disc + its dark teal rim), however far the hero can walk:
+      // a long glide used to cost two draw calls per square
+      if (!list.length) return;
+      MARK_GEO.rim ||= new THREE.RingGeometry(0.31, 0.39, 32);
+      MARK_MAT.rim ||= new THREE.MeshBasicMaterial({ color: '#17607d', transparent: true, opacity: 0.92, depthWrite: false, depthTest: false });
+      const disc = new THREE.InstancedMesh(g, mm, list.length), rim = new THREE.InstancedMesh(MARK_GEO.rim, MARK_MAT.rim, list.length);
+      const o = new THREE.Object3D(); o.rotation.x = -Math.PI / 2;
+      list.forEach(([x, y], i) => {
+        o.position.copy(this.w(x, y)); o.position.y = 0.04 + this.baseY(x, y); o.updateMatrix(); disc.setMatrixAt(i, o.matrix);
+        o.position.y += 0.001; o.updateMatrix(); rim.setMatrixAt(i, o.matrix);
+      });
+      disc.renderOrder = 20; rim.renderOrder = 21; // drawn over the standees, so a square behind a tall character still shows its circle
+      disc.frustumCulled = rim.frustumCulled = false; // the instances spread over the board, not around the mesh's origin
+      this.marks.add(disc, rim);
+      return;
+    }
     for (const [x, y] of list) {
       const m = new THREE.Mesh(g, mm);
       m.renderOrder = 20; // drawn over the standees, so a square behind a tall character still shows its circle
       m.rotation.x = -Math.PI / 2;
       m.position.copy(this.w(x, y)); m.position.y = 0.04 + this.baseY(x, y);
-      m.userData.pulse = kind !== 'move';
+      m.userData.pulse = true;
       m.userData.gx = x; m.userData.gy = y;
       this.marks.add(m);
-      if (kind === 'move') {
-        // a dark teal rim around every white circle, so it shows on white snow and pale stone as well as grass
-        MARK_GEO.rim ||= new THREE.RingGeometry(0.31, 0.39, 32);
-        MARK_MAT.rim ||= new THREE.MeshBasicMaterial({ color: '#17607d', transparent: true, opacity: 0.92, depthWrite: false, depthTest: false });
-        const r = new THREE.Mesh(MARK_GEO.rim, MARK_MAT.rim);
-        r.renderOrder = 21; r.rotation.x = -Math.PI / 2; r.position.copy(m.position); r.position.y += 0.001;
-        r.userData.gx = x; r.userData.gy = y;
-        this.marks.add(r);
-      }
     }
   }
 
