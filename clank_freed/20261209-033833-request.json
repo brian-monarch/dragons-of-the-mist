@@ -1,0 +1,16 @@
+{
+  "id": "clank_freed",
+  "kind": "character",
+  "mode": "restyle",
+  "change": "Redraw the character in the FIRST attached picture as their real self, freed from the Mist. Keep it clearly the SAME character (same face, body shape and size) so a child can tell it is them. All the grey mist, glowing violet eyes and gloom are gone: warm natural colours, kind happy eyes. Sir Clank freed from the Mist: the same suit of steel armour, now polished and shining, with the visor raised to show a kind old knight's face inside: a grey moustache, rosy cheeks and twinkly eyes, smiling. The red feather plume is bouncy and bright. He waves hello with one gauntlet. In the same style as the attached Ogre Grunt picture: a stylised animated-feature fantasy look with real textures (cloth, wool, leather, metal, stone, moss), rich dramatic lighting and believable weight. Make it a solid 3D character like the Ogre Grunt, not a painting. Full body, three-quarter view, centred with empty space all round, nothing cropped. Square 1:1 picture on a plain white background.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "refs": [
+    "anchors/ogre.png"
+  ],
+  "source": "art-source/clank.png",
+  "takes": [
+    "../../../../../tmp/review/clank_freed/20261209-033833-take1.png",
+    "../../../../../tmp/review/clank_freed/20261209-033833-take2.png"
+  ]
+}
