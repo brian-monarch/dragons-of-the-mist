@@ -848,6 +848,13 @@ body.calm .sunrays, body.calm .roar-word { display: none; }
 body.calm #snow i { animation-duration: 16s !important; }
 @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
 
+/* the wee haggis cheers on the victory card, and says "Och, nearly!" after a Retreat */
+.outcome-haggis { display: flex; align-items: center; gap: 10px; margin: 10px auto; max-width: 340px; text-align: left; }
+.outcome-haggis:empty { display: none; }
+.outcome-haggis .hh-pic { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #f3e6cf; border: 2px solid #e7cf9f; }
+.outcome-haggis .hh-pic img, .outcome-haggis .hh-pic svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.outcome-haggis p { flex: 1; margin: 0; padding: 8px 12px; border-radius: 16px; background: #fffaf0; border: 2px solid #c0392b; font-size: 16px; line-height: 1.3; font-weight: 700; color: #2b2b2b; }
+.outcome-haggis b { display: block; font-size: 13px; color: #c0392b; }
 /* the wee haggis says hullo (src/ui/main.js meetHaggis) */
 .haggis-hello { position: fixed; left: 50%; top: calc(128px + var(--safe-top, 0px)); translate: -50% 0; z-index: 75; display: flex; gap: 12px; align-items: center; width: min(92vw, 400px); background: #fffaf0; border: 3px solid #c0392b; border-radius: 22px; padding: 10px 14px 10px 10px; box-shadow: var(--shadow); animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
 .haggis-hello.bye { opacity: 0; transform: scale(.85); transition: opacity .35s, transform .35s; }

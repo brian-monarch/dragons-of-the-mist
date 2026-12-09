@@ -54,6 +54,27 @@ export const HAGGIS_HELLO = {
   11: "Hi! I've been hiding here since breakfast. Is it lunchtime yet?",
   12: "Hullo! Nessie is my best pal. She's the biggest, and I'm the roundest!",
 };
+// Everything else the wee haggis says, in his own voice ("haggis" in tools/voice/voices.json). No hero names, so each
+// line is one recording. shy/again come just before his hello; cheer/missed on the victory card; nearly after a Retreat.
+export const HAGGIS_SAY = {
+  shy: ["Eep! Who's there?", 'Oh, jings! You found me!', "Oh! Um... I'm a wee bit shy.", 'Eek! I was pretending to be a bush!',
+    'Was it my ears? They always stick out!', "Oh! You've got very good eyes!"],
+  // he was already found on this board in an earlier game
+  again: ['You again! I thought this was a better spot.', 'Och, how do you keep finding me?', "Oh, it's my pals! I was hoping it was you.",
+    'Found again! I must practise my hiding.'],
+  all: ["Twelve out of twelve! You're the best finders in all of Scotland. Can I have a cuddle?"],
+  cheer: ["Hooray! You did it! I'm doing my happy wiggle!", 'Woohoo! That was braw! That means brilliant!', 'Yes! Yes! Yes! I knew you could do it!',
+    'You won! I cheered so hard my fur went fluffy!', "Ya beauty! High five! Oh, I'm too wee. Low five!", 'Hip hip, haggis! I mean, hooray!',
+    'You two are the best team in Scotland!', "Och, I'm so proud I could roll down a hill!"],
+  // a win on a board where nobody has found him yet: a nudge to play again and look
+  missed: ['You won! And I was hiding the whole time. Did you see me?', 'Hooray! Psst, I watched it all from my secret spot!',
+    "Well done! You never found me, though. I'm a very good hider!"],
+  nearly: ['Och, nearly! You were so close!', 'Och, nearly! Never mind. I fall over all the time!', "So close! Have some cocoa, then we'll try again.",
+    'Don\'t worry, pals. Even dragons need two goes!', 'That was very brave. I was hiding under a leaf!', 'Nearly, nearly! Next time, that Mist is toast!'],
+  // the epilogue: [still hiding somewhere, all 12 found]
+  bye: ["Cheerio, pals! I'll miss you. I'm off to find a new hiding spot. Come back and look for me, won't you?",
+    "Cheerio, pals! You found me every single time, and now you're my best friends. Haste ye back! That means come back soon."],
+};
 
 // The Mist creatures' turn, one creature at a time (Settings: "Slow and exciting"). Short names keep the lines
 // quick to say; every line here and in foeAttackLine is recorded by the narrator (tools/voice/collect.mjs).

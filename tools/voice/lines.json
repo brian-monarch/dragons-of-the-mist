@@ -6852,75 +6852,9 @@
   "from": "gold"
  },
  {
-  "key": "tpfkvvk2zx",
-  "text": "Ahoy! I'm the smallest guard in the castle. And the fluffiest!",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
   "key": "237t4dzlg00",
   "text": "Every wee haggis is found!",
   "kind": "story",
-  "from": "haggis"
- },
- {
-  "key": "bba7au5um",
-  "text": "Hi! I've been hiding here since breakfast. Is it lunchtime yet?",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
-  "key": "swk22p65du",
-  "text": "Hiya! I'm not a fairy, but I am very sparkly on the inside.",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
-  "key": "13z0jhy17p8",
-  "text": "Hullo there! I never pay the troll. I just roll under the bridge!",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
-  "key": "ra0igw1k4q",
-  "text": "Hullo! I'm not a standing stone. I'm a sitting haggis. Very different!",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
-  "key": "21imtwpw5yx",
-  "text": "Hullo! I've been keeping the eggs company. They're not very chatty.",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
-  "key": "1mrku8fodt1",
-  "text": "Hullo! My left legs are shorter, so I can only go round this mountain one way!",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
-  "key": "qhrn6le6g4",
-  "text": "Hullo! Nessie is my best pal. She's the biggest, and I'm the roundest!",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
-  "key": "2bp34n1qnk9",
-  "text": "Och! Hullo! Don't mind me. I'm guarding this very important bit of castle.",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
-  "key": "gzm345o294",
-  "text": "Oh! You found me! I was having a wee paddle. Don't tell the unicorn.",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
-  "key": "tel27746sq",
-  "text": "Peekaboo! Fog is brilliant for hide and seek. I always win!",
-  "kind": "chatter",
   "from": "haggis"
  },
  {
@@ -6996,12 +6930,6 @@
   "from": "haggis"
  },
  {
-  "key": "1i0dr1gx1lz",
-  "text": "Tickets, please! Oh, wait. I haven't got one either. Shh!",
-  "kind": "chatter",
-  "from": "haggis"
- },
- {
   "key": "1opievu0mu3",
   "text": "You earned the Haggis Hunter sticker.",
   "kind": "story",
@@ -7012,6 +6940,300 @@
   "text": "You found the wee haggis!",
   "kind": "chatter",
   "from": "haggis"
+ },
+ {
+  "key": "1n1y5g7dxw1",
+  "text": "Found again! I must practise my hiding.",
+  "kind": "hello",
+  "from": "haggis again",
+  "voice": "haggis"
+ },
+ {
+  "key": "1ziy8mecr2u",
+  "text": "Och, how do you keep finding me?",
+  "kind": "hello",
+  "from": "haggis again",
+  "voice": "haggis"
+ },
+ {
+  "key": "123byugwf5c",
+  "text": "Oh, it's my pals! I was hoping it was you.",
+  "kind": "hello",
+  "from": "haggis again",
+  "voice": "haggis"
+ },
+ {
+  "key": "1s34pyjf110",
+  "text": "You again! I thought this was a better spot.",
+  "kind": "hello",
+  "from": "haggis again",
+  "voice": "haggis"
+ },
+ {
+  "key": "1ihp7jpg1ed",
+  "text": "Twelve out of twelve! You're the best finders in all of Scotland. Can I have a cuddle?",
+  "kind": "cheer",
+  "from": "haggis all",
+  "voice": "haggis"
+ },
+ {
+  "key": "7chla849ew",
+  "text": "Cheerio, pals! I'll miss you. I'm off to find a new hiding spot. Come back and look for me, won't you?",
+  "kind": "bye",
+  "from": "haggis bye",
+  "voice": "haggis"
+ },
+ {
+  "key": "1658k2xfa6p",
+  "text": "Cheerio, pals! You found me every single time, and now you're my best friends. Haste ye back! That means come back soon.",
+  "kind": "bye",
+  "from": "haggis bye",
+  "voice": "haggis"
+ },
+ {
+  "key": "2asr78gz1v7",
+  "text": "Hip hip, haggis! I mean, hooray!",
+  "kind": "cheer",
+  "from": "haggis cheer",
+  "voice": "haggis"
+ },
+ {
+  "key": "eali1r0y3c",
+  "text": "Hooray! You did it! I'm doing my happy wiggle!",
+  "kind": "cheer",
+  "from": "haggis cheer",
+  "voice": "haggis"
+ },
+ {
+  "key": "2dpo6qk4zyv",
+  "text": "Och, I'm so proud I could roll down a hill!",
+  "kind": "cheer",
+  "from": "haggis cheer",
+  "voice": "haggis"
+ },
+ {
+  "key": "13wraetm1vn",
+  "text": "Woohoo! That was braw! That means brilliant!",
+  "kind": "cheer",
+  "from": "haggis cheer",
+  "voice": "haggis"
+ },
+ {
+  "key": "cm0v7nd622",
+  "text": "Ya beauty! High five! Oh, I'm too wee. Low five!",
+  "kind": "cheer",
+  "from": "haggis cheer",
+  "voice": "haggis"
+ },
+ {
+  "key": "2df921ckxhz",
+  "text": "Yes! Yes! Yes! I knew you could do it!",
+  "kind": "cheer",
+  "from": "haggis cheer",
+  "voice": "haggis"
+ },
+ {
+  "key": "lgj85lumol",
+  "text": "You two are the best team in Scotland!",
+  "kind": "cheer",
+  "from": "haggis cheer",
+  "voice": "haggis"
+ },
+ {
+  "key": "vrfjqgvsr0",
+  "text": "You won! I cheered so hard my fur went fluffy!",
+  "kind": "cheer",
+  "from": "haggis cheer",
+  "voice": "haggis"
+ },
+ {
+  "key": "tpfkvvk2zx",
+  "text": "Ahoy! I'm the smallest guard in the castle. And the fluffiest!",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "bba7au5um",
+  "text": "Hi! I've been hiding here since breakfast. Is it lunchtime yet?",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "swk22p65du",
+  "text": "Hiya! I'm not a fairy, but I am very sparkly on the inside.",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "13z0jhy17p8",
+  "text": "Hullo there! I never pay the troll. I just roll under the bridge!",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "ra0igw1k4q",
+  "text": "Hullo! I'm not a standing stone. I'm a sitting haggis. Very different!",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "21imtwpw5yx",
+  "text": "Hullo! I've been keeping the eggs company. They're not very chatty.",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "1mrku8fodt1",
+  "text": "Hullo! My left legs are shorter, so I can only go round this mountain one way!",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "qhrn6le6g4",
+  "text": "Hullo! Nessie is my best pal. She's the biggest, and I'm the roundest!",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "2bp34n1qnk9",
+  "text": "Och! Hullo! Don't mind me. I'm guarding this very important bit of castle.",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "gzm345o294",
+  "text": "Oh! You found me! I was having a wee paddle. Don't tell the unicorn.",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "tel27746sq",
+  "text": "Peekaboo! Fog is brilliant for hide and seek. I always win!",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "1i0dr1gx1lz",
+  "text": "Tickets, please! Oh, wait. I haven't got one either. Shh!",
+  "kind": "hello",
+  "from": "haggis hello",
+  "voice": "haggis"
+ },
+ {
+  "key": "1qdtluz3ib9",
+  "text": "Hooray! Psst, I watched it all from my secret spot!",
+  "kind": "cheer",
+  "from": "haggis missed",
+  "voice": "haggis"
+ },
+ {
+  "key": "nmngwqchj3",
+  "text": "Well done! You never found me, though. I'm a very good hider!",
+  "kind": "cheer",
+  "from": "haggis missed",
+  "voice": "haggis"
+ },
+ {
+  "key": "13bx7vehd08",
+  "text": "You won! And I was hiding the whole time. Did you see me?",
+  "kind": "cheer",
+  "from": "haggis missed",
+  "voice": "haggis"
+ },
+ {
+  "key": "8fx3k60fc8",
+  "text": "Don't worry, pals. Even dragons need two goes!",
+  "kind": "nearly",
+  "from": "haggis nearly",
+  "voice": "haggis"
+ },
+ {
+  "key": "1ciqx3b8i40",
+  "text": "Nearly, nearly! Next time, that Mist is toast!",
+  "kind": "nearly",
+  "from": "haggis nearly",
+  "voice": "haggis"
+ },
+ {
+  "key": "rnka1e5vty",
+  "text": "Och, nearly! Never mind. I fall over all the time!",
+  "kind": "nearly",
+  "from": "haggis nearly",
+  "voice": "haggis"
+ },
+ {
+  "key": "12zin9dq58c",
+  "text": "Och, nearly! You were so close!",
+  "kind": "nearly",
+  "from": "haggis nearly",
+  "voice": "haggis"
+ },
+ {
+  "key": "u5jqak928y",
+  "text": "So close! Have some cocoa, then we'll try again.",
+  "kind": "nearly",
+  "from": "haggis nearly",
+  "voice": "haggis"
+ },
+ {
+  "key": "6c8rirwimb",
+  "text": "That was very brave. I was hiding under a leaf!",
+  "kind": "nearly",
+  "from": "haggis nearly",
+  "voice": "haggis"
+ },
+ {
+  "key": "buel5wi77t",
+  "text": "Eek! I was pretending to be a bush!",
+  "kind": "shy",
+  "from": "haggis shy",
+  "voice": "haggis"
+ },
+ {
+  "key": "sthupb9dce",
+  "text": "Eep! Who's there?",
+  "kind": "shy",
+  "from": "haggis shy",
+  "voice": "haggis"
+ },
+ {
+  "key": "24plxarm4wu",
+  "text": "Oh, jings! You found me!",
+  "kind": "shy",
+  "from": "haggis shy",
+  "voice": "haggis"
+ },
+ {
+  "key": "1br4qoe6kj0",
+  "text": "Oh! Um... I'm a wee bit shy.",
+  "kind": "shy",
+  "from": "haggis shy",
+  "voice": "haggis"
+ },
+ {
+  "key": "2eo6sqres3r",
+  "text": "Oh! You've got very good eyes!",
+  "kind": "shy",
+  "from": "haggis shy",
+  "voice": "haggis"
+ },
+ {
+  "key": "1j74cy0nr1o",
+  "text": "Was it my ears? They always stick out!",
+  "kind": "shy",
+  "from": "haggis shy",
+  "voice": "haggis"
  },
  {
   "key": "1z7ct8kw6nd",

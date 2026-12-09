@@ -66,3 +66,18 @@ test('every fixed line the game says is collected for the narrator', async () =>
   }
   assert.deepEqual(missing, [], 'run node tools/voice/collect.mjs (and add the line there if it is built in main.js)');
 });
+
+// The wee haggis has his own voice: all his lines are collected for it, and none are left to the narrator.
+test('the wee haggis speaks for himself', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { HAGGIS_HELLO, HAGGIS_SAY } = await import('../src/ui/script.js');
+  const read = f => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'));
+  const lines = read('../tools/voice/lines.json'), voices = read('../tools/voice/voices.json').voices;
+  const his = new Map(lines.filter(u => u.voice === 'haggis').map(u => [u.key, u])), adams = new Set(lines.filter(u => !u.voice).map(u => u.key));
+  assert.equal(Object.keys(HAGGIS_HELLO).length, 12);
+  for (const l of [...Object.values(HAGGIS_HELLO), ...Object.values(HAGGIS_SAY).flat()]) {
+    assert.ok(his.has(voiceKey(l)), `not collected for the haggis: ${l}`);
+    assert.ok(!adams.has(voiceKey(l)), `also given to the narrator: ${l}`);
+  }
+  for (const u of his.values()) assert.ok(voices.haggis.direction[u.kind], `voices.json has no haggis direction for "${u.kind}"`);
+});

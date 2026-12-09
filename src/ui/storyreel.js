@@ -140,8 +140,8 @@ export function playReel(panels, { mood = 'warm', calm = false } = {}) {
       // timed highlight until (and unless) the voice reports real word boundaries
       let real = false, t0 = performance.now();
       wordTimer = setInterval(() => { if (!real) light(((performance.now() - t0) / (dur - 1200)) * p.text.length); }, 120);
-      if (panels[i + 1]) preload(panels[i + 1].text);
-      speak(p.text, { rate: 0.92, pitch: 1.04, minMs: voiceOn() ? Math.min(dur, 2500) : dur, onWord: ci => { real = true; light(ci); } }).then(() => {
+      if (panels[i + 1]) preload(panels[i + 1].text, panels[i + 1].voice);
+      speak(p.text, { ...(p.voice ? { voice: p.voice } : { rate: 0.92, pitch: 1.04 }), minMs: voiceOn() ? Math.min(dur, 2500) : dur, onWord: ci => { real = true; light(ci); } }).then(() => {
         if (my !== token || paused) return;
         clearInterval(wordTimer); light(1e9);
         bar.style.transition = 'width .3s'; bar.style.width = '100%';

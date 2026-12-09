@@ -13,8 +13,8 @@ import { faceSVG, hasArt, artURL } from './art.js';
 const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, setMusic, startDrone, stopDrone, startMusic } from './audio.js';
-import { speak, setVoice, stop as stopVoice, preload, voiceOn, busy as voiceBusy } from './narrator.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY } from './script.js';
+import { speak, speakAll, setVoice, stop as stopVoice, preload, voiceOn, busy as voiceBusy } from './narrator.js';
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY } from './script.js';
 import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus } from './sync.js';
 import { newProgress, campaignFor, applyOutcome, available, stickerDef, PLACES, PAIR_TOKENS, lastPlace,
@@ -951,6 +951,20 @@ function onBoardTap(e) {
   boardTapAt(p);
 }
 
+// one of the haggis's lines (script.js HAGGIS_SAY), never the same one twice in a row
+const haggisLast = {};
+function haggisSays(kind, ok = () => true) {
+  const all = HAGGIS_SAY[kind].filter(ok), fresh = all.filter(l => l !== haggisLast[kind]), from = fresh.length ? fresh : all;
+  return (haggisLast[kind] = from[Math.floor(Math.random() * from.length)]);
+}
+const haggisPic = () => hasArt('haggis') ? `<img src="${artURL('haggis', true)}" alt="">` : ICON.haggis;
+// he pops his head onto the victory or Retreat card and speaks first, then the narrator carries on
+function haggisOnCard(kind) {
+  const line = haggisSays(kind);
+  $('outcome-haggis').innerHTML = `<div class="hh-pic">${haggisPic()}</div><p><b>The wee haggis</b>“${line}”</p>`;
+  return { text: line, voice: 'haggis' };
+}
+
 // the wee haggis hides on a random square: land on it or next to it and he pops up to say hullo.
 // Meeting him counts once per board; all 12 earn the Haggis Hunter sticker.
 async function meetHaggis() {
@@ -969,16 +983,25 @@ async function meetHaggis() {
     persist();
   }
   const hello = HAGGIS_HELLO[app.scenarioId] || HAGGIS_HELLO[1];
-  const pic = hasArt('haggis') ? `<img src="${artURL('haggis', true)}" alt="">` : ICON.haggis;
+  // a shy wee squeak first (not "You found me!" twice in a row), then this board's own hello
+  const shy = haggisSays(met.isNew ? 'shy' : 'again', l => !(/found me/.test(l) && /found me/.test(hello)));
+  preload(hello, 'haggis');
   const t = document.createElement('div');
   t.className = 'haggis-hello';
-  t.innerHTML = `<div class="hh-pic">${pic}</div><div class="hh-say"><b>The wee haggis!</b><span class="hh-line">“${hello}”</span>${met.isNew ? `<span class="hh-count">${all ? 'All 12 found! Haggis Hunter sticker!' : `Found ${n} of ${HAGGIS_TOTAL}`}</span>` : ''}</div>`;
+  t.innerHTML = `<div class="hh-pic">${haggisPic()}</div><div class="hh-say"><b>The wee haggis!</b><span class="hh-line">“${shy}”</span>${met.isNew ? `<span class="hh-count">${all ? 'All 12 found! Haggis Hunter sticker!' : `Found ${n} of ${HAGGIS_TOTAL}`}</span>` : ''}</div>`;
   document.body.appendChild(t);
   const k = app.fast ?? 1;
   const skip = new Promise(r => t.addEventListener('pointerdown', r, { once: true }));
-  await Promise.race([speak(hello), new Promise(r => setTimeout(r, 6000 * k)), skip]);
+  await Promise.race([speak(shy, { voice: 'haggis' }), new Promise(r => setTimeout(r, 5000 * k)), skip]);
+  t.querySelector('.hh-line').textContent = `“${hello}”`;
+  await Promise.race([speak(hello, { voice: 'haggis' }), new Promise(r => setTimeout(r, 8000 * k)), skip]);
   const count = haggisLine(n, met.isNew);
   await Promise.race([count ? speak(count) : app.scene.wait(0.5), new Promise(r => setTimeout(r, 5000 * k)), skip]);
+  if (all) {
+    const line = haggisSays('all');
+    t.querySelector('.hh-line').textContent = `“${line}”`;
+    await Promise.race([speak(line, { voice: 'haggis' }), new Promise(r => setTimeout(r, 9000 * k)), skip]);
+  }
   t.classList.add('bye');
   setTimeout(() => t.remove(), 400);
   await met.bye();
@@ -2184,8 +2207,9 @@ async function showOutcome() {
     $('btn-outcome-replay').onclick = () => { sfx.tap(); overlay('scr-outcome', false); showMap(); };
     $('btn-outcome-next').textContent = 'Try again!';
     $('btn-outcome-next').onclick = () => { sfx.good(); overlay('scr-outcome', false); startScenario(sc.id, { helper: true }); };
+    const nearly = haggisOnCard('nearly');
     overlay('scr-outcome', true);
-    speak($('outcome-text').textContent + ((st.found || []).length ? ' The treasure hops back in its chest. Win the adventure to keep it!' : ''));
+    speakAll([nearly, { text: $('outcome-text').textContent + ((st.found || []).length ? ' The treasure hops back in its chest. Win the adventure to keep it!' : '') }]);
     return;
   }
   // victory (already saved above): the Victory Show on the board, then the card. A tap skips to the card.
@@ -2218,6 +2242,7 @@ async function showOutcome() {
   $('btn-outcome-replay').onclick = () => { sfx.tap(); overlay('scr-outcome', false); startScenario(sc.id); };
   $('btn-outcome-next').textContent = 'Onward!';
   $('btn-outcome-next').onclick = () => { sfx.good(); overlay('scr-outcome', false); res.replay ? showMap() : nextAfter(sc.id, res); };
+  const cheer = haggisOnCard(p.haggis && p.haggis[sc.id] ? 'cheer' : 'missed');
   overlay('scr-outcome', true);
   animateVictoryCard($('scr-outcome').querySelector('.sheet'), $('outcome-badge'), [...$('outcome-stickers').querySelectorAll('.sticker-wrap')], { calm: app.save.settings.calm });
   let say = `${$('outcome-title').textContent} ${$('outcome-text').textContent}`;
@@ -2226,7 +2251,7 @@ async function showOutcome() {
   for (const b of res.badges || []) { const d = badgeDef(b.id); say += ` New badge: ${d.name}!${b.reward ? ` It gives you the ${ITEMS[b.reward].name}.` : ''}`; }
   const tz = $('outcome-tease').querySelector('.tz-q');
   if (tz) say += ` Next time... ${[...$('outcome-tease').querySelectorAll('.tz-q')].map(x => x.textContent).join(' Or... ')}`;
-  speak(say);
+  speakAll([cheer, { text: say }]);
 }
 
 // "Next time...": the next creature as a glowing silhouette and one story question

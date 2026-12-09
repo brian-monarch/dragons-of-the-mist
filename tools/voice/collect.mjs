@@ -1,4 +1,4 @@
-// Gathers every line the narrator can say, so tools/voice/generate.mjs can record it in the narrator's voice.
+// Gathers every line the narrator (and the wee haggis) can say, so tools/voice/generate.mjs can record it in the narrator's voice.
 //   node tools/voice/collect.mjs            writes tools/voice/lines.json and prints a summary
 //
 // Two kinds of unit:
@@ -11,7 +11,7 @@ import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENAR
   HEROES, POWERS, ELEMENT_INFO, DRAGON_CARDS, DIR_WORDS, coordName, COLS, ROWS,
   PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
 import { prologueReel, scenarioReel, ACT_REELS, epilogueReel } from '../../src/ui/reels.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, foeTurnLine, foeAttackLine, HIT_SHORT, MISS_SHORT,
+import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, foeTurnLine, foeAttackLine, HIT_SHORT, MISS_SHORT,
   FOE_SHORT, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY } from '../../src/ui/script.js';
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
@@ -25,15 +25,15 @@ const here = new URL('.', import.meta.url);
 const cast = JSON.parse(readFileSync(new URL('cast.json', here), 'utf8'));
 const SEEDS = +(process.argv.find(a => a.startsWith('--seeds='))?.slice(8) || 60);
 
-const units = new Map(); // key → { text, kind, from }
-function add(text, kind, from, mode = 'whole') {
+const units = new Map(); // key → { text, kind, from }, plus voice for a line somebody other than the narrator says
+function add(text, kind, from, mode = 'whole', voice = '') {
   if (!text) return;
   const parts = mode === 'sentence' ? splitSentences(text).map(s => s.text) : [text];
   for (const p of parts) {
     const t = spokenText(p);
     if (!/[a-z]/i.test(t)) continue;
     const k = voiceKey(t);
-    if (!units.has(k)) units.set(k, { key: k, text: t, kind, from });
+    if (!units.has(voice + k)) units.set(voice + k, { key: k, text: t, kind, from, ...(voice && { voice }) });
   }
 }
 const S = (t, kind, from) => add(t, kind, from, 'sentence');
@@ -123,7 +123,7 @@ for (const pair of cast.pairs) {
     for (const act of Object.keys(ACT_REELS)) for (const p of ACT_REELS[act]({ ...ctx, progress })) add(p.text, 'story', `act ${act} reel`);
   }
   // the epilogue, with and without the friends who come to the bonfire; the Urquhart reel with and without Bogroot
-  for (const friends of [{}]) for (const p of epilogueReel({ ...ctx, progress: { ...newProgress(), friends } })) add(p.text, 'story', 'epilogue');
+  for (const friends of [{}]) for (const p of epilogueReel({ ...ctx, progress: { ...newProgress(), friends } })) if (!p.voice) add(p.text, 'story', 'epilogue');
   for (const flags of [{}, { 's9.chase': true }]) for (const sc of SCENARIO_LIST.filter(s => s.id === 11)) for (const p of scenarioReel(sc, { ...ctx, progress: { ...newProgress(), flags } })) add(p.text, 'story', 's11 reel');
 }
 for (const t of Object.values(PAIR_TOKENS)) add(`You brought the ${t.name}! ${t.help}`, 'story', 'token reel');
@@ -222,7 +222,10 @@ for (const u of UPGRADES) S(u.help, 'prompt', 'badge');
 S('You found the wee haggis!', 'chatter', 'haggis');
 for (let n = 1; n <= 12; n++) S(`That's ${n} of 12.`, 'chatter', 'haggis');
 S('Every wee haggis is found! You earned the Haggis Hunter sticker.', 'story', 'haggis');
-for (const l of Object.values(HAGGIS_HELLO)) add(l, 'chatter', 'haggis');
+// the haggis speaks for himself ("haggis" in voices.json)
+for (const l of Object.values(HAGGIS_HELLO)) add(l, 'hello', 'haggis hello', 'whole', 'haggis');
+const HAGGIS_KIND = { shy: 'shy', again: 'hello', all: 'cheer', cheer: 'cheer', missed: 'cheer', nearly: 'nearly', bye: 'bye' };
+for (const [k, ls] of Object.entries(HAGGIS_SAY)) for (const l of ls) add(l, HAGGIS_KIND[k], `haggis ${k}`, 'whole', 'haggis');
 
 // ---------------------------------------------------------------- tapping an award on the victory card (record.js awardInfo)
 {

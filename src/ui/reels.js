@@ -12,7 +12,9 @@
 //   fx      extra effects: zzz | sparkle | fire | pearl | boom | hearts | confetti
 //   quest   { title, steps:[{icon,text}] } shows the parchment Quest card
 //   text    what the narrator says (also shown as the caption)
+//   voice   who says it, if not the narrator ('haggis'); kicker = the speaker's name above the caption
 import { DRAGONS } from '../engine/index.js';
+import { HAGGIS_SAY } from './script.js';
 
 const nameOf = (ctx, id) => ctx.names[ctx.ids.indexOf(id)];
 const heroCast = (ctx, a = {}, b = {}) => [
@@ -272,6 +274,7 @@ export const ACT_REELS = {
 export function epilogueReel(ctx) {
   const both = `${ctx.names[0]} and ${ctx.names[1]}`;
   const f = ctx.progress?.friends || {};
+  const foundAll = Object.keys(ctx.progress?.haggis || {}).length >= 12;
   // everyone the Mist let go comes to the party, in their real, freed form
   const friends = ['gorm_freed', 'grumbleguts_freed', 'mudge_freed', 'bogroot_freed'];
   return [
@@ -293,6 +296,8 @@ export function epilogueReel(ctx) {
       text: 'Gorm the Gentle gives rides over the mountains, Grumbleguts mends every bridge, and the Glimmers float along the roads at night to light the way home.' },
     { bg: 'map', time: 'day', cam: 'in', cast: heroCast(ctx, { anim: 'bob' }, { anim: 'bob' }), fx: ['sparkle', 'hearts'],
       text: `${both}, you are the Dragon Wardens of Alba! The Living Map shines in full colour, every place named and every dragon awake.` },
+    { bg: 'highlands', time: 'gold', cam: 'in', cast: [{ art: 'haggis', x: 50, y: 65, h: 20, anim: 'bob' }], fx: ['sparkle', 'hearts'],
+      kicker: 'The wee haggis', voice: 'haggis', text: HAGGIS_SAY.bye[foundAll ? 1 : 0] },
     { bg: 'cairngorms', time: 'day', cam: 'in', cast: [{ art: 'egg', x: 50, y: 58, h: 7, anim: 'wobble', shine: true }], fx: ['sparkle'], final: 'The End',
       text: 'But up in the Dragon Mother\'s nest, one egg is wobbling. Its shell is bright red, and nobody knows where it came from... A new adventure? Maybe one day.' },
   ];

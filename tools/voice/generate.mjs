@@ -1,5 +1,5 @@
-// Records the narrator's lines with ElevenLabs and saves them as static clips the game plays.
-//   ELEVENLABS_API_KEY=... node tools/voice/generate.mjs [--max-chars=30000] [--dry-run] [--no-prune]
+// Records the narrator's lines (and the lines of characters with their own voice, like the wee haggis) with ElevenLabs and saves them as static clips the game plays.
+//   ELEVENLABS_API_KEY=... node tools/voice/generate.mjs [--voice=haggis] [--max-chars=30000] [--dry-run] [--no-prune]
 //
 // Reads tools/voice/lines.json (from collect.mjs), voices.json and directions.json.
 // Writes assets/voice/<voice>/<key>-<v>.mp3 and assets/voice/<voice>/manifest.json:
@@ -17,10 +17,18 @@ const KEY = process.env.ELEVENLABS_API_KEY;
 if (!DRY && !KEY) { console.error('ELEVENLABS_API_KEY is not set.'); process.exit(1); }
 
 const read = f => JSON.parse(readFileSync(new URL(f, here), 'utf8'));
-const lines = read('lines.json');
+const allLines = read('lines.json');
 const cfg = read('voices.json');
 const directions = read('directions.json');
-const vname = cfg.narrator, voice = cfg.voices[vname];
+for (const u of allLines) if (u.voice && !cfg.voices[u.voice]) throw new Error(`voices.json has no voice called ${u.voice}`);
+const only = arg('voice', 'all');
+if (only !== 'all' && !cfg.voices[only]) { console.error(`No voice called ${only} in voices.json.`); process.exit(1); }
+let budget = MAX, recorded = 0, missed = 0; // shared by every voice in this run
+for (const vname of Object.keys(cfg.voices)) if (only === 'all' || only === vname) await recordVoice(vname);
+if (missed && !recorded) process.exit(1);
+
+async function recordVoice(vname) {
+const voice = cfg.voices[vname], lines = allLines.filter(u => (u.voice || cfg.narrator) === vname);
 const dir = new URL(`assets/voice/${vname}/`, root);
 mkdirSync(dir, { recursive: true });
 const manPath = new URL('manifest.json', dir);
@@ -93,12 +101,12 @@ async function record(u) {
 const want = new Map(lines.map(u => [u.key, u]));
 for (const u of lines) if (u.key !== voiceKey(u.text) || u.text !== spokenText(u.text)) throw new Error(`lines.json is stale; run collect.mjs (${u.text})`);
 const todo = lines.filter(u => man.clips[u.key]?.v !== versionOf(u) || late(man.clips[u.key]) > LATE_MS);
-let budget = MAX, queue = [];
+const queue = [];
 for (const u of todo) { if (u.text.length > budget) break; budget -= u.text.length; queue.push(u); }
 const chars = queue.reduce((s, u) => s + u.text.length, 0);
-console.log(`${lines.length} lines · ${lines.length - todo.length} already recorded · ${todo.length} to record`);
+console.log(`${voice.name}: ${lines.length} lines · ${lines.length - todo.length} already recorded · ${todo.length} to record`);
 console.log(`this run: ${queue.length} lines, ${chars.toLocaleString()} characters (limit ${MAX.toLocaleString()})${DRY ? ' · dry run' : ''}`);
-if (DRY) { for (const u of queue.slice(0, 15)) console.log(`  ${u.kind.padEnd(7)} ${directed(u).slice(0, 100)}`); process.exit(0); }
+if (DRY) { for (const u of queue.slice(0, 15)) console.log(`  ${u.kind.padEnd(7)} ${directed(u).slice(0, 100)}`); return; }
 
 // ---------------------------------------------------------------- record, 3 at a time
 let done = 0, failed = 0;
@@ -132,4 +140,5 @@ if (PRUNE) {
 save();
 const left = lines.filter(u => man.clips[u.key]?.v !== versionOf(u)).length; // late starts are retried next run
 console.log(`recorded ${done}, failed ${failed}. ${Object.keys(man.clips).length}/${lines.length} lines have a clip${left ? `; ${left} left for the next run` : ''}.`);
-if (failed && !done) process.exit(1);
+recorded += done; missed += failed;
+}

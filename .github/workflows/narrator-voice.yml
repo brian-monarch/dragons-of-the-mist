@@ -1,10 +1,15 @@
-# Records the narrator's lines with ElevenLabs and commits the clips.
+# Records the narrator's and the wee haggis's lines with ElevenLabs and commits the clips (assets/voice/<voice>/).
 # Run it from GitHub: Actions → "Record narrator voice" → Run workflow.
 # Needs the repo secret ELEVENLABS_API_KEY (Settings → Secrets and variables → Actions).
 name: Record narrator voice
 on:
   workflow_dispatch:
     inputs:
+      voice:
+        description: 'Whose lines to record'
+        type: choice
+        options: [all, adam, haggis]
+        default: all
       max_chars:
         description: 'Most characters to record this run (about the ElevenLabs credits it can use)'
         default: '30000'
@@ -35,7 +40,7 @@ jobs:
       - name: Record new or changed lines
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: node tools/voice/generate.mjs --max-chars=${{ inputs.max_chars }} ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node tools/voice/generate.mjs --voice=${{ inputs.voice || 'all' }} --max-chars=${{ inputs.max_chars }} ${{ inputs.dry_run && '--dry-run' || '' }}
       - name: Commit the clips
         if: ${{ !inputs.dry_run }}
         run: |

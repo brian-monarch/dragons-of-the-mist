@@ -1,23 +1,29 @@
 // Narrator: reads lines aloud. Text is always shown too.
 // Lines recorded by our storyteller (Adam, via tools/voice) play as clips from assets/voice/<NARRATOR>/.
+// A character can speak for himself: speak(text, { voice: 'haggis' }) plays from assets/voice/haggis/.
 // A line is looked up whole first, then sentence by sentence; anything not recorded falls back to the
 // device voice (prefers British English), so a new or unusual line is never silent.
 import { audioCtx, wakeAudio, duckMusic } from './audio.js';
 import { spokenText, voiceKey, splitSentences } from './voicekey.js';
 
 const NARRATOR = 'adam'; // folder under assets/voice/, matches "narrator" in tools/voice/voices.json
-const BASE = `assets/voice/${NARRATOR}/`;
+const VOICES = { [NARRATOR]: {}, haggis: { rate: 1.05, pitch: 1.7 } }; // rate and pitch: only for the device voice, if a clip is missing
 const GAP_MS = 160;      // breath between stitched sentences
 
 let talking = -1; // token of the line being spoken (see busy())
-let enabled = true, voice = null, clips = null, out = null, token = 0, current = null;
+let enabled = true, voice = null, out = null, token = 0, current = null;
+const clips = {};          // voice → its recorded clips (from manifest.json)
 const buffers = new Map(); // file → Promise<AudioBuffer>
 let bufCtx = null;         // the audio context those were decoded for (the sound can be restarted with a new one)
 
 // ?dev: every line handed to the narrator is logged, so a test can check each one has a recorded clip
 const said = typeof location !== 'undefined' && /[?&]dev\b/.test(location.search) ? (window.__dotmSaid = []) : null;
 
-fetch(BASE + 'manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(m => { clips = m?.clips || null; }).catch(() => {});
+for (const v of Object.keys(VOICES)) {
+  fetch(`assets/voice/${v}/manifest.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(m => {
+    if (m?.clips) { for (const c of Object.values(m.clips)) c.dir = v; clips[v] = m.clips; }
+  }).catch(() => {});
+}
 
 function pickVoice() {
   if (!('speechSynthesis' in window)) return null;
@@ -32,27 +38,28 @@ if ('speechSynthesis' in window) {
 }
 
 const ctxReady = () => { const c = audioCtx(); return c && c.state === 'running' ? c : null; };
-const clipFor = text => clips && clips[voiceKey(text)];
+const clipFor = (text, v = NARRATOR) => clips[v] && clips[v][voiceKey(text)];
 
 function load(clip) {
   const c = audioCtx();
   if (!c) return Promise.reject(new Error('no audio'));
   if (bufCtx !== c) { buffers.clear(); bufCtx = c; }
-  if (!buffers.has(clip.f)) {
-    const p = fetch(`${BASE}${clip.f}.mp3`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+  const url = `assets/voice/${clip.dir}/${clip.f}.mp3`;
+  if (!buffers.has(url)) {
+    const p = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(b => new Promise((res, rej) => c.decodeAudioData(b, res, rej)));
-    p.catch(() => buffers.delete(clip.f));
-    buffers.set(clip.f, p);
+    p.catch(() => buffers.delete(url));
+    buffers.set(url, p);
     if (buffers.size > 40) buffers.delete(buffers.keys().next().value);
   }
-  return buffers.get(clip.f);
+  return buffers.get(url);
 }
 
 // Warm up the next line so it starts without a pause (e.g. the next story panel).
-export function preload(text) {
+export function preload(text, v = NARRATOR) {
   if (!enabled || !text) return;
-  const t = spokenText(text), whole = clipFor(t);
-  const list = whole ? [whole] : splitSentences(t).map(s => clipFor(s.text)).filter(Boolean);
+  const t = spokenText(text), whole = clipFor(t, v);
+  const list = whole ? [whole] : splitSentences(t).map(s => clipFor(s.text, v)).filter(Boolean);
   for (const c of list) load(c).catch(() => {});
 }
 
@@ -103,9 +110,9 @@ async function clipSay(clip, text, { onWord, offset = 0, my }) {
 }
 
 // Returns a promise that resolves when speaking ends (or after a reading-time estimate if voice is off).
-export function speak(text, { rate = 0.98, pitch = 1.05, interrupt = true, onWord = null, minMs = 0 } = {}) {
+export function speak(text, { voice: who = NARRATOR, rate = VOICES[who].rate ?? 0.98, pitch = VOICES[who].pitch ?? 1.05, interrupt = true, onWord = null, minMs = 0 } = {}) {
   const t = spokenText(text);
-  if (said && t) said.push(t);
+  if (said && t) said.push(who === NARRATOR ? t : `${who}: ${t}`);
   const est = 600 + t.length * 55;
   if (!enabled || !t) return new Promise(r => setTimeout(r, Math.max(minMs, Math.min(est, 3500))));
   if (interrupt) stop();
@@ -113,20 +120,20 @@ export function speak(text, { rate = 0.98, pitch = 1.05, interrupt = true, onWor
   talking = my;
   // the first tap only asks the audio to wake up; give it a moment so the first line is Adam too
   const c = audioCtx();
-  if (clips && c && c.state !== 'running') return Promise.race([c.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))])
-    .then(() => my === token ? speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) : undefined);
-  return speakNow(t, { rate, pitch, onWord, minMs, my, t0 });
+  if (clips[who] && c && c.state !== 'running') return Promise.race([c.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))])
+    .then(() => my === token ? speakNow(t, { who, rate, pitch, onWord, minMs, my, t0 }) : undefined);
+  return speakNow(t, { who, rate, pitch, onWord, minMs, my, t0 });
 }
 
-function speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) {
+function speakNow(t, { who, rate, pitch, onWord, minMs, my, t0 }) {
   const est = 600 + t.length * 55;
   // recorded clips: the whole line, or sentence by sentence (null = not recorded)
   let parts = null;
-  if (clips && ctxReady()) {
-    const whole = clipFor(t);
+  if (clips[who] && ctxReady()) {
+    const whole = clipFor(t, who);
     if (whole) parts = [{ text: t, start: 0, clip: whole }];
     else {
-      const ss = splitSentences(t).map(s => ({ ...s, clip: clipFor(s.text) }));
+      const ss = splitSentences(t).map(s => ({ ...s, clip: clipFor(s.text, who) }));
       if (ss.some(s => s.clip)) parts = ss;
     }
   }
@@ -154,6 +161,16 @@ function speakNow(t, { rate, pitch, onWord, minMs, my, t0 }) {
   })();
 }
 
+// Several lines in a row, each in its own voice: speakAll([{ text: 'Och, nearly!', voice: 'haggis' }, { text: 'Try again!' }]).
+// If anything else speaks (or the voice is stopped) in the middle, the rest is dropped.
+export async function speakAll(list) {
+  for (const { text, ...opts } of list) {
+    const p = speak(text, opts), my = token;
+    await p;
+    if (my !== token) return;
+  }
+}
+
 // true while a line is still being read (so a gentle prompt can wait its turn instead of cutting in)
 export const busy = () => enabled && talking === token;
-export const voiceOn = () => enabled && ('speechSynthesis' in window || !!(clips && audioCtx()));
+export const voiceOn = () => enabled && ('speechSynthesis' in window || !!(clips[NARRATOR] && audioCtx()));

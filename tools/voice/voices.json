@@ -1,5 +1,5 @@
 {
-  "_note": "The narrator's ElevenLabs voice and how each kind of line is performed. Changing a voice setting or direction re-records the lines it touches on the next run.",
+  "_note": "The game's ElevenLabs voices (the narrator, and characters who speak for themselves) and how each kind of line is performed. Changing a voice setting or direction re-records the lines it touches on the next run.",
   "narrator": "adam",
   "voices": {
     "adam": {
@@ -14,6 +14,20 @@
         "hint": "[kind and encouraging]",
         "chatter": "[cheerful]",
         "foe": "[playful, silly villain voice]"
+      }
+    },
+    "haggis": {
+      "name": "Scottish Haggis",
+      "voice_id": "R10FeJZkMjPDSKY8DVZo",
+      "model_id": "eleven_v4",
+      "voice_settings": { "stability": 0.5, "similarity_boost": 0.75 },
+      "output_format": "mp3_44100_64",
+      "direction": {
+        "hello": "[cheeky and friendly]",
+        "shy": "[shy and surprised]",
+        "cheer": "[excited, cheering]",
+        "nearly": "[kind and encouraging]",
+        "bye": "[warm and a little wistful]"
       }
     }
   }
