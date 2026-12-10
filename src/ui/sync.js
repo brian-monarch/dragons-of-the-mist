@@ -6,6 +6,9 @@ let client = null, user = null, app = null, pushTimer = null;
 let pulledFor = null, pulling = null; // the account already checked this visit, and a check in progress
 let unsent = false; // a save that has not reached the cloud yet (no signal): sent with the next one, or when back online
 
+// the Supabase client once it has loaded (null before, or with no config): play notes use it too
+export function supabaseClient() { return client; }
+
 export function syncStatus() {
   return { available: !!client, signedIn: !!user, email: user?.email || '' };
 }

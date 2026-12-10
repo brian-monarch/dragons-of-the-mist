@@ -16,7 +16,8 @@ import { sfx, unlockAudio, setSound, setMusic, startDrone, stopDrone, startMusic
 import { speak, speakAll, setVoice, stop as stopVoice, preload, voiceOn, busy as voiceBusy } from './narrator.js';
 import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY, FREED_SAY } from './script.js';
 import { loadSave, writeSave, fixNames } from './save.js';
-import { initSync, signIn, syncStatus } from './sync.js';
+import { initSync, signIn, syncStatus, supabaseClient } from './sync.js';
+import { initTrack, track, trackProblem } from './track.js';
 import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
 import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, awardInfo, awardTile, awardCardHTML, awardSay, recordAward } from './record.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
@@ -53,10 +54,13 @@ function overlay(id, on) { $(id).classList.toggle('show', on); }
 async function boot() {
   app.save = loadSave();
   migrateSave(app.save);
+  initTrack({ version: VERSION, client: supabaseClient, where: whereNow });
+  track('open', openNote());
   applySettings();
   try {
     app.scene = new BoardScene($('board'));
   } catch (e) {
+    track('no3d', { msg: String(e && e.message || e).slice(0, 200) });
     $('scr-loading').innerHTML = '<p>Sorry! This device could not start 3D graphics. Try a newer browser.</p>';
     return;
   }
@@ -89,6 +93,20 @@ async function boot() {
   if (back && app.save.run) continueCampaign();
 }
 
+// ---------------------------------------------------------------- play notes (tester dashboard, see track.js)
+function whereNow() { return app.playing && app.state ? { s: app.scenarioId, r: app.state.round } : {}; }
+function heroNote() { return (app.save.heroes || []).map(h => ({ id: h.id, name: h.name })); }
+function openNote() {
+  const ua = navigator.userAgent || '';
+  const os = /iPhone|iPod/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPad'
+    : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'Mac' : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : 'other';
+  const browser = /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'other';
+  const p = app.save.progress;
+  let app_ = false; try { app_ = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { /* fine */ }
+  return { os, browser, screen: `${screen.width}x${screen.height}`, view: `${innerWidth}x${innerHeight}`, dpr: devicePixelRatio || 1,
+    installed: app_, heroes: heroNote(), done: p ? Object.keys(p.done || {}).map(Number) : [], halfway: app.save.run ? app.save.run.scenarioId : null };
+}
+
 // dragonsofthemist.com/?perf shows a small readout in the corner: frames a second, draw calls, pictures and
 // shapes on the graphics chip, and memory where the browser tells us. For checking speed on a real phone.
 function perfReadout() {
@@ -112,6 +130,7 @@ function boardLost() {
   const wasPlaying = app.playing && !!app.state && app.state.phase !== 'over';
   if (wasPlaying) saveRun();
   if (document.getElementById('board-lost')) return;
+  track('board_lost', whereNow());
   const d = document.createElement('div');
   d.id = 'board-lost'; d.className = 'board-lost';
   d.innerHTML = `<div class="bl-card"><div class="bl-ico">${faceSVG('ember', '#e0703a') || ICON.star}</div><b>The board fell asleep!</b><p>Tap to wake it up.</p></div>`;
@@ -229,6 +248,7 @@ function wireCreate() {
     sfx.good();
     if (createState.step === 0) { createState.step = 1; renderCreate(); return; }
     app.save.heroes = createState.picks.map(p => ({ ...p }));
+    track('heroes', { heroes: heroNote() });
     app.save.progress = newProgress();
     app.save.run = null;
     persist();
@@ -290,6 +310,7 @@ function startScenario(id, { helper = false } = {}) {
   app.pack = autoPack(p, heroIds());
   const campaign = buildGame(id, helper, app.pack);
   app.helper = helper;
+  track('start', { s: id, helper: !!helper, replay: !!campaign.replay, done: Object.keys(p.done || {}).length, heroes: heroNote() });
   app.scene.resetView(false); $('btn-zoom-reset').hidden = true;
   const place = scenarioPlace(id);
   app.scene.setPlace(place && paintedBackdrop(place.bg, place.time, true), place && place.time);
@@ -349,6 +370,7 @@ function replay(id) {
 }
 
 async function beginPlay() {
+  app.boardAt = Date.now();
   show(null);
   $('hud').hidden = false;
   unlockAudio(); startDrone();
@@ -405,11 +427,13 @@ function resumeRun() {
     const place = scenarioPlace(r.scenarioId);
     app.scene.setPlace(place && paintedBackdrop(place.bg, place.time, true), place && place.time);
   } catch (err) {
-    if (r) console.warn('saved game skipped:', err);
+    if (r) { console.warn('saved game skipped:', err); trackProblem('saved game skipped', err); }
     app.save.run = null; persist(); app.state = null;
     return false;
   }
   app.playing = true;
+  app.boardAt = Date.now();
+  track('resume', { s: app.scenarioId, r: app.state.round });
   show(null);
   $('hud').hidden = false;
   startDrone();
@@ -780,10 +804,10 @@ function wireUI() {
     const pick = await pickSheet('Start this adventure again from the very beginning?', [
       { id: 'restart', label: 'Start again', help: 'The board goes back to the start.' },
     ], { kicker: 'Restart?', speakIt: true, cancel: 'Keep playing' });
-    if (pick === 'restart') { $('hud').hidden = true; startScenario(app.scenarioId); }
+    if (pick === 'restart') { track('restart', whereNow()); $('hud').hidden = true; startScenario(app.scenarioId); }
   };
   $('btn-menu-title').onclick = () => {
-    overlay('scr-menu', false); saveRun(); leaveBoard();
+    overlay('scr-menu', false); if (app.playing) track('stop', whereNow()); saveRun(); leaveBoard();
     $('hud').hidden = true; stopDrone(); stopVoice(); titleBoard(); show('scr-title'); updateTitle();
   };
   $('btn-map-title').onclick = () => {
@@ -2193,6 +2217,10 @@ async function showOutcome() {
   const res = applyOutcome(p, sc, st);
   app.save.run = null; app.playing = false;
   persist();
+  track('end', { s: sc.id, result: r, r: st.round, mist: st.mist, hearts: st.outcome.hearts, maxHearts: st.outcome.maxHearts,
+    score: res.score ? res.score.total : null, medal: res.medal || null, replay: !!res.replay, helper: !!app.helper,
+    mins: app.boardAt ? Math.round((Date.now() - app.boardAt) / 6000) / 10 : null, pack: app.pack || null,
+    badges: (res.badges || []).map(b => b.id), done: Object.keys(p.done || {}).length });
   if (r === 'retreat') {
     $('outcome-badge').innerHTML = ICON.campfire;
     $('outcome-title').textContent = 'Great try!';
@@ -2221,7 +2249,7 @@ async function showOutcome() {
   const bossId = BOSS_OF[sc.id], boss = CAST.find(c => c.id === bossId);
   if (boss && boss.freed && sc.id !== 12) {
     try { await freedShow({ misty: bossId, freed: boss.freed.art, name: `${boss.freed.name} is free!`, line: FREED_SAY[sc.id], calm: app.save.settings.calm, say: t => speak(t) }); }
-    catch (err) { console.warn('freed show skipped', err); }
+    catch (err) { console.warn('freed show skipped', err); trackProblem('freed show skipped', err); }
   }
   startMusic('victory'); // a lively tune under the victory card (dips while Adam cheers)
   const full = r === 'full';
@@ -2281,6 +2309,7 @@ async function nextAfter(id, res) {
       const h = app.save.heroes[slot];
       const pick = await pickSheet(`Hero upgrade! ${h.name}, pick one.`, UPGRADES.map(u => ({ id: u.id, label: u.name, help: u.help })), { kicker: `End of Act ${act}`, speakIt: true });
       applyBadge(app.save.progress, h.id, pick, act);
+      track('upgrade', { hero: h.id, pick, act });
       sfx.teamup(); confetti(40);
     }
     persist();
