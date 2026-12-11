@@ -97,7 +97,9 @@ function makeHero(h, slot, camp) {
     kind: 'hero', id: h.id, slot, name: h.name || d.names[0], cloak: h.cloak || d.cloaks[0],
     x: 0, y: 0, main: d.main, elements, speed: d.speed, items, block, blockUsed: 0, luck, lastEl: null,
     hearts, maxHearts: hearts,
-    move: d.move + (up.move || 0) + moveUp, bonusDice: 0, goldUp: up.attack || 0, goldNext: 0, powerUp: up.power || 0,
+    move: d.move + moveUp,
+    burst: up.move ? 1 : 0, // Burst of Speed upgrade: +2 Move for one turn, once per adventure
+    bonusDice: 0, goldUp: up.attack || 0, goldNext: 0, powerUp: up.power || 0,
     strongUp, restUp, coolUp,
     dash: d.speed + dashUp, // Speed on the hero card = Dash tokens per adventure
     steps: 0, stage: 'wait', acted: false, moved: false, pending: null, cd: {}, skip: false, swims: false,
@@ -826,14 +828,19 @@ export function canRoar(state) {
   return h.slot === 0 && !h.acted && h.stage !== 'roll' && state.ember !== 'egg' && state.foes.some(f => f.hp > 0 && !f.untargetable);
 }
 
+// Burst of Speed (an Act-end upgrade): before moving, once per adventure, walk 2 more squares this turn
+export const BURST_STEPS = 2;
+export function canBurst(h) { return !!h && h.burst > 0 && h.stage === 'move' && !h.moved && !h.acted; }
+
 // what the active hero can do right now
 export function options(state) {
   const h = activeHero(state);
-  const o = { hero: h.slot, stage: h.stage, moves: [], attacks: [], powers: [], uses: [], rest: false, highfive: canHighFive(state), roar: canRoar(state), cards: [], roll: null };
+  const o = { hero: h.slot, stage: h.stage, moves: [], attacks: [], powers: [], uses: [], rest: false, burst: false, highfive: canHighFive(state), roar: canRoar(state), cards: [], roll: null };
   if (state.phase !== 'hero') return o;
   if (h.stage === 'roll') { o.roll = h.pending; return o; }
   if (!h.acted) {
     if (h.stage === 'move' && !h.moved) o.moves = [...reachable(state, h, h.steps).values()].filter(n => n.cost > 0);
+    o.burst = canBurst(h);
     o.attacks = adjacentFoes(state, h).map(f => f.uid);
     o.powers = heroPowers(state, h).map(p => Object.assign({ power: p }, powerStatus(state, h, p)));
     o.uses = usableObjects(state, h).map(x => x.id);
@@ -963,6 +970,13 @@ export function apply(state, a) {
         ev.push({ e: 'move', hero: h.slot, path: r.path });
         landed(state, h, ev);
         break;
+      }
+      case 'burst': {
+        if (!canBurst(h)) return ev;
+        h.burst--; h.steps += BURST_STEPS;
+        state.stats.bursts = (state.stats.bursts || 0) + 1;
+        ev.push({ e: 'burst', hero: h.slot, steps: h.steps });
+        return ev;
       }
       case 'stay': {
         if (h.stage !== 'move') return ev;

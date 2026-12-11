@@ -82,7 +82,7 @@ Parked in v0.3 to keep the first turns simple. They come back once the basic tur
 
 ### Clan Badges (between acts)
 
-At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 Move**, **Golden Touch** (one of your dice is always gold; replaced +1 Attack on Dec 9, 2026, so dice no longer pile up), or **Power+** (Fire Puff +1 square, Compass Call +1 square, Caber knocks back 3, Rune heals 4).
+At the end of each act each hero earns a Clan Badge and picks one upgrade, **each one only once** (three acts, three upgrades): **Burst of Speed** (once each adventure, before moving, tap Burst +2 to walk 2 more squares that turn; replaced the always-on +1 Move on Dec 11, 2026, because +1 Move twice let heroes fly across the board), **Golden Touch** (one of your dice is always gold; replaced +1 Attack on Dec 9, 2026, so dice no longer pile up), or **Power+** (Fire Puff +1 square, Compass Call +1 square, Caber knocks back 3, Rune heals 4). Older saves that took one upgrade twice keep it once and pick a new one on the map.
 
 ---
 
@@ -358,7 +358,7 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 - **Arrive:** "Long ago, dragons lit these stone circles like candles to keep the Mist away. Now every stone is cold and dark."
 - **Map Quest:** Grid squares, in lighting order round the ring: B3, B6, D8, F6, F3.
 - **Goal:** Light all 5 stones in order (the next one glows). Tap Light from up to 2 squares away, or puff dragon fire at it. **A stone won't light while a Mist creature is next to it** (bonk it away first). A Mistwalker next to the **newest** flame after the creatures' turn blows it out, unless as many heroes stand guard beside it.
-- **Foes:** A Mistwalker and a Wisp to start; one more creeps out of the trees every round (a Wisp every third), and two on rounds 4 and 7 (Dec 8). They head for the stone that changed last (a new flame, or the stone they just blew out) and never turn back to an older one. **Boss: Captain Rattlebones** leads the march from round 1, and **the last stone will not light until he is popped** (Dec 9 twist).
+- **Foes:** A Mistwalker and a Wisp to start; one more creeps out of the trees every round (a Wisp every third), and two on rounds 4 and 7 (Dec 8). They head for the stone that changed last (a new flame, or the stone they just blew out) and never turn back to an older one. **Boss: Captain Rattlebones** (5 hearts, Dec 11) leads the march from round 1, and **the last stone will not light until he is popped** (Dec 9 twist).
 - **Twist:** The lit stones shine the Living Map into the sky; the centre stone cracks open and **Old Fergus** steps out ("Grandpa!" if Isla plays: Isla's hook): "The Gloom Pearl falls only when two heroes strike it together."
 - **Choice:** **Chase the fleeing Mistwalkers** (free villagers: sticker; both heroes move +1) or **Keep the stones lit** (the flames lit now can't be blown out; finale: the Pearl needs 1 fewer hit). About 74% vs 65%.
 - **Dragon woken:** **Stonewing**, the oldest dragon of all. **Card — Stonewing's Glow:** recharge every power.

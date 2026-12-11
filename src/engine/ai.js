@@ -1,8 +1,8 @@
 // "Reasonable family" bot. Used by the headless simulator and by the in-game Hint button.
 // It plays sensibly but makes kid-style mistakes at a configurable rate.
 import { options, activeHero, partnerOf, scenarioDef, aliveFoes, canHighFive, bestElement, glideTiles,
-  adjacentFoes, skimTargets, snareTargets, tuneTiles } from './game.js';
-import { dist, key, ORTHO, lineTiles, foeAt, inBounds, canEnterTerrain, distanceField } from './grid.js';
+  adjacentFoes, skimTargets, snareTargets, tuneTiles, BURST_STEPS } from './game.js';
+import { dist, key, ORTHO, lineTiles, foeAt, inBounds, canEnterTerrain, distanceField, reachable } from './grid.js';
 import { EMBER } from './data.js';
 
 // RNG for the bot is separate from game RNG so hints never change the game's dice.
@@ -62,10 +62,21 @@ export function chooseAction(state, cfg = {}) {
       if (chest) { const m = o.moves.find(m => m.x === chest.x && m.y === chest.y); if (m) return { t: 'move', x: m.x, y: m.y }; }
       const chestField = chest ? fieldTo(state, h, [[chest.x, chest.y]]) : null;
       const pull = (x, y) => chestField ? -Math.min(8, chestField[key(x, y)]) * 0.25 : 0;
-      let best = null, bestS = scoreTile(state, h, p, h.x, h.y, targets, distGoal) + pull(h.x, h.y);
-      for (const m of o.moves) {
-        const sc2 = scoreTile(state, h, p, m.x, m.y, targets, distGoal) - m.cost * 0.01 + pull(m.x, m.y);
-        if (sc2 > bestS + 0.001) { bestS = sc2; best = m; }
+      const pickBest = moves => {
+        let best = null, bestS = scoreTile(state, h, p, h.x, h.y, targets, distGoal) + pull(h.x, h.y);
+        for (const m of moves) {
+          const sc2 = scoreTile(state, h, p, m.x, m.y, targets, distGoal) - m.cost * 0.01 + pull(m.x, m.y);
+          if (sc2 > bestS + 0.001) { bestS = sc2; best = m; }
+        }
+        return { best, bestS };
+      };
+      const { best, bestS } = pickBest(o.moves);
+      // Burst of Speed (once per adventure): worth it when 2 more squares clearly help (a chest, or a big step
+      // toward the goal or a foe to hit)
+      if (o.burst && botRand(bot) > mistake) {
+        const far = [...reachable(state, h, h.steps + BURST_STEPS).values()].filter(n => n.cost > 0);
+        const onChest = chest && !o.moves.some(m => m.x === chest.x && m.y === chest.y) && far.some(m => m.x === chest.x && m.y === chest.y);
+        if (onChest || pickBest(far).bestS >= bestS + 3) return { t: 'burst' };
       }
       if (best) return { t: 'move', x: best.x, y: best.y };
     }

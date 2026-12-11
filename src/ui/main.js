@@ -18,7 +18,7 @@ import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SA
 import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus, supabaseClient } from './sync.js';
 import { initTrack, track, trackProblem } from './track.js';
-import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
+import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, upgradeChoices, fixUpgrades, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
 import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, awardInfo, awardTile, awardCardHTML, awardSay, recordAward } from './record.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
@@ -145,6 +145,7 @@ function migrateSave(save) {
   // names are a fixed choice now (the narrator has each one recorded): an older typed name goes back to the default
   fixNames(save);
   if (!save.progress) return;
+  fixUpgrades(save.progress);
   const p = save.progress;
   if (!p.order) {
     const np = newProgress();
@@ -649,6 +650,7 @@ function renderActions() {
     say = o.attacks.length ? `Move up to ${h.steps} squares (tap a glowing circle), or tap the red foe to attack from here.` : `Move up to ${h.steps} squares: tap a glowing circle, or Stay here.`;
     app.scene.markTiles(o.attacks.map(u => foeXY(u)), "attack");
     app.scene.markTiles(o.moves.map(m => [m.x, m.y]), 'move');
+    if (o.burst) btns.push(`<button class="act team" data-act="burst">${ICON.wind}<span>Burst +2</span></button>`);
     btns.push(`<button class="act" data-act="stay">${ICON.check}<span>Stay here</span></button>`);
   } else if (n === 2) {
     if (app.mode === 'roar') { say = 'Tap any foe for Ember to ROAR at!'; app.scene.markTiles(roarTargets().map(f => [f.x, f.y]), 'target'); }
@@ -1205,6 +1207,7 @@ function onAction(e) {
   const a = b.dataset.act;
   if (a === 'select') return selectHero();
   if (a === 'stay') return act({ t: 'stay' });
+  if (a === 'burst') return act({ t: 'burst' });
   if (a === 'attack') {
     const o = options(st);
     if (o.attacks.length === 1) return chooseElement(st.foes.find(f => f.uid === o.attacks[0]));
@@ -1583,6 +1586,12 @@ async function playEventList(evs) {
         break;
       }
       case 'mistroll': { renderOrder(); await mistDieRoll(e); break; }
+      case 'burst': {
+        const h = st.heroes[e.hero];
+        sfx.travel(); sc.hop(sc.heroObjs[e.hero], 1, 0.5);
+        await bubble(`${h.name} bursts ahead! 2 more squares!`, false, 1100);
+        break;
+      }
       case 'dash': {
         const h = st.heroes[e.hero];
         if (e.yes) { sfx.travel(); sc.hop(sc.heroObjs[e.hero], 1, 0.5); await bubble(`${h.name} dashes to the front!`, false, 1100); }
@@ -2321,8 +2330,8 @@ async function nextAfter(id, res) {
   if (act) {
     for (let slot = 0; slot < 2; slot++) {
       const h = app.save.heroes[slot];
-      const pick = await pickSheet(`Hero upgrade! ${h.name}, pick one.`, UPGRADES.map(u => ({ id: u.id, label: u.name, help: u.help })), { kicker: `End of Act ${act}`, speakIt: true });
-      applyBadge(app.save.progress, h.id, pick, act);
+      const pick = await pickSheet(`Hero upgrade! ${h.name}, pick one.`, upgradeOpts(h.id), { kicker: `End of Act ${act}`, speakIt: true });
+      if (!applyBadge(app.save.progress, h.id, pick, act)) continue;
       track('upgrade', { hero: h.id, pick, act });
       sfx.teamup(); confetti(40);
     }
@@ -2333,6 +2342,26 @@ async function nextAfter(id, res) {
   showMap();
 }
 
+// the upgrade sheet: one a hero already has shows greyed out with "Yours!" and can't be picked again
+function upgradeOpts(heroId) {
+  return upgradeChoices(app.save.progress, heroId).map(u => ({ id: u.id, label: u.name, help: u.taken ? 'You have this one!' : u.help, off: u.taken }));
+}
+
+// An older save where a hero took the same upgrade twice: keep one, and that hero picks a new one now.
+async function repickUpgrades() {
+  const p = app.save.progress;
+  for (const slot of [0, 1]) {
+    const h = app.save.heroes && app.save.heroes[slot];
+    while (h && p.repick && p.repick[h.id]) {
+      const pick = await pickSheet(`${h.name}, you can only have each upgrade once now. Pick a new one!`, upgradeOpts(h.id), { kicker: 'Hero upgrade', speakIt: true });
+      if (!applyBadge(p, h.id, pick, null)) break;
+      track('upgrade', { hero: h.id, pick, act: 'repick' });
+      sfx.teamup(); confetti(40);
+      persist();
+    }
+  }
+}
+
 function continueCampaign() { if (!resumeRun()) showMap(); }
 
 // pick one option on the choice sheet (used for badges and Dragon Cards)
@@ -2341,11 +2370,13 @@ function pickSheet(prompt, options, { kicker = '', speakIt = true, cancel = null
     $('choice-kicker').textContent = kicker;
     $('choice-prompt').textContent = prompt;
     $('scr-choice').querySelector('.sheet').classList.remove('kid');
-    $('choice-options').innerHTML = options.map(o => `<button class="opt ${o.cls || ''}" data-opt="${o.id}"><b>${o.label}</b>${o.help ? `<span>${o.help}</span>` : ''}</button>`).join('')
+    $('choice-options').innerHTML = options.map(o => `<button class="opt ${o.cls || ''} ${o.off ? 'opt-off' : ''}" ${o.off ? 'data-off="1" aria-disabled="true"' : `data-opt="${o.id}"`}><b>${o.label}</b>${o.help ? `<span>${o.help}</span>` : ''}</button>`).join('')
       + (cancel ? `<button class="opt ghost-opt" data-opt="__cancel"><b>${cancel}</b></button>` : '');
     overlay('scr-choice', true);
     if (speakIt) speak(prompt);
     $('choice-options').onclick = e => {
+      const off = e.target.closest('[data-off]');
+      if (off) { off.classList.remove('wiggle'); void off.offsetWidth; off.classList.add('wiggle'); sfx.nope(); const t = 'You have that one already. Pick another!'; off.querySelector('span').textContent = t; return speak(t); }
       const b = e.target.closest('[data-opt]'); if (!b) return;
       sfx.good(); overlay('scr-choice', false);
       res(b.dataset.opt === '__cancel' ? null : b.dataset.opt);
@@ -2386,6 +2417,8 @@ function showMap() {
     if (nextId) open.length = 0;
   }
   show('scr-map');
+  // an older save where a hero took one upgrade twice: pick a new one first (fixUpgrades also covers a cloud save)
+  if (fixUpgrades(p).length) { persist(); return void repickUpgrades().then(() => showMap()); }
   speak(`${$('map-title').textContent}. ${$('map-text').textContent}`);
   $('map-wrap').onclick = e => {
     const g = e.target.closest('[data-place]'); if (!g) return;

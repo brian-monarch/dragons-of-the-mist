@@ -251,16 +251,50 @@ export function applyOutcome(progress, scenario, state) {
 }
 
 export const UPGRADES = [
-  { id: 'move', name: '+1 Move', help: 'Walk one more square every turn.' },
+  { id: 'move', name: 'Burst of Speed', help: 'Once each adventure, walk 2 more squares on one turn.' }, // id kept for old saves (was +1 Move)
   { id: 'attack', name: 'Golden Touch', help: 'One of your dice is always gold.' }, // id kept for old saves
   { id: 'power', name: 'Power+', help: 'Your special power gets stronger.' },
 ];
 
-export function applyBadge(progress, heroId, upgradeId, act) {
-  const u = progress.upgrades[heroId] || (progress.upgrades[heroId] = {});
-  u[upgradeId] = (u[upgradeId] || 0) + 1;
-  progress.badges[heroId + act] = upgradeId;
+// Each upgrade can be picked once per hero (three acts, three upgrades).
+export function hasUpgrade(progress, heroId, upgradeId) {
+  return !!(progress.upgrades && progress.upgrades[heroId] && progress.upgrades[heroId][upgradeId]);
 }
+export function upgradeChoices(progress, heroId) {
+  return UPGRADES.map(u => Object.assign({ taken: hasUpgrade(progress, heroId, u.id) }, u));
+}
+
+export function applyBadge(progress, heroId, upgradeId, act) {
+  if (!UPGRADES.some(x => x.id === upgradeId) || hasUpgrade(progress, heroId, upgradeId)) return false;
+  const u = progress.upgrades[heroId] || (progress.upgrades[heroId] = {});
+  u[upgradeId] = 1;
+  if (act != null) progress.badges[heroId + act] = upgradeId;
+  if (progress.repick && progress.repick[heroId]) {
+    if (--progress.repick[heroId] <= 0) delete progress.repick[heroId];
+  }
+  return true;
+}
+
+// Older saves let a hero pick the same upgrade twice (+1 Move twice made heroes fly across the board). Keep one
+// of each and give the hero a fresh pick for every doubled one; the map asks for it (progress.repick).
+// Returns the heroes that need to pick again.
+export function fixUpgrades(progress) {
+  const out = [];
+  for (const [heroId, u] of Object.entries(progress.upgrades || {})) {
+    let extra = 0;
+    for (const k of Object.keys(u)) if (u[k] > 1) { extra += u[k] - 1; u[k] = 1; }
+    // never more picks than upgrades left to take
+    extra = Math.min(extra, UPGRADES.filter(x => !u[x.id]).length);
+    if (extra) { progress.repick = progress.repick || {}; progress.repick[heroId] = (progress.repick[heroId] || 0) + extra; }
+  }
+  for (const [heroId, n] of Object.entries(progress.repick || {})) {
+    const left = UPGRADES.filter(x => !hasUpgrade(progress, heroId, x.id)).length;
+    if (!left || n <= 0) delete progress.repick[heroId]; else { progress.repick[heroId] = Math.min(n, left); out.push(heroId); }
+  }
+  return out;
+}
+
+export const TYPICAL_PICKS = ['attack', 'move', 'power'];
 
 // A "typical" campaign state on arriving at scenario id (used by the simulator).
 export function typicalCampaign(id, packing = null) {
@@ -272,9 +306,10 @@ export function typicalCampaign(id, packing = null) {
     if (PAIR_TOKENS[sid] && PAIR_TOKENS[sid].forId === id) p.tokens.push({ from: sid });
   }
   p.ember = id > 9 ? 'big' : id > 5 ? 'small' : id > 1 ? 'hatchling' : 'egg';
-  // after each act (scenarios 4, 8 and 11) every hero picks a badge; count the strongest pick, Golden Touch
+  // after each act (scenarios 4, 8 and 11) every hero picks an upgrade, each one only once:
+  // a typical family takes Golden Touch first, then Burst of Speed, then Power+
   const acts = Object.keys(ACT_END).filter(a => +a < id).length;
-  if (acts) for (const h of Object.keys(HEROES)) p.upgrades[h] = { attack: acts };
+  if (acts) for (const h of Object.keys(HEROES)) p.upgrades[h] = Object.fromEntries(TYPICAL_PICKS.slice(0, acts).map(u => [u, 1]));
   p.unicorn = id > 3;
   // a typical family finds about two thirds of the treasures
   let k = 0;

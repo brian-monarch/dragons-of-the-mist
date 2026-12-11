@@ -105,7 +105,9 @@ for (const r of RIDDLES) { add(r.q, 'prompt', 's2 choice'); add(r.yes, 'foe', 's
   add('The Mist creatures go first!', 'prompt', 'mist die');
   add('The Mist creatures go last. Heroes first!', 'prompt', 'mist die');
   for (const k of kids) add(`The Mist creatures go in the middle, after ${k}!`, 'prompt', 'mist die');
-  for (const n of all) { add(`Dash to the front, ${n}?`, 'prompt', 'dash'); add(`${n} dashes to the front!`, 'chatter', 'dash'); }
+  for (const n of all) { add(`Dash to the front, ${n}?`, 'prompt', 'dash'); add(`${n} dashes to the front!`, 'chatter', 'dash');
+    add(`${n} bursts ahead! 2 more squares!`, 'chatter', 'burst');
+    add(`${n}, you can only have each upgrade once now. Pick a new one!`, 'prompt', 'badge'); }
 }
 
 // ---------------------------------------------------------------- 2. story reels and story cards
@@ -221,6 +223,7 @@ for (const pair of cast.pairs) {
 for (const def of Object.values(POWERS)) S(def.help, 'hint', 'power');
 for (const g of GROUPS) if (g.length === 2) for (const [x, y] of [g, [...g].reverse()]) S(`Tap ${PLACES[x].name} or ${PLACES[y].name}.`, 'prompt', 'map');
 for (const u of UPGRADES) S(u.help, 'prompt', 'badge');
+S('You have that one already. Pick another!', 'hint', 'badge');
 
 // ---------------------------------------------------------------- easter eggs (src/ui/eggs.js haggisLine)
 S('You found the wee haggis!', 'chatter', 'haggis');
@@ -324,7 +327,7 @@ for (const [k, ls] of Object.entries(HAGGIS_SAY)) for (const l of ls) add(l, HAG
   for (const b of BADGES) S(`New badge: ${b.name}!`, 'story', 'score');
   for (const it of Object.values(ITEMS)) { S(`It gives you the ${it.name}.`, 'story', 'score'); S(`It gives the ${it.name}.`, 'story', 'score'); }
   // the prompt under the hero (main.js renderActions + sayStep)
-  for (let n = 1; n <= 9; n++) {
+  for (let n = 1; n <= 11; n++) {
     S(`Move up to ${n} squares (tap a glowing circle), or tap the red foe to attack from here.`, 'hint', 'step');
     S(`Move up to ${n} squares: tap a glowing circle, or Stay here.`, 'hint', 'step');
   }

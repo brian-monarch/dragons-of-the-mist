@@ -954,6 +954,12 @@
   "from": "badge"
  },
  {
+  "key": "131vk5938zd",
+  "text": "Angus, you can only have each upgrade once now. Pick a new one!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "2acm7ip0tz4",
   "text": "Callum, pick one.",
   "kind": "prompt",
@@ -966,6 +972,12 @@
   "from": "badge"
  },
  {
+  "key": "ohbs9u7qnp",
+  "text": "Callum, you can only have each upgrade once now. Pick a new one!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "1u5upko46de",
   "text": "Chris, pick one.",
   "kind": "prompt",
@@ -974,6 +986,12 @@
  {
   "key": "19ek5g3090u",
   "text": "Chris, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "21k444p342f",
+  "text": "Chris, you can only have each upgrade once now. Pick a new one!",
   "kind": "prompt",
   "from": "badge"
  },
@@ -996,6 +1014,12 @@
   "from": "badge"
  },
  {
+  "key": "1pg55v8vqzx",
+  "text": "Effie, you can only have each upgrade once now. Pick a new one!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "17pvfasnbhk",
   "text": "Flora, pick one.",
   "kind": "prompt",
@@ -1008,6 +1032,12 @@
   "from": "badge"
  },
  {
+  "key": "20aem3w4zhe",
+  "text": "Flora, you can only have each upgrade once now. Pick a new one!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "1mk9eivxn0h",
   "text": "Hamish, pick one.",
   "kind": "prompt",
@@ -1016,6 +1046,12 @@
  {
   "key": "f4hj0euivr",
   "text": "Hamish, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "ymofflujho",
+  "text": "Hamish, you can only have each upgrade once now. Pick a new one!",
   "kind": "prompt",
   "from": "badge"
  },
@@ -1038,6 +1074,12 @@
   "from": "badge"
  },
  {
+  "key": "1kk9sqxvjjc",
+  "text": "Isla, you can only have each upgrade once now. Pick a new one!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "1ojvayurorn",
   "text": "Jess, pick one.",
   "kind": "prompt",
@@ -1046,6 +1088,12 @@
  {
   "key": "b3jlhapzey",
   "text": "Jess, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "22anc69ncpr",
+  "text": "Jess, you can only have each upgrade once now. Pick a new one!",
   "kind": "prompt",
   "from": "badge"
  },
@@ -1062,6 +1110,12 @@
   "from": "badge"
  },
  {
+  "key": "2590nsh2ulr",
+  "text": "Julia, you can only have each upgrade once now. Pick a new one!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "1pyaidb6rgl",
   "text": "Lydia, pick one.",
   "kind": "prompt",
@@ -1070,6 +1124,12 @@
  {
   "key": "jhst8wwzm",
   "text": "Lydia, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "pnwfdm1nb1",
+  "text": "Lydia, you can only have each upgrade once now. Pick a new one!",
   "kind": "prompt",
   "from": "badge"
  },
@@ -1086,6 +1146,12 @@
   "from": "badge"
  },
  {
+  "key": "376lfkolfu",
+  "text": "Morag, you can only have each upgrade once now. Pick a new one!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "djndcgar1b",
   "text": "Nolan, pick one.",
   "kind": "prompt",
@@ -1098,9 +1164,27 @@
   "from": "badge"
  },
  {
+  "key": "krhrnrkcnu",
+  "text": "Nolan, you can only have each upgrade once now. Pick a new one!",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1fxxpovrvft",
+  "text": "Once each adventure, walk 2 more squares on one turn.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
   "key": "18jq1jcibut",
   "text": "One of your dice is always gold.",
   "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "unq88bw1nx",
+  "text": "Pick another!",
+  "kind": "hint",
   "from": "badge"
  },
  {
@@ -1112,6 +1196,12 @@
  {
   "key": "17qljq6dw0r",
   "text": "Rory, pick your upgrade.",
+  "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1d2w88lrs7k",
+  "text": "Rory, you can only have each upgrade once now. Pick a new one!",
   "kind": "prompt",
   "from": "badge"
  },
@@ -1128,9 +1218,15 @@
   "from": "badge"
  },
  {
-  "key": "1woyj3c0ynd",
-  "text": "Walk one more square every turn.",
+  "key": "2d7ub0a3x5l",
+  "text": "Sarah, you can only have each upgrade once now. Pick a new one!",
   "kind": "prompt",
+  "from": "badge"
+ },
+ {
+  "key": "1p229tubqcb",
+  "text": "You have that one already.",
+  "kind": "hint",
   "from": "badge"
  },
  {
@@ -2176,6 +2272,90 @@
   "text": "The ogres are stirring...",
   "kind": "chatter",
   "from": "bubble"
+ },
+ {
+  "key": "1kpmals1iww",
+  "text": "Angus bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "2es4v9gegsg",
+  "text": "Callum bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "2021wmdxwrh",
+  "text": "Chris bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "uu8oequpud",
+  "text": "Effie bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "3gkvk1qiea",
+  "text": "Flora bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "1y31ho34r6s",
+  "text": "Hamish bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "1wy8uk6c8hp",
+  "text": "Isla bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "scqdz7i4x6",
+  "text": "Jess bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "19avddgw4f2",
+  "text": "Julia bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "gzffkrphb",
+  "text": "Lydia bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "2a3nubi1yyg",
+  "text": "Morag bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "1plrlov3oyb",
+  "text": "Nolan bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "1ykm3lj5kfk",
+  "text": "Rory bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
+ },
+ {
+  "key": "2d94t2eocip",
+  "text": "Sarah bursts ahead! 2 more squares!",
+  "kind": "chatter",
+  "from": "burst"
  },
  {
   "key": "5ffrv07i98",
@@ -12834,6 +13014,18 @@
   "from": "s10 goal"
  },
  {
+  "key": "qezxe7irod",
+  "text": "Pop Captain Rattlebones to light the last stone: 6 hearts left",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
+  "key": "230zxjo2ic3",
+  "text": "Pop Captain Rattlebones to light the last stone: 7 hearts left",
+  "kind": "prompt",
+  "from": "s10 goal"
+ },
+ {
   "key": "jdslrbue25",
   "text": "Your goal: Stones lit 0 of 5.",
   "kind": "prompt",
@@ -13700,6 +13892,12 @@
  {
   "key": "x3gte4a0jl",
   "text": "Your goal: Warm the Pearl together: 0 of 2.",
+  "kind": "prompt",
+  "from": "s12 goal"
+ },
+ {
+  "key": "22bygm0rpwl",
+  "text": "Your goal: Warm the Pearl together: 1 of 2.",
   "kind": "prompt",
   "from": "s12 goal"
  },
@@ -15026,6 +15224,12 @@
  {
   "key": "1l79awjn9ft",
   "text": "Your goal: Villagers safe 1 of 3 · 2 following.",
+  "kind": "prompt",
+  "from": "s4 goal"
+ },
+ {
+  "key": "1gclujuylsm",
+  "text": "Your goal: Villagers safe 1 of 3.",
   "kind": "prompt",
   "from": "s4 goal"
  },
@@ -16986,20 +17190,8 @@
   "from": "s9 goal"
  },
  {
-  "key": "tzfrxhsiik",
-  "text": "Bonk Bogroot: 9 hearts left",
-  "kind": "prompt",
-  "from": "s9 goal"
- },
- {
   "key": "r1vaqcpiio",
   "text": "Carrying an egg: 1 square slower",
-  "kind": "prompt",
-  "from": "s9 goal"
- },
- {
-  "key": "ac4q1fq7ya",
-  "text": "Your goal: Babies home 0 of 2.",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -18350,6 +18542,30 @@
  {
   "key": "6pcfwwmraf",
   "text": "Move up to 1 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "20tjfsmsy8r",
+  "text": "Move up to 10 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "262tosf1w6i",
+  "text": "Move up to 10 squares: tap a glowing circle, or Stay here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "eauy9eavyi",
+  "text": "Move up to 11 squares (tap a glowing circle), or tap the red foe to attack from here.",
+  "kind": "hint",
+  "from": "step"
+ },
+ {
+  "key": "252u3x2pbgn",
+  "text": "Move up to 11 squares: tap a glowing circle, or Stay here.",
   "kind": "hint",
   "from": "step"
  },
