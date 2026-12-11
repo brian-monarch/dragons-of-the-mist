@@ -14,7 +14,7 @@ const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, setMusic, startDrone, stopDrone, startMusic } from './audio.js';
 import { speak, speakAll, setVoice, stop as stopVoice, preload, voiceOn, busy as voiceBusy } from './narrator.js';
-import { PRACTICE_SAY, VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY, FREED_SAY } from './script.js';
+import { PRACTICE_SAY, VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, FREED_SAY } from './script.js';
 import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus, supabaseClient } from './sync.js';
 import { initTrack, track, trackProblem } from './track.js';
@@ -26,7 +26,7 @@ import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } fr
 import { paintedBackdrop } from './storyart.js';
 import { createCoach } from './coach.js';
 
-export const VERSION = '0.9.9 · Practice game in 6 beats';
+export const VERSION = '0.9.10 · How to Play matches the practice game';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -450,7 +450,6 @@ async function beginPlay() {
   if (stale(gen)) return;
   app.busy = false;
   afterEvents();
-  if (!app.save.settings.seenHelp && !app.practice) { app.save.settings.seenHelp = true; persist(); showCard(howToPlayHTML()); speak(HELP_CARD_SAY); }
 }
 
 function persist() { writeSave(app.save); }
@@ -821,21 +820,6 @@ function showCard(html) {
   $('card-body').innerHTML = html;
   overlay('scr-card', true);
 }
-function howToPlayHTML() {
-  return `<h2>How to play</h2>
-  <p><b>Each round</b> the Mist Die says when the Mist creatures go: first (fast as a hare), in the middle (a Highland cow) or last (slow as a sloth). The young hero goes before the grown-up. If the creatures go before you, spend a <b>Dash</b> to jump to the front (your Speed is how many Dashes you get). The Mist Clock goes up 1 every round. Finish the goal before it reaches 8!</p>
-  <p><b>On your turn:</b> move, then do ONE thing: attack, use your power, rest, or use something next to you (feed the fire, light a lamp, untie a knot, pick heather). <b>Free</b> any time: High Five, Dragon Cards, and opening a chest you walk onto.</p>
-  <p><b>One on a square:</b> walk around Mist creatures and things (Isla can glide over them). Friends step aside to let you past, but you can't stop on their square. Walk <b>next to</b> something to find or pick it up: touching a side, not a corner. Treasure chests are the one thing you walk <b>onto</b>.</p>
-  <p><b>Attacking:</b> pick an element and throw its dice (your card shows 1 to 5). The right element turns <b>2 dice gold</b> (more double stars). The wrong one turns 2 dice black (no double stars).</p>
-  <p class="dice-key"><span>${dragonDie(1, 'fire')} 1 heart</span><span>${dragonDie(2, 'fire')} 2 hearts</span><span>${dragonDie(0, 'fire')} a spark for Ember</span></p>
-  <p><b>Ember's meter:</b> ${SPARKS_FULL} sparks fill it. Then the young hero can ROAR: ${ROAR_HEARTS} hearts off any foe.</p>
-  <p><b>Mist creatures</b> throw their own dark <b>Mist dice</b> when they bump you: <span class="dice-key mist-key"><span>${mistDie(1)} 1 heart</span><span>${mistDie(2)} 2 hearts</span><span>${mistDie(0)} a miss</span></span> The number by a foe shows how many it will throw.</p>
-  <p><b>The Mist Die</b> shows how fast they are this round: a hare is <b>fast</b> (they go first), a Highland cow is <b>medium</b> (in the middle), a sloth is <b>slow</b> (they go last).</p>
-  <p><b>Gold square:</b> when only one thing is left to do, a finish square turns gold. Stand on it to win!</p>
-  ${elementWheelSVG()}
-  <p class="tiny muted">Fire melts Ice · Ice freezes Wind · Wind blows away Earth · Earth soaks up Water · Water puts out Fire</p>`;
-}
-
 // ---------------------------------------------------------------- input
 function wireUI() {
   $('chips').addEventListener('click', e => {
@@ -952,7 +936,6 @@ function wireTitleMenu() {
     const r = demoThrow();
     const row = $('ht-try-row');
     row.innerHTML = r.html; row.classList.remove('tumble'); void row.offsetWidth; row.classList.add('tumble');
-    $('ht-try-say').textContent = r.say;
     speak(r.say);
   });
 }
@@ -977,7 +960,7 @@ function howtoGo(i) {
   $('howto-dots').innerHTML = HOWTO_PAGES.map((_, k) => `<button class="dot ${k === i ? 'on' : ''}" data-page="${k}" aria-label="Page ${k + 1}"></button>`).join('');
   $('btn-howto-back').textContent = i === 0 ? 'Close' : 'Back';
   $('btn-howto-next').textContent = last ? 'Got it!' : 'Next';
-  $('howto-body').closest('.sheet').scrollTop = 0;
+  $('howto-body').scrollTop = 0; $('howto-body').closest('.sheet').scrollTop = 0;
   speak(p.say);
 }
 

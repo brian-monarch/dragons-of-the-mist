@@ -7734,12 +7734,6 @@
   "voice": "haggis"
  },
  {
-  "key": "1wfotdqaj4f",
-  "text": "How to play! Each round, the Mist Die says when the Mist creatures go. On your turn, move, then do one thing: attack, use your power, rest, or use something next to you. Pick the right element to turn 2 dice gold! Fill Ember's meter with sparks, then ROAR. When a square turns gold, stand on it to win!",
-  "kind": "prompt",
-  "from": "help card"
- },
- {
   "key": "1utop8hsq1m",
   "text": "The dragons sent a helper: an extra Dragon Spark card is in your luck deck. You can do it!",
   "kind": "story",
@@ -7956,92 +7950,44 @@
   "from": "how to play"
  },
  {
-  "key": "10mk819mkur",
-  "text": "And 1 spark for Ember!",
-  "kind": "chatter",
-  "from": "how to play"
- },
- {
-  "key": "encsrojgsd",
-  "text": "And 2 sparks for Ember!",
-  "kind": "chatter",
-  "from": "how to play"
- },
- {
-  "key": "1jkiyq2fno7",
-  "text": "And 3 sparks for Ember!",
-  "kind": "chatter",
-  "from": "how to play"
- },
- {
-  "key": "1du6ihgpyz7",
-  "text": "And 4 sparks for Ember!",
-  "kind": "chatter",
-  "from": "how to play"
- },
- {
-  "key": "12sc5381y4t",
-  "text": "And 5 sparks for Ember!",
-  "kind": "chatter",
-  "from": "how to play"
- },
- {
-  "key": "wmxy6qm79f",
-  "text": "And 6 sparks for Ember!",
-  "kind": "chatter",
-  "from": "how to play"
- },
- {
-  "key": "16ksii1rxzu",
-  "text": "Every die has six sides. Three stars, one double star, and two sparks. A star takes 1 heart off the foe. A double star takes 2!",
+  "key": "zssw99nbwt",
+  "text": "Dragons give you magic cards. Tap it!",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "29il9eumg4p",
-  "text": "Every spark fills Ember's meter. 6 sparks fill it. Then, on the young hero's turn, tap ROAR instead of attacking. 3 hearts off any foe!",
+  "key": "1qf6ohbsf38",
+  "text": "Footprints show where it walks. Bump! One heart.",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "1svo25cccsa",
-  "text": "Mist creatures throw dark Mist dice when they bump you. The number by a foe shows how many dice it throws. When only one thing is left to do, a finish square turns gold. Stand on it to win!",
+  "key": "fkjzrw6dgg",
+  "text": "Goals done! The gold square wins. Go!",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "4rwj7295ej",
-  "text": "On your turn, move, then do one thing. Each round the Mist Die says when the Mist creatures go: first, in the middle, or last. If they go before you, you can Dash to the front!",
+  "key": "1t4nf4751sw",
+  "text": "Grown-up, walk onto the chest. Then tap Done.",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "220gmeltl85",
-  "text": "Only one thing fits on a square. Mist creatures and rocks block your way, but friends step aside to let you walk past. You just can't stop on their square. To find or pick something up, walk next to it. Next to means touching a side, not a corner. To use something, stand next to it and tap its button. Treasure chests are different: walk right onto a chest and it opens by itself, for free!",
+  "key": "1qrr8hqz7q8",
+  "text": "Tap a glowing square to walk.",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "cj6418bcq",
-  "text": "Tap Throw, or swipe up, to throw your dice. Count the stars. That is how many hearts the foe loses. Try it!",
-  "kind": "prompt",
-  "from": "how to play"
- },
- {
-  "key": "6r4n76inps",
-  "text": "The right element turns 2 of your dice gold. Gold dice have more double stars! The wrong element turns 2 dice black: no double stars. Fire melts ice, so Rory throws fire at a snowy foe.",
+  "key": "x1n34pph4s",
+  "text": "Tap a Mist creature, then throw! Stars take hearts.",
   "kind": "prompt",
   "from": "how to play"
  },
  {
   "key": "eha796k27",
   "text": "Try it! Tap Throw.",
-  "kind": "prompt",
-  "from": "how to play"
- },
- {
-  "key": "22fa7szx43k",
-  "text": "Your hero card shows 5, 4, 3, 2 and 1 dice: your best element always has 5. Pick the element you want to throw.",
   "kind": "prompt",
   "from": "how to play"
  },
@@ -11958,12 +11904,6 @@
   "from": "practice"
  },
  {
-  "key": "zssw99nbwt",
-  "text": "Dragons give you magic cards. Tap it!",
-  "kind": "prompt",
-  "from": "practice"
- },
- {
   "key": "27pnxvpua1a",
   "text": "Effie, walk onto the treasure chest!",
   "kind": "prompt",
@@ -11984,12 +11924,6 @@
  {
   "key": "2620mglme62",
   "text": "Footprints show where it walks.",
-  "kind": "prompt",
-  "from": "practice"
- },
- {
-  "key": "fkjzrw6dgg",
-  "text": "Goals done! The gold square wins. Go!",
   "kind": "prompt",
   "from": "practice"
  },

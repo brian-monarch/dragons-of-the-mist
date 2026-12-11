@@ -12,7 +12,7 @@ import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENAR
   PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
 import { prologueReel, scenarioReel, ACT_REELS, epilogueReel } from '../../src/ui/reels.js';
 import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, foeTurnLine, foeAttackLine, HIT_SHORT, MISS_SHORT,
-  FOE_SHORT, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY, PRACTICE_SAY } from '../../src/ui/script.js';
+  FOE_SHORT, foeRollSay, bannerSay, foeCardSay, heroCardSay, PRACTICE_SAY } from '../../src/ui/script.js';
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
 import { awardInfo, awardSay, recordAward } from '../../src/ui/record.js';
@@ -253,7 +253,6 @@ for (const [k, ls] of Object.entries(HAGGIS_SAY)) for (const l of ls) add(l, HAG
   for (const p of HOWTO_PAGES) add(p.say, 'prompt', 'how to play');
   add('Try it! Tap Throw.', 'prompt', 'how to play');
   for (let hearts = 0; hearts <= 12; hearts++) S(`${hearts} ${hearts === 1 ? 'heart' : 'hearts'} off the foe!`, 'chatter', 'how to play');
-  for (let sparks = 1; sparks <= 6; sparks++) S(`And ${sparks} ${sparks === 1 ? 'spark' : 'sparks'} for Ember!`, 'chatter', 'how to play');
   for (const c of CAST) { S(castName(c) + '.', 'prompt', 'characters'); add(castIntroSay(c), 'prompt', 'characters'); }
   add(PACK_SAY, 'prompt', 'pack');
   add('Three dragons is the most. Tap a dragon with a tick to leave it home first.', 'prompt', 'pack');
@@ -350,7 +349,6 @@ for (const [k, ls] of Object.entries(HAGGIS_SAY)) for (const l of ls) add(l, HAG
   for (const h of Object.values(HEROES)) for (const n of h.names) { S(heroCardSay(h.id, n), 'prompt', 'hero card'); S(`${n}.`, 'prompt', 'create'); }
   for (const type of Object.keys(FOES)) for (const el of ELEMENTS) S(foeCardSay(type, el), 'prompt', 'foe card');
 for (const type of Object.keys(FOES)) S(foeCardSay(type, FOES[type].el, true), 'prompt', 'foe card'); // Elite foes
-  add(HELP_CARD_SAY, 'prompt', 'help card');
   // the practice game's coach (src/ui/coach.js): whole lines, one per name
   for (const [k, v] of Object.entries(PRACTICE_SAY)) {
     if (typeof v === 'string') { add(v, 'prompt', 'practice'); continue; }

@@ -128,7 +128,6 @@ export function foeCardSay(type, el, elite = false) {
 export const heroCardSay = (id, name) => `${name}. ${HEROES[id].blurb}`;
 
 // the first time the board appears, a short how-to-play (the card itself has the full rules)
-export const HELP_CARD_SAY = 'How to play! Each round, the Mist Die says when the Mist creatures go. On your turn, move, then do one thing: attack, use your power, rest, or use something next to you. Pick the right element to turn 2 dice gold! Fill Ember\'s meter with sparks, then ROAR. When a square turns gold, stand on it to win!';
 
 // Each scenario's boss turns back into their true self when you win it (Brian, Dec 9 2026). 12 = the finale reel.
 export const FREED_SAY = {

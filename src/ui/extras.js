@@ -5,6 +5,7 @@ import { ICON, dragonDie, mistDie, SPARK_ICON } from './icons.js';
 import { hasArt, artURL, cardArtHTML } from './art.js';
 import { CAST, CAST_GROUPS } from './cast.js';
 import { heroCardSay } from './script.js';
+import { HAND } from './coach.js';
 
 const KIND_LABEL = { hero: 'Hero', dragon: 'Dragon', friend: 'Friend', foe: 'Mist creature' };
 
@@ -124,89 +125,63 @@ export function castCardHTML(id, isFreed = false) {
 // ---------------------------------------------------------------- How to Play
 const dice = (faces, el = 'fire', plus = 0, black = 0) => faces.map((f, i) => { const k = i >= faces.length - plus ? 'gold' : i >= faces.length - plus - black ? 'black' : ''; return `<i class="hdie${k === 'gold' ? ' plus' : ''}">${dragonDie(f, el, k)}</i>`; }).join('');
 
+// How to Play = the practice game's six beats, as six small pictures: same order, same words.
+// One idea per page, a picture first, one short caption and one short narrated line.
+const mbArt = id => hasArt(id) ? `<img src="${artURL(id)}" alt="" decoding="async">` : '';
+const mbHand = (dir = 'down') => `<span class="mb-hand ${dir}">${HAND}</span>`;
+const FEET = `<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#6c5a8a" opacity=".75"><ellipse cx="17" cy="30" rx="5" ry="7" transform="rotate(-12 17 30)"/><ellipse cx="31" cy="18" rx="5" ry="7" transform="rotate(-12 31 18)"/></g></svg>`;
+// one row of board squares; each cell: '' (grass), or { art, cls, html }
+function miniBoard(cells) {
+  return `<div class="mboard" style="--n:${cells.length}">${cells.map(c => {
+    const o = typeof c === 'string' ? { cls: c } : c;
+    return `<i class="mb-t ${o.cls || ''}">${o.art ? mbArt(o.art) : ''}${o.html || ''}</i>`;
+  }).join('')}</div>`;
+}
+const cap = t => `<p class="ht-cap big">${t}</p>`;
+const mockBtn = (cls, icon, label, hand = false) => `<div class="ht-btn"><span class="act ${cls}">${icon}<span>${label}</span></span>${hand ? mbHand('up') : ''}</div>`;
+
 export const HOWTO_PAGES = [
   {
-    title: 'Your turn',
-    say: 'On your turn, move, then do one thing. Each round the Mist Die says when the Mist creatures go: first, in the middle, or last. If they go before you, you can Dash to the front!',
-    html: () => `<div class="ht-steps"><div class="ht-step"><span class="ht-ico">${ICON.boot}</span><b>1. Move</b></div><span class="ht-arrow">→</span><div class="ht-step"><span class="ht-ico">${ICON.star}</span><b>2. Do one thing</b></div></div>
-      <p>On your turn, <b>move</b>, then do <b>one thing</b>: attack, use something, or help your friend.</p>
-      <div class="ht-speeds"><span>${ICON.speed_fast}<b>Fast</b><small>first</small></span><span>${ICON.speed_medium}<b>Medium</b><small>middle</small></span><span>${ICON.speed_slow}<b>Slow</b><small>last</small></span></div>
-      <p>Each round starts with the <b>Mist Die</b>: the Mist creatures go <b>first</b> (a fast hare), in the <b>middle</b> (a Highland cow), or <b>last</b> (a slow sloth). The young hero goes before the grown-up.</p>
-      <p>If the creatures go before you, you can spend a <b>Dash</b> ${ICON.boot} to jump to the front. Your Speed is how many Dashes you get. The Mist Clock goes up 1 every round, so finish before it fills!</p>`,
+    title: 'Tap to walk!',
+    say: 'Tap a glowing square to walk.',
+    html: () => miniBoard([{ art: 'rory' }, { cls: 'glow', html: mbHand() }, '', { art: 'prop_tree' }]) + cap('Tap a glowing square.'),
   },
   {
-    title: 'One on a square',
-    say: 'Only one thing fits on a square. Mist creatures and rocks block your way, but friends step aside to let you walk past. You just can\'t stop on their square. To find or pick something up, walk next to it. Next to means touching a side, not a corner. To use something, stand next to it and tap its button. Treasure chests are different: walk right onto a chest and it opens by itself, for free!',
-    html: () => `<div class="ht-steps"><div class="ht-step"><span class="ht-ico">${ICON.boot}</span><b>Walk around</b></div><div class="ht-step"><span class="ht-ico">${ICON.coin}</span><b>Chest: walk on</b></div></div>
-      <p><b>Only one thing fits on a square.</b> Walk around Mist creatures and things (Isla can glide over them). Friends like villagers, dragons and the unicorn step aside to let you past, but you can't stop on their square.</p>
-      <p><b>Find or pick something up</b> (a villager, an egg, a pebble, the map): walk <b>next to it</b>. Next to means touching a side, not a corner.</p>
-      <p><b>Use something</b> (untie a knot, light a stone): stand next to it and tap its button. That is your one thing.</p>
-      <p><b>Treasure chests</b> are different: walk right <b>onto</b> a chest and it opens by itself, for free!</p>`,
-  },
-  {
-    title: 'The dragon die',
-    say: 'Every die has six sides. Three stars, one double star, and two sparks. A star takes 1 heart off the foe. A double star takes 2!',
-    html: () => `<div class="ht-faces">${DIE_FACES.map(f => `<i class="hdie">${dragonDie(f, 'fire')}</i>`).join('')}</div>
-      <div class="ht-key">
-        <div><i class="hdie sm">${dragonDie(1, 'fire')}</i><span><b>Star</b> = 1 heart off the foe</span></div>
-        <div><i class="hdie sm">${dragonDie(2, 'fire')}</i><span><b>Double star</b> = 2 hearts off</span></div>
-        <div><i class="hdie sm">${dragonDie(0, 'fire')}</i><span><b>Spark</b> = fills Ember's meter</span></div>
-      </div>
-      <p>Every die has 6 sides: <b>3 stars, 1 double star and 2 sparks</b>.</p>
-      <p class="ht-mist">The Mist creatures throw dark <b>Mist dice</b> back: <i class="hdie sm">${mistDie(1)}</i> 1 heart, <i class="hdie sm">${mistDie(2)}</i> 2 hearts, <i class="hdie sm">${mistDie(0)}</i> a miss!</p>`,
-  },
-  {
-    title: 'How many dice?',
-    say: 'Your hero card shows 5, 4, 3, 2 and 1 dice: your best element always has 5. Pick the element you want to throw.',
-    html: () => `<div class="ht-card">${elementRows(HEROES.rory.elements, HEROES.rory.main)}</div>
-      <p>Your hero card shows <b>5, 4, 3, 2 and 1 dice</b>. This is Rory's card: Fire is always his best, with 5 dice. Earth is his plan B, with 4.</p>
-      <p>When you attack, you pick which element to throw.</p>`,
-  },
-  {
-    title: 'Pick the right element',
-    say: 'The right element turns 2 of your dice gold. Gold dice have more double stars! The wrong element turns 2 dice black: no double stars. Fire melts ice, so Rory throws fire at a snowy foe.',
-    html: () => `<div class="ht-vs"><span class="ce">${ICON.el_fire}</span><b>VS</b><span class="ce">${ICON.el_ice}</span></div>
-      <div class="ht-row">${dice([1, 1, 1, 2, 2], 'fire', 2)}</div>
-      <p class="ht-cap">Rory's 5 fire dice: <b>2 turn gold!</b></p>
-      <div class="ht-key">
-        <div><i class="hdie sm">${dragonDie(2, 'fire', 'gold')}</i><span><b>Gold die</b>: a spark became a double star</span></div>
-        <div><i class="hdie sm">${dragonDie(0, 'fire', 'black')}</i><span><b>Black die</b>: the double star became a spark</span></div>
-      </div>
-      <p>The <b>right element turns ${GOLD_GOOD} dice gold</b>. The wrong one turns ${BLACK_BAD} dice black. Never more than ${DICE_CAP} dice in one throw. Each foe's card says what it is weak to.</p>
-      ${elementWheelSVG()}
-      <p class="tiny muted">Fire melts Ice · Ice freezes Wind · Wind blows away Earth · Earth soaks up Water · Water puts out Fire</p>`,
-  },
-  {
-    title: 'Throw!',
-    say: 'Tap Throw, or swipe up, to throw your dice. Count the stars. That is how many hearts the foe loses. Try it!',
-    html: () => `<p>Tap <b>Throw</b>, or <b>swipe up</b>, to throw your dice. Count the stars: that is how many hearts the foe loses.</p>
-      <div class="ht-row" id="ht-try-row">${dice([1, 0, 2, 1, 0], 'fire', 2)}</div>
-      <p class="ht-cap" id="ht-try-say">Try it! Tap Throw.</p>
+    title: 'Bonk it!',
+    say: 'Tap a Mist creature, then throw! Stars take hearts.',
+    html: () => miniBoard([{ art: 'rory' }, { art: 'mistwalker', html: mbHand() }, '', '']) + cap('Tap it, then throw!')
+      + `<div class="ht-row" id="ht-try-row">${dice([1, 0, 2], 'fire', 0)}</div>
+      <p class="ht-key1"><i class="hdie sm">${dragonDie(1, 'fire')}</i> = 1 ${ICON.heart} off</p>
       <button class="btn primary ht-throw" id="ht-throw">Throw!</button>`,
   },
   {
-    title: "Sparks and Ember's ROAR",
-    say: `Every spark fills Ember's meter. ${SPARKS_FULL} sparks fill it. Then, on the young hero's turn, tap ROAR instead of attacking. ${ROAR_HEARTS} hearts off any foe!`,
-    html: () => `<div class="ht-meter">${Array.from({ length: SPARKS_FULL }, () => `<i>${SPARK_ICON}</i>`).join('')}</div>
-      <p>Every <b>spark</b> you throw fills Ember's meter. <b>${SPARKS_FULL} sparks</b> fill it.</p>
-      <p>Then, on the young hero's turn, tap <b>ROAR</b> instead of attacking: Ember takes <b>${ROAR_HEARTS} hearts</b> off any foe!</p>`,
+    title: "Grown-up's turn",
+    say: 'Grown-up, walk onto the chest. Then tap Done.',
+    html: () => miniBoard([{ art: 'hamish' }, { art: 'prop_chest', cls: 'glow', html: mbHand() }, '', ''])
+      + cap('Open the chest. Tap Done!') + mockBtn('go', ICON.check, 'Done', true),
   },
   {
-    title: 'Mist creatures',
-    say: 'Mist creatures throw dark Mist dice when they bump you. The number by a foe shows how many dice it throws. When only one thing is left to do, a finish square turns gold. Stand on it to win!',
-    html: () => `<div class="ht-bump"><span class="bump-badge">${ICON.heart}<b>2</b></span><span>The number by a foe shows how many Mist dice it throws.</span></div>
-      <p>Mist creatures bump the hero next to them and throw that many <b>Mist dice</b>. Most sides take 1 heart.</p>
-      <div class="ht-gold"><span class="gold-sq"></span><span>When only one thing is left to do, a <b>finish square turns gold</b>. Stand on it to win!</span></div>
-      <p class="muted">Out of time? No problem. The heroes go back to camp for cocoa, and the dragons send a helper for the next try.</p>`,
+    title: "Mist creatures' turn",
+    say: 'Footprints show where it walks. Bump! One heart.',
+    html: () => miniBoard([{ art: 'rory', html: `<b class="mb-ouch">-1 ${ICON.heart}</b>` }, { cls: 'feet', html: FEET }, { cls: 'feet', html: FEET }, { art: 'mistwalker' }])
+      + cap('Watch them walk.') + `<p class="ht-cap">Bump! One heart.</p>`,
+  },
+  {
+    title: 'Tap the card!',
+    say: 'Dragons give you magic cards. Tap it!',
+    html: () => mockBtn('team', ICON.card, 'Dragon Card', true) + cap('Dragons give magic cards.')
+      + `<div class="ht-row">${dice([2], 'fire', 1)}</div><p class="ht-cap">Ember makes a gold die!</p>`,
+  },
+  {
+    title: 'Walk to gold!',
+    say: 'Goals done! The gold square wins. Go!',
+    html: () => miniBoard([{ art: 'rory' }, '', { cls: 'gold', html: mbHand() }, '']) + cap('Goals done? Walk to gold!'),
   },
 ];
 
 // A pretend throw for the guide (only the UI rolls here, so plain Math.random is fine).
 export function demoThrow() {
-  // Rory's 5 Fire dice against an ice foe: the last 2 are gold
-  const faces = Array.from({ length: 5 }, (_, i) => (i >= 3 ? GOLD_FACES : DIE_FACES)[Math.floor(Math.random() * 6)]);
+  const faces = Array.from({ length: 3 }, () => DIE_FACES[Math.floor(Math.random() * 6)]);
   const hearts = faces.reduce((a, f) => a + (f === 2 ? 2 : f === 1 ? 1 : 0), 0);
-  const sparks = faces.filter(f => f === 0).length;
-  const say = `${hearts} ${hearts === 1 ? 'heart' : 'hearts'} off the foe!${sparks ? ` And ${sparks} ${sparks === 1 ? 'spark' : 'sparks'} for Ember!` : ''}`;
-  return { html: dice(faces, 'fire', 2), say };
+  return { html: dice(faces, 'fire', 0), say: `${hearts} ${hearts === 1 ? 'heart' : 'hearts'} off the foe!` };
 }

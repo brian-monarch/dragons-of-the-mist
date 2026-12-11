@@ -13,7 +13,7 @@ import { PRACTICE_SAY as S, PRACTICE_LABEL as L } from './script.js';
 import { faceSVG } from './art.js';
 
 // a storybook pointing hand: warm skin, brown ink outline, a green-and-gold cuff (Brian, Dec 11)
-const HAND = `<svg viewBox="0 0 64 84" aria-hidden="true">
+export const HAND = `<svg viewBox="0 0 64 84" aria-hidden="true">
   <defs>
     <linearGradient id="ch-skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3c6"/><stop offset="1" stop-color="#f0b48a"/></linearGradient>
     <linearGradient id="ch-cuff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9a62"/><stop offset="1" stop-color="#3a6e45"/></linearGradient>

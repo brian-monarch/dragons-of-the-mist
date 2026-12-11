@@ -1036,3 +1036,28 @@ body.practice #scr-choice .pk-toks, body.practice #scr-choice .pk-say, body.prac
 .ht-practice svg { width: 28px; height: 28px; }
 .practice-btn { border-color: var(--gold); background: #fffaf0; }
 body.practice #bubble { display: none !important; } /* the coach label is the one voice on screen */
+
+/* How to Play: the practice game's six beats as little board pictures */
+.howto-body { text-align: center; }
+.mboard { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 68px)); justify-content: center; gap: 4px; margin: 34px auto 6px; padding: 6px; background: #6f9a52; border-radius: 14px; width: max-content; max-width: 100%; }
+.mb-t { position: relative; aspect-ratio: 1; border-radius: 8px; background: linear-gradient(160deg, #a9cf86, #8cba6a); display: grid; place-items: end center; font-style: normal; }
+.mb-t img { width: 100%; height: 118%; object-fit: contain; object-position: bottom; position: relative; z-index: 1; }
+.mb-t.glow { background: #e9f8c8; box-shadow: inset 0 0 0 3px #fff, 0 0 12px rgba(255,255,220,.9); animation: mbGlow 1.4s ease-in-out infinite; }
+.mb-t.gold { background: rgba(255, 212, 92, .85); box-shadow: inset 0 0 0 4px #f2b11e, 0 0 12px rgba(242,177,30,.7); animation: goldPulse 1.6s ease-in-out infinite; }
+.mb-t.feet { place-items: center; } .mb-t.feet svg { width: 70%; height: 70%; transform: rotate(-90deg); }
+.mb-hand { position: absolute; z-index: 2; width: 30px; height: 40px; left: 50%; bottom: 62%; margin-left: -15px; transform: rotate(180deg); filter: drop-shadow(0 3px 3px rgba(40,30,20,.35)); animation: mbPoke 1s ease-in-out infinite; pointer-events: none; }
+.mb-hand svg { width: 100%; height: 100%; display: block; }
+.mb-hand.up { bottom: auto; top: 86%; transform: none; animation-name: mbPokeUp; }
+.mb-ouch { position: absolute; z-index: 2; top: -18px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 1px; background: #fff; border: 2px solid var(--heart); border-radius: 999px; padding: 0 6px; font-size: 13px; color: var(--heart); white-space: nowrap; }
+.mb-ouch svg { width: 14px; height: 14px; }
+@keyframes mbGlow { 50% { box-shadow: inset 0 0 0 3px #fff, 0 0 20px rgba(255,255,200,1); } }
+@keyframes mbPoke { 50% { translate: 0 6px; } }
+@keyframes mbPokeUp { 50% { translate: 0 -6px; } }
+.ht-cap.big { font-size: 20px; margin: 10px 0 4px; }
+.ht-key1 { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; color: var(--sage-800); margin: 4px 0; }
+.ht-key1 svg { width: 20px; height: 20px; }
+.ht-btn { position: relative; width: 120px; margin: 14px auto 52px; display: flex; }
+.ht-btn .act { pointer-events: none; }
+body.calm .mb-t.glow, body.calm .mb-t.gold, body.calm .mb-hand { animation: none; }
+.howto .howto-body { min-height: min(340px, 52vh); display: flex; flex-direction: column; justify-content: center; }
+.ht-btn .act svg { width: 36px; height: 36px; } .ht-btn .act span { font-size: 13px; }
