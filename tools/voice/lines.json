@@ -7950,44 +7950,80 @@
   "from": "how to play"
  },
  {
-  "key": "zssw99nbwt",
-  "text": "Dragons give you magic cards. Tap it!",
+  "key": "2aox5d8yk3g",
+  "text": "Each dragon you meet gives you a magic card. Tap Dragon Card to use one. It is free!",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "1qf6ohbsf38",
-  "text": "Footprints show where it walks. Bump! One heart.",
+  "key": "fbqhihv1ml",
+  "text": "Every adventure has goals. Do them all, then a square turns gold. Walk onto it to win!",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "fkjzrw6dgg",
-  "text": "Goals done! The gold square wins. Go!",
+  "key": "21uif5ni7fq",
+  "text": "Every spark fills Ember's meter. When it's full, the young hero can ROAR. 3 hearts off any foe!",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "1t4nf4751sw",
-  "text": "Grown-up, walk onto the chest. Then tap Done.",
+  "key": "2eaxpr3q7vy",
+  "text": "On their turn, Mist creatures walk and bump you. Footprints show where they will go.",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "1qrr8hqz7q8",
-  "text": "Tap a glowing square to walk.",
+  "key": "26h5bdbgctp",
+  "text": "On your turn, move, then do one thing: attack, use something, or help your friend. Then tap Done.",
   "kind": "prompt",
   "from": "how to play"
  },
  {
-  "key": "x1n34pph4s",
-  "text": "Tap a Mist creature, then throw! Stars take hearts.",
+  "key": "1jajmyhhxbr",
+  "text": "Pick the element the foe is weak to. Then 2 dice turn gold. Fire melts ice!",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "byjy730zj9",
+  "text": "Tap a glowing square to walk. Only one thing fits on a square. Friends let you walk past.",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "3gyfyjut4g",
+  "text": "Tap a Mist creature next to you, then throw! A star takes 1 heart. A double star takes 2.",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "blq87oe0is",
+  "text": "The Mist Clock fills a little every round. Finish before it fills! If it does, have cocoa and try again.",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "wveem6cexp",
+  "text": "The young hero goes first, then the grown-up. The Mist Die says when the Mist creatures go.",
   "kind": "prompt",
   "from": "how to play"
  },
  {
   "key": "eha796k27",
   "text": "Try it! Tap Throw.",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "1lfsmxfojo",
+  "text": "Walk right onto a chest to open it. For everything else, stand next to it.",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
+  "key": "118p26kyn2z",
+  "text": "Your hero card shows how many dice each element gets. Your best element has the most.",
   "kind": "prompt",
   "from": "how to play"
  },
@@ -11904,6 +11940,12 @@
   "from": "practice"
  },
  {
+  "key": "zssw99nbwt",
+  "text": "Dragons give you magic cards. Tap it!",
+  "kind": "prompt",
+  "from": "practice"
+ },
+ {
   "key": "27pnxvpua1a",
   "text": "Effie, walk onto the treasure chest!",
   "kind": "prompt",
@@ -11924,6 +11966,12 @@
  {
   "key": "2620mglme62",
   "text": "Footprints show where it walks.",
+  "kind": "prompt",
+  "from": "practice"
+ },
+ {
+  "key": "fkjzrw6dgg",
+  "text": "Goals done! The gold square wins. Go!",
   "kind": "prompt",
   "from": "practice"
  },

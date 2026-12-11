@@ -26,7 +26,7 @@ import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } fr
 import { paintedBackdrop } from './storyart.js';
 import { createCoach } from './coach.js';
 
-export const VERSION = '0.9.10 · How to Play matches the practice game';
+export const VERSION = '0.9.11 · Visual How to Play guide';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',

@@ -2,7 +2,7 @@
 import { HEROES, FOES, ELEMENT_INFO, DRAGON_CARDS, SCENARIOS, SPARKS_FULL, ROAR_HEARTS, GOLD_GOOD, BLACK_BAD, DICE_CAP, DIE_FACES, GOLD_FACES } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementRows, elementWheelSVG } from './cards.js';
 import { ICON, dragonDie, mistDie, SPARK_ICON } from './icons.js';
-import { hasArt, artURL, cardArtHTML } from './art.js';
+import { hasArt, artURL, cardArtHTML, faceSVG } from './art.js';
 import { CAST, CAST_GROUPS } from './cast.js';
 import { heroCardSay } from './script.js';
 import { HAND } from './coach.js';
@@ -140,42 +140,88 @@ function miniBoard(cells) {
 const cap = t => `<p class="ht-cap big">${t}</p>`;
 const mockBtn = (cls, icon, label, hand = false) => `<div class="ht-btn"><span class="act ${cls}">${icon}<span>${label}</span></span>${hand ? mbHand('up') : ''}</div>`;
 
+const sub = t => `<p class="ht-sub">${t}</p>`;
+const keyRow = (pic, text) => `<div><i class="hdie sm">${pic}</i><span>${text}</span></div>`;
+
 export const HOWTO_PAGES = [
   {
-    title: 'Tap to walk!',
-    say: 'Tap a glowing square to walk.',
-    html: () => miniBoard([{ art: 'rory' }, { cls: 'glow', html: mbHand() }, '', { art: 'prop_tree' }]) + cap('Tap a glowing square.'),
+    title: 'Your goal',
+    say: 'Every adventure has goals. Do them all, then a square turns gold. Walk onto it to win!',
+    html: () => `<div class="ht-goals"><div>${ICON.check}<span>Bonk the Mistwalkers</span></div><div>${ICON.check}<span>Find the lost villager</span></div></div>`
+      + miniBoard([{ art: 'rory' }, '', { cls: 'gold', html: mbHand() }, { art: 'prop_tree' }])
+      + cap('Do the goals. Then walk to gold!') + sub('Tap the goal button any time to see your goals.'),
   },
   {
-    title: 'Bonk it!',
-    say: 'Tap a Mist creature, then throw! Stars take hearts.',
-    html: () => miniBoard([{ art: 'rory' }, { art: 'mistwalker', html: mbHand() }, '', '']) + cap('Tap it, then throw!')
-      + `<div class="ht-row" id="ht-try-row">${dice([1, 0, 2], 'fire', 0)}</div>
-      <p class="ht-key1"><i class="hdie sm">${dragonDie(1, 'fire')}</i> = 1 ${ICON.heart} off</p>
-      <button class="btn primary ht-throw" id="ht-throw">Throw!</button>`,
+    title: 'Taking turns',
+    say: 'The young hero goes first, then the grown-up. The Mist Die says when the Mist creatures go.',
+    html: () => `<div class="ht-turns"><span>${mbArt('rory')}<b>1</b></span><span class="ht-arrow">→</span><span>${mbArt('hamish')}<b>2</b></span></div>`
+      + `<div class="ht-speeds"><span>${ICON.speed_fast}<b>Fast</b><small>creatures first</small></span><span>${ICON.speed_medium}<b>Medium</b><small>in the middle</small></span><span>${ICON.speed_slow}<b>Slow</b><small>creatures last</small></span></div>`
+      + cap('The Mist Die picks when they go.') + sub('Creatures going first? You can <b>Dash</b> to the front.'),
   },
   {
-    title: "Grown-up's turn",
-    say: 'Grown-up, walk onto the chest. Then tap Done.',
-    html: () => miniBoard([{ art: 'hamish' }, { art: 'prop_chest', cls: 'glow', html: mbHand() }, '', ''])
-      + cap('Open the chest. Tap Done!') + mockBtn('go', ICON.check, 'Done', true),
+    title: 'Your turn',
+    say: 'On your turn, move, then do one thing: attack, use something, or help your friend. Then tap Done.',
+    html: () => `<div class="ht-steps"><div class="ht-step"><span class="ht-ico">${ICON.boot}</span><b>1. Move</b></div><span class="ht-arrow">→</span><div class="ht-step"><span class="ht-ico">${ICON.bonk}</span><b>2. One thing</b></div><span class="ht-arrow">→</span><div class="ht-step"><span class="ht-ico">${ICON.check}</span><b>Done</b></div></div>`
+      + cap('Move, do one thing, tap Done.') + sub('One thing = attack, use something, or help your friend.'),
   },
   {
-    title: "Mist creatures' turn",
-    say: 'Footprints show where it walks. Bump! One heart.',
+    title: 'Moving',
+    say: 'Tap a glowing square to walk. Only one thing fits on a square. Friends let you walk past.',
+    html: () => miniBoard([{ art: 'rory' }, { cls: 'glow', html: mbHand() }, { cls: 'glow' }, { art: 'prop_boulder' }])
+      + cap('Tap a glowing square.') + sub('One thing per square. Walk around rocks and Mist creatures. Friends let you pass.'),
+  },
+  {
+    title: 'Chests and things',
+    say: 'Walk right onto a chest to open it. For everything else, stand next to it.',
+    html: () => miniBoard([{ art: 'hamish' }, { art: 'prop_chest', cls: 'glow', html: mbHand() }, '', { art: 'villager' }])
+      + cap('Walk onto chests.') + sub('People, eggs and pebbles: stand <b>next to</b> them (a side, not a corner).'),
+  },
+  {
+    title: 'The dragon die',
+    say: 'Tap a Mist creature next to you, then throw! A star takes 1 heart. A double star takes 2.',
+    html: () => miniBoard([{ art: 'rory' }, { art: 'mistwalker', html: mbHand() }, '', ''])
+      + `<div class="ht-key">${keyRow(dragonDie(1, 'fire'), '<b>Star</b> = 1 heart off')}${keyRow(dragonDie(2, 'fire'), '<b>Double star</b> = 2 hearts off')}${keyRow(dragonDie(0, 'fire'), "<b>Spark</b> = fills Ember's meter")}</div>`
+      + `<div class="ht-row" id="ht-try-row">${dice([1, 0, 2], 'fire', 0)}</div><button class="btn primary ht-throw" id="ht-throw">Try a throw!</button>`,
+  },
+  {
+    title: 'How many dice?',
+    say: 'Your hero card shows how many dice each element gets. Your best element has the most.',
+    html: () => `<div class="ht-card">${elementRows(HEROES.rory.elements, HEROES.rory.main)}</div>`
+      + cap('More dice = more stars!') + sub("Rory's best is Fire. When you attack, pick an element."),
+  },
+  {
+    title: 'The right element',
+    say: 'Pick the element the foe is weak to. Then 2 dice turn gold. Fire melts ice!',
+    html: () => `<div class="ht-vs"><span class="ce">${ICON.el_fire}</span><b>beats</b><span class="ce">${ICON.el_ice}</span></div>`
+      + `<div class="ht-row">${dice([1, 1, 2, 2], 'fire', 2)}</div>`
+      + cap(`Right element: ${GOLD_GOOD} dice turn gold!`) + sub(`Wrong one: ${BLACK_BAD} turn black. Each foe's card shows its weakness.`)
+      + `<div class="ht-wheel">${elementWheelSVG()}</div>`,
+  },
+  {
+    title: "Ember's ROAR",
+    say: `Every spark fills Ember's meter. When it's full, the young hero can ROAR. ${ROAR_HEARTS} hearts off any foe!`,
+    html: () => `<div class="ht-meter">${Array.from({ length: SPARKS_FULL }, () => `<i>${SPARK_ICON}</i>`).join('')}</div>`
+      + `<div class="ht-btn"><span class="act roar">${faceSVG('ember', '#e0703a') || ICON.dragon}<span>ROAR!</span></span></div>`
+      + cap(`${SPARKS_FULL} sparks = ROAR!`) + sub(`${ROAR_HEARTS} hearts off any foe, on the young hero's turn.`),
+  },
+  {
+    title: 'Mist creatures',
+    say: 'On their turn, Mist creatures walk and bump you. Footprints show where they will go.',
     html: () => miniBoard([{ art: 'rory', html: `<b class="mb-ouch">-1 ${ICON.heart}</b>` }, { cls: 'feet', html: FEET }, { cls: 'feet', html: FEET }, { art: 'mistwalker' }])
-      + cap('Watch them walk.') + `<p class="ht-cap">Bump! One heart.</p>`,
+      + cap('Footprints show where they go.')
+      + `<div class="ht-key">${keyRow(mistDie(1), 'Bump! 1 heart')}${keyRow(mistDie(2), 'Big bump! 2 hearts')}${keyRow(mistDie(0), 'A miss!')}</div>`,
   },
   {
-    title: 'Tap the card!',
-    say: 'Dragons give you magic cards. Tap it!',
-    html: () => mockBtn('team', ICON.card, 'Dragon Card', true) + cap('Dragons give magic cards.')
-      + `<div class="ht-row">${dice([2], 'fire', 1)}</div><p class="ht-cap">Ember makes a gold die!</p>`,
+    title: 'Dragon Cards',
+    say: 'Each dragon you meet gives you a magic card. Tap Dragon Card to use one. It is free!',
+    html: () => `<div class="ht-btn">${`<span class="act team">${ICON.card}<span>Dragon Card</span></span>`}${mbHand('up')}</div>`
+      + cap('Dragons give magic cards.') + sub('Using a card is free. It does not use your one thing.'),
   },
   {
-    title: 'Walk to gold!',
-    say: 'Goals done! The gold square wins. Go!',
-    html: () => miniBoard([{ art: 'rory' }, '', { cls: 'gold', html: mbHand() }, '']) + cap('Goals done? Walk to gold!'),
+    title: 'The Mist Clock',
+    say: 'The Mist Clock fills a little every round. Finish before it fills! If it does, have cocoa and try again.',
+    html: () => `<div class="mist ht-clock"><span class="label">Mist</span>${Array.from({ length: 8 }, (_, i) => `<i class="pip ${i < 3 ? 'on' : ''}"></i>`).join('')}</div>`
+      + cap('Finish before the Mist fills!') + sub('Ran out of time? No game over. The dragons send a helper for the next try.'),
   },
 ];
 
