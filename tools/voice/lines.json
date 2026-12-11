@@ -20896,29 +20896,5 @@
   "text": "Back you go! Move again.",
   "kind": "chatter",
   "from": "undo"
- },
- {
-  "key": "1ut6p000r1m",
-  "text": "Bonk Gorm: 1 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "eq1gvces5x",
-  "text": "Bonk Gorm: 2 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "pz02qoikmx",
-  "text": "Bonk Gorm: 5 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "1d048feltta",
-  "text": "Bonk Gorm: 7 hearts left",
-  "kind": "prompt",
-  "from": "s5 goal"
  }
 ]
