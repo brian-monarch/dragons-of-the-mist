@@ -17136,6 +17136,18 @@
   "from": "s9 choice"
  },
  {
+  "key": "cr2li8fpjd",
+  "text": "A baby follows the hero who walks next to it.",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1y09mogdnw5",
+  "text": "After that hero's turn, it waddles up beside them.",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
   "key": "1iocf5lc4cf",
   "text": "Bonk Bogroot: 1 hearts left",
   "kind": "prompt",
@@ -17148,6 +17160,24 @@
   "from": "s9 goal"
  },
  {
+  "key": "1thcrqkoots",
+  "text": "Bonk Bogroot: 11 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "p1jfehtnjm",
+  "text": "Bonk Bogroot: 12 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "56hq51tzgk",
+  "text": "Bonk Bogroot: 14 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
   "key": "1r1s6h3tpwa",
   "text": "Bonk Bogroot: 2 hearts left",
   "kind": "prompt",
@@ -17156,12 +17186,6 @@
  {
   "key": "t47w26hmz8",
   "text": "Bonk Bogroot: 3 hearts left",
-  "kind": "prompt",
-  "from": "s9 goal"
- },
- {
-  "key": "2fykmeaaaat",
-  "text": "Bonk Bogroot: 4 hearts left",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -17190,20 +17214,32 @@
   "from": "s9 goal"
  },
  {
+  "key": "tzfrxhsiik",
+  "text": "Bonk Bogroot: 9 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
   "key": "r1vaqcpiio",
   "text": "Carrying an egg: 1 square slower",
   "kind": "prompt",
   "from": "s9 goal"
  },
  {
-  "key": "1ocidktxwuv",
-  "text": "Your goal: Babies home 0 of 3",
+  "key": "23vjrdmtdqq",
+  "text": "Next to the nest, it runs home.",
   "kind": "prompt",
   "from": "s9 goal"
  },
  {
-  "key": "1yoabw8awq7",
-  "text": "Your goal: Babies home 1 of 2",
+  "key": "1v64tvbncel",
+  "text": "Next to the nest, it runs home..",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "njgsdunmu5",
+  "text": "Your goal: Babies home 0 of 3.",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -17214,14 +17250,14 @@
   "from": "s9 goal"
  },
  {
-  "key": "xfzub1pdwe",
-  "text": "Your goal: Babies home 1 of 3",
+  "key": "1hca5zhhea6",
+  "text": "Your goal: Babies home 1 of 3.",
   "kind": "prompt",
   "from": "s9 goal"
  },
  {
-  "key": "hectuxaflv",
-  "text": "Your goal: Babies home 2 of 3",
+  "key": "2cqec9ezfk4",
+  "text": "Your goal: Babies home 2 of 3.",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -17234,6 +17270,30 @@
  {
   "key": "3fkcgfrj2t",
   "text": "Your goal: Bonk Bogroot: 10 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "v8ctmwhtwx",
+  "text": "Your goal: Bonk Bogroot: 11 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "28jrg0ntpej",
+  "text": "Your goal: Bonk Bogroot: 12 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1f4s6rsqeqj",
+  "text": "Your goal: Bonk Bogroot: 13 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "1jttdjyj24x",
+  "text": "Your goal: Bonk Bogroot: 14 hearts left",
   "kind": "prompt",
   "from": "s9 goal"
  },
@@ -17430,8 +17490,8 @@
   "from": "s9 say"
  },
  {
-  "key": "1w80eflfm8g",
-  "text": "Crack! Crack! The eggs are hatching! Baby dragons can walk by themselves now. Walk next to one, and it will follow you home like a duckling.",
+  "key": "1mr27yy9ng3",
+  "text": "Crack! Crack! The eggs are hatching! Walk next to a baby dragon, and it follows you. After your turn, it waddles right up beside you, like a duckling.",
   "kind": "story",
   "from": "s9 say"
  },
@@ -17442,8 +17502,8 @@
   "from": "s9 say"
  },
  {
-  "key": "2e8b83yy8u9",
-  "text": "Peep peep! A baby dragon toddles after you.",
+  "key": "2goivngdwfw",
+  "text": "Peep peep! This baby dragon follows you now. After your turn, it waddles right up beside you.",
   "kind": "story",
   "from": "s9 say"
  },

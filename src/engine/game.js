@@ -732,6 +732,23 @@ export function previewFoes(state) {
   return res;
 }
 
+// Where friends who follow a hero (Scenario 9's baby dragons) will walk when the active hero ends their turn now,
+// worked out on a throwaway copy, like the foe preview. Returns [{ id, from: [x,y], path: [[x,y]...], leader, stuck }].
+export function previewFollowers(state) {
+  const sc = scenarioOf(state);
+  if (!sc.previewFollowers || !sc.onTurnEnd || state.phase !== 'hero') return [];
+  const sim = clone(state);
+  sim.preview = true;
+  const h = sim.heroes[sim.active];
+  const before = new Map(sim.objects.map(o => [o.id, [o.x, o.y]]));
+  const ev = [];
+  sc.onTurnEnd(sim, h, ev);
+  const moves = new Map();
+  for (const e of ev) if (e.e === 'objmove') moves.set(e.id, (moves.get(e.id) || []).concat(e.path));
+  return sim.objects.filter(o => o.leader === h.slot && before.has(o.id) && !state.objects.find(x => x.id === o.id).gone)
+    .map(o => ({ id: o.id, from: before.get(o.id), path: moves.get(o.id) || [], leader: h.slot, stuck: !!o.stuck, home: !!o.saved }));
+}
+
 // ---------------------------------------------------------------- options (for UI and AI)
 
 export function activeHero(state) { return state.heroes[state.active]; }

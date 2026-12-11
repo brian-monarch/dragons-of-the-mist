@@ -1,7 +1,7 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
 import { createGame, apply, clone, options, activeHero, partnerOf, goalOf, scenarioDef, guardedNow,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, key, COLS, ROWS, dist,
-  attackDice, bestElement, BOSS_OF, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
+  attackDice, bestElement, BOSS_OF, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, previewFollowers, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG, eliteTag } from './cards.js';
 import { castGalleryHTML, castCardHTML, castCardSay, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
@@ -396,7 +396,7 @@ function leaveBoard() {
   for (const id of ['banner', 'dice', 'bubble', 'treasure', 'quest']) { const el = $(id); if (el) el.hidden = true; }
   $('dice').classList.remove('drama'); app.bannerDone = null;
   for (const id of ['scr-choice', 'scr-card', 'scr-pack']) overlay(id, false);
-  app.scene.spotlight(null); app.scene.showIntents(null); app.scene.clearMarks();
+  app.scene.spotlight(null); app.scene.showIntents(null); app.scene.showFollows(null); app.scene.clearMarks();
 }
 const stale = gen => gen !== (app.gen || 0);
 
@@ -616,6 +616,8 @@ function renderActions() {
   if (st.danger && st.danger.length && st.phase !== 'quest') app.scene.markTiles(st.danger, 'danger');
   // always show what the foes will do next (footprints + who they will bump), unless something is mid-animation
   app.scene.showIntents(st.phase === 'hero' && !app.busy && activeHero(st).stage !== 'roll' ? previewFoes(st) : null);
+  // and where each baby dragon will waddle when this hero ends their turn (Scenario 9)
+  app.scene.showFollows(st.phase === 'hero' && !app.busy ? previewFollowers(st) : null, st);
   if (st.phase !== 'hero' || app.busy) {
     app.scene.setFocus(st.phase === 'hero' ? st.active : -1, false);
     bar.innerHTML = '';
@@ -1408,7 +1410,7 @@ const FOE_EVENTS = new Set(['foeturn', 'foemove', 'foeattack', 'hurt', 'block', 
 const FOE_CHIP = `<span class="say foe-say">${ICON.mist}<span><b>Mist creatures' turn</b> Watch them move and bump.</span></span>`;
 async function endFoeSpot() {
   if (!app.scene.spotObj) return;
-  app.scene.spotlight(null); app.scene.showIntents(null);
+  app.scene.spotlight(null); app.scene.showIntents(null); app.scene.showFollows(null);
   $('turn-chip').innerHTML = ''; // their go is over: don't leave the "creatures' turn" line hanging around
   if (slowFoes()) await app.scene.wait(0.35);
 }
@@ -1575,7 +1577,7 @@ async function playEventList(evs) {
         break;
       }
       case 'foephase': {
-        app.scene.clearMarks(); app.scene.showIntents(null); $('actions').innerHTML = ''; renderSteps(-1);
+        app.scene.clearMarks(); app.scene.showIntents(null); app.scene.showFollows(null); $('actions').innerHTML = ''; renderSteps(-1);
         $('turn-chip').innerHTML = FOE_CHIP;
         $('order').querySelectorAll('.oc').forEach(c => c.classList.toggle('now', c.getAttribute('aria-label') === 'Mist creatures'));
         if (st.foes.some(f => f.hp > 0 && !f.asleep && !f.lurk)) {

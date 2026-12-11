@@ -232,6 +232,61 @@ export class BoardScene {
     }
   }
 
+  // Scenario 9's baby dragons: a baby nobody leads yet wears the gold "come here" ring; a baby following a hero wears a
+  // ring in that hero's cloak colour and their name above its head, so you can always see whose baby it is.
+  _babyTag(o, ob, state) {
+    const h = ob.leader != null ? state.heroes[ob.leader] : null;
+    const want = h ? h.name + h.cloak : 'free';
+    if (o.userData.tagKey === want) return;
+    if (o.userData.tag) { o.remove(o.userData.tag); o.userData.tag = null; }
+    o.userData.tagKey = want;
+    const k = 1 / (o.scale.x || 1);
+    const g = new THREE.Group(); g.scale.setScalar(k);
+    MARK_GEO.lead ||= new THREE.RingGeometry(0.36, 0.48, 40);
+    const color = h ? h.cloak : '#ffc22e';
+    const mat = MARK_MAT['lead' + color] ||= new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide });
+    const ring = new THREE.Mesh(MARK_GEO.lead, mat); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.09; ring.renderOrder = 18;
+    if (!h) ring.userData.pulse = true; // nobody leads it yet: a pulsing gold ring says "walk next to me"
+    g.add(ring);
+    if (h) {
+      const lab = textSprite(h.name, '#ffffff', 60, color); lab.material.depthTest = false; lab.scale.setScalar(0.4); lab.position.y = 0.95; lab.renderOrder = 25;
+      g.add(lab);
+    }
+    o.add(g); o.userData.tag = g;
+    (this.babyRings ||= new Set()).add(g);
+  }
+
+  // Where each following baby will waddle when the hero whose turn it is ends their turn (previewFollowers in the
+  // engine): footprints in that hero's cloak colour, ending in a bigger paw where it will stand.
+  showFollows(list, state) {
+    if (!this.follows) { this.follows = new THREE.Group(); this.scene.add(this.follows); }
+    while (this.follows.children.length) this.follows.remove(this.follows.children[0]);
+    if (!list || !list.length) return;
+    const stepG = MARK_GEO.fstep ||= new THREE.CircleGeometry(0.1, 12);
+    for (const it of list) {
+      if (!it.path.length) continue;
+      const cloak = state.heroes[it.leader].cloak;
+      const m0 = MARK_MAT['fstep' + cloak] ||= new THREE.MeshBasicMaterial({ color: cloak, transparent: true, opacity: 0.85, depthWrite: false });
+      const pts = [it.from, ...it.path];
+      for (let i = 1; i < pts.length; i++) {
+        const a = this.w(pts[i - 1][0], pts[i - 1][1]), b = this.w(pts[i][0], pts[i][1]);
+        for (const t of [0.5, 1]) {
+          const m = new THREE.Mesh(stepG, m0); m.rotation.x = -Math.PI / 2;
+          m.position.set(a.x + (b.x - a.x) * t, 0.06 + this.baseY(pts[i][0], pts[i][1]), a.z + (b.z - a.z) * t);
+          if (t === 1 && i === pts.length - 1) {
+            // where it will stand: a ring in the hero's colour, like the one round the baby
+            MARK_GEO.lead ||= new THREE.RingGeometry(0.36, 0.48, 40);
+            const ring = new THREE.Mesh(MARK_GEO.lead, MARK_MAT['lead' + cloak] ||= new THREE.MeshBasicMaterial({ color: cloak, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
+            ring.rotation.x = -Math.PI / 2; ring.position.copy(m.position); ring.userData.pulse = true; ring.renderOrder = 18;
+            this.follows.add(ring);
+            continue;
+          }
+          this.follows.add(m);
+        }
+      }
+    }
+  }
+
   // The scenario's own painted place stands behind the board, softened so the board stays the star.
   // url: a story backdrop (assets/story); time tints the light (day, dusk, night). No url = the plain meadow.
   setPlace(url, time = 'day') {
@@ -455,6 +510,7 @@ export class BoardScene {
       if (ob.type === 'portcullis') o.userData.closed = !!ob.closed;
       if (ob.type === 'heatherpatch' || ob.type === 'knot') o.userData.ready = !!ob.use; // things to pick or untie wear the gold ring
       if (ob.type === 'ringstone') { o.userData.lit = !!ob.lit; o.userData.next = !!ob.use; }
+      if (ob.type === 'baby') this._babyTag(o, ob, state);
       if (ob.type === 'egg' && state.scenarioId === 9) {
         // a carried egg rides in the hero's arms
         const carried = state.heroes.some(h => h.carrying === ob.id);
@@ -994,6 +1050,11 @@ export class BoardScene {
   _frame() {
     for (const c of this.fx.children) if (c.userData.glint) { const t = performance.now() / 1000 + c.id; c.material.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(t * 2.2)); c.position.y = 0.35 + Math.sin(t * 1.3) * 0.06; }
     if (this.intents) { const k = 0.85 + Math.sin(performance.now() / 260) * 0.15; for (const c of this.intents.children) if (c.userData.pulse) c.scale.setScalar(k); }
+    if (this.follows || this.babyRings) {
+      const k = 0.85 + Math.sin(performance.now() / 260) * 0.15;
+      if (this.follows) for (const c of this.follows.children) if (c.userData.pulse) c.scale.setScalar(k);
+      if (this.babyRings) for (const g of this.babyRings) { if (!g.parent) { this.babyRings.delete(g); continue; } const r = g.children[0]; if (r.userData.pulse) r.scale.setScalar(k); }
+    }
     const t = this.clock.getElapsedTime();
     this._tick();
     this.ents.traverse(o => { if (o.userData.update) o.userData.update(t); });

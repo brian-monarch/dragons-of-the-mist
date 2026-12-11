@@ -7,10 +7,11 @@
 // Campaign memory: Fudge stays out of it if you left them lunch at Loch Lomond; the clan's bonks from
 // the bridge at Eilean Donan leave Bogroot bruised (3 fewer hearts).
 import { addFoe, addObject, placeHero, say, setChoice, freeSpotNear } from '../game.js';
-import { dist, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, ORTHO, DIRS, ROWS, nextTo, standSquares } from '../grid.js';
+import { dist, key, inBounds, canEnterTerrain, foeAt, heroAt, distanceField, ORTHO, DIRS, ROWS, nextTo, standSquares, BLOCKING, isSolid, FRIENDLY, occupied } from '../grid.js';
 
 // Dec 7 (one thing per square): babies must reach a side of the nest (they run for it once their hero is there); guards have 9 hearts (Dec 8)
-export const TUNE = { need: 3, slow: 1, guardHp: 12, bogrootHp: 8, bruise: 2, follow: 3, trollSteps: [3, 5] };
+// Dec 11: babies waddle the whole way to their hero after that hero's turn (shown on the board), so Bogroot got 3 more hearts
+export const TUNE = { need: 3, slow: 1, guardHp: 12, bogrootHp: 11, bruise: 2, trollSteps: [3, 5] };
 
 const NEST = [3, 7];                              // D8
 const CAMPS = [[1, 1], [5, 3], [0, 5]];           // B2, F4, A6
@@ -40,6 +41,7 @@ export default {
   ],
   arrive: 'High in the snowy Cairngorms sleeps Ailsa, the great Dragon Mother. Her nest is empty. The ogres stole her eggs.',
   goalIcon: 'egg',
+  previewFollowers: true, // the board shows where each baby will waddle after its hero's turn
 
   setup(state) {
     placeHero(state, 0, 2, 6);
@@ -107,8 +109,10 @@ export default {
     gather(state, hero, ev);
     // babies waddle after the hero leading them
     for (const b of state.objects.filter(o => o.type === 'baby' && !o.gone && o.leader === hero.slot)) {
+      const was = b.stuck;
       waddle(state, b, hero, ev);
       deliver(state, b, ev);
+      if (b.stuck && !was) say(ev, 'Peep! A Mist creature is in the baby dragon\'s way. Bonk it, or walk round it, and the baby will come.');
     }
     // heavy eggs make you slower next turn
     hero.moveBonus = hero.carrying ? -TUNE.slow : 0;
@@ -116,7 +120,7 @@ export default {
   },
 
   onTwist(state, ev) {
-    say(ev, 'Crack! Crack! The eggs are hatching! Baby dragons can walk by themselves now. Walk next to one, and it will follow you home like a duckling.');
+    say(ev, 'Crack! Crack! The eggs are hatching! Walk next to a baby dragon, and it follows you. After your turn, it waddles right up beside you, like a duckling.');
     for (const egg of state.objects.filter(o => o.type === 'egg' && !o.gone && !o.saved)) {
       const carrier = state.heroes.find(h => h.carrying === egg.id);
       egg.gone = true;
@@ -171,6 +175,8 @@ export default {
     const f = state.flags;
     const out = [{ icon: 'egg', text: `${state.twisted ? 'Babies' : 'Eggs'} home ${f.saved}/${f.need}`, done: f.saved >= f.need, meter: f.saved / f.need }];
     if (state.heroes.some(h => h.carrying)) out.push({ icon: 'boot', text: 'Carrying an egg: 1 square slower', done: false });
+    // the babies' rule, as its own line (Dec 11): who they follow, and when they walk
+    if (state.twisted && loose(state).some(o => o.type === 'baby')) out.push({ icon: 'egg', text: 'A baby follows the hero who walks next to it. After that hero\'s turn, it waddles up beside them. Next to the nest, it runs home.', done: false, rule: true });
     if (f.chase) { const b = bogroot(state); out.push({ icon: 'bonk', text: f.bogrootBeaten ? 'Bogroot is beaten!' : `Bonk Bogroot: ${b ? b.hp : 0} hearts left`, done: !!f.bogrootBeaten }); }
     return out;
   },
@@ -232,7 +238,7 @@ function gather(state, hero, ev) {
   for (const b of state.objects.filter(o => o.type === 'baby' && !o.gone && o.leader == null && nextTo(o.x, o.y, hero.x, hero.y))) {
     b.leader = hero.slot;
     ev.push({ e: 'babyfollow', id: b.id, hero: hero.slot });
-    say(ev, 'Peep peep! A baby dragon toddles after you.');
+    say(ev, 'Peep peep! This baby dragon follows you now. After your turn, it waddles right up beside you.');
   }
   for (const b of state.objects.filter(o => o.type === 'baby' && !o.gone && o.leader === hero.slot)) deliver(state, b, ev);
 }
@@ -246,22 +252,27 @@ function deliver(state, b, ev) {
   say(ev, state.flags.saved >= state.flags.need ? 'The last baby dragon snuggles into the nest!' : `A baby dragon snuggles into the nest! ${state.flags.need - state.flags.saved} more to go.`);
 }
 
-// a baby walks a few squares toward the hero leading it; once that hero is at the nest, it runs for the nest itself
+// A baby follows the hero it is leading, the same way every time (Brian, Dec 11: it was hard to tell if a baby would move).
+// Right after that hero's turn, it waddles the whole way to a free square beside the hero, walking past friends but
+// never through a Mist creature. If that hero is next to the nest, it runs to a free side of the nest instead (home!).
+// Already beside the hero: it stays put. No way through the Mist creatures: it waits where it is (b.stuck, for the hint).
 function waddle(state, b, hero, ev) {
-  const home = nearNest(hero.x, hero.y) ? standSquares(state, NEST[0], NEST[1]).filter(([x, y]) => !heroAt(state, x, y)) : [];
-  if (!home.length && nextTo(b.x, b.y, hero.x, hero.y)) return;
-  const goals = home.length ? home : around(hero.x, hero.y).filter(([x, y]) => inBounds(x, y));
-  const pass = (x, y) => canEnterTerrain(state, x, y, { kind: 'hero' }) && !foeAt(state, x, y) && !heroAt(state, x, y);
-  const field = distanceField(goals, pass);
+  const mine = (x, y) => b.x === x && b.y === y;
+  const ground = (x, y) => inBounds(x, y) && !BLOCKING.has(state.tiles[key(x, y)]) && state.tiles[key(x, y)] !== 'water' && !foeAt(state, x, y)
+    && state.objects.every(o => o === b || o.x !== x || o.y !== y || !isSolid(state, o) || FRIENDLY.has(o.type));
+  const free = (x, y) => mine(x, y) || (ground(x, y) && !occupied(state, x, y));
+  const home = nearNest(hero.x, hero.y);
+  if (!home && nextTo(b.x, b.y, hero.x, hero.y)) { b.stuck = false; return; }
+  const goals = (home ? around(NEST[0], NEST[1]) : around(hero.x, hero.y)).filter(([x, y]) => free(x, y));
+  const field = distanceField(goals, (x, y) => ground(x, y) || mine(x, y));
+  if (!(field[key(b.x, b.y)] < Infinity)) { b.stuck = true; return; }
+  b.stuck = false;
   const path = [];
-  for (let s = 0; s < TUNE.follow; s++) {
-    const here = field[key(b.x, b.y)];
-    if (here === 0) break;
-    let best = null, bd = here;
+  for (let s = 0; s < (TUNE.follow || 60) && field[key(b.x, b.y)] > 0; s++) {
+    let best = null, bd = field[key(b.x, b.y)];
     for (const d of ORTHO) {
       const nx = b.x + DIRS[d][0], ny = b.y + DIRS[d][1];
-      if (!inBounds(nx, ny) || !pass(nx, ny)) continue;
-      if (field[key(nx, ny)] < bd) { bd = field[key(nx, ny)]; best = [nx, ny]; }
+      if (inBounds(nx, ny) && field[key(nx, ny)] < bd) { bd = field[key(nx, ny)]; best = [nx, ny]; }
     }
     if (!best) break;
     b.x = best[0]; b.y = best[1]; path.push(best);

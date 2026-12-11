@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, apply, chooseAction, SCENARIOS, reachable, clone } from '../src/engine/index.js';
+import { createGame, apply, chooseAction, SCENARIOS, reachable, clone, previewFollowers } from '../src/engine/index.js';
 import { runScenario } from '../sim/simulate.mjs';
 
 const mk = (pair = ['rory', 'hamish'], seed = 42, initiative) =>
@@ -162,6 +162,38 @@ test('Glencoe villagers walk 3 squares a round, sensibly', () => {
   s2.heroes[0].x = 5; s2.heroes[0].y = 3;
   sc.onRoundEnd(s2, []);
   assert.ok(!w.scared && w.y > 3, 'brave with a hero beside them');
+});
+
+// Cairngorms babies (Brian, Dec 11): a baby follows the hero who walks next to it; right after that hero's turn it
+// waddles the whole way to a free square beside them (never during the other hero's turn), the board preview shows
+// exactly that walk, and a Mist creature in every way leaves it waiting where it is.
+test('Cairngorms babies follow their hero the same way every time', () => {
+  const sc = SCENARIOS[9];
+  const s = createGame({ scenario: sc, heroes: [{ id: 'rory' }, { id: 'hamish' }], seed: 5 });
+  s.fog = {}; s.foes = []; s.phase = 'hero'; s.twisted = true;
+  for (const o of s.objects) if (o.type === 'egg') o.gone = true;
+  const b = { id: 900, type: 'baby', x: 0, y: 2, leader: null, block: false };
+  s.objects.push(b);
+  const [rory, hamish] = s.heroes;
+  rory.x = 1; rory.y = 2; hamish.x = 6; hamish.y = 8;
+  sc.onEnter(s, rory, []);
+  assert.equal(b.leader, 0, 'walking next to a baby makes it follow you');
+  rory.x = 5; rory.y = 2; s.active = 0;
+  const pv = previewFollowers(s);
+  assert.equal(pv.length, 1);
+  sc.onTurnEnd(s, hamish, []);
+  assert.deepEqual([b.x, b.y], [0, 2], 'no walking after the other hero\'s turn');
+  sc.onTurnEnd(s, rory, []);
+  assert.deepEqual([b.x, b.y], [4, 2], 'waddles the whole way to the square beside its hero');
+  assert.deepEqual(pv[0].path[pv[0].path.length - 1], [4, 2], 'the preview showed exactly that');
+  sc.onTurnEnd(s, rory, []);
+  assert.deepEqual([b.x, b.y], [4, 2], 'already beside its hero: stays put');
+  // walled in by Mist creatures: it waits
+  s.foes.push({ uid: 98, type: 'mistwalker', x: 4, y: 1, hp: 2, maxHp: 2 }, { uid: 99, type: 'mistwalker', x: 4, y: 3, hp: 2, maxHp: 2 }, { uid: 97, type: 'mistwalker', x: 3, y: 2, hp: 2, maxHp: 2 }, { uid: 96, type: 'mistwalker', x: 5, y: 2, hp: 2, maxHp: 2 });
+  rory.x = 6; rory.y = 6;
+  sc.onTurnEnd(s, rory, []);
+  assert.deepEqual([b.x, b.y], [4, 2], 'no way through the Mist creatures: waits');
+  assert.ok(b.stuck);
 });
 
 // Glencoe twist (Brian, Dec 11): he won before the stag came, so the waterfall path never opened. The twist now
