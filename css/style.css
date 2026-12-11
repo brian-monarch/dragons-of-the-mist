@@ -1016,7 +1016,7 @@ body.calm .rp.roaring, .reel.calm .rp.roaring { animation: none; }
 .coach-ok { pointer-events: auto; min-width: 180px; }
 .coach-skip { position: absolute; top: calc(64px + var(--safe-top)); right: 10px; pointer-events: auto; appearance: none; border: 1.5px solid var(--line); background: rgba(255,255,255,.85);
   color: rgba(44,58,48,.7); font: inherit; font-size: 14px; font-weight: 700; padding: 6px 14px; min-height: 40px; border-radius: 999px; cursor: pointer; }
-.coach-hand { position: absolute; width: 56px; height: 70px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+.coach-hand { position: absolute; width: 56px; height: 74px; filter: drop-shadow(0 4px 5px rgba(40,30,20,.35)); }
 .coach-hand.down { transform: rotate(180deg); }
 .coach-hand.west { transform: rotate(-90deg); } /* comes from the right, points left */
 .coach-hand.east { transform: rotate(90deg); }

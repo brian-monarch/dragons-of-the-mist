@@ -12,12 +12,22 @@ import { PRACTICE } from '../engine/index.js';
 import { PRACTICE_SAY as S, PRACTICE_LABEL as L } from './script.js';
 import { faceSVG } from './art.js';
 
-const HAND = `<svg viewBox="0 0 64 80" aria-hidden="true"><g fill="#fffdf6" stroke="#2b3a2e" stroke-width="3.2" stroke-linejoin="round">
-  <ellipse cx="13" cy="50" rx="7" ry="12" transform="rotate(-28 13 50)"/>
-  <rect x="14" y="34" width="40" height="38" rx="15"/>
-  <rect x="25" y="3" width="13" height="44" rx="6.5"/>
-  <path d="M38 36 v-6 a6 6 0 0 1 12 0 v10" /></g>
-  <path d="M27 46 h10 M38 44 h11" stroke="#2b3a2e" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+// a storybook pointing hand: warm skin, brown ink outline, a green-and-gold cuff (Brian, Dec 11)
+const HAND = `<svg viewBox="0 0 64 84" aria-hidden="true">
+  <defs>
+    <linearGradient id="ch-skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3c6"/><stop offset="1" stop-color="#f0b48a"/></linearGradient>
+    <linearGradient id="ch-cuff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9a62"/><stop offset="1" stop-color="#3a6e45"/></linearGradient>
+  </defs>
+  <rect x="15" y="64" width="40" height="16" rx="5" fill="url(#ch-cuff)" stroke="#5a3a26" stroke-width="2.6"/>
+  <path d="M17 70 H53 M17 75 H53" stroke="#e8b64a" stroke-width="1.8" opacity=".9"/>
+  <path d="M22 47 V10 A6 6 0 0 1 34 10 V31 A5 5 0 0 1 44 32 V35 A4.6 4.6 0 0 1 53.2 36 V40 A4 4 0 0 1 61 41 V55 C61 63 56 67 48 67 H27 C21 67 17 64 15 59 L9 50 C6.5 46 10 41.5 14.5 43.5 L22 48 Z"
+    fill="url(#ch-skin)" stroke="#5a3a26" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M34 31 V41 M44 33 V42 M53.2 37 V44" stroke="#9a6446" stroke-width="2" stroke-linecap="round"/>
+  <path d="M15 45 Q19 50 22 52" fill="none" stroke="#9a6446" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="25" y="6.5" width="6" height="7.5" rx="3" fill="#fff4ea" stroke="#c98d68" stroke-width="1.2"/>
+  <path d="M25.5 18 V40" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".4"/>
+  <path d="M40 60 Q50 61 56 55" fill="none" stroke="#d99a72" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>`;
 
 export function createCoach({ app, $, speak, sfx, onSkip }) {
   const root = document.createElement('div');
@@ -144,10 +154,10 @@ export function createCoach({ app, $, speak, sfx, onSkip }) {
     // (or from below, near the top of the screen).
     const dir = p.board ? (p.x > W * 0.55 ? 'east' : 'west') : p.y < H * 0.42 ? 'up' : 'down';
     if (!hand.classList.contains(dir)) { const nudge = hand.classList.contains('nudge'); hand.className = `coach-hand ${dir}${nudge ? ' nudge' : ''}`; }
-    const cx = dir === 'west' ? p.x + 42 : dir === 'east' ? p.x - 42 : p.x;
-    const cy = dir === 'up' ? p.y + 42 : dir === 'down' ? p.y - 42 : p.y;
+    const cx = dir === 'west' ? p.x + 43 : dir === 'east' ? p.x - 43 : p.x;
+    const cy = dir === 'up' ? p.y + 43 : dir === 'down' ? p.y - 43 : p.y;
     hand.style.left = `${Math.round(cx - 28)}px`;
-    hand.style.top = `${Math.round(cy - 35)}px`;
+    hand.style.top = `${Math.round(cy - 37)}px`;
     // the label is a small pill in one steady place (top middle), so it never covers the square in play;
     // over the dice sheet it moves right to the top edge
     bub.classList.toggle('over-sheet', !!(s.target && document.querySelector('#scr-choice.show')));
