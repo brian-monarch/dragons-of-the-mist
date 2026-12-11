@@ -346,6 +346,7 @@ for (const [k, ls] of Object.entries(HAGGIS_SAY)) for (const l of ls) add(l, HAG
   S('Pick your hero! Tap a hero to hear about them.', 'prompt', 'create'); S('Pick your hero, grown-up! Tap a hero to hear about them.', 'prompt', 'create');
   for (const h of Object.values(HEROES)) for (const n of h.names) { S(heroCardSay(h.id, n), 'prompt', 'hero card'); S(`${n}.`, 'prompt', 'create'); }
   for (const type of Object.keys(FOES)) for (const el of ELEMENTS) S(foeCardSay(type, el), 'prompt', 'foe card');
+for (const type of Object.keys(FOES)) S(foeCardSay(type, FOES[type].el, true), 'prompt', 'foe card'); // Elite foes
   add(HELP_CARD_SAY, 'prompt', 'help card');
   // the attack picker, tapping an element
   for (const el of Object.values(ELEMENT_INFO)) { S(`${el.why} 2 black dice.`, 'chatter', 'element'); for (let n = 1; n <= 6; n++) S(`${el.name}: ${n} ${n === 1 ? 'die' : 'dice'}.`, 'chatter', 'element'); }

@@ -10,7 +10,7 @@
 // 6 sparks: the young hero can call Ember's Roar (3 hearts off any foe).
 
 import { COLS, ROWS, DIRS, ORTHO, sides, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING, blockingObjectAt, occupied } from './grid.js';
-import { HEROES, POWERS, FOES, EMBER, ELEMENTS, matchup, GOLD_GOOD, BLACK_BAD, DICE_CAP, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, GOLD_FACES, BLACK_FACES, ITEMS, TREASURE_OF, dieFace, mistDieFace } from './data.js';
+import { HEROES, POWERS, FOES, EMBER, ELEMENTS, matchup, GOLD_GOOD, BLACK_BAD, DICE_CAP, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, GOLD_FACES, BLACK_FACES, ITEMS, TREASURE_OF, BOSS_OF, dieFace, mistDieFace } from './data.js';
 import { rand } from './rng.js';
 
 export const MIST_MAX = 8;
@@ -127,6 +127,9 @@ export function addFoe(state, type, x, y, extra = {}, ev = null) {
   if (d.heavy) base.heavy = true;
   if (d.wakeRange) { base.asleep = true; base.wakeRange = d.wakeRange; }
   const f = Object.assign(base, extra);
+  // Elite (Brian, Dec 11 2026): the same creature made tougher than its usual self for this scenario's difficulty.
+  // Not this scenario's own boss (it is special already), not a wall or a friend.
+  if (extra.elite == null && !d.thing && !d.friend && f.hp > d.hp && BOSS_OF[state.scenarioId] !== type) f.elite = true;
   // Mist creatures got tougher with the 5-4-3-2-1 dice (Dec 9 2026): every foe's hearts x FOE_HEARTS, rounded
   if (!d.friend && f.hp > 1) f.hp = Math.round(f.hp * FOE_HEARTS);
   f.maxHp = f.hp;

@@ -990,3 +990,10 @@ body.calm .rp.roaring, .reel.calm .rp.roaring { animation: none; }
 .fs-line { font-size: 18px; max-width: 340px; min-height: 3em; margin: 0; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
 .fs-hint { font-size: 13px; opacity: .7; margin: 0; }
 .freed-show.calm .fs-mist, .freed-show.calm .fs-from { animation: none; }
+
+/* Elite Mist creatures (tougher than their usual selves): gold star tag and a gold card edge */
+.elite-tag { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 900;
+  letter-spacing: 0.03em; text-transform: uppercase; vertical-align: middle; white-space: nowrap; color: #5a3d00;
+  background: linear-gradient(180deg, #ffe58a, #e8b64a); box-shadow: 0 0 0 1.5px #b8861f, 0 1px 4px rgba(232, 182, 74, 0.6); }
+.fcard.elite { border-color: #e8b64a; box-shadow: 0 0 0 2px #fff3c4, 0 0 14px rgba(232, 182, 74, 0.55); }
+.roster-row .r-main b .elite-tag { font-size: 10px; }

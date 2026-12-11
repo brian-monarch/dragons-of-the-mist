@@ -53,14 +53,17 @@ export function heroCardHTML(id, { name, cloak, live = null, compact = false, pi
   </div>`;
 }
 
+// Elite (Dec 11 2026): a tougher-than-usual copy of a Mist creature gets a gold star tag wherever its name shows.
+export function eliteTag(f) { return f && f.elite ? '<span class="elite-tag" title="Elite: more hearts than usual">★ Elite</span>' : ''; }
+
 export function foeCardHTML(f, { next = null, best = null, footer = '' } = {}) {
   const d = FOES[f.type];
   const info = ELEMENT_INFO[f.el];
   const weak = ELEMENT_INFO[weakTo(f.el)].name;
   const extra = (next ? `<div class="fcard-next"><span class="pico">${ICON.boot}</span><div><b>Next turn</b><small>${next}</small></div></div>` : '')
     + (best ? `<div class="fcard-next best"><span class="pico">${ICON['el_' + best.el]}</span><div><b>Best for ${best.who}: ${ELEMENT_INFO[best.el].name}</b><small>${d.blurb || ''}</small></div></div>` : '');
-  return `<div class="fcard" style="--el:${info.color}">
-    <div class="hcard-top"><span class="hcard-el">${ICON['el_' + f.el]}</span><div class="hcard-title"><b>${d.name}</b><small>${d.thing ? 'Old castle stone' : d.friend ? 'Trapped by the Gloom Pearl' : `${info.name} creature${f.asleep ? ' · asleep' : ''}`}</small></div></div>
+  return `<div class="fcard${f.elite ? ' elite' : ''}" style="--el:${info.color}">
+    <div class="hcard-top"><span class="hcard-el">${ICON['el_' + f.el]}</span><div class="hcard-title"><b>${d.name}${eliteTag(f)}</b><small>${d.thing ? 'Old castle stone' : d.friend ? 'Trapped by the Gloom Pearl' : `${f.elite ? `Elite ${info.name.toLowerCase()} creature: more hearts than usual` : `${info.name} creature`}${f.asleep ? ' · asleep' : ''}`}</small></div></div>
     ${cardArtHTML(f.type, d.name)}
     <div class="hcard-stats"><span>${ICON.heart}<b>${d.friend ? '?' : `${f.hp}/${f.maxHp}`}</b><small>Hearts</small></span>${d.dice ? `<span>${mistDie(1)}<b>${Math.max(1, f.dice - 1)}</b><small>${d.reach ? `Grab dice (${d.reach} away)` : 'Mist dice'}</small></span>` : ''}<span>${ICON.boot}<b>${f.move}</b><small>Move</small></span></div>
     <p class="hcard-weak">Weak to <b>${weak}</b>! ${ELEMENT_INFO[weakTo(f.el)].why}</p>
