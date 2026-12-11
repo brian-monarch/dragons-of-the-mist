@@ -17,7 +17,8 @@ export default {
   target: 0.88,
   weather: 'clear',
   dragon: 'corrie',
-  twistAt: 4,
+  twistAt: 3,
+  twistRound: 3, // Brian, Dec 11: the stag and the waterfall path always arrive by the end of round 3, even if the Mist was pushed back
   map: [
     'c...c.f',
     '..c...f',
@@ -142,7 +143,7 @@ export default {
     });
   },
 
-  checkWin(state) { return state.flags.saved >= 3; },
+  checkWin(state) { return state.flags.saved >= 3 && state.twisted; }, // never won before the stag and the waterfall path appear
 
   // gold square: the way out, once all 3 villagers are found and only the walk out is left
   finishSay: 'All the villagers are found! The gold square is the way out.',

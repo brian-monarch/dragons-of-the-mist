@@ -163,3 +163,26 @@ test('Glencoe villagers walk 3 squares a round, sensibly', () => {
   sc.onRoundEnd(s2, []);
   assert.ok(!w.scared && w.y > 3, 'brave with a hero beside them');
 });
+
+// Glencoe twist (Brian, Dec 11): he won before the stag came, so the waterfall path never opened. The twist now
+// always fires by the end of round 3, even with the Mist pushed back, and saving all 3 villagers only wins after it.
+test('Glencoe twist always comes by round 3, and the win waits for it', () => {
+  const sc = SCENARIOS[4];
+  const s = createGame({ scenario: sc, heroes: [{ id: 'rory' }, { id: 'hamish' }], seed: 7, campaign: { mistStart: -1, helper: true } });
+  assert.equal(s.mist, -1);
+  const bot = { s: 99 };
+  for (let g = 0; g < 2000 && s.phase !== 'over' && s.round < 4; g++) {
+    const a = chooseAction(s, { bot, mistake: 0 });
+    const before = JSON.stringify([s.phase, s.active, s.round, s.heroes.map(h => [h.x, h.y, h.acted, h.moved])]);
+    const evs = apply(s, a);
+    if (!evs.length && before === JSON.stringify([s.phase, s.active, s.round, s.heroes.map(h => [h.x, h.y, h.acted, h.moved])]) && !['highfive', 'card', 'quest', 'choose'].includes(a.t)) apply(s, { t: 'end' });
+  }
+  assert.ok(s.round >= 4 && s.mist < 3, 'mist was still low going into round 4');
+  assert.ok(s.twisted, 'twist fired by the end of round 3 anyway');
+  assert.ok(s.foes.some(f => f.type === 'stag'), 'the stag is on the board');
+  const t = createGame({ scenario: sc, heroes: [{ id: 'rory' }, { id: 'hamish' }], seed: 7 });
+  t.flags.saved = 3;
+  assert.equal(sc.checkWin(t), false, 'no win before the twist');
+  t.twisted = true;
+  assert.equal(sc.checkWin(t), true);
+});

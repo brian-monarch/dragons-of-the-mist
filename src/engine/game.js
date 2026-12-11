@@ -377,6 +377,8 @@ function roundEnd(state, ev) {
     afterMistRise(state, ev);
     if (state.phase === 'over') return;
   }
+  // a scenario can promise its twist by a set round, even if the Mist was pushed back (Brian, Dec 11: Glencoe)
+  if (!state.twisted && sc.twistRound && state.round >= sc.twistRound) twistNow(state, ev);
   state.round++;
   for (const h of state.heroes) h.swims = false;
   if (state.phase === 'choice') { state.resume = 'hero'; state.pendingTurn = true; return; }
@@ -386,12 +388,15 @@ function roundEnd(state, ev) {
 function afterMistRise(state, ev) {
   const sc = scenarioOf(state);
   if (state.mist >= MIST_MAX) { finish(state, 'retreat', ev); return; }
-  if (!state.twisted && state.mist >= (sc.twistAt || 4)) {
-    state.twisted = true;
-    ev.push({ e: 'twist' });
-    if (sc.onTwist) sc.onTwist(state, ev);
-  }
+  if (!state.twisted && state.mist >= (sc.twistAt || 4)) twistNow(state, ev);
   if (sc.onMist) sc.onMist(state, state.mist, ev);
+}
+
+function twistNow(state, ev) {
+  const sc = scenarioOf(state);
+  state.twisted = true;
+  ev.push({ e: 'twist' });
+  if (sc.onTwist) sc.onTwist(state, ev);
 }
 
 function checkWin(state, ev) {
