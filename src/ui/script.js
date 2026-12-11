@@ -84,7 +84,7 @@ export const FOE_SHORT = {
   snowtroll: 'Snow Troll', tentacle: 'Gloom Tentacle', ruinwall: 'Crumbly Wall', nessie: 'Nessie', wisp: 'Wisp', cairnie: 'Cairnie',
 };
 export const foeTurnLine = type => `${FOE_SHORT[type] || 'A Mist creature'}'s turn!`;
-const VERB = { grab: 'grabs', tail: 'swats', snowball: 'throws a snowball at' };
+const VERB = { grab: 'grabs', tail: 'swats', snowball: 'throws a snowball at', splash: 'splashes snow on' };
 const hearts = n => `${n} heart${n > 1 ? 's' : ''}`;
 // How a bump lands, said a few different ways so the Mist creatures' turns don't sound the same every time.
 // The creature's name was just said ("Mistwalker's turn!"), so a plain bump only names the hero.
@@ -118,11 +118,11 @@ export const bannerSay = (title, sub) => [title, sub].filter(Boolean).map(t => e
 export const foeRollSay = (who, n) => `${who} rolls ${n} Mist ${n === 1 ? 'die' : 'dice'}!`;
 
 // tapping a Mist creature: its name and what beats it, as the card shows
-export function foeCardSay(type, el) {
+export function foeCardSay(type, el, elite = false) {
   const d = FOES[type]; if (!d) return '';
   if (d.friend || d.thing) return `${d.name}.`;
   const w = ELEMENT_INFO[weakTo(el)];
-  return `${d.name}. Weak to ${w.name}! ${w.why}`;
+  return `${elite ? `Elite ${d.name}! It has more hearts than usual.` : `${d.name}.`} Weak to ${w.name}! ${w.why}`;
 }
 // tapping a hero's card in play
 export const heroCardSay = (id, name) => `${name}. ${HEROES[id].blurb}`;

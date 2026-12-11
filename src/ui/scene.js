@@ -411,6 +411,7 @@ export class BoardScene {
       o.userData.uid = f.uid;
       o.userData.sleeping = !!f.asleep;
       o.visible = !(f.lurk && fogged(f.x, f.y));
+      if (f.elite && !o.userData.eliteHalo) { const h = makeEliteHalo(); o.add(h); o.userData.eliteHalo = h; }
       if (f.glow && !o.userData.glowRing) { const p = makePebble(); p.position.y = 0.9; p.scale.setScalar(1.3); o.add(p); o.userData.glowRing = p; }
     }
     for (const [uid, o] of this.foeObjs) if (!alive.has(uid) && !o.userData.dying) { this.ents.remove(o); this.foeObjs.delete(uid); }
@@ -776,10 +777,10 @@ export class BoardScene {
     body.rotation.z = 0; obj.position.y = y0;
   }
 
-  floatText(x, y, text, color = '#e2506b', h = 1.2) {
+  floatText(x, y, text, color = '#e2506b', h = 1.2, size = 0.7) {
     const sp = textSprite(text, color, 72, true);
     sp.position.copy(this.w(x, y)); sp.position.y = h;
-    sp.scale.setScalar(0.7);
+    sp.scale.setScalar(size);
     this.fx.add(sp);
     this.tween(1.0, k => { sp.position.y = h + k * 0.8; sp.material.opacity = 1 - k * k; }).then(() => this.fx.remove(sp));
   }
@@ -820,6 +821,82 @@ export class BoardScene {
     const from = obj.position.clone(), to = this.w(toX, toY), y1 = this.baseY(toX, toY);
     await this.tween(dur, k => { obj.position.lerpVectors(from, to, k); obj.position.y = from.y + (y1 - from.y) * k + Math.sin(k * Math.PI) * h; });
     obj.position.y = y1; obj.userData.moving = false;
+  }
+
+  // Gorm's giant snowball: it flies in a high, spinning arc (growing as it falls, its shadow growing under it),
+  // then goes SPLAT: a burst of snow chunks, a ring of snow rolling out over the splash squares, a white splat on each.
+  async snowball(from, at, tiles, big = false) {
+    MARK_GEO.snow ||= new THREE.IcosahedronGeometry(1, 1);
+    MARK_GEO.chunk ||= new THREE.IcosahedronGeometry(1, 0);
+    MARK_GEO.shadow ||= new THREE.CircleGeometry(1, 28);
+    MARK_GEO.wave ||= new THREE.RingGeometry(0.82, 1, 48);
+    const R = big ? 0.78 : 0.6;
+    const start = this.w(from[0], from[1]); start.y = this.baseY(from[0], from[1]) + 1.7;
+    const end = this.w(at[0], at[1]); end.y = this.baseY(at[0], at[1]) + R * 0.7;
+    const snowM = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#cfe6f5', emissiveIntensity: 0.35, roughness: 0.9, flatShading: true });
+    const ball = new THREE.Mesh(MARK_GEO.snow, snowM); ball.position.copy(start); ball.scale.setScalar(R * 0.5);
+    const shM = new THREE.MeshBasicMaterial({ color: '#16324a', transparent: true, opacity: 0, depthWrite: false });
+    const sh = new THREE.Mesh(MARK_GEO.shadow, shM); sh.rotation.x = -Math.PI / 2; sh.position.set(end.x, this.baseY(at[0], at[1]) + 0.09, end.z); sh.renderOrder = 18;
+    this.fx.add(ball, sh);
+    const trail = [];
+    const H = big ? 4.8 : 4.0, dur = big ? 1.05 : 0.9;
+    let lastPuff = 0;
+    await this.tween(dur, k => {
+      ball.position.lerpVectors(start, end, k); ball.position.y += Math.sin(k * Math.PI) * H;
+      ball.scale.setScalar(R * (0.5 + 0.5 * k)); ball.rotation.x = k * 9; ball.rotation.z = k * 5;
+      sh.scale.setScalar(0.15 + k * R * 2.2); shM.opacity = 0.1 + k * 0.4;
+      if (k - lastPuff > 0.08 && trail.length < 12) { // little snow crumbs falling off as it flies
+        lastPuff = k;
+        const c = new THREE.Mesh(MARK_GEO.chunk, new THREE.MeshBasicMaterial({ color: '#eef7ff', transparent: true }));
+        c.position.copy(ball.position); c.scale.setScalar(0.05 + Math.random() * 0.05); this.fx.add(c); trail.push(c);
+      }
+      for (const c of trail) { c.position.y -= 0.02; c.material.opacity *= 0.95; }
+    }, t => t * t * (3 - 2 * t) * 0.35 + t * 0.65);
+    this.fx.remove(ball, sh); shM.dispose();
+    for (const c of trail) { this.fx.remove(c); c.material.dispose(); }
+
+    // SPLAT
+    this.shakeCam(big ? 0.6 : 0.42);
+    const g0 = this.baseY(at[0], at[1]) + 0.1;
+    const parts = [];
+    const n = this.calm ? 16 : big ? 64 : 48;
+    for (let i = 0; i < n; i++) {
+      const c = new THREE.Mesh(MARK_GEO.chunk, snowM);
+      c.position.set(end.x, g0 + 0.2, end.z); c.scale.setScalar(0.08 + Math.random() * (big ? 0.16 : 0.12));
+      const a = Math.random() * Math.PI * 2, sp = 1.2 + Math.random() * (big ? 3.2 : 2.4);
+      c.userData.v = new THREE.Vector3(Math.cos(a) * sp, 2.2 + Math.random() * 3, Math.sin(a) * sp);
+      c.userData.spin = (Math.random() - 0.5) * 0.6;
+      this.fx.add(c); parts.push(c);
+    }
+    const waveM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+    const wave = new THREE.Mesh(MARK_GEO.wave, waveM); wave.rotation.x = -Math.PI / 2; wave.position.set(end.x, g0, end.z); wave.renderOrder = 19;
+    this.fx.add(wave);
+    const splats = tiles.map(([x, y], i) => {
+      const m = new THREE.Mesh(MARK_GEO.shadow, new THREE.MeshBasicMaterial({ color: i ? '#e4f2fb' : '#ffffff', transparent: true, opacity: 0.95, depthWrite: false }));
+      const p = this.w(x, y); m.rotation.x = -Math.PI / 2; m.rotation.z = Math.random() * 6; m.position.set(p.x, this.baseY(x, y) + 0.1, p.z); m.renderOrder = 18;
+      m.userData.r = i ? 0.42 : 0.56; m.userData.d = i ? 0.06 + Math.hypot(x - at[0], y - at[1]) * 0.07 : 0;
+      this.fx.add(m); return m;
+    });
+    const reach = big ? 2.0 : 1.55;
+    this.floatText(at[0], at[1], 'SPLAT!', '#1f6fd0', 1.8, big ? 1.5 : 1.25);
+    await this.tween(1.1, k => {
+      for (const c of parts) {
+        c.position.addScaledVector(c.userData.v, 0.016); c.userData.v.y -= 0.16;
+        if (c.position.y < g0) { c.position.y = g0; c.userData.v.y *= -0.35; c.userData.v.x *= 0.6; c.userData.v.z *= 0.6; }
+        c.rotation.x += c.userData.spin; c.rotation.y += c.userData.spin;
+      }
+      const kw = Math.min(1, k * 2.2);
+      wave.scale.setScalar(0.3 + kw * reach); waveM.opacity = 0.9 * (1 - kw);
+      for (const m of splats) {
+        const kk = Math.max(0, Math.min(1, (k - m.userData.d) * 6));
+        m.scale.set(m.userData.r * (0.3 + 0.7 * kk) * 1.15, m.userData.r * (0.3 + 0.7 * kk), 1);
+        m.material.opacity = 0.95 * (k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3);
+      }
+    }, t => t);
+    for (const c of parts) this.fx.remove(c);
+    this.fx.remove(wave); waveM.dispose();
+    for (const m of splats) { this.fx.remove(m); m.material.dispose(); }
+    snowM.dispose();
   }
 
   shakeCam(s = 0.25) { if (!this.calm) this.shake = s; }
@@ -973,6 +1050,36 @@ function makeBubbles() {
       im.setMatrixAt(i, m4);
     });
     im.instanceMatrix.needsUpdate = true;
+  };
+  return g;
+}
+
+// Elite Mist creatures (tougher than their usual selves) stand in a shimmering gold halo with gold sparks circling
+// their feet, so you can tell them apart from the ordinary ones at a glance. Shared shapes: no allocation per foe.
+const ELITE = {};
+function makeEliteHalo() {
+  if (!ELITE.ring) {
+    ELITE.glowGeo = new THREE.CircleGeometry(0.5, 40);
+    ELITE.ringGeo = new THREE.RingGeometry(0.43, 0.56, 48);
+    ELITE.edgeGeo = new THREE.RingGeometry(0.56, 0.61, 48);
+    ELITE.sparkGeo = new THREE.OctahedronGeometry(0.085);
+    // ordinary blending (not additive): it has to show on snow and pale stone too
+    ELITE.glow = new THREE.MeshBasicMaterial({ color: '#ffbf1f', transparent: true, opacity: 0.45, depthWrite: false });
+    ELITE.ring = new THREE.MeshBasicMaterial({ color: '#ffb000', transparent: true, opacity: 1, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    ELITE.edge = new THREE.MeshBasicMaterial({ color: '#6b3f00', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+    ELITE.spark = new THREE.MeshBasicMaterial({ color: '#ffd23a', toneMapped: false });
+  }
+  const g = new THREE.Group();
+  const glow = new THREE.Mesh(ELITE.glowGeo, ELITE.glow), ring = new THREE.Mesh(ELITE.ringGeo, ELITE.ring), edge = new THREE.Mesh(ELITE.edgeGeo, ELITE.edge);
+  glow.rotation.x = ring.rotation.x = edge.rotation.x = -Math.PI / 2;
+  glow.position.y = 0.02; ring.position.y = 0.08; edge.position.y = 0.079; glow.renderOrder = 17; ring.renderOrder = 18; edge.renderOrder = 18;
+  g.add(glow, edge, ring);
+  const sparks = [0, 1, 2].map(() => { const m = new THREE.Mesh(ELITE.sparkGeo, ELITE.spark); g.add(m); return m; });
+  g.userData.update = (t) => {
+    const k = Math.sin(t * 3 + g.id);
+    ring.scale.setScalar(1 + k * 0.04); edge.scale.setScalar(1 + k * 0.04);
+    glow.material.opacity = 0.35 + Math.max(0, Math.sin(t * 2.2)) * 0.2;
+    sparks.forEach((m, i) => { const a = t * 1.4 + i * 2.094; m.position.set(Math.cos(a) * 0.52, 0.16 + Math.sin(t * 3 + i) * 0.06, Math.sin(a) * 0.52); m.rotation.y = t * 3; });
   };
   return g;
 }

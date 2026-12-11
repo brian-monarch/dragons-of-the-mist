@@ -2,7 +2,7 @@
 import { createGame, apply, clone, options, activeHero, partnerOf, goalOf, scenarioDef, guardedNow,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, key, COLS, ROWS, dist,
   attackDice, bestElement, BOSS_OF, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
-import { heroCardHTML, foeCardHTML, elementWheelSVG } from './cards.js';
+import { heroCardHTML, foeCardHTML, elementWheelSVG, eliteTag } from './cards.js';
 import { castGalleryHTML, castCardHTML, castCardSay, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
 import { BoardScene } from './scene.js';
@@ -515,7 +515,7 @@ function foeRosterHTML() {
     <div class="roster">${list.map(f => {
       const d = FOES[f.type], info = ELEMENT_INFO[f.el], best = bestElement(st, h, f);
       return `<button class="roster-row" data-uid="${f.uid}" style="--el:${info.color}"><span class="r-el">${ICON['el_' + f.el]}</span>
-        <span class="r-main"><b>${d.name}</b><small>${intentText(st, f, plan)}</small></span>
+        <span class="r-main"><b>${d.name}${eliteTag(f)}</b><small>${intentText(st, f, plan)}</small></span>
         <span class="r-hp">${ICON.heart}${f.hp}/${f.maxHp}</span>
         <span class="r-best" title="Best element">${ICON['el_' + best]}</span></button>`;
     }).join('')}</div>`;
@@ -739,7 +739,7 @@ function foeCard(f) {
   return foeCardHTML(f, { next: intentText(st, f), best: st.phase === 'hero' ? { el: bestElement(st, h, f), who: h.name } : null });
 }
 
-function showFoeCard(f) { showCard(foeCard(f)); speak(foeCardSay(f.type, f.el)); }
+function showFoeCard(f) { showCard(foeCard(f)); speak(foeCardSay(f.type, f.el, !!f.elite)); }
 function showCard(html) {
   $('card-body').innerHTML = html;
   overlay('scr-card', true);
@@ -1120,7 +1120,7 @@ function chooseElement(f) {
   const draw = () => {
     const o = opts.find(x => x.el === pick), info = ELEMENT_INFO[pick];
     const sayTxt = o.m > 0 ? `<em>${info.why}</em> 2 gold dice!` : o.m < 0 ? `<span class="w">${foeEl.why}</span> 2 black dice.` : `${info.name}: ${o.n} ${o.n === 1 ? 'die' : 'dice'}.`;
-    $('choice-prompt').innerHTML = `<span class="pk-foe">${faceSVG(f.type, foeEl.color) || ICON.mist}<span><b>${name}</b>${heartsRow(f.hp, o.p >= 0.5)}</span><span class="pk-el">${ICON['el_' + f.el]}</span></span>`;
+    $('choice-prompt').innerHTML = `<span class="pk-foe">${faceSVG(f.type, foeEl.color) || ICON.mist}<span><b>${name}${eliteTag(f)}</b>${heartsRow(f.hp, o.p >= 0.5)}</span><span class="pk-el">${ICON['el_' + f.el]}</span></span>`;
     const hand = o.kinds.map(k => `<span class="die">${dragonDie(1, pick, k)}</span>`).join('');
     $('choice-options').innerHTML = `<div class="pk-say">${sayTxt}</div>
       <div class="pk-toks">${opts.map(x => `<button class="pk-tok ${x.el === pick ? 'sel' : ''} ${x.m < 0 ? 'dim' : ''}" data-el="${x.el}" aria-label="${ELEMENT_INFO[x.el].name}, ${x.n} dice">
@@ -1625,7 +1625,7 @@ async function playEventList(evs) {
           const b = fo.userData.body || fo; b.scale.set(1, 1, 1);
         }
         if (e.faces && e.faces.length) await foeDiceRoll(e, f, h, slow);
-        if (fo) { sfx.groan(); await sc.lunge(fo, h.x, h.y); }
+        if (fo && e.what !== 'snowball' && e.what !== 'splash') { sfx.groan(); await sc.lunge(fo, h.x, h.y); } // a snowball already flew
         if (slow) sc.showIntents(null);
         const res = foeAttackLine(f && f.type, e.what, h.name, e.dmg, e.shield, pickSay('hit', 3));
         await bubble(res, false, slow ? null : 650);
@@ -1820,13 +1820,27 @@ async function playEventList(evs) {
         sfx.tap();
         sc.markTiles(e.tiles, 'danger');
         for (const [x, y] of e.tiles) sc.floatText(x, y, '❄', '#5fb3ff', 0.9);
+        if (e.at) sc.floatText(e.at[0], e.at[1], '❄❄', '#2f86e0', 1.3);
         await sc.wait(0.4);
         break;
       }
       case 'snowball': {
-        sfx.boom(); sc.shakeCam(e.big ? 0.4 : 0.2);
+        // Gorm winds up (a big stretch), hurls it high, and it goes SPLAT over all the blue squares
+        const g = st.foes.find(x => x.type === 'gorm' && x.x === e.from[0] && x.y === e.from[1]);
+        const go = g && sc.foeObjs.get(g.uid), at = e.at || e.tiles[0];
+        if (go) {
+          const b = go.userData.body || go;
+          sc.floatText(e.from[0], e.from[1], e.big ? 'GIANT SNOWBALL!' : 'SNOWBALL!', '#1f6fd0', 2.4, 1.0);
+          await sc.tween(0.4, k => b.scale.set(1 - k * 0.1, 1 + k * 0.16, 1 - k * 0.1));
+          sc.tween(0.25, k => b.scale.set(0.9 + k * 0.1, 1.16 - k * 0.16, 0.9 + k * 0.1));
+        }
+        sfx.whoosh();
+        const fly = sc.snowball(e.from, at, e.tiles, e.big);
+        await sc.wait(e.big ? 1.0 : 0.85);
+        sfx.splat(); if (!app.save.settings.calm) flash();
         for (const [x, y] of e.tiles) sc.puff(x, y, ['#ffffff', '#dcecf5', '#9fd0ea']);
-        await sc.wait(0.35);
+        await fly;
+        sc.clearMarks();
         break;
       }
       case 'feed': { sfx.fire(); sc.feedFire(e.x, e.y); sc.puff(e.x, e.y, ['#ff9a4a', '#ffc35a', '#3a3a42']); sc.floatText(e.x, e.y, 'Shovel!', '#e0703a', 1.2); await sc.wait(0.3); break; }

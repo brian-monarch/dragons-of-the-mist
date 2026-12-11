@@ -5424,6 +5424,90 @@
   "from": "foe bump"
  },
  {
+  "key": "tfpdempbbc",
+  "text": "Gorm the Giant splashes snow on Angus!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "11hl2a5ftxv",
+  "text": "Gorm the Giant splashes snow on Callum!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "puomvhql3l",
+  "text": "Gorm the Giant splashes snow on Chris!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "2b0y7gct135",
+  "text": "Gorm the Giant splashes snow on Effie!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1rqinjel5nv",
+  "text": "Gorm the Giant splashes snow on Flora!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "g6j7xyja0r",
+  "text": "Gorm the Giant splashes snow on Hamish!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "28q4eftn23s",
+  "text": "Gorm the Giant splashes snow on Isla!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "fzz6pxp575",
+  "text": "Gorm the Giant splashes snow on Jess!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "rjv3si4rig",
+  "text": "Gorm the Giant splashes snow on Julia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "flb7qujw82",
+  "text": "Gorm the Giant splashes snow on Lydia!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "hp6nkme5ne",
+  "text": "Gorm the Giant splashes snow on Morag!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "18m4htvx4tg",
+  "text": "Gorm the Giant splashes snow on Nolan!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "1szkk9z487s",
+  "text": "Gorm the Giant splashes snow on Rory!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
+  "key": "tqvc5oy1lv",
+  "text": "Gorm the Giant splashes snow on Sarah!",
+  "kind": "foe",
+  "from": "foe bump"
+ },
+ {
   "key": "l96c7xgeig",
   "text": "Gorm the Giant throws a snowball at Angus!",
   "kind": "foe",
@@ -6692,6 +6776,126 @@
  {
   "key": "1d9m12wv961",
   "text": "Crumbly Wall.",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1cbdd09mgtu",
+  "text": "Elite Bog Mistwalker!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "23bj31j2ny0",
+  "text": "Elite Cairnie!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "kj7awn00ts",
+  "text": "Elite Captain Rattlebones!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "232ryl39atv",
+  "text": "Elite Fudge!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1dgevuo626x",
+  "text": "Elite Gloom Tentacle!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1hnswk13yn1",
+  "text": "Elite Gorm the Giant!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "tk0l8cytoi",
+  "text": "Elite Grumbleguts the Troll!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1x9ex8e8zos",
+  "text": "Elite Mistwalker!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "91e92wqiw4",
+  "text": "Elite Mudge!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "22ucwueb413",
+  "text": "Elite Ogre Grunt!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1lpuh1rug8p",
+  "text": "Elite Ogre King Bogroot!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "i1vjh8xgy3",
+  "text": "Elite Sir Clank!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1wi1cymyivt",
+  "text": "Elite Smudge the Soot Bogle!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "a0j2n6u74p",
+  "text": "Elite Snow Troll!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "siq32lj5i2",
+  "text": "Elite Snowy Mistwalker!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1c9p4rb8dwr",
+  "text": "Elite The Blue Man of the Minch!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "5u34vzkyen",
+  "text": "Elite The Grey Stag!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1z93rw8jxh9",
+  "text": "Elite The Kelpie!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "jsxtwqjn0y",
+  "text": "Elite Wisp!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "6c8n74vk6q",
+  "text": "It has more hearts than usual.",
   "kind": "prompt",
   "from": "foe card"
  },
@@ -15006,12 +15210,6 @@
   "from": "s5 goal"
  },
  {
-  "key": "1ut6p000r1m",
-  "text": "Bonk Gorm: 1 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
   "key": "h8ymcthyp8",
   "text": "Bonk Gorm: 10 hearts left",
   "kind": "prompt",
@@ -15084,12 +15282,6 @@
   "from": "s5 goal"
  },
  {
-  "key": "eq1gvces5x",
-  "text": "Bonk Gorm: 2 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
   "key": "1y68scy6c0c",
   "text": "Bonk Gorm: 3 hearts left.",
   "kind": "prompt",
@@ -15108,12 +15300,6 @@
   "from": "s5 goal"
  },
  {
-  "key": "pz02qoikmx",
-  "text": "Bonk Gorm: 5 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
   "key": "kf3r2gx3ip",
   "text": "Bonk Gorm: 6 hearts left",
   "kind": "prompt",
@@ -15122,12 +15308,6 @@
  {
   "key": "1fup6ry4av0",
   "text": "Bonk Gorm: 6 hearts left.",
-  "kind": "prompt",
-  "from": "s5 goal"
- },
- {
-  "key": "1d048feltta",
-  "text": "Bonk Gorm: 7 hearts left",
   "kind": "prompt",
   "from": "s5 goal"
  },
@@ -15534,8 +15714,8 @@
   "from": "s5 say"
  },
  {
-  "key": "14761x51sdh",
-  "text": "Gorm rolls over in his sleep... a snowball is coming! Step off the glowing blue square to dodge it.",
+  "key": "ulo4ypymsr",
+  "text": "Gorm rolls over in his sleep... a giant snowball is coming! It goes SPLAT on all the glowing blue squares, so step right off them!",
   "kind": "foe",
   "from": "s5 say"
  },
@@ -15576,8 +15756,8 @@
   "from": "s5 say"
  },
  {
-  "key": "26wln7qpi62",
-  "text": "The avalanche woke Gorm a little. His snowballs are BIGGER now: they splash the squares around too!",
+  "key": "34bp1pk32k",
+  "text": "The avalanche woke Gorm a little. His snowballs are even BIGGER now: the splash reaches the corner squares too!",
   "kind": "foe",
   "from": "s5 say"
  },
@@ -15738,8 +15918,8 @@
   "from": "s6 goal"
  },
  {
-  "key": "sz30udgrwr",
-  "text": "And the treasure carriage at the back is at D1. Tap D1!",
+  "key": "26kto61cfuf",
+  "text": "And the treasure chest at the back of the train is at B1. Tap B1!",
   "kind": "prompt",
   "from": "s6 quest"
  },
@@ -20500,5 +20680,29 @@
   "text": "Back you go! Move again.",
   "kind": "chatter",
   "from": "undo"
+ },
+ {
+  "key": "1ut6p000r1m",
+  "text": "Bonk Gorm: 1 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "eq1gvces5x",
+  "text": "Bonk Gorm: 2 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "pz02qoikmx",
+  "text": "Bonk Gorm: 5 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
+  "key": "1d048feltta",
+  "text": "Bonk Gorm: 7 hearts left",
+  "kind": "prompt",
+  "from": "s5 goal"
  }
 ]

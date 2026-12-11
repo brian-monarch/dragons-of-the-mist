@@ -1,12 +1,12 @@
 // Scenario 5 · The Giant of Ben Nevis. Target 80%. Act 2 opener.
 // Climb the zig-zag path to the summit, where Gorm the Giant snores and sleep-throws snowballs.
-// Snowballs are shown one round ahead (a glowing square): step off it to dodge.
+// Snowballs are shown one round ahead (glowing squares): it lands on one and splashes the squares beside it. Step off to dodge.
 // Choice: be brave and bonk Gorm, or gather 3 heather for a pillow and win a friend.
 // Twist: an avalanche slides everyone back down the slope, and the snowballs get bigger.
-import { addFoe, addObject, placeHero, say, setChoice, hurtHero, partnerOf, rollMistDice } from '../game.js';
+import { addFoe, addObject, placeHero, say, setChoice, hurtHero, partnerOf, rollMistDice, damageFoe } from '../game.js';
 import { dist, cheb, key, inBounds, canEnterTerrain, foeAt, heroAt, terrainAt, ROWS } from '../grid.js';
 
-export const TUNE = { gormHp: 12, throwRange: 6, snowDice: 2, startWalkers: 2, slide: 1, bigAfterTwist: true, avalancheWalkers: 0 };
+export const TUNE = { gormHp: 12, throwRange: 6, snowDice: 2, splashDice: 1, foeSplash: 1, startWalkers: 2, slide: 1, bigAfterTwist: true, avalancheWalkers: 0 };
 
 const GORM = [3, 8];           // D9, on the summit
 const CAIRN = [5, 8];          // F9, Frost frozen in the cairn
@@ -113,29 +113,36 @@ export default {
     if (state.flags.gormFriend) return true;
     if (state.danger.length) {
       const big = state.flags.bigSnow;
-      ev.push({ e: 'snowball', from: [f.x, f.y], tiles: state.danger.slice(), big });
+      const [cx, cy] = state.danger[0]; // the first square is where it lands; the rest is the splash
+      ev.push({ e: 'snowball', from: [f.x, f.y], at: [cx, cy], tiles: state.danger.slice(), big });
       for (const h of state.heroes) {
         if (!state.danger.some(([x, y]) => x === h.x && y === h.y)) continue;
-        // a snowball is just snow: the same dice for every hero, no element bonus
-        const n = Math.round((TUNE.snowDice + (big ? 1 : 0)) / 2), m = 0;
+        // a snowball is just snow: the same dice for every hero, no element bonus. A direct hit throws more dice than the splash.
+        const direct = h.x === cx && h.y === cy;
+        const n = direct ? Math.round((TUNE.snowDice + (big ? 1 : 0)) / 2) : TUNE.splashDice, m = 0;
         const faces = rollMistDice(state, n);
         const stars = faces.reduce((a, b) => a + b, 0);
         const shield = h.id === 'hamish' && stars > 0 ? 1 : 0;
         const dmg = Math.max(0, stars - shield);
-        ev.push({ e: 'foeattack', uid: f.uid, hero: h.slot, bump: n, faces, stars, m, shield, dmg, el: f.el, what: 'snowball' });
+        ev.push({ e: 'foeattack', uid: f.uid, hero: h.slot, bump: n, faces, stars, m, shield, dmg, el: f.el, what: direct ? 'snowball' : 'splash' });
         if (dmg > 0) hurtHero(state, h, dmg, ev, f.uid);
         if (state.phase === 'over') return true;
       }
+      // the splash bonks Mist creatures too (not heavy ones): lure them under it!
+      const caught = state.foes.filter(o => o !== f && o.hp > 0 && !o.heavy && state.danger.some(([x, y]) => x === o.x && y === o.y));
+      for (const o of caught) damageFoe(state, o, TUNE.foeSplash, ev, 'snowball');
       state.danger = [];
     }
     // aim at the nearest hero in range. Gorm never swats: every hit is a snowball you can see coming.
     const t = state.heroes.filter(h => dist(h.x, h.y, f.x, f.y) <= TUNE.throwRange).sort((a, b) => dist(a.x, a.y, f.x, f.y) - dist(b.x, b.y, f.x, f.y))[0];
     if (t) {
+      // it lands on the hero's square and splashes the squares beside it; after the avalanche, the corners too
       const tiles = [[t.x, t.y]];
-      if (state.flags.bigSnow) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = t.x + dx, y = t.y + dy; if (inBounds(x, y) && canEnterTerrain(state, x, y, { kind: 'hero' })) tiles.push([x, y]); }
+      const around = state.flags.bigSnow ? [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] : [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (const [dx, dy] of around) { const x = t.x + dx, y = t.y + dy; if (inBounds(x, y) && canEnterTerrain(state, x, y, { kind: 'hero' })) tiles.push([x, y]); }
       state.danger = tiles;
-      ev.push({ e: 'aimsnow', tiles });
-      if (!state.flags.warnedSnow) { state.flags.warnedSnow = true; say(ev, `Gorm rolls over in his sleep... a snowball is coming! Step off the glowing blue square to dodge it.`, 'gorm'); }
+      ev.push({ e: 'aimsnow', tiles, at: [t.x, t.y] });
+      if (!state.flags.warnedSnow) { state.flags.warnedSnow = true; say(ev, `Gorm rolls over in his sleep... a giant snowball is coming! It goes SPLAT on all the glowing blue squares, so step right off them!`, 'gorm'); }
     }
     return true;
   },
@@ -167,7 +174,7 @@ export default {
     for (let i = 0; i < TUNE.avalancheWalkers; i++) addFoe(state, 'snowwalker', [5, 1][i % 2], 7, {}, ev);
     if (TUNE.bigAfterTwist) state.flags.bigSnow = true;
     const g = gorm(state);
-    if (g && !state.flags.gormFriend) say(ev, 'The avalanche woke Gorm a little. His snowballs are BIGGER now: they splash the squares around too!', 'gorm');
+    if (g && !state.flags.gormFriend) say(ev, 'The avalanche woke Gorm a little. His snowballs are even BIGGER now: the splash reaches the corner squares too!', 'gorm');
   },
 
   onFoeDefeated(state, foe, ev) {

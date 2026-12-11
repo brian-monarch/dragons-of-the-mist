@@ -298,6 +298,9 @@ export const sfx = {
   victory: () => { const n = [523, 523, 659, 784, 659, 784, 1046]; n.forEach((f, i) => tone(f, 0.22, 'triangle', 0.2, 0, i * 0.14)); },
   retreat: () => { [392, 349, 330, 392].forEach((f, i) => tone(f, 0.3, 'sine', 0.15, 0, i * 0.2)); },
   turn: () => tone(740, 0.1, 'sine', 0.12, 120),
+  // Gorm's snowball: a rising whoosh as it flies, then a big soft SPLAT
+  whoosh: () => { noise(0.75, 0.16, 600, 0, 0.7); noise(0.5, 0.12, 1800, 0.25, 0.9); tone(260, 0.7, 'sine', 0.05, 500); },
+  splat: () => { noise(0.6, 0.6, 420, 0, 0.4); noise(0.35, 0.35, 2600, 0.02, 0.6); tone(80, 0.55, 'sine', 0.5, -40); tone(620, 0.25, 'triangle', 0.08, -400, 0.05); },
   splash: () => { noise(0.5, 0.35, 1400, 0, 0.3); tone(300, 0.3, 'sine', 0.1, -200); },
   choo: () => { noise(0.25, 0.25, 900); noise(0.25, 0.25, 900, 0.35); tone(587, 0.4, 'triangle', 0.12, 0, 0.7); tone(740, 0.4, 'triangle', 0.12, 0, 0.7); },
   travel: () => { [392, 440, 494, 523].forEach((f, i) => tone(f, 0.16, 'triangle', 0.12, 0, i * 0.12)); },
