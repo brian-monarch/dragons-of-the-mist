@@ -24,15 +24,18 @@ _Built from Brian's storyboard (Dec 2, 2026). This is the source of truth for st
 >
 > High on Edinburgh Castle, one last dragon egg is wobbling. A blank map is glowing beside it. Heroes, the dragons need you. Will you go together?
 
-### Practice game (Dec 11, 2026)
+### Practice game (Dec 11, 2026; six beats after Brian's tutorial spec the same day)
 
-Offered once right after the prologue ("Want a quick practice game first?", with Skip), and any time from the title Menu (Practice game) and the first page of How to Play. A two-round board on a meadow, played by the family's own heroes, where a big bouncing hand points at the one thing to tap and the narrator says it in one sentence. Taps anywhere else get a wiggle and "Tap where the big hand points!". About three minutes. Nothing is saved (no score, no progress, no game left halfway); Skip leaves at any time.
+Offered once right after the prologue ("Want a quick practice game first?", with Skip), and any time from the title Menu (Practice game) and the first page of How to Play. A one-tap story card ("Mistwalkers are sneaking into Ember's meadow! Shoo them!"), then six beats on a meadow with the family's own heroes. A big bouncing hand points at the one thing to tap, a 3-6 word label sits at the top, and the narrator says one line under 10 words. Wrong taps wiggle ("Tap where the big hand points!"). No OK stops; about 11 taps, under 2 minutes, first pop at about 30 seconds. Nothing is saved; Skip leaves at any time.
 
-1. Tap the goal chip, read the goal card (bonk the two Mistwalkers, then walk onto the gold square).
-2. Young hero: move to the glowing square, tap the Mistwalker, tap Throw (the best element is already picked). Pop! Stars take hearts, sparks fill Ember's meter.
-3. Grown-up: walk onto the treasure chest (free), tap Done, watch the Mist creatures' turn: the second Mistwalker walks up and bumps the young hero.
-4. Round 2: the heart on the turn strip shows hearts left; the Mist Clock went up. The young hero plays Ember's Warm Puff (a gold die), then bonks the Mistwalker.
-5. Grown-up walks onto the gold square. Victory show, then on to Scenario 1 (first time) or back to the title.
+The HUD grows beat by beat: only the hero, the target and the one button needed show at first; the goal chip slides in after the first pop; the turn strip and Mist Clock from Beat 4. Ember's meter, the owl, element tokens, the Mist Die banner, Dash and the card pick sheet never show in practice.
+
+1. **Walk**: tap the one glowing square.
+2. **Bonk**: tap the Mistwalker, then Throw on a cut-down dice sheet. POP.
+3. **Grown-up's turn**: walk onto the chest (opens itself), tap Done.
+4. **Mist creatures' turn** (watch only): the hand sits on the Mistwalker and walks its footprints ("Footprints show where it walks."), then it walks, bumps and the young hero loses a heart.
+5. **Dragon Card**: tap the card (plays at once: Ember's Warm Puff, a gold die), bonk, Throw.
+6. **Finish**: every goal done, so the square turns gold; the grown-up walks onto it. Victory show, then Start the adventure (first time) or back to the title.
 
 The board is `src/engine/scenarios/tutorial.js` (not in the campaign list); every throw and Mist Die roll is set ahead (`state.rig`), so it plays the same for all 16 hero pairs (`test/practice.test.mjs`). The coach is `src/ui/coach.js`; its lines are `PRACTICE_SAY` in `src/ui/script.js`.
 

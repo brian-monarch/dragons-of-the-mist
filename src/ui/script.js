@@ -145,27 +145,29 @@ export const FREED_SAY = {
   11: "Chief Bogroot is free! \"I'm warm! I'm WARM! A bonfire for everyone!\"",
 };
 
-// The practice game (src/ui/coach.js): what the narrator says at each tap. kid / grown are the heroes' names.
-// Short and one idea at a time: the pointing hand does most of the teaching.
+// The practice game (src/ui/coach.js): six beats, one short line per tap. The voice line (under 10 words) and
+// the 3-6 word label that sits by the pointing hand. kid / grown are the heroes' names.
 export const PRACTICE_SAY = {
-  offer: 'Want a quick practice game first? It takes about three minutes.',
-  hello: "Let's play a practice game! Tap wherever the big hand points.",
-  goal: 'This is your goal. Tap it!',
-  goalClose: 'Bonk the two Mistwalkers. Then walk onto the gold square. Tap OK!',
-  move: kid => `${kid}'s turn! First, move. Tap the glowing square.`,
-  attack1: 'Now do one thing. Tap the Mistwalker to bonk it!',
-  throw1: 'Your best dice are ready. Tap Throw!',
-  stars: "Pop! Stars take hearts off. Sparks fill Ember's meter.",
-  chest: grown => `${grown}'s turn! Walk onto the treasure chest.`,
-  done: 'Now tap Done. Then watch the Mist creatures take their turn!',
-  ouch: kid => `Ouch! The Mistwalker bumped ${kid}. The heart shows how many hearts are left.`,
-  mist: 'The Mist Clock goes up every round. Win before it fills up!',
-  card: 'Dragons give you magic Dragon Cards. Tap Dragon Card!',
-  cardPick: "Tap Ember's Warm Puff!",
-  attack2: 'Ember gave you a gold die. Gold dice are extra lucky! Now bonk the Mistwalker!',
-  throw2: 'Tap Throw!',
-  gold: grown => `All the Mistwalkers are popped! ${grown}, walk onto the gold square to win!`,
+  offer: 'Want a quick practice game first? It takes about two minutes.',
+  hello: "Mistwalkers are sneaking into Ember's meadow! Shoo them!",
+  move: kid => `${kid}, tap the glowing square!`,
+  attack1: 'Bonk the Mistwalker!',
+  throw1: 'Throw the dice!',
+  chest: grown => `${grown}, walk onto the treasure chest!`,
+  done: 'Tap Done to end your turn.',
+  watch: 'Footprints show where it walks.',
+  ouch: kid => `Bump! ${kid} loses a heart.`,
+  card: 'Dragons give you magic cards. Tap it!',
+  attack2: 'Ember made a gold die. Bonk it!',
+  throw2: 'Throw!',
+  gold: 'Goals done! The gold square wins. Go!',
   oops: 'Tap where the big hand points!',
-  win: "You did it! You know how to play. Now let's go on a real adventure!",
+  win: "You did it! Now let's go on a real adventure!",
   winAgain: 'You did it! Great practice, heroes!',
+};
+// the words on screen beside the hand
+export const PRACTICE_LABEL = {
+  hello: 'Shoo the Mistwalkers!', move: 'Tap to walk!', attack1: 'Tap the Mistwalker!', throw1: 'Throw!',
+  chest: 'Open the chest!', done: 'Tap Done!', watch: 'Watch them walk!', ouch: 'Ouch! One heart.',
+  card: 'Tap the card!', attack2: 'Bonk it!', throw2: 'Throw!', gold: 'Walk to gold!',
 };

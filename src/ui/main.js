@@ -26,7 +26,7 @@ import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } fr
 import { paintedBackdrop } from './storyart.js';
 import { createCoach } from './coach.js';
 
-export const VERSION = '0.9.8 · Practice game';
+export const VERSION = '0.9.9 · Practice game in 6 beats';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -683,7 +683,8 @@ function renderActions() {
   if (app.scene.setGoalSquares(finishSquares(st))) app.goldPending = true;
   if (st.danger && st.danger.length && st.phase !== 'quest') app.scene.markTiles(st.danger, 'danger');
   // always show what the foes will do next (footprints + who they will bump), unless something is mid-animation
-  app.scene.showIntents(st.phase === 'hero' && !app.busy && activeHero(st).stage !== 'roll' ? previewFoes(st) : null);
+  // (the practice game shows them from its Mist creatures' beat on)
+  app.scene.showIntents(st.phase === 'hero' && !app.busy && activeHero(st).stage !== 'roll' && (!app.practice || app.practice.feet) ? previewFoes(st) : null);
   // and where each baby dragon will waddle when this hero ends their turn (Scenario 9)
   app.scene.showFollows(st.phase === 'hero' && !app.busy ? previewFollowers(st) : null, st);
   if (st.phase !== 'hero' || app.busy) {
@@ -720,7 +721,9 @@ function renderActions() {
   } else if (n === 1) {
     say = o.attacks.length ? `Move up to ${h.steps} squares (tap a glowing circle), or tap the red foe to attack from here.` : `Move up to ${h.steps} squares: tap a glowing circle, or Stay here.`;
     app.scene.markTiles(o.attacks.map(u => foeXY(u)), "attack");
-    app.scene.markTiles(o.moves.map(m => [m.x, m.y]), 'move');
+    // the practice game lights only the one square the hand points at
+    const mt = app.practice && app.coach.moveTile();
+    app.scene.markTiles(o.moves.filter(m => !mt || (m.x === mt[0] && m.y === mt[1])).map(m => [m.x, m.y]), 'move');
     if (o.burst) btns.push(`<button class="act team" data-act="burst">${ICON.wind}<span>Burst +2</span></button>`);
     btns.push(`<button class="act" data-act="stay">${ICON.check}<span>Stay here</span></button>`);
   } else if (n === 2) {
@@ -1300,7 +1303,7 @@ function onAction(e) {
     if (ts.length === 1) return act({ t: 'roar', uid: ts[0].uid });
     app.mode = 'roar'; app.armed = 'roar'; sfx.tap(); toastHint('Tap any foe for Ember to ROAR at!'); return renderActions();
   }
-  if (a === 'cards') return openCards();
+  if (a === 'cards') { if (app.practice) { const o = options(st); if (o.cards.length) return act({ t: 'card', id: o.cards[0] }); } return openCards(); }
   if (a === 'highfive') return act({ t: 'highfive' });
   if (a === 'rest') return act({ t: 'rest' });
   if (a === 'undo') return doUndo();
@@ -1311,7 +1314,16 @@ function onAction(e) {
 // Done means "OK, I moved there".
 async function confirmDone() {
   const st = app.state, h = activeHero(st), o = options(st);
-  if (app.practice) return act({ t: 'end' });
+  if (app.practice) {
+    // Beat 4: before the Mist creatures go, light their footprints and point at the one that will walk
+    app.practice.feet = true;
+    const plan = previewFoes(st), mover = plan.find(p => p.path.length || p.target != null);
+    app.scene.showIntents(plan);
+    app.busy = true;
+    await app.coach.watchFoes(mover ? mover.from : null, mover ? mover.path : []);
+    app.busy = false;
+    return act({ t: 'end' });
+  }
   const unused = !h.acted && (o.attacks.length || o.uses.length || o.powers.some(p => p.ok) || o.rest || o.roar);
   if (!unused) return act({ t: 'end' });
   const opts = [{ id: 'back', label: 'Go back', help: 'Pick an action first, like Attack.' }];
@@ -1527,7 +1539,8 @@ async function playEventList(evs) {
         const h = st.heroes[e.hero];
         app.undo = null; app.selected = false;
         renderOrder();
-        if (st.init) {
+        if (app.practice) { /* the coach says whose turn it is */ }
+        else if (st.init) {
           // "Rory's turn! Young hero, it's you!" the first 2 times in an adventure, then just "Rory's turn!";
           // after a Dash the narrator already said "Rory dashes to the front!"
           const dashed = st.picks && st.picks[e.hero] === true, title = `${h.name}'s turn!`;
@@ -1666,7 +1679,7 @@ async function playEventList(evs) {
         }
         break;
       }
-      case 'mistroll': { renderOrder(); await mistDieRoll(e); break; }
+      case 'mistroll': { renderOrder(); if (!app.practice) await mistDieRoll(e); break; }
       case 'burst': {
         const h = st.heroes[e.hero];
         sfx.travel(); sc.hop(sc.heroObjs[e.hero], 1, 0.5);
@@ -2230,7 +2243,7 @@ async function treasureReveal(h, it, secret) {
     <button class="btn primary" id="btn-treasure-ok">Hooray!</button></div>`;
   t.hidden = false;
   speak(`${secret ? 'A secret treasure! ' : 'Treasure! '}${h.name} found the ${it.name}! ${it.help}`);
-  await new Promise(res => { $('btn-treasure-ok').onclick = () => { sfx.good(); res(); }; setTimeout(res, 9000 * (app.fast ?? 1)); });
+  await new Promise(res => { $('btn-treasure-ok').onclick = () => { sfx.good(); res(); }; setTimeout(res, (app.practice ? 3500 : 9000) * (app.fast ?? 1)); });
   t.hidden = true;
 }
 

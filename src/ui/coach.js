@@ -1,11 +1,15 @@
-// The practice game's coach (Dec 11 2026): a big bouncing hand points at the one thing to tap next, a speech
-// bubble says it in one sentence, and the narrator reads it. Taps anywhere else get a wiggle and "Tap where the
-// big hand points!", never a buzzer. The board itself is src/engine/scenarios/tutorial.js (every throw is set ahead).
+// The practice game's coach (Dec 11 2026, six beats after Brian's tutorial spec): a big bouncing hand points at the
+// one thing to tap, a 3-6 word label sits beside it, and the narrator says one short line. Taps anywhere else get
+// a wiggle and "Tap where the big hand points!", never a buzzer. Anything not needed yet is hidden (body classes
+// below + css). The board is src/engine/scenarios/tutorial.js (every throw is set ahead, so it can't be failed).
+//
+//   1 Walk · 2 Bonk (tap the foe, Throw) · 3 Grown-up's turn (chest, Done) · 4 Mist creatures' turn (watch only)
+//   5 Dragon Card (card, bonk, Throw) · 6 Finish (goals done, the square turns gold, walk onto it)
 //
 // Each step is worked out fresh from the game state every few frames (the first step not done yet), so the coach
 // can't get lost: if something closes early, the step it belongs to simply comes back.
 import { PRACTICE } from '../engine/index.js';
-import { PRACTICE_SAY as S } from './script.js';
+import { PRACTICE_SAY as S, PRACTICE_LABEL as L } from './script.js';
 import { faceSVG } from './art.js';
 
 const HAND = `<svg viewBox="0 0 64 80" aria-hidden="true"><g fill="#fffdf6" stroke="#2b3a2e" stroke-width="3.2" stroke-linejoin="round">
@@ -20,95 +24,111 @@ export function createCoach({ app, $, speak, sfx, onSkip }) {
   root.id = 'coach'; root.className = 'coach'; root.hidden = true;
   root.innerHTML = `<div class="coach-hand" id="coach-hand">${HAND}</div>
     <div class="coach-bubble" id="coach-bubble"><span class="coach-face">${faceSVG('ember', '#e0703a') || ''}</span>
-      <p id="coach-text"></p><button class="btn primary coach-ok" id="coach-ok" hidden>OK!</button>
-      <button class="coach-skip" id="coach-skip">Skip</button></div>`;
+      <p id="coach-text"></p><button class="btn primary big coach-ok" id="coach-ok" hidden>Let's go!</button></div>
+    <button class="coach-skip" id="coach-skip">Skip</button>`;
   document.body.appendChild(root);
   const hand = root.querySelector('#coach-hand'), bub = root.querySelector('#coach-bubble');
   const txt = root.querySelector('#coach-text'), okBtn = root.querySelector('#coach-ok');
 
-  let on = false, flags = {}, shown = null, said = null, tick = 0, raf = 0, oopsAt = 0, introDone = null;
+  let on = false, flags = {}, shown = null, said = null, tick = 0, raf = 0, oopsAt = 0, introDone = null, watching = null;
   const isOpen = id => $(id) && $(id).classList.contains('show');
   const vis = id => $(id) && !$(id).hidden;
+  const wait = ms => new Promise(r => setTimeout(r, ms * (app.fast ?? 1)));
+  const sayThen = (line, ms) => Promise.race([Promise.resolve(speak(line)).catch(() => {}), wait(ms)]);
 
   // ------------------------------------------------------------ the script
   const ctx = () => {
     const st = app.state, k = st.heroes[0], g = st.heroes[1];
     const card = isOpen('scr-card'), choice = isOpen('scr-choice');
     const picker = choice && $('scr-choice').querySelector('.sheet').classList.contains('picker');
-    const ready = !app.busy && !vis('banner') && !vis('dice') && !vis('treasure') && !isOpen('scr-menu') && !isOpen('scr-howto') && st.phase === 'hero';
+    const ready = !app.busy && !vis('banner') && !vis('dice') && !vis('treasure') && !isOpen('scr-menu') && !isOpen('scr-howto') && !card && st.phase === 'hero';
     const alive = uid => st.foes.some(f => f.uid === uid && f.hp > 0);
     const foeAt = uid => { const f = st.foes.find(x => x.uid === uid); return f ? [f.x, f.y] : null; };
-    return { st, k, g, card, choice, picker, ready, alive, foeAt, a0: st.active === 0, a1: st.active === 1 };
+    return { st, k, g, picker, choice, ready, alive, foeAt, a0: st.active === 0, a1: st.active === 1 };
   };
   const u = n => app.state.practiceFoes[n];
   const STEPS = [
-    { id: 'goal', say: S.goal, target: '#chip-goal', allow: '#chip-goal',
-      done: () => flags.goal, when: c => c.ready && c.a0 && c.st.round === 1 && !c.card },
-    { id: 'goalClose', say: S.goalClose, target: '#btn-card-close', allow: '#btn-card-close', top: true, mini: true,
-      done: c => flags.goal && !c.card, when: c => c.card },
+    // 1 Walk
     { id: 'move', say: c => S.move(c.k.name), tile: () => PRACTICE.walkTo,
-      done: c => c.k.moved || c.st.round > 1 || !c.a0, when: c => c.ready && c.a0 && c.k.stage === 'move' && !c.card },
-    { id: 'attack1', say: S.attack1, tile: c => c.foeAt(u(0)), allow: '[data-act="attack"]',
-      done: c => c.picker || !c.alive(u(0)), when: c => c.ready && c.a0 && c.k.stage === 'action' && !c.choice && !c.card },
-    { id: 'throw1', say: S.throw1, target: '.pk-throw', allow: '.pk-throw, #pk-hand', top: true, mini: true,
+      done: c => c.k.moved || c.st.round > 1 || !c.a0, when: c => c.ready && c.a0 && c.k.stage === 'move' },
+    // 2 Bonk
+    { id: 'attack1', tile: c => c.foeAt(u(0)), allow: '[data-act="attack"]',
+      done: c => c.picker || !c.alive(u(0)), when: c => c.ready && c.a0 && c.k.stage === 'action' && !c.choice },
+    { id: 'throw1', target: '.pk-throw', allow: '.pk-throw, #pk-hand',
       done: c => !c.alive(u(0)), when: c => c.picker },
-    { id: 'stars', say: S.stars, target: '#chip-ember', info: true,
-      done: () => flags.stars, when: c => c.ready && !c.card },
+    // 3 Grown-up's turn
     { id: 'chest', say: c => S.chest(c.g.name), tile: () => PRACTICE.chest,
-      done: c => !c.st.objects.some(o => o.type === 'treasure' && !o.gone), when: c => c.ready && c.a1 && c.g.stage === 'move' && !c.card },
-    { id: 'done', say: S.done, target: '[data-act="end"]', allow: '[data-act="end"]',
-      done: c => c.st.round > 1, when: c => c.ready && c.a1 && c.g.stage === 'action' && !c.card },
-    { id: 'ouch', say: c => S.ouch(c.k.name), target: '#order [data-card="hero0"]', info: true,
-      done: () => flags.ouch, when: c => c.ready && c.a0 && !c.card },
-    { id: 'mist', say: S.mist, target: '#mist', info: true,
-      done: () => flags.mist, when: c => c.ready && c.a0 && !c.card },
-    { id: 'card', say: S.card, target: '[data-act="cards"]', allow: '[data-act="cards"]',
-      done: c => c.st.cards.every(x => x.used) || (c.choice && !c.picker), when: c => c.ready && c.a0 && !c.choice && !c.card },
-    { id: 'cardPick', say: S.cardPick, target: '.card-opt', allow: '.card-opt', top: true, mini: true,
-      done: c => c.st.cards.every(x => x.used), when: c => c.choice && !c.picker },
-    { id: 'attack2', say: S.attack2, tile: c => c.foeAt(u(1)), allow: '[data-act="attack"]',
-      done: c => c.picker || !c.alive(u(1)), when: c => c.ready && c.a0 && !c.choice && !c.card },
-    { id: 'throw2', say: S.throw2, target: '.pk-throw', allow: '.pk-throw, #pk-hand', top: true, mini: true,
+      done: c => !c.st.objects.some(o => o.type === 'treasure' && !o.gone), when: c => c.ready && c.a1 && c.g.stage === 'move' },
+    { id: 'done', target: '[data-act="end"]', allow: '[data-act="end"]',
+      done: c => c.st.round > 1 || !!watching, when: c => c.ready && c.a1 && c.g.stage === 'action' },
+    // 4 Mist creatures' turn: 'watch' is played by watchFoes() just before they go; then the bump, by itself
+    { id: 'ouch', say: c => S.ouch(c.k.name), target: '#order [data-card="hero0"]', auto: 3200,
+      done: () => flags.ouch, when: c => c.ready && c.a0 && c.st.round > 1 },
+    // 5 Dragon Card
+    { id: 'card', target: '[data-act="cards"]', allow: '[data-act="cards"]',
+      done: c => c.st.cards.every(x => x.used), when: c => c.ready && c.a0 && !c.choice },
+    { id: 'attack2', tile: c => c.foeAt(u(1)), allow: '[data-act="attack"]',
+      done: c => c.picker || !c.alive(u(1)), when: c => c.ready && c.a0 && !c.choice },
+    { id: 'throw2', target: '.pk-throw', allow: '.pk-throw, #pk-hand',
       done: c => !c.alive(u(1)), when: c => c.picker },
-    { id: 'gold', say: c => S.gold(c.g.name), tile: () => PRACTICE.finish,
-      done: c => c.st.phase === 'over', when: c => c.ready && c.a1 && c.g.stage === 'move' && !c.card },
+    // 6 Finish
+    { id: 'gold', tile: () => PRACTICE.finish,
+      done: c => c.st.phase === 'over', when: c => c.ready && c.a1 && c.g.stage === 'move' },
   ];
+  const lineOf = (s, c) => typeof s.say === 'function' ? s.say(c) : s.say || S[s.id];
 
   function current() {
     if (!app.state || app.state.phase === 'over') return null;
     const c = ctx();
-    if (c.card && shown && shown.id === 'goal') flags.goal = true; // the goal card opened
     const s = STEPS.find(x => !x.done(c));
     return s && s.when(c) ? { s, c } : null;
   }
 
+  // What is on screen grows beat by beat: the goal chip once the first Mistwalker pops, the turn strip from the
+  // Mist creatures' turn on. Spare buttons, the owl, Ember's meter and the element tokens never show here.
+  function reveal() {
+    const st = app.state; if (!st) return;
+    const b = document.body.classList;
+    b.toggle('pr-goal', !st.foes.some(f => f.uid === u(0) && f.hp > 0));
+    b.toggle('pr-strip', !!watching || st.round > 1);
+  }
+
   function update() {
-    if (!on || introDone) return;
+    if (!on || introDone || watching) return;
+    reveal();
     const cur = current();
+    // only the button the hand points at shows in the action bar
+    for (const el of document.querySelectorAll('.coach-want')) if (!cur || !cur.s.allow || !el.matches(cur.s.allow)) el.classList.remove('coach-want');
+    if (cur && cur.s.allow) for (const el of document.querySelectorAll(cur.s.allow)) el.classList.add('coach-want');
     if (!cur) { if (shown) hide(); return; }
     const { s, c } = cur;
     if (shown !== s) {
       shown = s;
-      const line = typeof s.say === 'function' ? s.say(c) : s.say;
-      txt.textContent = line;
-      okBtn.hidden = !s.info;
-      bub.classList.toggle('mini', !!s.mini); // over a sheet: a slim strip at the very top, so the sheet stays readable
-      bub.hidden = false; hand.hidden = false;
-      bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
-      if (said !== s.id) { said = s.id; speak(line); }
+      show(L[s.id]);
+      if (said !== s.id) {
+        said = s.id;
+        const line = lineOf(s, c);
+        if (s.auto) Promise.all([sayThen(line, s.auto), wait(2400)]).then(() => wait(500)).then(() => { flags[s.id] = true; if (shown === s) hide(); update(); });
+        else speak(line);
+      }
     }
     place(s, c);
+  }
+  function show(label) {
+    txt.textContent = label;
+    bub.hidden = false; hand.hidden = false;
+    bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
   }
   function hide() { shown = null; bub.hidden = true; hand.hidden = true; }
 
   // where the hand points: a button or chip on screen, or a square on the board
   function pointOf(s, c) {
-    if (s.tile) {
-      const t = s.tile(c); if (!t) return null;
+    const t = s.tile ? s.tile(c) : s.at;
+    if (t) {
       const r = app.scene.canvas.getBoundingClientRect(), p = app.scene.screenOf(t[0], t[1]);
       return { x: r.left + p.x, y: r.top + p.y, board: true };
     }
-    const el = document.querySelector(s.target);
+    const el = s.target && document.querySelector(s.target);
     if (!el) return null;
     const r = el.getBoundingClientRect();
     if (!r.width) return null;
@@ -116,32 +136,26 @@ export function createCoach({ app, $, speak, sfx, onSkip }) {
   }
   function place(s, c) {
     const p = pointOf(s, c);
-    const H = window.innerHeight;
-    if (!p) { hand.hidden = true; } else {
-      hand.hidden = false;
-      // The fingertip rests ~10 px off the target and pokes right onto it (css coachPoke). On the board the hand
-      // comes in from the side, so it never hides the character standing on the square; buttons get it from above
-      // (or from below, near the top of the screen).
-      const W = window.innerWidth;
-      const dir = p.board ? (p.x > W * 0.55 ? 'east' : 'west') : p.y < H * 0.42 ? 'up' : 'down';
-      if (!hand.classList.contains(dir)) { const nudge = hand.classList.contains('nudge'); hand.className = `coach-hand ${dir}${nudge ? ' nudge' : ''}`; }
-      const cx = dir === 'west' ? p.x + 42 : dir === 'east' ? p.x - 42 : p.x;
-      const cy = dir === 'up' ? p.y + 42 : dir === 'down' ? p.y - 42 : p.y;
-      hand.style.left = `${Math.round(cx - 28)}px`;
-      hand.style.top = `${Math.round(cy - 35)}px`;
-    }
-    // the bubble sits away from what it points at
-    const low = s.top ? false : p ? p.y < H * 0.42 : false;
-    bub.classList.toggle('low', low);
-    if (low) {
-      const hb = $('hud-bottom'); const top = hb && !$('hud').hidden ? hb.getBoundingClientRect().top : H;
-      bub.style.bottom = `${Math.max(12, Math.round(H - top + 10))}px`; bub.style.top = '';
-    } else { bub.style.top = ''; bub.style.bottom = ''; }
+    const H = window.innerHeight, W = window.innerWidth;
+    if (!p) { hand.hidden = true; return; }
+    hand.hidden = false;
+    // The fingertip rests ~10 px off the target and pokes right onto it (css coachPoke). On the board the hand
+    // comes in from the side, so it never hides the character standing on the square; buttons get it from above
+    // (or from below, near the top of the screen).
+    const dir = p.board ? (p.x > W * 0.55 ? 'east' : 'west') : p.y < H * 0.42 ? 'up' : 'down';
+    if (!hand.classList.contains(dir)) { const nudge = hand.classList.contains('nudge'); hand.className = `coach-hand ${dir}${nudge ? ' nudge' : ''}`; }
+    const cx = dir === 'west' ? p.x + 42 : dir === 'east' ? p.x - 42 : p.x;
+    const cy = dir === 'up' ? p.y + 42 : dir === 'down' ? p.y - 42 : p.y;
+    hand.style.left = `${Math.round(cx - 28)}px`;
+    hand.style.top = `${Math.round(cy - 35)}px`;
+    // the label is a small pill in one steady place (top middle), so it never covers the square in play;
+    // over the dice sheet it moves right to the top edge
+    bub.classList.toggle('over-sheet', !!(s.target && document.querySelector('#scr-choice.show')));
   }
 
   function loop() {
     if (!on) return;
-    if (introDone) { /* the hello card */ } else if (++tick % 6 === 0) update(); else if (shown && app.state) place(shown, ctx());
+    if (introDone) { /* the story card */ } else if (++tick % 6 === 0) update(); else if (shown && app.state) place(shown, ctx());
     raf = requestAnimationFrame(loop);
   }
 
@@ -159,7 +173,7 @@ export function createCoach({ app, $, speak, sfx, onSkip }) {
     if (!on || introDone) return;
     if (e.target.closest('#coach-skip, #coach-ok, #btn-menu, #treasure, #banner')) return;
     if (!e.target.closest(GAME)) return;
-    if (!shown) {
+    if (!shown || watching) {
       // between steps (something is still moving): nothing in the game should take a tap yet
       if (e.target.closest('button')) { e.stopPropagation(); e.preventDefault(); }
       return;
@@ -175,38 +189,61 @@ export function createCoach({ app, $, speak, sfx, onSkip }) {
   }, true);
 
   okBtn.onclick = () => {
-    if (introDone) { const d = introDone; introDone = null; sfx.good(); okBtn.textContent = 'OK!'; bub.classList.remove('center'); hide(); d(); return; }
-    if (!shown || !shown.info) return;
-    sfx.good(); flags[shown.id] = true; hide(); update();
+    if (!introDone) return;
+    const d = introDone; introDone = null; sfx.good();
+    okBtn.hidden = true; bub.classList.remove('center'); hide(); d();
   };
   root.querySelector('#coach-skip').onclick = () => { sfx.tap(); onSkip(); };
 
   return {
     get on() { return on; },
     start() {
-      on = true; flags = {}; shown = null; said = null; root.hidden = false; hide();
+      on = true; flags = {}; shown = null; said = null; watching = null; root.hidden = false; hide();
+      document.body.classList.add('practice');
+      document.body.classList.remove('pr-goal', 'pr-strip');
       cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     },
-    // the hello card, before the board starts
+    // the story card, before the board starts
     intro() {
       return new Promise(res => {
         introDone = res;
-        txt.textContent = S.hello; okBtn.hidden = false; okBtn.textContent = "Let's go!";
-        bub.hidden = false; hand.hidden = true; bub.classList.add('center'); bub.classList.remove('low');
-        bub.style.top = ''; bub.style.bottom = '';
+        txt.textContent = L.hello; okBtn.hidden = false;
+        bub.hidden = false; hand.hidden = true; bub.classList.add('center');
+        bub.style.left = ''; bub.style.top = '';
         speak(S.hello);
       });
     },
-    stop() { on = false; introDone = null; cancelAnimationFrame(raf); hide(); root.hidden = true; bub.classList.remove('center'); okBtn.textContent = 'OK!'; },
+    // Beat 4: before the Mist creatures go, the hand sits on the one that will walk and its footprints light up
+    // and then walks along them, square by square, to show the way it will go
+    async watchFoes(from, path = []) {
+      if (!on || !from) return;
+      watching = { id: 'watch', at: from };
+      document.body.classList.add('pr-strip');
+      shown = watching; show(L.watch); place(watching);
+      const trace = (async () => {
+        await wait(900);
+        for (const t of path) { if (!watching) return; watching.at = t; place(watching); await wait(650); }
+      })();
+      await Promise.all([sayThen(S.watch, 3500), wait(2600), trace]);
+      await wait(400);
+      watching = null; hide();
+    },
+    stop() {
+      on = false; introDone = null; watching = null; cancelAnimationFrame(raf); hide(); root.hidden = true;
+      bub.classList.remove('center'); okBtn.hidden = true;
+      document.body.classList.remove('practice', 'pr-goal', 'pr-strip');
+    },
     // a tap on the board: the square to act on, or null (and a nudge) if it isn't the one the hand points at
     boardTap(cands) {
-      if (!shown) return null;
+      if (!shown || watching) return null;
       const t = shown.tile && shown.tile(ctx());
       const hit = t && cands.find(p => p && p.x === t[0] && p.y === t[1]);
       if (hit) return hit;
       oops();
       return null;
     },
+    // the one square that glows for a move in this beat
+    moveTile() { const st = app.state; return st.active === 0 ? PRACTICE.walkTo : st.round > 1 ? PRACTICE.finish : PRACTICE.chest; },
     update,
     // for automated checks: the step showing and where the hand points
     get step() { return shown ? shown.id : null; },
