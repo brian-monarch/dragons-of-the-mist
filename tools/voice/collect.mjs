@@ -12,7 +12,7 @@ import { createGame, apply, chooseAction, options, goalOf, SCENARIO_LIST, SCENAR
   PLACES, PAIR_TOKENS, UPGRADES, GROUPS, newProgress, available } from '../../src/engine/index.js';
 import { prologueReel, scenarioReel, ACT_REELS, epilogueReel } from '../../src/ui/reels.js';
 import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, foeTurnLine, foeAttackLine, HIT_SHORT, MISS_SHORT,
-  FOE_SHORT, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY } from '../../src/ui/script.js';
+  FOE_SHORT, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY, PRACTICE_SAY } from '../../src/ui/script.js';
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
 import { awardInfo, awardSay, recordAward } from '../../src/ui/record.js';
@@ -351,6 +351,12 @@ for (const [k, ls] of Object.entries(HAGGIS_SAY)) for (const l of ls) add(l, HAG
   for (const type of Object.keys(FOES)) for (const el of ELEMENTS) S(foeCardSay(type, el), 'prompt', 'foe card');
 for (const type of Object.keys(FOES)) S(foeCardSay(type, FOES[type].el, true), 'prompt', 'foe card'); // Elite foes
   add(HELP_CARD_SAY, 'prompt', 'help card');
+  // the practice game's coach (src/ui/coach.js): whole lines, one per name
+  for (const [k, v] of Object.entries(PRACTICE_SAY)) {
+    if (typeof v === 'string') { add(v, 'prompt', 'practice'); continue; }
+    const names = new Set(cast.pairs.map(p => (['move', 'ouch'].includes(k) ? p[0] : p[1]).name));
+    for (const n of names) add(v(n), 'prompt', 'practice');
+  }
   // the attack picker, tapping an element
   for (const el of Object.values(ELEMENT_INFO)) { S(`${el.why} 2 black dice.`, 'chatter', 'element'); for (let n = 1; n <= 6; n++) S(`${el.name}: ${n} ${n === 1 ? 'die' : 'dice'}.`, 'chatter', 'element'); }
   // the Record Book, an item not found yet

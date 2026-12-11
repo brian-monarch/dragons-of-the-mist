@@ -24,6 +24,18 @@ _Built from Brian's storyboard (Dec 2, 2026). This is the source of truth for st
 >
 > High on Edinburgh Castle, one last dragon egg is wobbling. A blank map is glowing beside it. Heroes, the dragons need you. Will you go together?
 
+### Practice game (Dec 11, 2026)
+
+Offered once right after the prologue ("Want a quick practice game first?", with Skip), and any time from the title Menu (Practice game) and the first page of How to Play. A two-round board on a meadow, played by the family's own heroes, where a big bouncing hand points at the one thing to tap and the narrator says it in one sentence. Taps anywhere else get a wiggle and "Tap where the big hand points!". About three minutes. Nothing is saved (no score, no progress, no game left halfway); Skip leaves at any time.
+
+1. Tap the goal chip, read the goal card (bonk the two Mistwalkers, then walk onto the gold square).
+2. Young hero: move to the glowing square, tap the Mistwalker, tap Throw (the best element is already picked). Pop! Stars take hearts, sparks fill Ember's meter.
+3. Grown-up: walk onto the treasure chest (free), tap Done, watch the Mist creatures' turn: the second Mistwalker walks up and bumps the young hero.
+4. Round 2: the heart on the turn strip shows hearts left; the Mist Clock went up. The young hero plays Ember's Warm Puff (a gold die), then bonks the Mistwalker.
+5. Grown-up walks onto the gold square. Victory show, then on to Scenario 1 (first time) or back to the title.
+
+The board is `src/engine/scenarios/tutorial.js` (not in the campaign list); every throw and Mist Die roll is set ahead (`state.rig`), so it plays the same for all 16 hero pairs (`test/practice.test.mjs`). The coach is `src/ui/coach.js`; its lines are `PRACTICE_SAY` in `src/ui/script.js`.
+
 ---
 
 ## 2. The world: Alba, the Misty Kingdom

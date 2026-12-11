@@ -1,7 +1,7 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
 import { createGame, apply, clone, options, activeHero, partnerOf, goalOf, scenarioDef, guardedNow,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, key, COLS, ROWS, dist,
-  attackDice, bestElement, BOSS_OF, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, previewFollowers, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
+  attackDice, bestElement, BOSS_OF, PRACTICE_GAME, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, previewFollowers, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG, eliteTag } from './cards.js';
 import { castGalleryHTML, castCardHTML, castCardSay, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
@@ -14,7 +14,7 @@ const artURLFor = id => (hasArt(id) ? artURL(id) : null);
 const heroFace = (color, id) => faceSVG(id, color) || plainFace(color);
 import { sfx, unlockAudio, setSound, setMusic, startDrone, stopDrone, startMusic } from './audio.js';
 import { speak, speakAll, setVoice, stop as stopVoice, preload, voiceOn, busy as voiceBusy } from './narrator.js';
-import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY, FREED_SAY } from './script.js';
+import { PRACTICE_SAY, VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SAY, FOE_SHORT, foeTurnLine, foeAttackLine, foeRollSay, bannerSay, foeCardSay, heroCardSay, HELP_CARD_SAY, FREED_SAY } from './script.js';
 import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus, supabaseClient } from './sync.js';
 import { initTrack, track, trackProblem } from './track.js';
@@ -24,8 +24,9 @@ import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
+import { createCoach } from './coach.js';
 
-export const VERSION = '0.9.7 · New dragon die: 3 stars, 2 sparks';
+export const VERSION = '0.9.8 · Practice game';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -82,8 +83,9 @@ async function boot() {
   $('btn-menu').innerHTML = ICON.menu;
   $('version-line').textContent = 'Version ' + VERSION;
   wireUI();
+  app.coach = createCoach({ app, $, speak, sfx, onSkip: () => endPractice(false) });
   if (/[?&]perf\b/.test(location.search)) perfReadout();
-  if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, buildGame, startScenario, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate, showOutcome, openPack, openRecord, showMap };
+  if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, buildGame, startScenario, startPractice, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate, showOutcome, openPack, openRecord, showMap };
   app.onCloudSave = () => { if (!app.playing && $('scr-title').classList.contains('show')) updateTitle(); };
   initSync(app).then(() => { updateSignin(); app.onCloudSave(); }).catch(() => {});
   show('scr-title');
@@ -94,7 +96,7 @@ async function boot() {
 }
 
 // ---------------------------------------------------------------- play notes (tester dashboard, see track.js)
-function whereNow() { return app.playing && app.state ? { s: app.scenarioId, r: app.state.round } : {}; }
+function whereNow() { return app.practice ? { practice: true } : app.playing && app.state ? { s: app.scenarioId, r: app.state.round } : {}; }
 function heroNote() { return (app.save.heroes || []).map(h => ({ id: h.id, name: h.name })); }
 function openNote() {
   const ua = navigator.userAgent || '';
@@ -253,7 +255,7 @@ function wireCreate() {
     app.save.progress = newProgress();
     app.save.run = null;
     persist();
-    playPrologue().then(() => startScenario(1));
+    playPrologue().then(offerPractice);
   });
   $('btn-create-back').addEventListener('click', () => {
     sfx.tap();
@@ -333,6 +335,72 @@ function startScenario(id, { helper = false } = {}) {
     });
 }
 
+// ---------------------------------------------------------------- the practice game
+// A two-round board where a pointing hand and the narrator walk a 6-year-old through one whole turn each
+// (src/ui/coach.js, src/engine/scenarios/tutorial.js). Offered once after the very first story, and any time from
+// the title Menu and How to Play. Nothing in it is saved: no progress, no score, no game left halfway.
+async function offerPractice() {
+  if (app.save.settings.practiced) return startScenario(1);
+  const pick = await pickSheet(PRACTICE_SAY.offer, [
+    { id: 'yes', label: 'Yes, practice!', help: 'A big hand shows you what to tap.' },
+  ], { kicker: 'Practice game', speakIt: true, cancel: 'Skip, start the adventure' });
+  if (pick === 'yes') return startPractice('start');
+  app.save.settings.practiced = true; persist();
+  startScenario(1);
+}
+async function startPractice(after = 'title') {
+  stopVoice();
+  app.practice = { after };
+  app.scenarioId = PRACTICE_GAME.id; app.goldPending = false; app.helper = false; app.undo = null;
+  app.selected = false; app.mode = null; app.armed = null;
+  app.seed = 7;
+  app.playing = true;
+  const heroes = app.save.heroes || [{ id: 'rory', name: HEROES.rory.names[0] }, { id: 'hamish', name: HEROES.hamish.names[0] }];
+  app.state = createGame({ scenario: PRACTICE_GAME, heroes, seed: app.seed, campaign: { ember: 'hatchling', cards: ['ember'] } });
+  app.scene.setMargins(158, 176);
+  app.scene.build(app.state);
+  app.scene.resetView(false); $('btn-zoom-reset').hidden = true;
+  const place = scenarioPlace(4);
+  app.scene.setPlace(place && paintedBackdrop(place.bg, place.time, true), place && place.time);
+  track('practice', { after, heroes: heroNote() });
+  show(null);
+  app.coach.start();
+  await app.coach.intro();
+  if (!app.practice) return;
+  beginPlay();
+}
+// won: a quick victory show, then straight on (the first time) or back to the title
+async function practiceWon() {
+  const after = app.practice.after;
+  $('hud').hidden = true; stopDrone();
+  app.coach.stop();
+  app.scene.clearMarks();
+  track('practice_done', { after });
+  app.save.settings.practiced = true; app.save.settings.seenHelp = true; persist();
+  sfx.victory(); confetti(80);
+  await victoryShow(app.scene, { dragon: 'ember', calm: app.save.settings.calm });
+  const first = after === 'start';
+  const pick = await pickSheet(first ? PRACTICE_SAY.win : PRACTICE_SAY.winAgain, first
+    ? [{ id: 'go', label: 'Start the adventure!', help: 'Off to Edinburgh Castle.' }]
+    : [{ id: 'title', label: 'Back to the title', help: 'Ready when you are.' }, { id: 'again', label: 'Practice again', help: 'Play it once more.' }],
+  { kicker: 'Practice game', speakIt: true });
+  app.practice = null; app.playing = false;
+  if (pick === 'again') return startPractice(after);
+  if (first) return startScenario(1);
+  titleBoard(); show('scr-title'); updateTitle();
+}
+// Skip (or Menu > Stop): leave the practice board without finishing
+function endPractice() {
+  if (!app.practice) return;
+  const after = app.practice.after;
+  track('practice_skip', { after, r: app.state ? app.state.round : null });
+  app.coach.stop(); leaveBoard(); stopVoice();
+  app.practice = null;
+  $('hud').hidden = true; stopDrone();
+  if (after === 'start') { app.save.settings.practiced = true; persist(); return startScenario(1); }
+  titleBoard(); show('scr-title'); updateTitle();
+}
+
 // ---------------------------------------------------------------- Pack your bag (after the story, before the board)
 function openPack() {
   return new Promise(done => {
@@ -382,7 +450,7 @@ async function beginPlay() {
   if (stale(gen)) return;
   app.busy = false;
   afterEvents();
-  if (!app.save.settings.seenHelp) { app.save.settings.seenHelp = true; persist(); showCard(howToPlayHTML()); speak(HELP_CARD_SAY); }
+  if (!app.save.settings.seenHelp && !app.practice) { app.save.settings.seenHelp = true; persist(); showCard(howToPlayHTML()); speak(HELP_CARD_SAY); }
 }
 
 function persist() { writeSave(app.save); }
@@ -405,7 +473,7 @@ const stale = gen => gen !== (app.gen || 0);
 // so closing the tab never loses a game. Continue on the title puts the exact board back.
 function saveRun() {
   const st = app.state;
-  if (!st || st.phase === 'over' || !app.save.progress || !app.playing) return;
+  if (!st || st.phase === 'over' || !app.save.progress || !app.playing || app.practice) return;
   const state = clone(st); delete state.introEvents;
   app.save.run = { v: 1, scenarioId: app.scenarioId, helper: !!app.helper, pack: app.pack || null, seed: app.seed,
     state, undo: app.undo ? clone(app.undo) : null, savedAt: Date.now() };
@@ -635,6 +703,7 @@ function renderActions() {
     return;
   }
   const h = activeHero(st), o = options(st);
+  if (app.goldPending && app.practice) app.goldPending = false; // the coach says it
   if (app.goldPending) { app.goldPending = false; setTimeout(() => toastHint(scenarioDef(st).finishSay || 'The gold square is the finish! Get there to win.'), 400); }
   const n = stepIndex(h);
   renderSteps(n);
@@ -699,6 +768,7 @@ function sayStep(n, h, say) {
   const st = app.state, key = `${st.round}|${st.active}|${n}|${app.mode || ''}|${say}`;
   if (app.stepSaid === key) return;
   app.stepSaid = key;
+  if (app.practice) return; // the coach does the talking
   if (n === 0 || ['roar', 'target', 'dir'].includes(app.mode)) return;
   if (!app.stepSeen || app.stepSeen.id !== app.scenarioId) app.stepSeen = { id: app.scenarioId };
   const kind = `${h.slot}|${n}|${app.mode || ''}`;
@@ -766,7 +836,7 @@ function howToPlayHTML() {
 // ---------------------------------------------------------------- input
 function wireUI() {
   $('chips').addEventListener('click', e => {
-    if (e.target.closest('#chip-goal')) { sfx.tap(); showCard(goalsHTML()); speak('Your goal: ' + goalOf(app.state).filter(g => !g.done).map(g => g.text).join('. ')); }
+    if (e.target.closest('#chip-goal')) { sfx.tap(); showCard(goalsHTML()); if (!app.practice) speak('Your goal: ' + goalOf(app.state).filter(g => !g.done).map(g => g.text).join('. ')); }
     else if (e.target.closest('#chip-quest')) { sfx.tap(); showQuest(false); }
     else if (e.target.closest('#chip-ember')) { sfx.tap(); const n = app.state.sparks; toastHint(n >= SPARKS_FULL ? 'Ember is ready! On the young hero\'s turn, tap ROAR!' : `Ember's meter: ${n} of ${SPARKS_FULL} sparks. Every spark on the dice fills it!`); }
     else if (e.target.closest('#chip-foes')) { sfx.tap(); showCard(foeRosterHTML()); speak('Here are the Mist creatures. Tap one to see its card.'); }
@@ -805,13 +875,16 @@ function wireUI() {
   $('btn-menu-restart').onclick = async () => {
     overlay('scr-menu', false);
     if (!app.state || app.busy) return;
+    if (app.practice) { const after = app.practice.after; leaveBoard(); return startPractice(after); }
     const pick = await pickSheet('Start this adventure again from the very beginning?', [
       { id: 'restart', label: 'Start again', help: 'The board goes back to the start.' },
     ], { kicker: 'Restart?', speakIt: true, cancel: 'Keep playing' });
     if (pick === 'restart') { track('restart', whereNow()); $('hud').hidden = true; startScenario(app.scenarioId); }
   };
   $('btn-menu-title').onclick = () => {
-    overlay('scr-menu', false); if (app.playing) track('stop', whereNow()); saveRun(); leaveBoard();
+    overlay('scr-menu', false);
+    if (app.practice) return endPractice(false);
+    if (app.playing) track('stop', whereNow()); saveRun(); leaveBoard();
     $('hud').hidden = true; stopDrone(); stopVoice(); titleBoard(); show('scr-title'); updateTitle();
   };
   $('btn-map-title').onclick = () => {
@@ -843,6 +916,7 @@ function wireTitleMenu() {
   $('btn-more-close').onclick = () => { sfx.tap(); overlay('scr-more', false); };
   $('btn-more-settings').onclick = () => { sfx.tap(); overlay('scr-more', false); openSettings(true); };
   $('btn-more-story').onclick = () => { sfx.tap(); overlay('scr-more', false); playPrologue().then(() => { titleBoard(); show('scr-title'); }); };
+  $('btn-more-practice').onclick = () => { unlockAudio(); sfx.good(); overlay('scr-more', false); startPractice('title'); };
   $('btn-more-chars').onclick = () => { sfx.tap(); overlay('scr-more', false); openCharacters(); };
   $('btn-more-record').onclick = () => { sfx.tap(); overlay('scr-more', false); openRecord(); };
   $('btn-record-close').onclick = () => { sfx.tap(); stopVoice(); overlay('scr-record', false); back(); };
@@ -869,6 +943,7 @@ function wireTitleMenu() {
   $('btn-howto-next').onclick = () => { sfx.tap(); howto.page < HOWTO_PAGES.length - 1 ? howtoGo(howto.page + 1) : closeHowTo(); };
   $('howto-dots').addEventListener('click', e => { const d = e.target.closest('[data-page]'); if (d) { sfx.tap(); howtoGo(+d.dataset.page); } });
   $('howto-body').addEventListener('click', e => {
+    if (e.target.closest('#ht-practice')) { sfx.good(); howto.done = null; stopVoice(); overlay('scr-howto', false); return startPractice('title'); }
     if (!e.target.closest('#ht-throw')) return;
     sfx.hit();
     const r = demoThrow();
@@ -894,6 +969,8 @@ function howtoGo(i) {
   $('howto-step').textContent = `How to play · ${i + 1} of ${HOWTO_PAGES.length}`;
   $('howto-title').textContent = p.title;
   $('howto-body').innerHTML = p.html();
+  // from the title, the first page offers the practice game (one tap to learn by playing)
+  if (i === 0 && !app.playing) $('howto-body').insertAdjacentHTML('afterbegin', `<button class="btn big primary ht-practice" id="ht-practice">${ICON.star}<span>Play the practice game</span></button>`);
   $('howto-dots').innerHTML = HOWTO_PAGES.map((_, k) => `<button class="dot ${k === i ? 'on' : ''}" data-page="${k}" aria-label="Page ${k + 1}"></button>`).join('');
   $('btn-howto-back').textContent = i === 0 ? 'Close' : 'Back';
   $('btn-howto-next').textContent = last ? 'Got it!' : 'Next';
@@ -974,6 +1051,7 @@ function onBoardTap(e) {
   if (st.phase !== 'hero') return;
   // the finger may touch a tall character standing on the square behind; take whichever square makes sense right now
   const cands = [pk.ground, ...pk.alts].filter(Boolean);
+  if (app.practice && app.coach.on) { const t = app.coach.boardTap(cands); if (t) boardTapAt(t); return; }
   const p = cands.find(c => tapMeans(c) !== 'nothing') || cands[0];
   boardTapAt(p);
 }
@@ -995,7 +1073,7 @@ function haggisOnCard(kind) {
 // the wee haggis hides on a random square: land on it or next to it and he pops up to say hullo.
 // Meeting him counts once per board; all 12 earn the Haggis Hunter sticker.
 async function meetHaggis() {
-  if (!app.state || app.state.outcome) return;
+  if (!app.state || app.state.outcome || app.practice) return;
   let met = null;
   try { met = await maybeMeetHaggis(app.scene, app.state); } catch (err) { console.error('haggis skipped:', err); return; }
   if (!met) return;
@@ -1140,7 +1218,7 @@ function chooseElement(f) {
   let swipeOff = null, thrown = false;
   const offSwipe = () => { if (swipeOff) { swipeOff(); swipeOff = null; } };
   const best = opts.find(x => x.el === pick);
-  speak(best.m > 0 ? `${ELEMENT_INFO[pick].why} 2 gold dice!` : `Which element? ${ELEMENT_INFO[pick].name} is your best throw.`);
+  if (!app.practice) speak(best.m > 0 ? `${ELEMENT_INFO[pick].why} 2 gold dice!` : `Which element? ${ELEMENT_INFO[pick].name} is your best throw.`);
   const throwIt = () => {
     offSwipe();
     if (thrown) return; thrown = true;
@@ -1233,6 +1311,7 @@ function onAction(e) {
 // Done means "OK, I moved there".
 async function confirmDone() {
   const st = app.state, h = activeHero(st), o = options(st);
+  if (app.practice) return act({ t: 'end' });
   const unused = !h.acted && (o.attacks.length || o.uses.length || o.powers.some(p => p.ok) || o.rest || o.roar);
   if (!unused) return act({ t: 'end' });
   const opts = [{ id: 'back', label: 'Go back', help: 'Pick an action first, like Attack.' }];
@@ -2234,6 +2313,7 @@ function awardTaps(extras) {
 }
 
 async function showOutcome() {
+  if (app.practice) return practiceWon();
   const st = app.state, sc = scenarioDef(st), r = st.outcome.result;
   const p = app.save.progress;
   $('hud').hidden = true;
@@ -2389,7 +2469,7 @@ function pickSheet(prompt, options, { kicker = '', speakIt = true, cancel = null
 async function openCards() {
   const o = options(app.state);
   const opts = o.cards.map(id => ({ id, label: DRAGON_CARDS[id].name, help: DRAGON_CARDS[id].help, cls: 'card-opt' }));
-  const id = await pickSheet('Play a Dragon Card? Each one works once per adventure.', opts, { kicker: 'Dragon Cards', cancel: 'Not now' });
+  const id = await pickSheet('Play a Dragon Card? Each one works once per adventure.', opts, { kicker: 'Dragon Cards', cancel: 'Not now', speakIt: !app.practice });
   if (id) act({ t: 'card', id });
 }
 

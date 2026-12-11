@@ -311,7 +311,8 @@ function endFoeBlock(state, ev) {
   state.foes = state.foes.filter(f => f.hp > 0);
 }
 function initRound(state, ev) {
-  state.mistRoll = Math.floor(rand(state) * 3);
+  const rigged = state.rig && state.rig.mistRoll && state.rig.mistRoll.length ? state.rig.mistRoll.shift() : null;
+  state.mistRoll = rigged != null ? rigged : Math.floor(rand(state) * 3);
   // only a hero the creatures would go before, with a Dash left, gets asked
   state.picks = state.heroes.map(h => (h.dash > 0 && foesBefore(state, h.slot) && aliveFoes(state).length) ? null : false);
   ev.push({ e: 'mistroll', round: state.round, v: state.mistRoll, face: MIST_DIE[state.mistRoll], ask: state.picks.map(p => p === null) });
@@ -427,6 +428,8 @@ function finish(state, result, ev) {
 // black: how many of the n dice a dragon blackened (their double claw is a puff of mist); they are the last ones.
 export function rollMistDice(state, n, black = 0) {
   const faces = [];
+  const rig = !state.preview && state.rig && state.rig.mist && state.rig.mist.shift();
+  if (rig) { for (let i = 0; i < Math.max(0, n); i++) faces.push(Math.min(rig[i] || 0, i >= n - black ? 1 : 2)); return faces; }
   for (let i = 0; i < Math.max(0, n); i++) faces.push(state.preview ? 1 : mistDieFace(rand(state), i >= n - black));
   return faces;
 }
@@ -434,6 +437,9 @@ export function rollMistDice(state, n, black = 0) {
 // n dragon dice, the last `gold` of them gold and the `black` before those black (both never at once: they cancel).
 export function rollDice(state, n, gold = 0, black = 0) {
   const faces = [];
+  // the practice game (tutorial.js) sets its throws ahead of time, so every child's first bonk works
+  const rig = !state.preview && state.rig && state.rig.dice && state.rig.dice.shift();
+  if (rig) { for (let i = 0; i < Math.max(0, n); i++) faces.push(Math.min(rig[i] || 0, i >= n - gold || i < n - gold - black ? 2 : 1)); return faces; }
   for (let i = 0; i < Math.max(0, n); i++) faces.push(dieFace(rand(state), i >= n - gold ? 'g' : i >= n - gold - black ? 'b' : 'n'));
   return faces;
 }
