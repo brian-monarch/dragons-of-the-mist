@@ -6,7 +6,7 @@
 //   row 5     coupling: one plank walkway at D5
 //   rows 3-4  the passenger carriage
 //   row 2     coupling: walkway at D2
-//   row 1     the treasure wagon (the chest at D1)
+//   row 1     the treasure wagon (the chest at B1)
 // Columns A and G are the open air beside the train: you look down past the wheels to the track rushing by.
 import { THREE, mat, mesh, roundedTileGeo, fogTexture } from './models.js';
 import { mergeChildren } from './merge.js';

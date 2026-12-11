@@ -54,7 +54,7 @@ export const PACK_ITEMS = 2;     // items each hero brings
 // optional third value: a hand-picked square (used where the automatic spot fell on the main path)
 // [item, secret, [x, y]]: each chest waits in a far corner or edge, off the heroes' natural path (a risky detour)
 export const TREASURE_OF = { 2: ['shell', false, [0, 7]], 3: ['feather', true, [1, 0]], 4: ['heather', false, [0, 7]],
-  5: ['crystal', true, [6, 0]], 6: ['emberstone', false, [3, 0]], 7: ['pebble', true, [6, 6]], 8: ['shield', false, [5, 7]],
+  5: ['crystal', true, [6, 0]], 6: ['emberstone', false, [1, 0]], 7: ['pebble', true, [6, 6]], 8: ['shield', false, [5, 7]],
   9: ['bannock', true, [0, 7]] };
 
 // The dragon die: 3 stars, 1 double star, 2 sparks (Brian, Dec 8). A face is the hearts it takes off: 1, 2, or 0 for a spark

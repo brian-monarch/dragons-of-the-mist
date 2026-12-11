@@ -14,7 +14,7 @@ export const TUNE = { need: 5, needUnhooked: 5, unhookMist: 1, spawnFrom: 2, smu
 const PUFFER = [3, 7];   // D8
 const LAMP = [3, 8];     // D9, the very front of the engine
 const COAL = [4, 5];     // E6, the coal tender: a coal heap with Puffer's firebox right behind it (one square)
-const CHEST = [3, 0];    // D1, the treasure carriage: the real treasure chest sits here (TREASURE_OF in data.js)
+const CHEST = [1, 0];    // B1, the treasure carriage: the real treasure chest sits here (TREASURE_OF in data.js)
 const NEAR_PUFFER = [[2, 7], [4, 7], [3, 6]];
 const FRONT = [[1, 8], [5, 5], [1, 6], [5, 8], [1, 5], [5, 6]];
 
@@ -59,7 +59,7 @@ export default {
       prompts: [
         'Grid squares! Puffer, the sleepy engine dragon, is at D8. Find D along the bottom, then go up to 8. Tap D8!',
         'The coal tender is at E6. Tap E6!',
-        'And the treasure carriage at the back is at D1. Tap D1!',
+        'And the treasure chest at the back of the train is at B1. Tap B1!',
       ],
       answer: [PUFFER, COAL, CHEST],
       hint: 'Find the letter along the bottom first, then count up the side to the number.',

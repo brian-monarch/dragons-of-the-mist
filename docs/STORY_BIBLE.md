@@ -118,7 +118,7 @@ At the end of each act each hero earns a Clan Badge and picks one upgrade: **+1 
 | 3 (secret) | Golden Eagle Feather | B1, down by the loch shore | +1 Wind die |
 | 4 | Lucky White Heather | A8, deep in the fog | Ember's meter starts with 2 sparks |
 | 5 (secret) | Frost Crystal | G1, a pocket behind the crags | +1 Ice die |
-| 6 | Ember Stone | D1, the treasure wagon | +1 Fire die |
+| 6 | Ember Stone | B1, the treasure wagon | +1 Fire die |
 | 7 (secret) | Knotwork Pebble | G7, the far edge between the pools | +1 Earth die |
 | 8 | Tartan Shield | F8, by the water gate at the back | Blocks 1 heart of the first bump each round |
 | 9 (secret) | Grannie's Bannock | A8, the snowy corner | +1 heart |
@@ -308,9 +308,9 @@ Every scenario follows the same 7 beats: **Map Quest → Arrive → Goal → Twi
 
 #### 6 · The Dragon Express — Glenfinnan Viaduct · travel West · target 77% (built: 77%)
 - **Arrive:** "A steam train is puffing across the great curved bridge of Glenfinnan. Its engine dragon is falling asleep, and Mistwalkers are climbing aboard!"
-- **Map Quest:** Grid squares (no compass): Puffer D8, the coal tender E6, the treasure carriage D1.
+- **Map Quest:** Grid squares (no compass): Puffer D8, the coal tender E6, the treasure chest B1.
 - **Board:** The board is the roof of a moving train on the viaduct: the green engine at the top (smokestack puffing steam), the coal tender, the passenger carriage, and the wooden treasure wagon at the back, joined by plank walkways. Beside the train you look down past the spinning wheels to the track rushing by. The coal heap at E6 sits right in front of Puffer's firebox: shovel it in and the fire roars.
-- **Treasure:** The real treasure chest (Ember Stone) sits in the treasure wagon at D1: walk onto it to open it. Going back for it costs steps away from the coal and Puffer, so it is a choice between the treasure and helping your partner. Unhooking the wagon loses it.
+- **Treasure:** The real treasure chest (Ember Stone) sits in the treasure wagon at B1: walk onto it to open it. Going back for it costs steps away from the coal and Puffer, so it is a choice between the treasure and helping your partner. Unhooking the wagon loses it.
 - **Climbing on and falling off:** A ladder and a misty Mistwalker peeking over the edge show where the next one will climb up. Knocked-off foes tumble over the side and are left behind on the track.
 - **Goal:** Help Puffer **chug 5 times**. A round chugs only if the coal was fed (Feed is the hero's action for the turn, and so is lighting the lamp), no Mistwalker is next to Puffer's nose, and (after the twist) the lamp is lit. An unfed round also lets the Mist catch up (+1). A pest that spoils a chug gets sneezed off the train.
 - **Foes:** From round 2 a Mistwalker climbs aboard near the engine every round (a Wisp every third round) and creeps toward Puffer. **Boss: Smudge the Soot Bogle** (5 hearts, Fire) hops out of the coal tender at round 4 and calls a Wisp every 3 rounds: "Hee hee! Ogre King Bogroot says STOP THIS TRAIN!" A hit on a foe at the roof edge knocks it off the train.
