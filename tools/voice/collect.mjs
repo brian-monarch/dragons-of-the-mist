@@ -16,7 +16,7 @@ import { VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HELLO, HAGGIS_SA
 import { ITEMS } from '../../src/engine/index.js';
 import { spokenText, voiceKey, splitSentences } from '../../src/ui/voicekey.js';
 import { awardInfo, awardSay, recordAward } from '../../src/ui/record.js';
-import { BADGES, DRAGONS, FOES, ELEMENTS, SPARKS_FULL, ROAR_HEARTS } from '../../src/engine/index.js';
+import { BADGES, DRAGONS, FOES, ELEMENTS, SPARKS_FULL, ROAR_HEARTS, clashWhy, edgeSay, matchup } from '../../src/engine/index.js';
 import { HOWTO_PAGES, castName, castIntroSay, castCardSay } from '../../src/ui/extras.js';
 import { CAST } from '../../src/ui/cast.js';
 import { PACK_SAY } from '../../src/ui/record.js';
@@ -276,7 +276,6 @@ for (const [k, ls] of Object.entries(HAGGIS_SAY)) for (const l of ls) add(l, HAG
   // picking an element to attack with
   for (const el of Object.values(ELEMENT_INFO)) {
     S(`Which element? ${el.name} is your best throw.`, 'prompt', 'element');
-    S(`${el.why} 2 gold dice!`, 'chatter', 'element');
   }
   S('Ember is ready to roar!', 'chatter', 'dice');
   S('The treasure hops back in its chest. Win the adventure to keep it!', 'story', 'outcome');
@@ -356,7 +355,9 @@ for (const type of Object.keys(FOES)) S(foeCardSay(type, FOES[type].el, true), '
     for (const n of names) add(v(n), 'prompt', 'practice');
   }
   // the attack picker, tapping an element
-  for (const el of Object.values(ELEMENT_INFO)) { S(`${el.why} 2 black dice.`, 'chatter', 'element'); for (let n = 1; n <= 6; n++) S(`${el.name}: ${n} ${n === 1 ? 'die' : 'dice'}.`, 'chatter', 'element'); }
+  // every clash on the element wheel (Dec 13): "Fire melts ice! 2 gold dice!" ... "Water puts out fire! 2 black dice."
+  for (const a of ELEMENTS) for (const b of ELEMENTS) if (a !== b) S(`${clashWhy(a, b)} ${edgeSay(matchup(a, b))}`, 'chatter', 'element');
+  for (const el of Object.values(ELEMENT_INFO)) { for (let n = 1; n <= 6; n++) S(`${el.name}: ${n} ${n === 1 ? 'die' : 'dice'}.`, 'chatter', 'element'); }
   // the Record Book, an item not found yet
   const where = [...SCENARIO_LIST.map(sc => `Chest in Scenario ${sc.id}`), ...BADGES.filter(b => b.reward).map(b => `Badge: ${b.name}`)];
   for (const w of where) for (const it of Object.keys(ITEMS)) S(awardSay(recordAward({ dataset: { item: it, where: w } })), 'prompt', 'record');

@@ -1,6 +1,6 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
 import { createGame, apply, clone, options, activeHero, partnerOf, goalOf, scenarioDef, guardedNow,
-  SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, coordName, DIR_WORDS, chooseAction, key, COLS, ROWS, dist,
+  SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, clashWhy, edgeSay, coordName, DIR_WORDS, chooseAction, key, COLS, ROWS, dist,
   attackDice, bestElement, BOSS_OF, PRACTICE_GAME, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, previewFollowers, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG, eliteTag } from './cards.js';
 import { castGalleryHTML, castCardHTML, castCardSay, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
@@ -26,7 +26,7 @@ import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } fr
 import { paintedBackdrop } from './storyart.js';
 import { createCoach } from './coach.js';
 
-export const VERSION = '0.9.11 · Visual How to Play guide';
+export const VERSION = '0.9.12 · Element wheel: 2 gold, 1 gold, 1 black, 2 black';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -1187,7 +1187,8 @@ function chooseElement(f) {
   $('choice-options').classList.add('compact');
   const draw = () => {
     const o = opts.find(x => x.el === pick), info = ELEMENT_INFO[pick];
-    const sayTxt = o.m > 0 ? `<em>${info.why}</em> 2 gold dice!` : o.m < 0 ? `<span class="w">${foeEl.why}</span> 2 black dice.` : `${info.name}: ${o.n} ${o.n === 1 ? 'die' : 'dice'}.`;
+    const why = clashWhy(pick, f.el);
+    const sayTxt = o.m > 0 ? `<em>${why}</em> ${edgeSay(o.m)}` : o.m < 0 ? `<span class="w">${why}</span> ${edgeSay(o.m)}` : `${info.name}: ${o.n} ${o.n === 1 ? 'die' : 'dice'}.`;
     $('choice-prompt').innerHTML = `<span class="pk-foe">${faceSVG(f.type, foeEl.color) || ICON.mist}<span><b>${name}${eliteTag(f)}</b>${heartsRow(f.hp, o.p >= 0.5)}</span><span class="pk-el">${ICON['el_' + f.el]}</span></span>`;
     const hand = o.kinds.map(k => `<span class="die">${dragonDie(1, pick, k)}</span>`).join('');
     $('choice-options').innerHTML = `<div class="pk-say">${sayTxt}</div>
@@ -1204,7 +1205,7 @@ function chooseElement(f) {
   let swipeOff = null, thrown = false;
   const offSwipe = () => { if (swipeOff) { swipeOff(); swipeOff = null; } };
   const best = opts.find(x => x.el === pick);
-  if (!app.practice) speak(best.m > 0 ? `${ELEMENT_INFO[pick].why} 2 gold dice!` : `Which element? ${ELEMENT_INFO[pick].name} is your best throw.`);
+  if (!app.practice) speak(best.m > 0 ? `${clashWhy(pick, f.el)} ${edgeSay(best.m)}` : `Which element? ${ELEMENT_INFO[pick].name} is your best throw.`);
   const throwIt = () => {
     offSwipe();
     if (thrown) return; thrown = true;
@@ -1214,7 +1215,7 @@ function chooseElement(f) {
   };
   $('choice-options').onclick = e => {
     const t = e.target.closest('[data-el]');
-    if (t) { pick = t.dataset.el; sfx.tap(); draw(); const o = opts.find(x => x.el === pick); speak(o.m > 0 ? `${ELEMENT_INFO[pick].why} 2 gold dice!` : o.m < 0 ? `${foeEl.why} 2 black dice.` : `${ELEMENT_INFO[pick].name}: ${o.n} ${o.n === 1 ? 'die' : 'dice'}.`); return; }
+    if (t) { pick = t.dataset.el; sfx.tap(); draw(); const o = opts.find(x => x.el === pick); speak(o.m ? `${clashWhy(pick, f.el)} ${edgeSay(o.m)}` : `${ELEMENT_INFO[pick].name}: ${o.n} ${o.n === 1 ? 'die' : 'dice'}.`); return; }
     const b = e.target.closest('[data-opt]'); if (!b) return;
     if (b.dataset.opt === '__cancel') { offSwipe(); sfx.tap(); overlay('scr-choice', false); sheet.classList.remove('picker'); $('choice-options').classList.remove('compact'); $('choice-options').onpointerdown = null; return; }
     throwIt();
@@ -2151,7 +2152,8 @@ async function attackRoll(e, h, f, what) {
   // the foe may already be gone from the board (popped or knocked off by the hit), so the roll carries its element
   const fel = (f && f.el) || e.foeEl;
   const tray = $('dice'), A = ELEMENT_INFO[e.el], D = fel ? ELEMENT_INFO[fel] : null;
-  const clash = e.m > 0 ? `<b class="s">${A.why}</b>` : e.m < 0 && D ? `<b class="w">${D.why}</b>` : `<b>${A.name}${D ? ` vs ${D.name}` : ''}</b>`;
+  const cw = D && e.m ? clashWhy(e.el, fel) : '';
+  const clash = e.m > 0 && cw ? `<b class="s">${cw}</b>` : e.m < 0 && cw ? `<b class="w">${cw}</b>` : `<b>${A.name}${D ? ` vs ${D.name}` : ''}</b>`;
   $('dice-title').innerHTML = `<span class="clash ${e.m > 0 ? 'strong' : e.m < 0 ? 'weak' : ''}"><span class="ce a">${ICON['el_' + e.el]}</span><span class="vs">VS</span>${D ? `<span class="ce d">${ICON['el_' + fel]}</span>` : ''}</span><span class="clash-say">${h.name}'s ${what}! ${clash}</span>`;
   $('dice-result').innerHTML = '';
   const kinds = diceKinds(e.faces.length, e.gold || 0, e.black || 0);

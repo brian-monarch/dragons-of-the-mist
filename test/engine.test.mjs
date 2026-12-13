@@ -61,12 +61,23 @@ test('turn flow: fastest hero first, move once, then action, then roll', async (
   assert.equal(s.active, 1);
 });
 
-test('elements: each beats one, is weak to one, neutral to two', async () => {
-  const { ELEMENTS, matchup } = await import('../src/engine/index.js');
+test('element wheel: 2 gold, 1 gold, 1 black, 2 black (Brian, Dec 13)', async () => {
+  const { ELEMENTS, matchup, hardMatchup, clashWhy, dicePool } = await import('../src/engine/index.js');
   for (const a of ELEMENTS) {
     const r = ELEMENTS.filter(b => b !== a).map(b => matchup(a, b)).sort().join(',');
-    assert.equal(r, '-1,0,0,1', a);
+    assert.equal(r, '-1,-2,1,2', a);
+    const h = ELEMENTS.filter(b => b !== a).map(b => hardMatchup(a, b)).sort().join(',');
+    assert.equal(h, '-1,0,0,1', a);
+    for (const b of ELEMENTS) { assert.equal(matchup(a, b) + matchup(b, a), 0); if (a !== b) assert.ok(clashWhy(a, b)); }
   }
+  // Brian's example: Fire gets 2 gold vs Ice, 1 gold vs Wind, 1 black vs Earth, 2 black vs Water
+  const hero = {};
+  const pool = def => { const p = dicePool(hero, 5, matchup('fire', def)); return [p.gold, p.black]; };
+  assert.deepEqual(pool('ice'), [2, 0]);
+  assert.deepEqual(pool('wind'), [1, 0]);
+  assert.deepEqual(pool('earth'), [0, 1]);
+  assert.deepEqual(pool('water'), [0, 2]);
+  assert.deepEqual(pool('fire'), [0, 0]);
 });
 
 // the Mist Die: creatures first, in the middle or last; Dash jumps a hero to the front

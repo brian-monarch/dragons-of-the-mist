@@ -90,13 +90,13 @@ test('a Cairnie sits still until a hero comes within 2 squares, and is too heavy
   assert.ok(w.swims, 'a Wisp floats over water');
 });
 
-test('element ladder: 2 gold dice for the right element, 2 black for the wrong one, never more than 6 dice', () => {
+test('element ladder: 2 gold dice for the right element, 1 gold a step further, 2 black for the wrong one, never more than 6 dice', () => {
   const s = board('rory', 'hamish');
   const h = activate(s, 0);
   const ice = addFoe(s, 'snowwalker', 0, 0), water = addFoe(s, 'bogwalker', 1, 0), wind = addFoe(s, 'mistwalker', 2, 0);
   let d = attackDice(s, h, 'fire', ice); assert.equal(d.n, 5); assert.equal(d.gold, 2); assert.equal(d.black, 0);
   d = attackDice(s, h, 'fire', water); assert.equal(d.n, 5); assert.equal(d.black, 2); assert.equal(d.gold, 0);
-  d = attackDice(s, h, 'fire', wind); assert.equal(d.n, 5); assert.equal(d.gold + d.black, 0);
+  d = attackDice(s, h, 'fire', wind); assert.equal(d.n, 5); assert.equal(d.gold, 1); assert.equal(d.black, 0);
   h.goldUp = 1; d = attackDice(s, h, 'fire', water); assert.equal(d.black, 1, 'a gold and a black cancel out');
-  h.goldUp = 0; h.tuneDie = 3; d = attackDice(s, h, 'fire', wind); assert.equal(d.n, 6); assert.equal(d.gold, 2, 'dice past 6 turn gold');
+  h.goldUp = 0; h.tuneDie = 3; d = attackDice(s, h, 'fire', wind); assert.equal(d.n, 6); assert.equal(d.gold, 3, 'dice past 6 turn gold (2) + 1 for wind');
 });

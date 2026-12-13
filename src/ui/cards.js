@@ -1,5 +1,5 @@
 // Character and foe cards (simplified "trading card" style) plus the element wheel.
-import { HEROES, FOES, POWERS, ELEMENTS, ELEMENT_INFO, ITEMS, weakTo, diceFor, elementDice } from '../engine/index.js';
+import { HEROES, FOES, POWERS, ELEMENTS, ELEMENT_INFO, ITEMS, weakTo, bitWeakTo, diceFor, elementDice } from '../engine/index.js';
 import { ICON, heroFace, dragonDie, mistDie } from './icons.js';
 import { faceSVG, cardArtHTML } from './art.js';
 
@@ -66,13 +66,13 @@ export function foeCardHTML(f, { next = null, best = null, footer = '' } = {}) {
     <div class="hcard-top"><span class="hcard-el">${ICON['el_' + f.el]}</span><div class="hcard-title"><b>${d.name}${eliteTag(f)}</b><small>${d.thing ? 'Old castle stone' : d.friend ? 'Trapped by the Gloom Pearl' : `${f.elite ? `Elite ${info.name.toLowerCase()} creature: more hearts than usual` : `${info.name} creature`}${f.asleep ? ' · asleep' : ''}`}</small></div></div>
     ${cardArtHTML(f.type, d.name)}
     <div class="hcard-stats"><span>${ICON.heart}<b>${d.friend ? '?' : `${f.hp}/${f.maxHp}`}</b><small>Hearts</small></span>${d.dice ? `<span>${mistDie(1)}<b>${Math.max(1, f.dice - 1)}</b><small>${d.reach ? `Grab dice (${d.reach} away)` : 'Mist dice'}</small></span>` : ''}<span>${ICON.boot}<b>${f.move}</b><small>Move</small></span></div>
-    <p class="hcard-weak">Weak to <b>${weak}</b>! ${ELEMENT_INFO[weakTo(f.el)].why}</p>
+    <p class="hcard-weak">Weak to <b>${weak}</b>! ${ELEMENT_INFO[weakTo(f.el)].why} <small>A bit weak to ${ELEMENT_INFO[bitWeakTo(f.el)].name} too.</small></p>
     ${extra}
     ${footer}
   </div>`;
 }
 
-// The element wheel: fire > ice > wind > earth > water > fire.
+// The element wheel: fire > ice > wind > earth > water > fire. The next one along: 2 gold dice; the one after: 1.
 export function elementWheelSVG() {
   const order = ['fire', 'ice', 'wind', 'earth', 'water'];
   const R = 70, c = 100;

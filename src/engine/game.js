@@ -5,12 +5,12 @@
 //   1. Turn order: heroes go fastest first (Speed on the hero card), then the Mist creatures.
 //   2. On your turn: MOVE once (or stay), then pick ONE ACTION (attack, power, use, rest), then THROW the dragon dice.
 //   3. Mist creatures move and bump you: they throw Mist dice (how many is shown ahead of time). The Mist Clock goes up 1.
-// Attacks: pick one of your 5 elements and throw its dice (1-3, from the hero card), +3 dice if it beats the foe's
-// element, -1 if it is weak. The dragon die: star (1 heart), double star (2 hearts), or spark (fills Ember's meter).
+// Attacks: pick one of your 5 elements and throw its dice (1-5, from the hero card). The element wheel turns 2 dice
+// gold if it beats the foe's element hard, 1 if a little; 1 or 2 black the other way round. The dragon die: star (1 heart), double star (2 hearts), or spark (fills Ember's meter).
 // 6 sparks: the young hero can call Ember's Roar (3 hearts off any foe).
 
 import { COLS, ROWS, DIRS, ORTHO, sides, key, coordName, dist, cheb, inBounds, parseMap, terrainAt, heroAt, foeAt, canEnterTerrain, reachable, distanceField, lineTiles, BLOCKING, blockingObjectAt, occupied } from './grid.js';
-import { HEROES, POWERS, FOES, EMBER, ELEMENTS, matchup, GOLD_GOOD, BLACK_BAD, DICE_CAP, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, GOLD_FACES, BLACK_FACES, ITEMS, TREASURE_OF, BOSS_OF, dieFace, mistDieFace } from './data.js';
+import { HEROES, POWERS, FOES, EMBER, ELEMENTS, matchup, hardMatchup, GOLD_GOOD, BLACK_BAD, DICE_CAP, SPARKS_FULL, ROAR_HEARTS, diceFor, DIE_FACES, GOLD_FACES, BLACK_FACES, ITEMS, TREASURE_OF, BOSS_OF, dieFace, mistDieFace } from './data.js';
 import { rand } from './rng.js';
 
 export const MIST_MAX = 8;
@@ -450,8 +450,9 @@ export function dicePool(hero, own, m, extraGold = 0) {
   own = Math.max(1, own);
   const over = Math.max(0, own - DICE_CAP);
   const n = Math.min(own, DICE_CAP);
-  const gold = (m > 0 ? GOLD_GOOD + (hero.strongUp || 0) : 0) + (hero.goldUp || 0) + (hero.goldNext || 0) + over + extraGold;
-  const black = m < 0 ? BLACK_BAD : 0;
+  // the element wheel: m gold dice (+1 with the Thistle Brooch), or -m black dice
+  const gold = (m > 0 ? m + (hero.strongUp || 0) : 0) + (hero.goldUp || 0) + (hero.goldNext || 0) + over + extraGold;
+  const black = m < 0 ? -m : 0;
   const net = gold - black;
   return { n, gold: Math.max(0, Math.min(n, net)), black: Math.max(0, Math.min(n, -net)) };
 }
@@ -498,7 +499,7 @@ export function bestElement(state, hero, foe, extra = 0) {
 // How many Mist dice a foe throws when it bumps a hero (shown on the board before the foes' turn; each die takes
 // 1 heart on average). Small foes throw 1, big ones 2; +1 if the foe's element beats the hero's main element, -1 if it is weak (never below 1).
 export function foeBump(state, foe, hero) {
-  const m = matchup(foe.el, hero.main);
+  const m = hardMatchup(foe.el, hero.main);
   return { n: Math.max(1, foe.dice - 1 + (m > 0 ? 1 : 0)), m };
 }
 export const foeDice = foeBump;
@@ -1106,8 +1107,8 @@ function resolveRoll(state, h, ev) {
   state.stats.bestThrow = Math.max(state.stats.bestThrow || 0, stars);
   state.stats.bestDoubles = Math.max(state.stats.bestDoubles || 0, faces.filter(x => x === 2).length);
   if (!stars) state.stats.misses++;
-  if (p.m > 0) state.stats.strong++;
-  if (p.m < 0) state.stats.weak++;
+  if (p.m >= 2) state.stats.strong++; // Element Expert badge: the element that beats the foe hard
+  if (p.m <= -2) state.stats.weak++;
   if (p.kind === 'attack' || p.kind === 'caber' || p.kind === 'skim') {
     const f = state.foes.find(x => x.uid === p.uid && x.hp > 0);
     ev.push({ e: 'roll', hero: h.slot, kind: p.kind, el: p.el, faces, gold: p.gold || 0, black: p.black || 0, stars, m: p.m, uid: p.uid, hpBefore: f ? f.hp : 0, foeEl: f ? f.el : null, sparks: gained, meter: state.sparks });
@@ -1121,7 +1122,7 @@ function resolveRoll(state, h, ev) {
     for (const uid of p.uids) {
       const f = state.foes.find(x => x.uid === uid && x.hp > 0);
       if (!f) continue;
-      const dmg = Math.max(0, stars + matchup('fire', f.el));
+      const dmg = Math.max(0, stars + hardMatchup('fire', f.el));
       if (dmg > 0) damageFoe(state, f, smithHit(h, f, dmg), ev, 'smash'); else ev.push({ e: 'whoops', uid: f.uid });
     }
   }
@@ -1142,7 +1143,7 @@ function resolveRoll(state, h, ev) {
   }
 }
 
-export function puffHit(stars, f) { const m = matchup('fire', f.el); return m > 0 ? stars * 2 : Math.max(0, stars + m); }
+export function puffHit(stars, f) { const m = hardMatchup('fire', f.el); return m > 0 ? stars * 2 : Math.max(0, stars + m); }
 
 // Effie's Smith's Strength: double damage to things (a crumbly wall, a gate)
 const EMBER_PUFF = 3;  // Ember's own Fire dice for a Fire Puff

@@ -1,25 +1,42 @@
 // Static game data: heroes, foes, luck deck, team-ups. Pure.
 
 // ---------------------------------------------------------------- elements
-// A 5-way wheel: each element beats one, is weak to one, and is neutral to the other two.
+// A 5-way wheel (Brian, Dec 13 2026): Fire -> Ice -> Wind -> Earth -> Water -> Fire. Each element beats the next one
+// on the wheel hard (2 gold dice) and the one after that a little (1 gold die); the two behind it beat it back the
+// same way (1 black die, 2 black dice).
 //   Fire melts Ice · Ice freezes Wind · Wind wears down Earth · Earth soaks up Water · Water puts out Fire
 export const ELEMENTS = ['fire', 'water', 'earth', 'wind', 'ice'];
 export const ELEMENT_INFO = {
-  fire: { name: 'Fire', beats: 'ice', color: '#e0703a', why: 'Fire melts ice!' },
-  ice: { name: 'Ice', beats: 'wind', color: '#7cc3e6', why: 'Ice freezes the wind!' },
-  wind: { name: 'Wind', beats: 'earth', color: '#9fb8c8', why: 'Wind blows the dirt away!' },
-  earth: { name: 'Earth', beats: 'water', color: '#a0703c', why: 'Earth soaks up water!' },
-  water: { name: 'Water', beats: 'fire', color: '#3f8fd0', why: 'Water puts out fire!' },
+  fire: { name: 'Fire', beats: 'ice', beats2: 'wind', color: '#e0703a', why: 'Fire melts ice!', why2: 'The wind fans the fire!' },
+  ice: { name: 'Ice', beats: 'wind', beats2: 'earth', color: '#7cc3e6', why: 'Ice freezes the wind!', why2: 'Ice cracks the rocks!' },
+  wind: { name: 'Wind', beats: 'earth', beats2: 'water', color: '#9fb8c8', why: 'Wind blows the dirt away!', why2: 'Wind whips up the water!' },
+  earth: { name: 'Earth', beats: 'water', beats2: 'fire', color: '#a0703c', why: 'Earth soaks up water!', why2: 'Earth smothers fire!' },
+  water: { name: 'Water', beats: 'fire', beats2: 'ice', color: '#3f8fd0', why: 'Water puts out fire!', why2: 'Water melts the ice!' },
 };
 export function beats(a, b) { return ELEMENT_INFO[a] && ELEMENT_INFO[a].beats === b; }
 export function weakTo(el) { return ELEMENTS.find(e => ELEMENT_INFO[e].beats === el); }
-// +1 strong, -1 weak, 0 neutral, attacker element vs defender element
-export function matchup(att, def) { return beats(att, def) ? 1 : beats(def, att) ? -1 : 0; }
-// Gold and black dice (Brian, Dec 9 2026). The right element turns 2 of your dice GOLD (a gold die has a second double star
-// where a spark was). The wrong element turns 2 of your dice BLACK (a black die has a spark where its double star was).
-// A gold and a black cancel out. Never more than DICE_CAP dice in a throw: an extra die past that turns one gold instead.
-export const GOLD_GOOD = 2;      // gold dice when your element beats theirs ("Fire melts ice! 2 gold dice!")
-export const BLACK_BAD = 2;      // black dice when their element beats yours
+export function bitWeakTo(el) { return ELEMENTS.find(e => ELEMENT_INFO[e].beats2 === el); }
+// The element wheel, attacker vs defender: +2 it beats them hard, +1 a little, -1 they beat it a little, -2 hard,
+// 0 the same element. A hero's throw gets that many gold (+) or black (-) dice.
+export function matchup(att, def) {
+  const A = ELEMENT_INFO[att], D = ELEMENT_INFO[def];
+  if (!A || !D || att === def) return 0;
+  return A.beats === def ? 2 : A.beats2 === def ? 1 : D.beats === att ? -2 : D.beats2 === att ? -1 : 0;
+}
+// Only the hard counters (the old +1/-1/0): Mist creatures' bumps and the hero powers still use just these.
+export function hardMatchup(att, def) { const m = matchup(att, def); return m === 2 ? 1 : m === -2 ? -1 : 0; }
+// The line for a clash, from the winning side: "Fire melts ice!" / "Earth smothers fire!" ('' for a tie)
+export function clashWhy(att, def) {
+  const m = matchup(att, def);
+  return m === 2 ? ELEMENT_INFO[att].why : m === 1 ? ELEMENT_INFO[att].why2 : m === -2 ? ELEMENT_INFO[def].why : m === -1 ? ELEMENT_INFO[def].why2 : '';
+}
+// "2 gold dice!" / "1 gold die!" / "1 black die." / "2 black dice."
+export function edgeSay(m) { const k = Math.abs(m); return m > 0 ? `${k} gold ${k === 1 ? 'die' : 'dice'}!` : m < 0 ? `${k} black ${k === 1 ? 'die' : 'dice'}.` : ''; }
+// Gold and black dice. A gold die has a second double star where a spark was; a black die has a spark where its
+// double star was. A gold and a black cancel out. Never more than DICE_CAP dice in a throw: an extra die past that
+// turns one gold instead.
+export const GOLD_GOOD = 2;      // gold dice when your element beats theirs hard ("Fire melts ice! 2 gold dice!")
+export const BLACK_BAD = 2;      // black dice when their element beats yours hard
 export const DICE_CAP = 6;       // most dice in one throw
 export const STRONG_BONUS = GOLD_GOOD; // old names, kept for any old import
 export const WEAK_PENALTY = BLACK_BAD;

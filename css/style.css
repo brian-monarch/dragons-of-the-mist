@@ -1075,3 +1075,9 @@ body.calm .mb-t.glow, body.calm .mb-t.gold, body.calm .mb-hand { animation: none
 .ht-btn { margin: 12px auto 10px; } .ht-btn:has(.mb-hand) { margin-bottom: 52px; }
 .ht-card { text-align: left; }
 .ht-key { align-items: center; } .ht-key > div { width: 230px; text-align: left; }
+/* How to Play, the element wheel page: Fire against the other four (Dec 13) */
+.ht-edge { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 2px 0 0; }
+.ht-edge > div { display: flex; align-items: center; justify-content: center; gap: 4px; background: #fff; border: 2px solid #e2a91f; border-radius: 14px; padding: 4px 6px; font-size: 13px; color: var(--sage-800); }
+.ht-edge > div.b { border-color: #2b2733; }
+.ht-edge .ce { width: 28px; height: 28px; display: inline-flex; } .ht-edge .ce svg { width: 100%; height: 100%; }
+.ht-edge-d { display: inline-flex; gap: 2px; } .ht-edge-d .hdie { width: 24px; height: 24px; } .ht-edge-d .hdie svg { width: 100%; height: 100%; }

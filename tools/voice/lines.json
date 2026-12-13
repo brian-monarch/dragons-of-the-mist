@@ -4416,6 +4416,18 @@
   "from": "done check"
  },
  {
+  "key": "1h7lmexqwvj",
+  "text": "1 black die.",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
+  "key": "1vui65tn2l8",
+  "text": "1 gold die!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
   "key": "1rulicr18iu",
   "text": "2 black dice.",
   "kind": "chatter",
@@ -4434,8 +4446,8 @@
   "from": "element"
  },
  {
-  "key": "111rl9bn5mi",
-  "text": "Earth soaks up water!",
+  "key": "1ag6z3ahvzn",
+  "text": "Earth smothers fire!",
   "kind": "chatter",
   "from": "element"
  },
@@ -4482,12 +4494,6 @@
   "from": "element"
  },
  {
-  "key": "je328u4dmk",
-  "text": "Fire melts ice!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
   "key": "z0884nx3o3",
   "text": "Fire: 1 die.",
   "kind": "chatter",
@@ -4524,8 +4530,8 @@
   "from": "element"
  },
  {
-  "key": "1gdm4gt6mne",
-  "text": "Ice freezes the wind!",
+  "key": "1xqvhlvne1f",
+  "text": "Ice cracks the rocks!",
   "kind": "chatter",
   "from": "element"
  },
@@ -4572,14 +4578,20 @@
   "from": "element"
  },
  {
+  "key": "1yfx8damrye",
+  "text": "The wind fans the fire!",
+  "kind": "chatter",
+  "from": "element"
+ },
+ {
   "key": "29bu4a0kz9x",
   "text": "Water is your best throw.",
   "kind": "prompt",
   "from": "element"
  },
  {
-  "key": "1jaeig4cbz3",
-  "text": "Water puts out fire!",
+  "key": "ql434vpd1d",
+  "text": "Water melts the ice!",
   "kind": "chatter",
   "from": "element"
  },
@@ -4620,15 +4632,15 @@
   "from": "element"
  },
  {
-  "key": "1vgly8vgfk3",
-  "text": "Wind blows the dirt away!",
-  "kind": "chatter",
-  "from": "element"
- },
- {
   "key": "15i4x7ho72r",
   "text": "Wind is your best throw.",
   "kind": "prompt",
+  "from": "element"
+ },
+ {
+  "key": "cqpc5iz2m2",
+  "text": "Wind whips up the water!",
+  "kind": "chatter",
   "from": "element"
  },
  {
@@ -6960,6 +6972,12 @@
   "from": "foe card"
  },
  {
+  "key": "111rl9bn5mi",
+  "text": "Earth soaks up water!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
   "key": "1cbdd09mgtu",
   "text": "Elite Bog Mistwalker!",
   "kind": "prompt",
@@ -7074,8 +7092,26 @@
   "from": "foe card"
  },
  {
+  "key": "je328u4dmk",
+  "text": "Fire melts ice!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1gdm4gt6mne",
+  "text": "Ice freezes the wind!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
   "key": "6c8n74vk6q",
   "text": "It has more hearts than usual.",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1jaeig4cbz3",
+  "text": "Water puts out fire!",
   "kind": "prompt",
   "from": "foe card"
  },
@@ -7106,6 +7142,12 @@
  {
   "key": "1xb8kpxg7wb",
   "text": "Weak to Wind!",
+  "kind": "prompt",
+  "from": "foe card"
+ },
+ {
+  "key": "1vgly8vgfk3",
+  "text": "Wind blows the dirt away!",
   "kind": "prompt",
   "from": "foe card"
  },
@@ -7968,6 +8010,12 @@
   "from": "how to play"
  },
  {
+  "key": "pkbz3wjcog",
+  "text": "Follow the arrows! Fire melts ice: 2 gold dice. Going backwards turns dice black.",
+  "kind": "prompt",
+  "from": "how to play"
+ },
+ {
   "key": "2eaxpr3q7vy",
   "text": "On their turn, Mist creatures walk and bump you. Footprints show where they will go.",
   "kind": "prompt",
@@ -7976,12 +8024,6 @@
  {
   "key": "26h5bdbgctp",
   "text": "On your turn, move, then do one thing: attack, use something, or help your friend. Then tap Done.",
-  "kind": "prompt",
-  "from": "how to play"
- },
- {
-  "key": "1jajmyhhxbr",
-  "text": "Pick the element the foe is weak to. Then 2 dice turn gold. Fire melts ice!",
   "kind": "prompt",
   "from": "how to play"
  },
@@ -15840,6 +15882,12 @@
   "from": "s5 goal"
  },
  {
+  "key": "rqm9wr7hsv",
+  "text": "Your goal: Bonk Gorm: 15 hearts left.",
+  "kind": "prompt",
+  "from": "s5 goal"
+ },
+ {
   "key": "2ehemd9vext",
   "text": "Your goal: Bonk Gorm: 16 hearts left",
   "kind": "prompt",
@@ -17328,12 +17376,6 @@
   "from": "s9 goal"
  },
  {
-  "key": "1iocf5lc4cf",
-  "text": "Bonk Bogroot: 1 hearts left",
-  "kind": "prompt",
-  "from": "s9 goal"
- },
- {
   "key": "1wxr1v16po6",
   "text": "Bonk Bogroot: 10 hearts left",
   "kind": "prompt",
@@ -17366,6 +17408,12 @@
  {
   "key": "t47w26hmz8",
   "text": "Bonk Bogroot: 3 hearts left",
+  "kind": "prompt",
+  "from": "s9 goal"
+ },
+ {
+  "key": "2fykmeaaaat",
+  "text": "Bonk Bogroot: 4 hearts left",
   "kind": "prompt",
   "from": "s9 goal"
  },

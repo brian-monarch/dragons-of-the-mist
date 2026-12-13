@@ -13,7 +13,7 @@
 // Bog Mistwalkers drift in every other round.
 import { addFoe, addObject, placeHero, say, hurtHero, damageFoe, rollMistDice, pushMist, heal, freeSpotNear } from '../game.js';
 import { rand } from '../rng.js';
-import { matchup } from '../data.js';
+import { hardMatchup } from '../data.js';
 import { dist, cheb, key, inBounds, terrainAt, canEnterTerrain, heroAt, foeAt, ROWS, COLS } from '../grid.js';
 
 export const TUNE = { tentacles: 3, tentacleHp: 5, littleHp: 1, reach: 2, cracks: 2, tapsPerMist: 5, splashes: 3, warm: 2, every: 1, tailHurt: 2, restHearts: 2, regrowHp: 3, regrowMax: 2 };
@@ -145,7 +145,7 @@ export default {
     if (!t) return true;
     if (state.shield.hidden || state.shield.frozen) return true;
     if (state.shield.dragon) { ev.push({ e: 'block', hero: t.slot, by: 'dragonshield', from: f.uid }); return true; }
-    const n = matchup(f.el, t.main) > 0 ? 2 : 1;
+    const n = hardMatchup(f.el, t.main) > 0 ? 2 : 1;
     const faces = rollMistDice(state, n), stars = faces.reduce((a, b) => a + b, 0);
     let shield = 0;
     if (t.id === 'hamish') shield = Math.min(stars, 1);

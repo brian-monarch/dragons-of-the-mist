@@ -191,10 +191,10 @@ export const HOWTO_PAGES = [
   },
   {
     title: 'The right element',
-    say: 'Pick the element the foe is weak to. Then 2 dice turn gold. Fire melts ice!',
-    html: () => `<div class="ht-vs"><span class="ce">${ICON.el_fire}</span><b>beats</b><span class="ce">${ICON.el_ice}</span></div>`
-      + `<div class="ht-row">${dice([1, 1, 2, 2], 'fire', 2)}</div>`
-      + cap(`Right element: ${GOLD_GOOD} dice turn gold!`) + sub(`Wrong one: ${BLACK_BAD} turn black. Each foe's card shows its weakness.`)
+    say: 'Follow the arrows! Fire melts ice: 2 gold dice. Going backwards turns dice black.',
+    html: () => `<div class="ht-edge">${[['ice', 2], ['wind', 1], ['earth', -1], ['water', -2]].map(([el, m]) =>
+      `<div class="${m > 0 ? 'g' : 'b'}"><span class="ce">${ICON.el_fire}</span><b>vs</b><span class="ce">${ICON['el_' + el]}</span><span class="ht-edge-d">${dice(Array(Math.abs(m)).fill(1), 'fire', m > 0 ? m : 0, m < 0 ? -m : 0)}</span></div>`).join('')}</div>`
+      + cap('Follow the arrows!') + sub(`Next on the wheel: ${GOLD_GOOD} gold dice. One step more: 1 gold. Backwards: black dice.`)
       + `<div class="ht-wheel">${elementWheelSVG()}</div>`,
   },
   {
