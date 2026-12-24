@@ -11,7 +11,7 @@ const THING = 'Three-quarter view, centred, filling about 80% of the square, not
 export const STYLES = {
   dino: `${FINISH} ${ANATOMY} Brave, warm and kind, clearly one of the good guys. ${CUT}`,
   boss: `${FINISH} ${ANATOMY} Grumpy and proud but funny, never frightening. ${CUT}`,
-  piece: `${FINISH} One single chess piece, a carved collector's piece. Its outline must read at once as the classic chess piece even when it is shown 40 pixels tall. A round turned Staunton foot with two thin gold rings. Seen from the front at eye level, standing straight up. ${ANATOMY} ${THING}`,
+  piece: `${FINISH} One single chess piece, a carved collector's piece. Its outline must read at once as the classic chess piece even when it is shown 40 pixels tall. A round turned Staunton foot with two thin gold rings. Seen from the front at eye level, standing straight up. Only the head is a dinosaur: no body, arms, legs or tail, just a turned chess piece below the neck. ${ANATOMY} ${THING}`,
   land: 'Style: a rich hand-painted storybook-adventure background in exactly the same painted style, light, detail and finish as the attached landscape pictures, but a completely different place. Tall 9:16 portrait picture. Main landmark in the upper half, centred. The middle is open, fairly flat ground where characters can stand. The bottom quarter is simple and a little darker, because captions sit there. Nothing important near the left and right edges. No people, animals, dinosaurs, creatures, text, signs, border or frame.',
   thing: `${FINISH} One clear, bold object with a simple outline that still reads when shown small. ${THING}`,
 };
