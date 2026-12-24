@@ -678,6 +678,22 @@ body.calm .mist.pulse, body.calm .quest.wiggle { animation: none; }
 .more-btn b { display: block; font-size: 18px; color: var(--sage-800); }
 .more-btn small { color: var(--muted); font-size: 13px; font-weight: 600; }
 
+@media (max-height: 700px) { .more-list { gap: 7px; } .more-btn { min-height: 56px; padding: 5px 14px; } .sheet.more .sheet-actions { margin-top: 12px; } }
+
+/* play offline */
+.offline-body { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.offline-body p { margin: 0; width: 100%; line-height: 1.4; }
+.offline-body .btn.small { min-height: 48px; }
+.of-bar { width: 100%; height: 22px; border-radius: 999px; background: #fff; border: 2px solid var(--line); overflow: hidden; }
+.of-bar i { display: block; height: 100%; border-radius: 999px; background: var(--sage-600); transition: width .3s; }
+.offline-body .of-pct { text-align: center; font-weight: 700; color: var(--sage-800); }
+.offline-body .of-ready { font-size: 20px; color: var(--sage-800); }
+.offline-body .of-warn { background: #fff4dc; border: 1.5px solid #e8b64a; border-radius: 14px; padding: 10px 12px; font-weight: 600; }
+.of-steps { margin: 0; padding-left: 26px; width: 100%; display: flex; flex-direction: column; gap: 10px; line-height: 1.4; }
+.of-steps li::marker { font-weight: 800; color: var(--sage-600); }
+.of-steps small { display: block; color: var(--muted); font-size: 13px; }
+.of-share { width: 22px; height: 22px; vertical-align: -4px; color: var(--sage-600); }
+
 .sheet.chars { display: flex; flex-direction: column; max-height: 100%; }
 .sheet.chars #chars-body { overflow: auto; margin: 0 -4px; padding: 0 4px; }
 .small-note { font-size: 13px; margin: 0 0 4px; }

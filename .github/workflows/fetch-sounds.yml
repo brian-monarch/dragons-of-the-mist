@@ -45,7 +45,8 @@ jobs:
         run: |
           git config user.name "sounds bot"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/sfx assets/music
+          node tools/offline/list.mjs
+          git add assets/sfx assets/music offline-files.json
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
           git commit -m "Sounds: fetch Kenney sound effects and Kevin MacLeod music"
           git pull --rebase origin ${{ github.ref_name }}

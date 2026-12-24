@@ -25,8 +25,9 @@ import { playReel } from './storyreel.js';
 import { prologueReel, scenarioReel, ACT_REELS, scenarioPlace, epilogueReel } from './reels.js';
 import { paintedBackdrop } from './storyart.js';
 import { createCoach } from './coach.js';
+import { initOffline, offlineHTML, saveOffline, removeOffline, install } from './offline.js';
 
-export const VERSION = '0.9.12 · Element wheel: 2 gold, 1 gold, 1 black, 2 black';
+export const VERSION = '0.9.13 · Play offline: save the whole game on your phone or tablet';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -87,12 +88,14 @@ async function boot() {
   if (/[?&]perf\b/.test(location.search)) perfReadout();
   if (/[?&]dev\b/.test(location.search)) window.__dotm = { app, buildGame, startScenario, startPractice, beginPlay, act, afterEvents, renderActions, playEvents, chooseElement, showCard, foeRosterHTML, foeCard, treasureReveal, attackRoll, teaseHTML, startCreate, showOutcome, openPack, openRecord, showMap };
   app.onCloudSave = () => { if (!app.playing && $('scr-title').classList.contains('show')) updateTitle(); };
+  initOffline(renderOffline);
   initSync(app).then(() => { updateSignin(); app.onCloudSave(); }).catch(() => {});
   show('scr-title');
   updateTitle();
   // the board was lost and the page reloaded: go straight back to the game
   let back = false; try { back = sessionStorage.getItem(RESUME_KEY) === '1'; sessionStorage.removeItem(RESUME_KEY); } catch { /* fine */ }
   if (back && app.save.run) continueCampaign();
+  else if (/[?&]offline\b/.test(location.search)) openOffline(); // a link straight to Play offline
 }
 
 // ---------------------------------------------------------------- play notes (tester dashboard, see track.js)
@@ -843,7 +846,10 @@ function wireUI() {
   };
   $('btn-continue').onclick = () => { unlockAudio(); sfx.good(); continueCampaign(); };
   wireTitleMenu();
-  $('btn-signin').onclick = () => signIn();
+  $('btn-signin').onclick = () => {
+    if (!navigator.onLine) { $('signin-status').textContent = 'Signing in needs the internet. Your progress still saves on this device.'; return; }
+    signIn();
+  };
   wireCreate();
   $('board').addEventListener('pointerup', onBoardTap);
   wireBoardZoom();
@@ -895,7 +901,27 @@ function openSettings(fromTitle) {
   $('btn-menu-close').textContent = fromTitle ? 'Back' : 'Keep playing';
   overlay('scr-menu', true);
 }
+// Play offline (offline.js): a grown-up's page, so it is shown, not read aloud
+const offlinePage = { here: false };
+function renderOffline() {
+  if (!$('scr-offline').classList.contains('show')) return;
+  $('offline-body').innerHTML = offlineHTML({ here: offlinePage.here, guestGame: !!app.save.progress && !syncStatus().signedIn });
+}
+function openOffline() { overlay('scr-offline', true); renderOffline(); }
+function wireOffline() {
+  $('btn-more-offline').onclick = () => { sfx.tap(); overlay('scr-more', false); openOffline(); };
+  $('btn-offline-close').onclick = () => { sfx.tap(); overlay('scr-offline', false); overlay('scr-more', true); };
+  $('offline-body').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    sfx.tap();
+    if (b.id === 'of-save') saveOffline();
+    else if (b.id === 'of-install') install();
+    else if (b.id === 'of-remove') removeOffline();
+    else if (b.id === 'of-here') { offlinePage.here = true; renderOffline(); }
+  });
+}
 function wireTitleMenu() {
+  wireOffline();
   $('more-ico').innerHTML = ICON.menu;
   for (const el of document.querySelectorAll('#scr-more [data-ico]')) el.innerHTML = ICON[el.dataset.ico] || '';
   const back = () => overlay('scr-more', true);

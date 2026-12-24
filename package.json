@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
+    "offline": "node tools/offline/list.mjs",
     "sim": "node sim/simulate.mjs",
     "balance": "node sim/simulate.mjs --balance",
     "audit": "node sim/audit.mjs",

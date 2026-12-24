@@ -57,6 +57,7 @@
   <link rel="modulepreload" href="src/ui/mist.js">
   <link rel="modulepreload" href="src/ui/models.js">
   <link rel="modulepreload" href="src/ui/narrator.js">
+  <link rel="modulepreload" href="src/ui/offline.js">
   <link rel="modulepreload" href="src/ui/record.js">
   <link rel="modulepreload" href="src/ui/reels.js">
   <link rel="modulepreload" href="src/ui/save.js">
@@ -165,13 +166,23 @@
       <h2>Menu</h2>
       <div class="more-list">
         <button class="more-btn practice-btn" id="btn-more-practice"><span class="mb-ico" data-ico="star"></span><span><b>Practice game</b><small>Learn to play in 3 minutes</small></span></button>
-        <button class="more-btn" id="btn-more-chars"><span class="mb-ico" data-ico="dragon"></span><span><b>Characters</b><small>Everyone in the game and their cards</small></span></button>
-        <button class="more-btn" id="btn-more-record"><span class="mb-ico" data-ico="medalGold"></span><span><b>Record Book</b><small>Medals, scores, badges and treasure</small></span></button>
+        <button class="more-btn" id="btn-more-chars"><span class="mb-ico" data-ico="dragon"></span><span><b>Characters</b><small>Everyone in the game</small></span></button>
+        <button class="more-btn" id="btn-more-record"><span class="mb-ico" data-ico="medalGold"></span><span><b>Record Book</b><small>Medals, badges and treasure</small></span></button>
         <button class="more-btn" id="btn-more-howto"><span class="mb-ico" data-ico="die_star"></span><span><b>How to Play</b><small>Turns, dice, sparks and ROAR</small></span></button>
         <button class="more-btn" id="btn-more-story"><span class="mb-ico" data-ico="map"></span><span><b>Watch the story</b><small>How the Mist began</small></span></button>
+        <button class="more-btn" id="btn-more-offline"><span class="mb-ico" data-ico="save"></span><span><b>Play offline</b><small>Save the game on this device</small></span></button>
         <button class="more-btn" id="btn-more-settings"><span class="mb-ico" data-ico="sound"></span><span><b>Settings</b><small>Sounds, narrator, calm mode</small></span></button>
       </div>
       <div class="sheet-actions"><button class="btn primary" id="btn-more-close">Back</button></div>
+    </div>
+  </section>
+
+  <!-- Play offline: save the whole game on this device -->
+  <section id="scr-offline" class="screen dim">
+    <div class="sheet offline">
+      <h2>Play offline</h2>
+      <div id="offline-body" class="offline-body"></div>
+      <div class="sheet-actions"><button class="btn" id="btn-offline-close">Back</button></div>
     </div>
   </section>
 

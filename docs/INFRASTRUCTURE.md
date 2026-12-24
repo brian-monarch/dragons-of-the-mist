@@ -71,6 +71,15 @@ The charter originally named Midjourney / DALL-E for sprites. Plainly: this buil
 - Render only while something is animating (save battery).
 - Checked every build at 375×667 (small phone) and 390×844 (iPhone), and on a tablet size.
 
+## 5b. Offline play
+
+Menu → **Play offline** (also `/?offline`) saves the whole game (about 125 MB, mostly narrator clips) on the device.
+
+- `offline-files.json` lists every game file with a fingerprint. `npm run offline` refreshes it; `npm test` fails if it is stale. Narrator clips come from the voice manifests instead, so the recording Action needs no extra step.
+- `src/ui/offline.js` downloads, resumes and updates the copy. `sw.js` serves it, and is installed only on devices that asked for it.
+- Those devices open the saved copy first, look for a new version 8 seconds later, and use it the next time the game opens.
+- An iPhone Home Screen app has its own storage, separate from Safari, so the page asks Apple players to add the icon first.
+
 ## 6. Tool roles (who does what)
 
 | Tool | Role |
