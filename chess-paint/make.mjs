@@ -1,7 +1,7 @@
 // Paints the pictures in briefs.mjs with Gemini's image model, the same way as Dragons of the Mist:
 // every picture is one fresh call with its brief, the shared style text and one to three finished pictures to match.
 //
-//   GEMINI_API_KEY=... node tools/art/paint/make.mjs --step=cast --out=<folder> --refs=<folder> [--only=pip,tank] [--takes=2] [--max=40]
+//   GEMINI_API_KEY=... node tools/art/paint/make.mjs --step=cast[,lands] --out=<folder> --refs=<folder> [--only=pip,tank] [--takes=2] [--max=40]
 //
 // --refs is the folder that holds the style pictures and the chosen takes (chosen/<id>.png), which later steps match.
 // --max stops the run before it could make more pictures than that, so a run can never cost more than expected.
@@ -13,7 +13,7 @@ const args = Object.fromEntries(process.argv.slice(2).map(a => { const m = a.mat
 const dry = args['dry-run'] !== undefined, key = process.env.GEMINI_API_KEY;
 if (!key && !dry) { console.error('Missing GEMINI_API_KEY.'); process.exit(1); }
 const out = args.out || 'paint-out', refs = args.refs || out, only = (args.only || '').split(',').filter(Boolean), max = +(args.max || 40);
-const list = PICTURES.filter(p => (!args.step || p.step === args.step) && (!only.length || only.includes(p.id)));
+const list = PICTURES.filter(p => (!args.step || args.step.split(',').includes(p.step)) && (!only.length || only.includes(p.id)));
 const jobs = list.flatMap(p => Array.from({ length: +(args.takes || p.takes || 2) }, (_, i) => [p, i + 1]));
 if (!jobs.length) { console.error('Nothing to paint: check --step and --only.'); process.exit(1); }
 if (jobs.length > max) { console.error(`${jobs.length} pictures is over the limit of ${max}.`); process.exit(1); }
@@ -44,5 +44,5 @@ async function paint([p, n]) {
 }
 
 let bad = 0;
-await Promise.all(Array.from({ length: +(args.parallel || 5) }, async () => { while (jobs.length) { const j = jobs.shift(); try { await paint(j); } catch (e) { bad++; console.log('FAILED', e.message); } } }));
+await Promise.all(Array.from({ length: +(args.parallel || 8) }, async () => { while (jobs.length) { const j = jobs.shift(); try { await paint(j); } catch (e) { bad++; console.log('FAILED', e.message); } } }));
 process.exit(bad ? 1 : 0);
