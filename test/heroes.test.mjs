@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame, apply, options, addFoe, attackDice, SCENARIOS, HEROES, KID_HEROES, GROWN_HEROES, reachable, key,
-  skimTargets, snareTargets, tuneTiles, canHighFive, typicalCampaign } from '../src/engine/index.js';
+  skimTargets, snareTargets, tuneTiles, unicornTiles, canHighFive, typicalCampaign } from '../src/engine/index.js';
 
 // a board in the middle of a normal turn, with only the foes the test adds
 function board(kid, grown) {
@@ -99,4 +99,14 @@ test('element ladder: 2 gold dice for the right element, 1 gold a step further, 
   d = attackDice(s, h, 'fire', wind); assert.equal(d.n, 5); assert.equal(d.gold, 1); assert.equal(d.black, 0);
   h.goldUp = 1; d = attackDice(s, h, 'fire', water); assert.equal(d.black, 1, 'a gold and a black cancel out');
   h.goldUp = 0; h.tuneDie = 3; d = attackDice(s, h, 'fire', wind); assert.equal(d.n, 6); assert.equal(d.gold, 3, 'dice past 6 turn gold (2) + 1 for wind');
+});
+
+test("Morag's unicorn only offers squares a hero can really stand on", () => {
+  const s = board('rory', 'morag'); s.campaign.unicorn = true;
+  const h = activate(s, 1); h.x = 3; h.y = 3; s.heroes[0].x = 3; s.heroes[0].y = 4;
+  s.tiles[key(4, 3)] = 'water'; s.tiles[key(2, 3)] = 'wall'; addFoe(s, 'mistwalker', 3, 2);
+  const tiles = unicornTiles(s, h), has = (x, y) => tiles.some(t => t[0] === x && t[1] === y);
+  for (const [x, y] of [[3, 3], [3, 4], [4, 3], [2, 3], [3, 2]]) assert.ok(!has(x, y), `${x},${y}`);
+  assert.ok(has(5, 3) && !has(9, 3));
+  for (const [x, y] of tiles) { const c = structuredClone(s); apply(c, { t: 'power', power: 'unicorn', x, y, who: 1 }); assert.deepEqual([c.heroes[1].x, c.heroes[1].y], [x, y]); }
 });

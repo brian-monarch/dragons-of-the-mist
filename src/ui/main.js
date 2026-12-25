@@ -1,7 +1,7 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
 import { createGame, apply, clone, options, activeHero, partnerOf, goalOf, scenarioDef, guardedNow,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, clashWhy, edgeSay, coordName, DIR_WORDS, chooseAction, key, COLS, ROWS, dist,
-  attackDice, bestElement, BOSS_OF, PRACTICE_GAME, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, previewFollowers, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
+  attackDice, bestElement, BOSS_OF, PRACTICE_GAME, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, unicornTiles, previewFoes, previewFollowers, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG, eliteTag } from './cards.js';
 import { castGalleryHTML, castCardHTML, castCardSay, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
@@ -1293,7 +1293,7 @@ function onAction(e) {
       app.mode = 'tile'; app.armed = pw;
       if (pw === 'glide') app.tileChoices = glideTiles(st, h);
       else if (pw === 'tune') app.tileChoices = tuneTiles(st, h);
-      else { app.tileChoices = []; for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) if (dist(h.x, h.y, x, y) <= 5 && dist(h.x, h.y, x, y) > 0) app.tileChoices.push([x, y]); }
+      else app.tileChoices = unicornTiles(st, h);
       toastHint(pw === 'glide' ? 'Tap where to glide!' : pw === 'tune' ? `Tap where ${partnerOf(st, h).name} should go!` : 'Tap where Sorcha should gallop to!'); sfx.tap(); return renderActions();
     }
     return act({ t: 'power', power: pw });
