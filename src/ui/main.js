@@ -18,7 +18,7 @@ import { PRACTICE_SAY, VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HE
 import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus, supabaseClient } from './sync.js';
 import { initTrack, track, trackProblem } from './track.js';
-import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, upgradeChoices, fixUpgrades, owedUpgrades, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
+import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, upgradeChoices, fixUpgrades, owedUpgrades, helperWaiting, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
 import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, awardInfo, awardTile, awardCardHTML, awardSay, recordAward } from './record.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
@@ -305,7 +305,8 @@ function buildGame(id, helper, pack) {
   placeHaggis(app.scene, app.state, app.save.progress && app.save.progress.haggis);
   return campaign;
 }
-function startScenario(id, { helper = false } = {}) {
+// helper: promised after a Retreat ("You keep: Helper"), however the family gets back here: Try again, the map or Start over
+function startScenario(id, { helper = helperWaiting(app.save.progress, id) } = {}) {
   const sc = SCENARIOS[id];
   const p = app.save.progress;
   app.scenarioId = id; app.goldPending = false;

@@ -187,6 +187,9 @@ export function stickerDef(id) {
   return { name: id, icon: 'star' };
 }
 
+// After a Retreat the dragons send a helper for the next try at that adventure, until it is won.
+export const helperWaiting = (progress, id) => !progress.done[id] && !!(progress.retreats || {})[id];
+
 // Apply a finished scenario to campaign progress. Returns what changed so the UI can celebrate it.
 // Treasure is kept only when you open the chest AND win. A replay (the scenario was already won) can raise the
 // best score and medal, earn badges and stickers and keep that chest, but never changes the story: no new choices,

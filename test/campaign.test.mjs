@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame, apply, SCENARIOS } from '../src/engine/index.js';
 import { key } from '../src/engine/grid.js';
-import { newProgress, available, applyOutcome, campaignFor, travelDirection, typicalCampaign, autoPack, validPack, applyBadge, owedUpgrades, fixUpgrades } from '../src/engine/campaign.js';
+import { newProgress, available, applyOutcome, campaignFor, travelDirection, typicalCampaign, autoPack, validPack, applyBadge, owedUpgrades, helperWaiting, fixUpgrades } from '../src/engine/campaign.js';
 import { scoreFor, BADGES } from '../src/engine/record.js';
 import { runScenario } from '../sim/simulate.mjs';
 
@@ -143,4 +143,15 @@ test('an old save with a doubled upgrade is asked to pick again once, not twice'
   assert.equal(owedUpgrades(p, ['rory']), null);
   delete p.badges.rory1; delete p.badges.rory2; // a save from before picks were written down per act
   assert.equal(owedUpgrades(p, ['rory']), null);
+});
+
+test('after a Retreat the helper waits until the adventure is won', () => {
+  const p = newProgress();
+  assert.equal(helperWaiting(p, 1), false);
+  applyOutcome(p, SCENARIOS[1], fakeWin(1, { result: 'retreat' }));
+  assert.equal(helperWaiting(p, 1), true);
+  assert.equal(helperWaiting(p, 2), false);
+  applyOutcome(p, SCENARIOS[1], fakeWin(1));
+  assert.equal(helperWaiting(p, 1), false);
+  assert.equal(helperWaiting({ done: {} }, 1), false); // a save from before retreats were counted
 });
