@@ -1,7 +1,7 @@
 // App controller: screens, input, event playback. Rules live in src/engine.
 import { createGame, apply, clone, options, activeHero, partnerOf, goalOf, scenarioDef, guardedNow,
   SCENARIOS, HEROES, POWERS, FOES, ELEMENTS, ELEMENT_INFO, clashWhy, edgeSay, coordName, DIR_WORDS, chooseAction, key, COLS, ROWS, dist,
-  attackDice, bestElement, BOSS_OF, PRACTICE_GAME, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, previewFoes, previewFollowers, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
+  attackDice, bestElement, BOSS_OF, PRACTICE_GAME, finishSquares, glideTiles, KID_HEROES, GROWN_HEROES, skimTargets, snareTargets, tuneTiles, unicornTiles, previewFoes, previewFollowers, chanceAtLeast, ITEMS, SPARKS_FULL, ROAR_HEARTS, blockingObjectAt } from '../engine/index.js';
 import { heroCardHTML, foeCardHTML, elementWheelSVG, eliteTag } from './cards.js';
 import { castGalleryHTML, castCardHTML, castCardSay, castMet, castFreed, castIntroSay, castLockedHTML, HOWTO_PAGES, demoThrow } from './extras.js';
 import { CAST } from './cast.js';
@@ -18,7 +18,7 @@ import { PRACTICE_SAY, VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HE
 import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus, supabaseClient } from './sync.js';
 import { initTrack, track, trackProblem } from './track.js';
-import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, upgradeChoices, fixUpgrades, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
+import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, upgradeChoices, fixUpgrades, owedUpgrades, helperWaiting, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
 import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, awardInfo, awardTile, awardCardHTML, awardSay, recordAward } from './record.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
@@ -27,7 +27,7 @@ import { paintedBackdrop } from './storyart.js';
 import { createCoach } from './coach.js';
 import { initOffline, offlineHTML, saveOffline, removeOffline, install } from './offline.js';
 
-export const VERSION = '0.9.13 · Play offline: save the whole game on your phone or tablet';
+export const VERSION = '0.9.14 · Upgrades, helpers and offline updates are never lost';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
@@ -305,7 +305,8 @@ function buildGame(id, helper, pack) {
   placeHaggis(app.scene, app.state, app.save.progress && app.save.progress.haggis);
   return campaign;
 }
-function startScenario(id, { helper = false } = {}) {
+// helper: promised after a Retreat ("You keep: Helper"), however the family gets back here: Try again, the map or Start over
+function startScenario(id, { helper = helperWaiting(app.save.progress, id) } = {}) {
   const sc = SCENARIOS[id];
   const p = app.save.progress;
   app.scenarioId = id; app.goldPending = false;
@@ -1292,7 +1293,7 @@ function onAction(e) {
       app.mode = 'tile'; app.armed = pw;
       if (pw === 'glide') app.tileChoices = glideTiles(st, h);
       else if (pw === 'tune') app.tileChoices = tuneTiles(st, h);
-      else { app.tileChoices = []; for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) if (dist(h.x, h.y, x, y) <= 5 && dist(h.x, h.y, x, y) > 0) app.tileChoices.push([x, y]); }
+      else app.tileChoices = unicornTiles(st, h);
       toastHint(pw === 'glide' ? 'Tap where to glide!' : pw === 'tune' ? `Tap where ${partnerOf(st, h).name} should go!` : 'Tap where Sorcha should gallop to!'); sfx.tap(); return renderActions();
     }
     return act({ t: 'power', power: pw });
@@ -2434,14 +2435,15 @@ async function nextAfter(id, res) {
   if (id === 12) { show(null); return playReel(epilogueReel(reelCtx()), { calm: app.save.settings.calm }).then(() => showMap()); }
   const act = res && res.actEnd;
   if (act) {
-    for (let slot = 0; slot < 2; slot++) {
-      const h = app.save.heroes[slot];
+    const owed = owedUpgrades(app.save.progress, heroIds());
+    for (const h of app.save.heroes) {
+      if (!owed || owed.act !== act || !owed.heroes.includes(h.id)) continue; // this one has picked already
       const pick = await pickSheet(`Hero upgrade! ${h.name}, pick one.`, upgradeOpts(h.id), { kicker: `End of Act ${act}`, speakIt: true });
       if (!applyBadge(app.save.progress, h.id, pick, act)) continue;
       track('upgrade', { hero: h.id, pick, act });
       sfx.teamup(); confetti(40);
+      persist(); // after each one, so closing the game here never loses a pick
     }
-    persist();
     if (ACT_REELS[act]) { show(null); return playReel(ACT_REELS[act](reelCtx()), { mood: 'misty', calm: app.save.settings.calm }).then(() => showMap()); }
     if (ACT_REVEAL[act]) return storySequence(`End of Act ${act}`, 'The Gloom Pearl', ACT_REVEAL[act], () => showMap());
   }
@@ -2525,6 +2527,9 @@ function showMap() {
   show('scr-map');
   // an older save where a hero took one upgrade twice: pick a new one first (fixUpgrades also covers a cloud save)
   if (fixUpgrades(p).length) { persist(); return void repickUpgrades().then(() => showMap()); }
+  // an act that ended without its hero upgrades ("Play again", or the game was closed): pick them now, then its story
+  const owed = owedUpgrades(p, heroIds());
+  if (owed) return void nextAfter(owed.id, { actEnd: owed.act });
   speak(`${$('map-title').textContent}. ${$('map-text').textContent}`);
   $('map-wrap').onclick = e => {
     const g = e.target.closest('[data-place]'); if (!g) return;

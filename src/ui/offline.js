@@ -94,7 +94,9 @@ async function savedKeys(cache) {
   return new Set((await cache.keys()).map(r => decodeURIComponent(new URL(r.url).pathname)));
 }
 
-// Saves whatever is missing, then switches to it. quiet: keeping a finished copy up to date, with nothing on screen.
+// Saves whatever is missing, then switches to it. quiet: keeping a saved copy up to date, with nothing on screen.
+// A copy whose narrator clips never finished is what the device plays from too, so its game files are kept up to date as
+// well; the clips (most of the 125 MB) still wait for the player to tap "Carry on saving".
 async function run(quiet) {
   let lock = null;
   try {
@@ -104,10 +106,12 @@ async function run(quiet) {
       try { lock = await navigator.wakeLock.request('screen'); } catch { /* the screen may sleep: the download carries on later */ }
     }
     const cache = await caches.open(CACHE), before = await readActive();
+    if (quiet && !before) return;
     const want = await wantedFiles(), all = [...want.game, ...want.clips], have = await savedKeys(cache);
     const missing = list => list.filter(f => !have.has(f.key));
     const size = list => list.reduce((n, f) => n + f.size, 0);
-    const total = size(all), todo = size(missing(all));
+    const gameOnly = quiet && !before.complete && missing(want.clips).length > 0;
+    const total = size(all), todo = size(missing(gameOnly ? want.game : all));
     let done = total - todo;
     if (!quiet) set({ done, total });
     try {
@@ -120,11 +124,14 @@ async function run(quiet) {
     await saveAll(cache, missing(want.game), tick);
     // first time: the game can already open offline while the narrator's clips are still coming
     if (!before || !before.complete) await writeActive(cache, list(false));
-    await saveAll(cache, missing(want.clips), tick);
-    await writeActive(cache, list(true));
+    if (!gameOnly) {
+      await saveAll(cache, missing(want.clips), tick);
+      await writeActive(cache, list(true));
+    }
     const keep = new Set([ACTIVE, ...all.map(f => f.key)]);
     for (const k of await savedKeys(cache)) if (!keep.has(k)) await cache.delete(encodeURI(k));
     lastCheck = Date.now();
+    if (gameOnly) return;
     set({ state: 'ready', why: '', done: total, total, updated: !!before && before.version !== want.version });
   } catch (e) {
     if (!quiet) set({ state: 'paused', why: isFull(e) ? 'space' : 'web' });
@@ -139,7 +146,7 @@ export function saveOffline() {
   return (job = run(false).finally(() => { job = null; }));
 }
 function keepUpToDate() {
-  if (job || st.state !== 'ready' || document.hidden || Date.now() - lastCheck < RECHECK) return;
+  if (job || !['ready', 'paused'].includes(st.state) || document.hidden || Date.now() - lastCheck < RECHECK) return;
   lastCheck = Date.now(); // no signal: try again in an hour, or next time the game opens
   job = run(true).finally(() => { job = null; });
 }

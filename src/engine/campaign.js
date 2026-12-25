@@ -187,6 +187,9 @@ export function stickerDef(id) {
   return { name: id, icon: 'star' };
 }
 
+// After a Retreat the dragons send a helper for the next try at that adventure, until it is won.
+export const helperWaiting = (progress, id) => !progress.done[id] && !!(progress.retreats || {})[id];
+
 // Apply a finished scenario to campaign progress. Returns what changed so the UI can celebrate it.
 // Treasure is kept only when you open the chest AND win. A replay (the scenario was already won) can raise the
 // best score and medal, earn badges and stickers and keep that chest, but never changes the story: no new choices,
@@ -273,6 +276,20 @@ export function applyBadge(progress, heroId, upgradeId, act) {
     if (--progress.repick[heroId] <= 0) delete progress.repick[heroId];
   }
   return true;
+}
+
+// Upgrades won at the end of an act but never picked: the family tapped "Play again" on the victory card, or closed the
+// game before choosing. Returns the first act still owed, { id: its last scenario, act, heroes: [heroId] }, or null.
+export function owedUpgrades(progress, heroIds) {
+  const ends = Object.entries(ACT_END).filter(([id]) => progress.done[id]);
+  for (const [id, act] of ends) {
+    const heroes = heroIds.filter(h => {
+      const has = UPGRADES.filter(u => hasUpgrade(progress, h, u.id)).length + ((progress.repick || {})[h] || 0);
+      return !progress.badges[h + act] && has < Math.min(ends.length, UPGRADES.length);
+    });
+    if (heroes.length) return { id: +id, act, heroes };
+  }
+  return null;
 }
 
 // Older saves let a hero pick the same upgrade twice (+1 Move twice made heroes fly across the board). Keep one

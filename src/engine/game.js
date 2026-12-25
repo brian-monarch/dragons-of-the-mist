@@ -802,6 +802,15 @@ export function glideTiles(state, hero) {
   return out;
 }
 
+// Morag's Unicorn Call: where Sorcha can set the hero down
+export function unicornTiles(state, hero) {
+  const out = [];
+  for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) {
+    if (dist(hero.x, hero.y, x, y) <= 5 && canEnterTerrain(state, x, y, hero) && !occupied(state, x, y)) out.push([x, y]);
+  }
+  return out;
+}
+
 // Callum's Skimming Stone: any foe in a straight line, up to 3 squares (walls stop the stone, water does not)
 export function skimTargets(state, hero) {
   const out = [];
@@ -1242,8 +1251,7 @@ function usePower(state, h, a, ev) {
     case 'unicorn': {
       const target = state.heroes[a.who ?? h.slot];
       if (!target || a.x == null) return false;
-      if (dist(target.x, target.y, a.x, a.y) > 5 || !inBounds(a.x, a.y)) return false;
-      if (!canEnterTerrain(state, a.x, a.y, target) || occupied(state, a.x, a.y)) return false;
+      if (!unicornTiles(state, target).some(([x, y]) => x === a.x && y === a.y)) return false;
       ev.push({ e: 'unicorn', hero: target.slot, from: [target.x, target.y], to: [a.x, a.y] });
       target.x = a.x; target.y = a.y;
       heal(state, 1, ev, 'unicorn', target);
