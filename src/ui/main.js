@@ -18,7 +18,7 @@ import { PRACTICE_SAY, VICTORY_LINES, ACT_REVEAL, RETREAT_TEXT, TEASE, HAGGIS_HE
 import { loadSave, writeSave, fixNames } from './save.js';
 import { initSync, signIn, syncStatus, supabaseClient } from './sync.js';
 import { initTrack, track, trackProblem } from './track.js';
-import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, upgradeChoices, fixUpgrades, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
+import { newProgress, campaignFor, applyOutcome, available, PLACES, PAIR_TOKENS, lastPlace, UPGRADES, applyBadge, upgradeChoices, fixUpgrades, owedUpgrades, DRAGONS, DRAGON_CARDS, autoPack, validPack, needsPacking, badgeDef } from '../engine/index.js';
 import { packHTML, packTap, PACK_SAY, recordBookHTML, recordSay, scoreHTML, awardInfo, awardTile, awardCardHTML, awardSay, recordAward } from './record.js';
 import { mapSVG, driveVehicle, vehicleFor, wireMapZoom } from './livingmap.js';
 import { playReel } from './storyreel.js';
@@ -2434,14 +2434,15 @@ async function nextAfter(id, res) {
   if (id === 12) { show(null); return playReel(epilogueReel(reelCtx()), { calm: app.save.settings.calm }).then(() => showMap()); }
   const act = res && res.actEnd;
   if (act) {
-    for (let slot = 0; slot < 2; slot++) {
-      const h = app.save.heroes[slot];
+    const owed = owedUpgrades(app.save.progress, heroIds());
+    for (const h of app.save.heroes) {
+      if (!owed || owed.act !== act || !owed.heroes.includes(h.id)) continue; // this one has picked already
       const pick = await pickSheet(`Hero upgrade! ${h.name}, pick one.`, upgradeOpts(h.id), { kicker: `End of Act ${act}`, speakIt: true });
       if (!applyBadge(app.save.progress, h.id, pick, act)) continue;
       track('upgrade', { hero: h.id, pick, act });
       sfx.teamup(); confetti(40);
+      persist(); // after each one, so closing the game here never loses a pick
     }
-    persist();
     if (ACT_REELS[act]) { show(null); return playReel(ACT_REELS[act](reelCtx()), { mood: 'misty', calm: app.save.settings.calm }).then(() => showMap()); }
     if (ACT_REVEAL[act]) return storySequence(`End of Act ${act}`, 'The Gloom Pearl', ACT_REVEAL[act], () => showMap());
   }
@@ -2525,6 +2526,9 @@ function showMap() {
   show('scr-map');
   // an older save where a hero took one upgrade twice: pick a new one first (fixUpgrades also covers a cloud save)
   if (fixUpgrades(p).length) { persist(); return void repickUpgrades().then(() => showMap()); }
+  // an act that ended without its hero upgrades ("Play again", or the game was closed): pick them now, then its story
+  const owed = owedUpgrades(p, heroIds());
+  if (owed) return void nextAfter(owed.id, { actEnd: owed.act });
   speak(`${$('map-title').textContent}. ${$('map-text').textContent}`);
   $('map-wrap').onclick = e => {
     const g = e.target.closest('[data-place]'); if (!g) return;

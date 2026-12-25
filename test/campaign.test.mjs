@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame, apply, SCENARIOS } from '../src/engine/index.js';
 import { key } from '../src/engine/grid.js';
-import { newProgress, available, applyOutcome, campaignFor, travelDirection, typicalCampaign, autoPack, validPack } from '../src/engine/campaign.js';
+import { newProgress, available, applyOutcome, campaignFor, travelDirection, typicalCampaign, autoPack, validPack, applyBadge, owedUpgrades, fixUpgrades } from '../src/engine/campaign.js';
 import { scoreFor, BADGES } from '../src/engine/record.js';
 import { runScenario } from '../sim/simulate.mjs';
 
@@ -113,3 +113,34 @@ for (const id of [2, 3, 4, 5, 6, 7, 8, 9, 10]) {
     assert.ok(Math.abs(r.win - sc.target) <= 0.06, `win ${r.win} vs ${sc.target}`);
   });
 }
+
+test('an act upgrade that was never picked stays owed until it is', () => {
+  const p = newProgress(), us = ['rory', 'hamish'];
+  for (let id = 1; id <= 3; id++) p.done[id] = 'full';
+  assert.equal(owedUpgrades(p, us), null);
+  assert.equal(applyOutcome(p, SCENARIOS[4], fakeWin(4)).actEnd, 1);
+  assert.deepEqual(owedUpgrades(p, us), { id: 4, act: 1, heroes: us });
+  // "Play again" before picking: the replay gives no upgrade of its own, but the first one is still owed
+  assert.equal(applyOutcome(p, SCENARIOS[4], fakeWin(4)).actEnd, null);
+  assert.deepEqual(owedUpgrades(p, us).heroes, us);
+  applyBadge(p, 'rory', 'attack', 1);
+  assert.deepEqual(owedUpgrades(p, us), { id: 4, act: 1, heroes: ['hamish'] });
+  applyBadge(p, 'hamish', 'move', 1);
+  assert.equal(owedUpgrades(p, us), null);
+  // two acts behind: one act at a time, first act first
+  p.done[8] = 'full'; p.done[11] = 'misty';
+  assert.equal(owedUpgrades(p, us).act, 2);
+  for (const h of us) applyBadge(p, h, 'power', 2);
+  assert.deepEqual(owedUpgrades(p, us), { id: 11, act: 3, heroes: us });
+  applyBadge(p, 'rory', 'move', 3); applyBadge(p, 'hamish', 'attack', 3);
+  assert.equal(owedUpgrades(p, us), null);
+});
+
+test('an old save with a doubled upgrade is asked to pick again once, not twice', () => {
+  const p = newProgress(); p.done[4] = p.done[8] = 'full';
+  p.upgrades = { rory: { move: 2 } }; p.badges = { rory1: 'move', rory2: 'move' };
+  assert.deepEqual(fixUpgrades(p), ['rory']);
+  assert.equal(owedUpgrades(p, ['rory']), null);
+  delete p.badges.rory1; delete p.badges.rory2; // a save from before picks were written down per act
+  assert.equal(owedUpgrades(p, ['rory']), null);
+});
