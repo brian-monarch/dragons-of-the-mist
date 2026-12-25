@@ -27,7 +27,7 @@ import { paintedBackdrop } from './storyart.js';
 import { createCoach } from './coach.js';
 import { initOffline, offlineHTML, saveOffline, removeOffline, install } from './offline.js';
 
-export const VERSION = '0.9.13 · Play offline: save the whole game on your phone or tablet';
+export const VERSION = '0.9.14 · Upgrades, helpers and offline updates are never lost';
 const $ = id => document.getElementById(id);
 const PROLOGUE = [
   'Long ago, the dragons of Scotland kept the land warm with their fire. They slept in castles, flew over the glens and played in the lochs.',
